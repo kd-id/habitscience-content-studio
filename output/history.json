@@ -441,5 +441,34 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-11-29_021813_the-prophetic-13-stomach-rule-why-ov/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-11-29_074208_tawakkul-why-releasing-outcomes-free",
+    "slug": "tawakkul-why-releasing-outcomes-frees-up-massive",
+    "topic": "Tawakkul: Why Releasing Outcomes Frees Up Massive Mental Energy (65:3)",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-11-29 07:48:20 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "external_ids": {
+      "YouTube Long (16:9)": "gmLVyCTy9Uk",
+      "YouTube Shorts (9:16)": "QGvJFDE-5Oo",
+      "Instagram Reels": "17977907034186269",
+      "Instagram Carousel": "18087492740354258",
+      "X & Threads": "threads:18092158598292089",
+      "Facebook Page Reels": "1652558323218217"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-11-29_074208_tawakkul-why-releasing-outcomes-free/PUBLISH_REPORT.md"
   }
 ]
