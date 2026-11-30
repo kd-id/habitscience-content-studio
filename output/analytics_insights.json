@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-11-30 03:30:35 WIB",
+  "updated_at_wib": "2026-11-30 19:13:39 WIB",
   "platform_status": {
     "youtube": "OK",
     "instagram": "OK",
@@ -8,36 +8,36 @@
   },
   "account_stats": {
     "yt_subscribers": 1,
-    "yt_channel_views": 139,
+    "yt_channel_views": 229,
     "ig_followers": 193,
     "fb_followers": 1410
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": 2032,
-    "delta_yt_subs": 1,
+    "delta_total_views": 128,
+    "delta_yt_subs": 0,
     "delta_ig_followers": 0,
-    "delta_fb_followers": 1
+    "delta_fb_followers": 0
   },
   "rising_videos": [
+    {
+      "id": "NNySn6HJEug",
+      "title": "Why Your Mind Stays Restless Until Dhikr 🌙 #Shorts",
+      "platform": "YouTube Shorts",
+      "url": "https://youtu.be/NNySn6HJEug",
+      "views": 106,
+      "delta_views": 74,
+      "likes": 9,
+      "comments": 2
+    },
     {
       "id": "18092158598292089",
       "title": "Half your exhaustion isn't from the work you do. It's from trying to control things y",
       "platform": "Threads",
       "url": "https://www.threads.com/@kha_zaki94/post/DgTk-93IGnZ",
-      "views": 1495,
-      "delta_views": 1495,
-      "likes": 49,
-      "comments": 0
-    },
-    {
-      "id": "2077774979598606",
-      "title": "Ever feel completely foggy right after a heavy meal? Fourteen hundred years ago, the ",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/2077774979598606/",
-      "views": 246,
-      "delta_views": 246,
-      "likes": 2,
+      "views": 1535,
+      "delta_views": 40,
+      "likes": 50,
       "comments": 0
     },
     {
@@ -45,35 +45,35 @@
       "title": "Do you ever feel mentally drained even when you haven't done much physical work? Ofte",
       "platform": "Facebook Page Reels",
       "url": "https://www.facebook.com/reel/1652558323218217/",
-      "views": 162,
-      "delta_views": 162,
+      "views": 180,
+      "delta_views": 18,
       "likes": 3,
       "comments": 0
     },
     {
-      "id": "18075248843780823",
-      "title": "Ever feel completely foggy right after a heavy meal? Fourteen hundred years ago, the ",
+      "id": "18045489899833689",
+      "title": "Ever feel fired up on Monday—then completely burned out by Thursday? The Prophet taug",
       "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgTABugGzYH",
-      "views": 78,
-      "delta_views": 45,
+      "url": "https://www.threads.com/@kha_zaki94/post/DgRuAuEFoQ-",
+      "views": 104,
+      "delta_views": 6,
       "likes": 0,
-      "comments": 0
+      "comments": 2
     },
     {
-      "id": "NNySn6HJEug",
-      "title": "Why Your Mind Stays Restless Until Dhikr 🌙 #Shorts",
-      "platform": "YouTube Shorts",
-      "url": "https://youtu.be/NNySn6HJEug",
-      "views": 32,
-      "delta_views": 32,
-      "likes": 3,
+      "id": "Kq85KJpngiE",
+      "title": "Why Your Mind Stays Restless Until It Remembers Allah (13:28)",
+      "platform": "YouTube Long",
+      "url": "https://youtu.be/Kq85KJpngiE",
+      "views": 2,
+      "delta_views": 2,
+      "likes": 0,
       "comments": 0
     }
   ],
   "video_views_snapshot": {
-    "NNySn6HJEug": 32,
-    "Kq85KJpngiE": 0,
+    "NNySn6HJEug": 106,
+    "Kq85KJpngiE": 2,
     "9K5N7ma3z54": 14,
     "pf0p1RqBXLU": 6,
     "8Mhpatu-7mA": 88,
@@ -93,10 +93,10 @@
     "18121227815075043": 0,
     "18037752602911758": 0,
     "17910422220600166": 0,
-    "1652558323218217": 162,
+    "1652558323218217": 180,
     "2077774979598606": 246,
     "1510049704375994": 232,
-    "1092383197231972": 210,
+    "1092383197231972": 211,
     "1573159581524597": 205,
     "1090882473996836": 203,
     "2549115875498049": 191,
@@ -105,22 +105,21 @@
     "1163653472977576": 205,
     "1147155471226922": 118,
     "1679406323549773": 203,
-    "18092158598292089": 1495,
+    "18092158598292089": 1535,
     "18075248843780823": 78,
     "18104722376060918": 356,
     "17915632344378920": 151,
-    "18045489899833689": 98,
+    "18045489899833689": 104,
     "18126340543944817": 155,
     "18046791887841749": 235,
     "18024089387952095": 653,
     "18107034554355851": 297,
     "18002292969021014": 174,
-    "18141534982724268": 3,
-    "18140640016644833": 13
+    "18141534982724268": 3
   },
-  "public_video_count": 45,
+  "public_video_count": 44,
   "scheduled_or_draft_count": 17,
-  "total_views_all_platforms": 6360,
+  "total_views_all_platforms": 6488,
   "top_videos": [
     {
       "platform": "Threads",
@@ -131,11 +130,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-11-29T00:48:08+0000",
-      "views": 1495,
-      "likes": 49,
+      "views": 1535,
+      "likes": 50,
       "comments": 0,
       "saves": 0,
-      "score": 1789.0,
+      "score": 1835.0,
       "is_studio_video": true,
       "pillar": "Reflective Hadith & Qur'an Metaphors"
     },
@@ -288,11 +287,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-11-28T14:32:59+0000",
-      "views": 210,
+      "views": 211,
       "likes": 2,
       "comments": 0,
       "saves": 0,
-      "score": 222.0,
+      "score": 223.0,
       "is_studio_video": true,
       "visual_style": "islamic_paper_craft",
       "pillar": "Sunnah Craft Stories"
@@ -464,15 +463,15 @@
     "short": {
       "islamic_gold_visualizer": {
         "videos": 4,
-        "total_views": 483,
-        "avg_views": 120.8,
-        "avg_score": 125.2
+        "total_views": 557,
+        "avg_views": 139.2,
+        "avg_score": 161.8
       },
       "islamic_paper_craft": {
         "videos": 4,
-        "total_views": 429,
-        "avg_views": 107.2,
-        "avg_score": 111.8
+        "total_views": 430,
+        "avg_views": 107.5,
+        "avg_score": 112.0
       },
       "pov_3d_toon": {
         "videos": 4,
@@ -482,9 +481,9 @@
       },
       "islamic_cinematic_metaphor": {
         "videos": 4,
-        "total_views": 353,
-        "avg_views": 88.2,
-        "avg_score": 113.8
+        "total_views": 371,
+        "avg_views": 92.8,
+        "avg_score": 118.2
       },
       "islamic_particle_map": {
         "videos": 4,
@@ -508,9 +507,9 @@
     "long": {
       "islamic_gold_visualizer": {
         "videos": 1,
-        "total_views": 0,
-        "avg_views": 0.0,
-        "avg_score": 0.0
+        "total_views": 2,
+        "avg_views": 2.0,
+        "avg_score": 2.0
       },
       "islamic_paper_craft": {
         "videos": 1,
@@ -529,15 +528,15 @@
   "pillar_leaderboard": {
     "Qur'an Wisdom & Mental Peace": {
       "videos": 8,
-      "total_views": 1136,
-      "avg_views": 142.0,
-      "avg_score": 149.5
+      "total_views": 1212,
+      "avg_views": 151.5,
+      "avg_score": 168.0
     },
     "Sunnah Craft Stories": {
       "videos": 8,
-      "total_views": 760,
-      "avg_views": 95.0,
-      "avg_score": 98.8
+      "total_views": 761,
+      "avg_views": 95.1,
+      "avg_score": 98.9
     },
     "Everyday Focus & Habits": {
       "videos": 4,
@@ -547,9 +546,9 @@
     },
     "Reflective Hadith & Qur'an Metaphors": {
       "videos": 8,
-      "total_views": 2083,
-      "avg_views": 260.4,
-      "avg_score": 311.4
+      "total_views": 2141,
+      "avg_views": 267.6,
+      "avg_score": 319.4
     },
     "Sunnah & Brain Science Map": {
       "videos": 7,
@@ -559,9 +558,9 @@
     },
     "Prophetic Habits & Daily Sunnah": {
       "videos": 3,
-      "total_views": 303,
-      "avg_views": 101.0,
-      "avg_score": 117.0
+      "total_views": 309,
+      "avg_views": 103.0,
+      "avg_score": 119.0
     },
     "Minute Wisdom & Healing Duas": {
       "videos": 3,
@@ -571,7 +570,7 @@
     }
   },
   "interaction_summary": {
-    "total_comments_replied": 1,
+    "total_comments_replied": 2,
     "top_votes": []
   },
   "system_health": {
@@ -579,42 +578,41 @@
     "next_youtube_date": ""
   },
   "winning_patterns": [
-    "Reframing chronic modern burnout and cognitive fatigue through psychological surrender (Tawakkul) rather than mere productivity tips",
-    "Deconstructing traditional Islamic routines (like Surah Al-Kahf or mindful eating) as functional weekly cognitive compasses and neuro-resets",
-    "High-empathy opening hooks targeting internal overthinking ('exhaustion from control', 'loud inside despite zero notifications') over external symptoms"
+    "Specific time-based morning/afternoon dopamine traps (e.g. 7 AM, 2 PM crash)",
+    "Concrete brain metrics (-40% focus, 23-minute attention residue)",
+    "Interactive A/B survival choice cliffhangers driving Part 2 anticipation"
   ],
   "recommended_sequels": [
     {
-      "topic": "The Neuroscience of Tawakkul: How Letting Go Resets Cortisol",
-      "angle": "Follows the viral #1 post by breaking down the prefrontal cortex burnout caused by micro-controlling the future.",
-      "hook": "Your nervous system isn't exhausted from physical effort—it's burnt out from secretly trying to control tomorrow.",
+      "topic": "Part 2: Half your exhaustion isn't from the work you do. It's from — What Happens Next in Your Brain",
+      "angle": "Direct sequel expanding on our top-performing video (1535 views on Threads) with deeper neuroscience + 3-step fix",
+      "hook": "Everyone loved our breakdown on Half your exhaustion isn't from the work you —here is Part 2 showing what happens inside your brain next.",
+      "source_video_id": "18092158598292089",
+      "source_views": 1535,
       "keywords": [
-        "neuroscience of stress",
-        "tawakkul",
-        "chronic burnout",
-        "prefrontal cortex"
+        "half",
+        "your",
+        "exhaustion",
+        "isnt",
+        "from",
+        "part 2",
+        "neuroscience"
       ]
     },
     {
-      "topic": "Surah Al-Kahf Part 2: The 4 Psychological Traps of Your Week",
-      "angle": "Builds directly on the high-performing Al-Kahf post by mapping its 4 classic trials directly to digital-age mental vulnerabilities.",
-      "hook": "Surah Al-Kahf isn't just history—it's a weekly cognitive defense against the four psychological traps you walk into every Monday.",
+      "topic": "Part 2: Surah Al-Kahf isn't just a Friday routine—it's a weekly co — What Happens Next in Your Brain",
+      "angle": "Direct sequel expanding on our top-performing video (653 views on Threads) with deeper neuroscience + 3-step fix",
+      "hook": "Everyone loved our breakdown on Surah Al-Kahf isn't just a Friday routine—it'—here is Part 2 showing what happens inside your brain next.",
+      "source_video_id": "18024089387952095",
+      "source_views": 653,
       "keywords": [
-        "Surah Al-Kahf",
-        "cognitive compass",
-        "dopamine traps",
-        "friday reset"
-      ]
-    },
-    {
-      "topic": "Why Your Brain Stays Loud in Silence: The Default Mode Trap",
-      "angle": "Expands on the high-engagement notification/inner peace post by showing why sensory isolation fails without targeted grounding.",
-      "hook": "You can turn off every screen in your house, but if your default mode network is hyperactive, the silence will only feel louder.",
-      "keywords": [
-        "default mode network",
-        "inner peace",
-        "mental chatter",
-        "dopamine detox"
+        "surah",
+        "kahf",
+        "isnt",
+        "just",
+        "friday",
+        "part 2",
+        "neuroscience"
       ]
     }
   ],
