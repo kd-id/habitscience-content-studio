@@ -1691,6 +1691,7 @@ def build_islamic_visual_html(mode: str, payload: dict[str, Any], width: int, he
     if not p.get("prop_kit"):
         p["prop_kit"] = load_episode_prop_data_uris(p["story_acts"])
     m = (mode or "islamic_luminous_sky").lower().strip()
+    p["mode"] = m
     if m == "islamic_nature_transform":
         return build_nature_transform_html(p, _load_amiri_font_css(), width, height)
     if m == "islamic_paper_craft":

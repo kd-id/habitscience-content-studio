@@ -657,22 +657,299 @@ function _drawHookPill(ctx, text, y, sc, bg, fg) {
 }
 
 function drawAct1HookVisual(ctx, kind, cx, cy, scale, lt, t, pal) {
+  const mode = (typeof CFG !== 'undefined' && CFG && CFG.mode) ? String(CFG.mode) : '';
   const act1Prop = (typeof CFG !== 'undefined' && CFG && CFG.story_acts && CFG.story_acts.act1_prop) || '';
+  const story = (typeof CFG !== 'undefined' && CFG && CFG.story_acts) || {};
+  const kicker = String(story.hook_kicker || story.before_label || 'PAUSE & REFLECT').replace('->', '→').slice(0, 34);
+  const sc = scale;
+
+  // =========================================================================
+  // P1: islamic_nature_transform — Panoramic Botanical Archway Editorial Frame
+  // =========================================================================
+  if (mode === 'islamic_nature_transform') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const aw = 340 * sc, ah = 270 * sc;
+    // Warm sunlit halo behind botanical arch
+    const hg = ctx.createRadialGradient(0, -10 * sc, 20 * sc, 0, -10 * sc, aw * 0.72);
+    hg.addColorStop(0, 'rgba(253, 224, 71, 0.34)');
+    hg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    ctx.fillStyle = hg;
+    ctx.beginPath(); ctx.arc(0, -10 * sc, aw * 0.72, 0, Math.PI * 2); ctx.fill();
+
+    // Islamic dome-top arch clip frame (totally different from square box!)
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-aw * 0.5, ah * 0.46);
+    ctx.lineTo(-aw * 0.5, -ah * 0.08);
+    ctx.arc(0, -ah * 0.08, aw * 0.5, Math.PI, 0, false);
+    ctx.lineTo(aw * 0.5, ah * 0.46);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(250, 246, 235, 0.14)';
+    ctx.fill();
+    ctx.clip();
+    const im = act1Prop && window._propSprites && window._propSprites[act1Prop];
+    if (im && im.width && im.height) {
+      const kb = 1.04 + clamp01(lt) * 0.08;
+      const aspect = im.height / im.width;
+      let dw = aw * kb, dh = dw * aspect;
+      if (dh < ah * kb) { dh = ah * kb; dw = dh / aspect; }
+      ctx.drawImage(im, -dw * 0.5, -dh * 0.5 - 6 * sc, dw, dh);
+    }
+    ctx.restore();
+
+    // Crisp cream & gold double arch stroke
+    ctx.strokeStyle = '#FAF6EB';
+    ctx.lineWidth = 4 * sc;
+    ctx.beginPath();
+    ctx.moveTo(-aw * 0.5, ah * 0.46);
+    ctx.lineTo(-aw * 0.5, -ah * 0.08);
+    ctx.arc(0, -ah * 0.08, aw * 0.5, Math.PI, 0, false);
+    ctx.lineTo(aw * 0.5, ah * 0.46);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Terracotta editorial ribbon bar anchored cleanly to bottom of arch
+    ctx.fillStyle = '#B85A3A';
+    _propRoundRect(ctx, -aw * 0.44, ah * 0.38, aw * 0.88, 36 * sc, 8 * sc);
+    ctx.fill();
+    ctx.fillStyle = '#FAF6EB';
+    ctx.font = `900 ${14 * sc}px 'Segoe UI', sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(kicker, 0, ah * 0.38 + 18 * sc, aw * 0.80);
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P2: islamic_luminous_sky — Celestial Prayer-Time Horizon Sun-Arc Compass
+  // =========================================================================
+  if (mode === 'islamic_luminous_sky') {
+    ctx.save();
+    ctx.translate(cx, cy + 28 * sc);
+    const R = 195 * sc;
+    // Translucent golden celestial sun-arc spanning across the sky
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.35)';
+    ctx.lineWidth = 2.5 * sc;
+    ctx.setLineDash([7 * sc, 7 * sc]);
+    ctx.beginPath(); ctx.arc(0, 42 * sc, R, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Active progress arc sweeping along the horizon
+    const sweepEnd = Math.PI * (1.08 + clamp01(lt) * 0.80);
+    ctx.strokeStyle = '#FDE68A';
+    ctx.lineWidth = 4 * sc;
+    ctx.beginPath(); ctx.arc(0, 42 * sc, R, Math.PI * 1.05, sweepEnd); ctx.stroke();
+
+    // 5 luminous prayer-time star nodes along the arc
+    const times = ['FAJR', 'DHUHR', 'ASR', 'MAGHRIB', 'ISHA'];
+    times.forEach((lbl, idx) => {
+      const ang = Math.PI * (1.10 + (idx / 4) * 0.80);
+      const nx = Math.cos(ang) * R;
+      const ny = 42 * sc + Math.sin(ang) * R;
+      const active = ang <= sweepEnd + 0.05;
+      ctx.fillStyle = active ? '#FDE68A' : 'rgba(255,255,255,0.35)';
+      ctx.beginPath(); ctx.arc(nx, ny, (active ? 7 : 4.5) * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.font = `800 ${11 * sc}px 'Segoe UI', sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, nx * 1.14, 42 * sc + Math.sin(ang) * (R + 22 * sc));
+    });
+
+    // Centered circular medallion inside the celestial arc (no square box!)
+    if (act1Prop && window._propSprites && window._propSprites[act1Prop]) {
+      draw3DTopicProp(ctx, act1Prop, 0, -26 * sc, 178 * sc, 178 * sc, lt, t, pal);
+    }
+    // Horizontal golden hairline + sleek subtitle
+    ctx.strokeStyle = 'rgba(253,230,138,0.45)';
+    ctx.lineWidth = 1.5 * sc;
+    ctx.beginPath(); ctx.moveTo(-140 * sc, 82 * sc); ctx.lineTo(140 * sc, 82 * sc); ctx.stroke();
+    ctx.fillStyle = '#FEF3C7';
+    ctx.font = `800 ${15 * sc}px 'Georgia', serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(kicker, 0, 104 * sc, 340 * sc);
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P4: islamic_gold_visualizer — Full 360° Luxury 24k Gold Audio Mandala
+  // (ZERO stickers, ZERO boxes — pure sacred gold frequency spectrum!)
+  // =========================================================================
+  if (mode === 'islamic_gold_visualizer') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const rmsArr = (typeof CFG !== 'undefined' && CFG && Array.isArray(CFG.rms)) ? CFG.rms : [];
+    const fIdx = Math.min(Math.floor(t * ((CFG && CFG.fps) || 24)), Math.max(rmsArr.length - 1, 0));
+    const amp = rmsArr.length ? Number(rmsArr[fIdx] || 0.35) : (0.35 + 0.25 * Math.abs(Math.sin(t * 4.2)));
+
+    // Rotating 8-point Islamic geometric octagram (Rub el Hizb) in 24k gold
+    ctx.save();
+    ctx.rotate(t * 0.14);
+    const octR = 132 * sc;
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.42)';
+    ctx.lineWidth = 2.2 * sc;
+    for (let k = 0; k < 2; k++) {
+      ctx.save();
+      ctx.rotate((k * Math.PI) / 4);
+      ctx.strokeRect(-octR * 0.72, -octR * 0.72, octR * 1.44, octR * 1.44);
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // 64-bar 360° voice-reactive golden sunburst equalizer
+    const bars = 64;
+    const baseR = 96 * sc;
+    for (let i = 0; i < bars; i++) {
+      const ang = (i / bars) * Math.PI * 2 - Math.PI * 0.5;
+      const wave = Math.abs(Math.sin(i * 0.55 + t * 5.2)) * 0.65 + Math.abs(Math.cos(i * 0.28 - t * 3.1)) * 0.35;
+      const len = (18 + wave * (52 + amp * 58)) * sc;
+      const x1 = Math.cos(ang) * baseR, y1 = Math.sin(ang) * baseR;
+      const x2 = Math.cos(ang) * (baseR + len), y2 = Math.sin(ang) * (baseR + len);
+      ctx.strokeStyle = i % 2 === 0 ? '#F4C95D' : 'rgba(244, 201, 93, 0.58)';
+      ctx.lineWidth = 3.2 * sc;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+
+    // Center dark obsidian medallion with gleaming 24k gold rim & Surah citation
+    ctx.fillStyle = '#090B10';
+    ctx.strokeStyle = '#F4C95D';
+    ctx.lineWidth = 3.2 * sc;
+    ctx.beginPath(); ctx.arc(0, 0, baseR - 6 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    const cit = String((CFG && CFG.dalil && CFG.dalil.citation) || 'QUR\'AN WISDOM').toUpperCase();
+    ctx.fillStyle = '#F4C95D';
+    ctx.font = `900 ${16 * sc}px 'Georgia', serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('✦  LISTEN  ✦', 0, -24 * sc);
+    ctx.fillStyle = '#FFFBEB';
+    ctx.font = `900 ${18 * sc}px 'Segoe UI', sans-serif`;
+    ctx.fillText(cit, 0, 8 * sc, (baseR - 20 * sc) * 1.8);
+    ctx.fillStyle = 'rgba(244, 201, 93, 0.78)';
+    ctx.font = `700 ${12 * sc}px 'Segoe UI', sans-serif`;
+    ctx.fillText(kicker.slice(0, 24), 0, 36 * sc, (baseR - 20 * sc) * 1.8);
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P5: islamic_particle_map — Pure Bioluminescent Neural Constellation Graph
+  // (ZERO stickers, ZERO boxes — animated glowing synaptic network!)
+  // =========================================================================
+  if (mode === 'islamic_particle_map') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const nodes = [];
+    const N = 16;
+    for (let i = 0; i < N; i++) {
+      const ring = i < 6 ? 78 * sc : 158 * sc;
+      const baseA = (i / (i < 6 ? 6 : 10)) * Math.PI * 2 + (i < 6 ? t * 0.22 : -t * 0.14);
+      const nx = Math.cos(baseA) * ring + Math.sin(t * 1.7 + i) * 10 * sc;
+      const ny = Math.sin(baseA) * (ring * 0.72) + Math.cos(t * 1.4 + i) * 10 * sc;
+      nodes.push({ x: nx, y: ny, inner: i < 6 });
+    }
+    // Glowing synaptic connections
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 145 * sc) {
+          const al = (1 - dist / (145 * sc)) * 0.48;
+          ctx.strokeStyle = (i + j) % 3 === 0 ? `rgba(56, 189, 248, ${al})` : `rgba(52, 211, 153, ${al})`;
+          ctx.lineWidth = 1.6 * sc;
+          ctx.beginPath(); ctx.moveTo(nodes[i].x, nodes[i].y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+        }
+      }
+    }
+    // Pulsing neural core & nodes
+    const corePulse = 24 * sc + Math.sin(t * 4) * 5 * sc;
+    const cg = ctx.createRadialGradient(0, 0, 2, 0, 0, corePulse * 2.4);
+    cg.addColorStop(0, 'rgba(56, 189, 248, 0.85)');
+    cg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath(); ctx.arc(0, 0, corePulse * 2.4, 0, Math.PI * 2); ctx.fill();
+    nodes.forEach((nd, i) => {
+      const r = (nd.inner ? 6.5 : 4.5) * sc * (0.85 + 0.25 * Math.sin(t * 4 + i));
+      ctx.fillStyle = nd.inner ? '#38BDF8' : '#34D399';
+      ctx.beginPath(); ctx.arc(nd.x, nd.y, r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    // Monospace scientific HUD telemetry readout (no rounded pill!)
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+    ctx.lineWidth = 1.5 * sc;
+    ctx.strokeRect(-185 * sc, 136 * sc, 370 * sc, 34 * sc);
+    ctx.fillStyle = '#7DD3FC';
+    ctx.font = `700 ${13 * sc}px 'Consolas', 'Courier New', monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(`[ NEURAL SIGNAL :: ${kicker.slice(0, 22)} ]`, 0, 153 * sc, 355 * sc);
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P6: islamic_cinematic_metaphor — Anamorphic 2.39:1 Documentary Film Frame
+  // =========================================================================
+  if (mode === 'islamic_cinematic_metaphor') {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const fw = 450 * sc, fh = 228 * sc;
+    // Widescreen letterbox frame with subtle dark film border
+    ctx.fillStyle = 'rgba(8, 12, 20, 0.72)';
+    ctx.fillRect(-fw * 0.5, -fh * 0.5, fw, fh);
+
+    // Inside widescreen cinema frame: full-bleed artwork or atmospheric horizon
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-fw * 0.5 + 8 * sc, -fh * 0.5 + 8 * sc, fw - 16 * sc, fh - 16 * sc); ctx.clip();
+    const im = act1Prop && window._propSprites && window._propSprites[act1Prop];
+    if (im && im.width && im.height) {
+      const kb = 1.05 + clamp01(lt) * 0.08;
+      const panX = Math.sin(t * 0.5) * 14 * sc;
+      const aspect = im.height / im.width;
+      let dw = fw * kb, dh = dw * aspect;
+      if (dh < fh * kb) { dh = fh * kb; dw = dh / aspect; }
+      ctx.drawImage(im, -dw * 0.5 + panX, -dh * 0.5, dw, dh);
+    }
+    // Warm anamorphic cinema lens flare streak
+    const fg = ctx.createLinearGradient(-fw * 0.5, 0, fw * 0.5, 0);
+    fg.addColorStop(0, 'rgba(0,0,0,0.45)');
+    fg.addColorStop(0.5, 'rgba(245,158,11,0.14)');
+    fg.addColorStop(1, 'rgba(0,0,0,0.45)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(-fw * 0.5, -fh * 0.5, fw, fh);
+    ctx.restore();
+
+    // Camera viewfinder corner brackets [ ]
+    ctx.strokeStyle = 'rgba(248, 250, 252, 0.80)';
+    ctx.lineWidth = 2.6 * sc;
+    const bLen = 22 * sc;
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+      const bx = sx * (fw * 0.5 - 6 * sc), by = sy * (fh * 0.5 - 6 * sc);
+      ctx.beginPath();
+      ctx.moveTo(bx - sx * bLen, by); ctx.lineTo(bx, by); ctx.lineTo(bx, by - sy * bLen);
+      ctx.stroke();
+    });
+
+    // Documentary REC timecode top-left + subtle caption bar bottom-left
+    ctx.fillStyle = '#EF4444';
+    ctx.beginPath(); ctx.arc(-fw * 0.5 + 28 * sc, -fh * 0.5 + 24 * sc, 5 * sc, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.font = `700 ${12 * sc}px 'Consolas', monospace`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(`CH.01  •  00:0${Math.min(9, Math.floor(t))}`, -fw * 0.5 + 40 * sc, -fh * 0.5 + 24 * sc);
+
+    ctx.fillStyle = '#FDE68A';
+    ctx.font = `800 ${15 * sc}px 'Georgia', serif`;
+    ctx.fillText(kicker, -fw * 0.5 + 16 * sc, fh * 0.5 + 26 * sc, fw - 32 * sc);
+    ctx.restore();
+    return;
+  }
+
+  // Fallback for any other mode
   if (act1Prop && window._propSprites && window._propSprites[act1Prop]) {
     ctx.save();
     ctx.translate(cx, cy);
-    const sc = scale;
-    // Orbiting subtle luminous ring around the topic's bespoke 3D hero asset
-    ctx.strokeStyle = pal.light ? 'rgba(180,125,34,0.36)' : 'rgba(244,201,93,0.34)';
-    ctx.lineWidth = 2.4 * sc;
-    ctx.setLineDash([10 * sc, 8 * sc]);
-    ctx.beginPath();
-    ctx.arc(0, -14 * sc, 138 * sc, t * 0.28, t * 0.28 + Math.PI * 1.75);
-    ctx.stroke();
-    ctx.setLineDash([]);
     draw3DTopicProp(ctx, act1Prop, 0, -16 * sc, 278 * sc, 252 * sc, lt, t, pal);
-    const lbl = ((CFG.story_acts && (CFG.story_acts.hook_kicker || CFG.story_acts.before_label)) || 'PAUSE & REFLECT').slice(0, 32);
-    _drawHookPill(ctx, '✦  ' + lbl, 128 * sc, sc, pal.light ? '#1E2F42' : 'rgba(15,23,42,0.88)', '#FDE68A');
+    _drawHookPill(ctx, '✦  ' + kicker, 128 * sc, sc, pal.light ? '#1E2F42' : 'rgba(15,23,42,0.88)', '#FDE68A');
     ctx.restore();
     return;
   }
@@ -680,7 +957,6 @@ function drawAct1HookVisual(ctx, kind, cx, cy, scale, lt, t, pal) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.textBaseline = 'alphabetic';
-  const sc = scale;
   const warnCol = pal.light ? '#DC2626' : '#F87171';
   const pillBg = pal.light ? '#1E2F42' : 'rgba(15, 23, 42, 0.86)';
 
@@ -882,21 +1158,268 @@ function drawAct3ExplainerVisual(ctx, actsCfg, cx, cy, scale, lt, t, pal) {
 
   // Clean themed explainer card frame
   ctx.fillStyle = pal.bgCard;
+  const mode = (typeof CFG !== 'undefined' && CFG && CFG.mode) ? String(CFG.mode) : '';
+  const beforeTxt = String((actsCfg && actsCfg.before_label) || 'NOISY AUTOPILOT').replace('->', '→');
+  const afterTxt = String((actsCfg && actsCfg.after_label) || 'CALM SUNNAH RHYTHM').replace('->', '→');
+  const statTxt = String((actsCfg && actsCfg.stat_badge) || 'CALM CLARITY UNLOCKED').replace('->', '→');
+  const act3Prop = (actsCfg && actsCfg.act3_prop) || (typeof CFG !== 'undefined' && CFG && CFG.story_acts && CFG.story_acts.act3_prop) || '';
+
+  // =========================================================================
+  // P1: islamic_nature_transform — 3-Step Organic Botanical Blossom Cards
+  // (Light cream parchment cards — ZERO dark box!)
+  // =========================================================================
+  if (mode === 'islamic_nature_transform') {
+    const stepsData = [
+      { num: '01', tag: 'NOTICE', txt: beforeTxt, col: '#B85A3A' },
+      { num: '02', tag: 'SHIFT', txt: afterTxt, col: '#166534' },
+      { num: '03', tag: 'BLOOM', txt: statTxt, col: '#0F766E' },
+    ];
+    const cw = 158 * sc, ch = 196 * sc, gap = 14 * sc;
+    const startX = -((cw * 3 + gap * 2) * 0.5) + cw * 0.5;
+    stepsData.forEach((st, idx) => {
+      const pop = springOut(clamp01((lt - idx * 0.14) / 0.26));
+      if (pop <= 0.01) return;
+      const x = startX + idx * (cw + gap);
+      ctx.save();
+      ctx.translate(x, 0);
+      ctx.scale(pop, pop);
+      ctx.shadowColor = 'rgba(20, 46, 34, 0.22)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#FAF6EB';
+      _propRoundRect(ctx, -cw * 0.5, -ch * 0.5, cw, ch, 18 * sc);
+      ctx.fill();
+      ctx.shadowColor = 'rgba(0,0,0,0)';
+      // Top botanical accent strip
+      ctx.fillStyle = st.col;
+      _propRoundRect(ctx, -cw * 0.5, -ch * 0.5, cw, 44 * sc, 18 * sc);
+      ctx.fill();
+      ctx.fillRect(-cw * 0.5, -ch * 0.5 + 24 * sc, cw, 20 * sc);
+      ctx.fillStyle = '#FAF6EB';
+      ctx.font = `900 ${15 * sc}px 'Segoe UI', sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(`${st.num} • ${st.tag}`, 0, -ch * 0.5 + 22 * sc);
+
+      // Wrapped body copy inside parchment card
+      ctx.fillStyle = '#1E3A2F';
+      ctx.font = `800 ${14 * sc}px 'Segoe UI', sans-serif`;
+      const words = st.txt.split(' ');
+      const lines = [];
+      let cur = '';
+      words.forEach(w => {
+        const cand = cur ? cur + ' ' + w : w;
+        if (ctx.measureText(cand).width <= cw - 22 * sc) cur = cand;
+        else { if (cur) lines.push(cur); cur = w; }
+      });
+      if (cur) lines.push(cur);
+      lines.slice(0, 4).forEach((ln, li) => {
+        ctx.fillText(ln, 0, -14 * sc + li * 22 * sc, cw - 20 * sc);
+      });
+      ctx.restore();
+    });
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P2: islamic_luminous_sky — Illuminated Vertical 3-Step Sunnah Timeline
+  // (Floating over dawn sky — ZERO dark card box!)
+  // =========================================================================
+  if (mode === 'islamic_luminous_sky') {
+    const spineX = -170 * sc;
+    const rows = [
+      { n: '1', lbl: 'THE TRAP', val: beforeTxt, col: '#FCA5A5' },
+      { n: '2', lbl: 'SUNNAH HABIT', val: afterTxt, col: '#FDE68A' },
+      { n: '3', lbl: 'BRAIN REWARD', val: statTxt, col: '#6EE7B7' },
+    ];
+    // Glowing vertical golden spine
+    const spineProg = clamp01(lt * 1.4);
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+    ctx.lineWidth = 3.2 * sc;
+    ctx.beginPath();
+    ctx.moveTo(spineX, -98 * sc);
+    ctx.lineTo(spineX, -98 * sc + 196 * sc * spineProg);
+    ctx.stroke();
+
+    rows.forEach((rw, idx) => {
+      const u = easeOutCubic(clamp01((lt - idx * 0.16) / 0.25));
+      if (u <= 0.01) return;
+      const ry = (-92 + idx * 92) * sc;
+      ctx.save();
+      ctx.globalAlpha = u;
+      // Glowing circular node on spine
+      ctx.fillStyle = '#0F172A';
+      ctx.strokeStyle = rw.col;
+      ctx.lineWidth = 3 * sc;
+      ctx.beginPath(); ctx.arc(spineX, ry, 20 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = rw.col;
+      ctx.font = `900 ${16 * sc}px 'Segoe UI', sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(rw.n, spineX, ry + 1 * sc);
+
+      // Sleek open-sky typography to the right (no heavy box!)
+      const tx = spineX + 36 * sc + (1 - u) * 18 * sc;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = rw.col;
+      ctx.font = `900 ${12 * sc}px 'Segoe UI', sans-serif`;
+      ctx.fillText(rw.lbl, tx, ry - 12 * sc);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${18 * sc}px 'Georgia', serif`;
+      ctx.fillText(rw.val, tx, ry + 12 * sc, 340 * sc);
+      ctx.restore();
+    });
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P4: islamic_gold_visualizer — Luxury Obsidian & 24k Gold Waveform Reflection
+  // (ZERO boxes, ZERO stickers — pure animated golden soundwave & typography!)
+  // =========================================================================
+  if (mode === 'islamic_gold_visualizer') {
+    const ww = 460 * sc;
+    // Ornate top & bottom 24k gold hairline dividers
+    ctx.strokeStyle = 'rgba(244, 201, 93, 0.55)';
+    ctx.lineWidth = 1.6 * sc;
+    ctx.beginPath(); ctx.moveTo(-ww * 0.45, -112 * sc); ctx.lineTo(ww * 0.45, -112 * sc); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-ww * 0.45, 112 * sc); ctx.lineTo(ww * 0.45, 112 * sc); ctx.stroke();
+
+    // Twin sweeping animated 24k gold soundwave ribbons
+    for (let layer = 0; layer < 2; layer++) {
+      ctx.strokeStyle = layer === 0 ? '#F4C95D' : 'rgba(244, 201, 93, 0.36)';
+      ctx.lineWidth = (layer === 0 ? 3.5 : 2.0) * sc;
+      ctx.beginPath();
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80;
+        const x = -ww * 0.48 + u * ww * 0.96;
+        const env = Math.sin(u * Math.PI);
+        const y = Math.sin(u * 16 + t * (layer === 0 ? 3.4 : -2.6) + layer) * (28 * sc) * env - 34 * sc;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Illuminated gold serif insight below the golden wave
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#F4C95D';
+    ctx.font = `900 ${13 * sc}px 'Segoe UI', sans-serif`;
+    ctx.fillText('✦  THE SPIRITUAL & NEURAL SHIFT  ✦', 0, 18 * sc);
+    ctx.fillStyle = '#FFFBEB';
+    ctx.font = `800 ${22 * sc}px 'Georgia', serif`;
+    ctx.fillText(afterTxt, 0, 54 * sc, ww * 0.92);
+    ctx.fillStyle = 'rgba(253, 230, 138, 0.78)';
+    ctx.font = `700 ${14 * sc}px 'Segoe UI', sans-serif`;
+    ctx.fillText(statTxt, 0, 86 * sc, ww * 0.90);
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P5: islamic_particle_map — Live Full-Width Scientific EEG Brain-Wave Graph
+  // (Transparent cosmic oscilloscope — ZERO dark card box!)
+  // =========================================================================
+  if (mode === 'islamic_particle_map') {
+    const gw = 460 * sc, gh = 170 * sc;
+    // Scientific faint cyan grid lines
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+    ctx.lineWidth = 1.2 * sc;
+    for (let k = -2; k <= 2; k++) {
+      ctx.beginPath(); ctx.moveTo(-gw * 0.5, k * 34 * sc); ctx.lineTo(gw * 0.5, k * 34 * sc); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(0, -gh * 0.5); ctx.lineTo(0, gh * 0.5); ctx.stroke();
+
+    // Live EEG curve: LEFT = jagged red/amber stress spikes, RIGHT = smooth emerald alpha calm!
+    const reveal = clamp01(lt * 1.25 + 0.12);
+    const pts = Math.max(8, Math.floor(90 * reveal));
+    for (let i = 1; i <= pts; i++) {
+      const u0 = (i - 1) / 90, u1 = i / 90;
+      const calcY = (u) => {
+        const calm = clamp01((u - 0.38) / 0.28);
+        const stressY = Math.sin(u * 56 + t * 9) * 52 * sc;
+        const alphaY = Math.sin(u * 14 + t * 2.8) * 18 * sc;
+        return stressY * (1 - calm) + alphaY * calm;
+      };
+      const calm = clamp01((u1 - 0.38) / 0.28);
+      ctx.strokeStyle = calm < 0.5 ? '#FB7185' : '#34D399';
+      ctx.lineWidth = 4.0 * sc;
+      ctx.beginPath();
+      ctx.moveTo(-gw * 0.5 + u0 * gw, calcY(u0));
+      ctx.lineTo(-gw * 0.5 + u1 * gw, calcY(u1));
+      ctx.stroke();
+    }
+
+    // Glowing phase labels cleanly below the oscilloscope
+    ctx.font = `700 ${13 * sc}px 'Consolas', monospace`;
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FB7185'; ctx.textAlign = 'left';
+    ctx.fillText('▲ STRESS: ' + beforeTxt.slice(0, 22), -gw * 0.5, 108 * sc, gw * 0.48);
+    ctx.fillStyle = '#34D399'; ctx.textAlign = 'right';
+    ctx.fillText('▼ CALM: ' + afterTxt.slice(0, 22), gw * 0.5, 108 * sc, gw * 0.48);
+    ctx.fillStyle = '#7DD3FC'; ctx.textAlign = 'center';
+    ctx.fillText(`[ ${statTxt} ]`, 0, -104 * sc, gw * 0.92);
+    ctx.restore();
+    return;
+  }
+
+  // =========================================================================
+  // P6: islamic_cinematic_metaphor — Dramatic Horizontal Before/After Split-Screen
+  // (Documentary film split — ZERO single dark card!)
+  // =========================================================================
+  if (mode === 'islamic_cinematic_metaphor') {
+    const sw = 470 * sc, sh = 104 * sc;
+    const slideIn = easeOutCubic(clamp01(lt / 0.28));
+    // TOP STRIP: Warm amber/crimson tension tone (BEFORE)
+    ctx.save();
+    ctx.translate((1 - slideIn) * -40 * sc, -sh * 0.5 - 6 * sc);
+    const tg = ctx.createLinearGradient(-sw * 0.5, 0, sw * 0.5, 0);
+    tg.addColorStop(0, 'rgba(127, 29, 29, 0.86)');
+    tg.addColorStop(1, 'rgba(30, 20, 24, 0.88)');
+    ctx.fillStyle = tg;
+    ctx.fillRect(-sw * 0.5, -sh * 0.5, sw, sh);
+    ctx.fillStyle = '#FCA5A5';
+    ctx.font = `900 ${12 * sc}px 'Consolas', monospace`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('BEFORE  •  AUTOPILOT STATE', -sw * 0.5 + 22 * sc, -22 * sc);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 ${20 * sc}px 'Georgia', serif`;
+    ctx.fillText(beforeTxt, -sw * 0.5 + 22 * sc, 14 * sc, sw - 44 * sc);
+    ctx.restore();
+
+    // Glowing golden horizon split divider
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(-sw * 0.5, -2 * sc, sw * slideIn, 4 * sc);
+
+    // BOTTOM STRIP: Cool emerald/teal clarity tone (AFTER)
+    ctx.save();
+    ctx.translate((1 - slideIn) * 40 * sc, sh * 0.5 + 6 * sc);
+    const bg = ctx.createLinearGradient(-sw * 0.5, 0, sw * 0.5, 0);
+    bg.addColorStop(0, 'rgba(6, 78, 59, 0.88)');
+    bg.addColorStop(1, 'rgba(15, 23, 42, 0.90)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(-sw * 0.5, -sh * 0.5, sw, sh);
+    ctx.fillStyle = '#6EE7B7';
+    ctx.font = `900 ${12 * sc}px 'Consolas', monospace`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('AFTER  •  PROPHETIC SHIFT', -sw * 0.5 + 22 * sc, -22 * sc);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = `800 ${20 * sc}px 'Georgia', serif`;
+    ctx.fillText(afterTxt, -sw * 0.5 + 22 * sc, 14 * sc, sw - 44 * sc);
+    ctx.restore();
+    ctx.restore();
+    return;
+  }
+
+  // Fallback generic card for any custom mode
   ctx.strokeStyle = pal.border;
   ctx.lineWidth = 2.5 * sc;
   ctx.beginPath();
   ctx.roundRect(-cardW * 0.5, -cardH * 0.5, cardW, cardH, 22 * sc);
   ctx.fill(); ctx.stroke();
 
-  // Top label bar inside explainer card
   ctx.fillStyle = pal.accent;
   ctx.font = `900 ${15 * sc}px 'Segoe UI', sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillText('✦  HOW IT WORKS IN YOUR MIND  ✦', 0, -cardH * 0.5 + 32 * sc);
 
-  const act3Prop = (actsCfg && actsCfg.act3_prop) || (typeof CFG !== 'undefined' && CFG && CFG.story_acts && CFG.story_acts.act3_prop) || '';
   if (act3Prop && window._propSprites && window._propSprites[act3Prop]) {
-    // Bespoke split 3D explainer: topic-matched 3D asset on left + animated clarity meter & insight on right!
     draw3DTopicProp(ctx, act3Prop, -cardW * 0.27, 8 * sc, 188 * sc, 180 * sc, lt, t, pal);
     const rx = -cardW * 0.02;
     const rw = cardW * 0.47;
@@ -904,19 +1427,17 @@ function drawAct3ExplainerVisual(ctx, actsCfg, cx, cy, scale, lt, t, pal) {
     ctx.fillStyle = pal.ink;
     ctx.font = `900 ${21 * sc}px 'Segoe UI', sans-serif`;
     ctx.textAlign = 'left';
-    const statTxt = String((actsCfg && actsCfg.stat_badge) || `${pct}% CLARITY`).replace('->', '→');
     ctx.fillText(statTxt, rx, -46 * sc, rw);
-    // Live animated progress bar
     ctx.fillStyle = pal.light ? 'rgba(30,47,66,0.14)' : 'rgba(255,255,255,0.12)';
     ctx.beginPath(); ctx.roundRect(rx, -24 * sc, rw, 20 * sc, 10 * sc); ctx.fill();
     ctx.fillStyle = pal.good || '#10B981';
     ctx.beginPath(); ctx.roundRect(rx, -24 * sc, rw * (pct / 100), 20 * sc, 10 * sc); ctx.fill();
     ctx.fillStyle = warnText;
     ctx.font = `700 ${14 * sc}px 'Segoe UI', sans-serif`;
-    ctx.fillText('✕  ' + String((actsCfg && actsCfg.before_label) || '').replace('->', '→'), rx, 30 * sc, rw);
+    ctx.fillText('✕  ' + beforeTxt, rx, 30 * sc, rw);
     ctx.fillStyle = goodText;
     ctx.font = `800 ${15 * sc}px 'Segoe UI', sans-serif`;
-    ctx.fillText('✓  ' + String((actsCfg && actsCfg.after_label) || '').replace('->', '→'), rx, 64 * sc, rw);
+    ctx.fillText('✓  ' + afterTxt, rx, 64 * sc, rw);
     ctx.restore();
     return;
   }
