@@ -286,9 +286,9 @@ def _try_cloudflare_flux_image(prompt: str, aspect_ratio: str, config: dict[str,
 
         for layer_idx, model in enumerate(cf_candidates, start=1):
             url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
-            # FLUX.1-schnell strictly accepts {"prompt", "steps"} (1..8); Lucid-Origin accepts {"prompt"}
+            # FLUX.1-schnell strictly accepts {"prompt", "steps"} (1..8); steps=4 is crisp & uses ~35% fewer free neurons
             if "flux-1-schnell" in model.lower():
-                payload: dict[str, Any] = {"prompt": full_prompt[:1800], "steps": 6}
+                payload: dict[str, Any] = {"prompt": full_prompt[:1800], "steps": 4}
             else:
                 payload = {"prompt": full_prompt[:1800]}
 
@@ -403,6 +403,8 @@ def generate_episode_flux_art_pack(
     clean_cfg["visual"] = dict(config.get("visual") or {})
     clean_cfg["visual"]["prompt_prefix"] = ""
 
+    # Generate 2 visible hero slots (act1 Hook + act3 Science Explainer) = only 6 images/day across 3 Cloud runs
+    # (~2,000 of 10,000 free daily Cloudflare neurons = 80% safety headroom!).
     specs = [
         (
             "act1",
@@ -413,11 +415,6 @@ def generate_episode_flux_art_pack(
             "act3",
             f"{style_desc}. Calm brain-science and clarity metaphor for: '{topic}'. Visual focus: {s3_hint[:220]}. "
             f"Symbolic glowing balance, serene light pathways or natural harmony objects. {_ISLAMIC_ADAB_GUARD}",
-        ),
-        (
-            "act4",
-            f"{style_desc}. Uplifting peaceful transformation payoff for: '{topic}'. Visual focus: {s4_hint[:200]}. "
-            f"Warm hopeful dawn sanctuary, blooming nature or glowing Moroccan lantern. {_ISLAMIC_ADAB_GUARD}",
         ),
     ]
 
