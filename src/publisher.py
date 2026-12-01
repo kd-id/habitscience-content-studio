@@ -288,7 +288,11 @@ def publish_all_platforms(
                     "target_privacy": "scheduled" if yt_long_publish_at else privacy,
                     "external_id": up["video_id"],
                     "url": up["watch_url"] if mode == "publish" else up["studio_url"],
-                    "notes": f"Upload sukses (privacy={privacy}{sched_txt}, thumbnail={up['thumbnail_uploaded']}){up.get('thumb_note', '')}.",
+                    "notes": (
+                        f"Terjadwal otomatis publik pada {yt_long_publish_at} (thumbnail={up['thumbnail_uploaded']}){up.get('thumb_note', '')}."
+                        if yt_long_publish_at
+                        else f"Upload sukses (privacy={privacy}, thumbnail={up['thumbnail_uploaded']}){up.get('thumb_note', '')}."
+                    ),
                 })
             except Exception as exc:
                 results.append({
@@ -362,7 +366,11 @@ def publish_all_platforms(
                     "target_privacy": "scheduled" if yt_shorts_publish_at else privacy,
                     "external_id": up["video_id"],
                     "url": up["watch_url"] if mode == "publish" else up["studio_url"],
-                    "notes": f"Upload Shorts sukses (privacy={privacy}{sched_txt}).",
+                    "notes": (
+                        f"Shorts terjadwal otomatis publik pada {yt_shorts_publish_at}."
+                        if yt_shorts_publish_at
+                        else f"Upload Shorts sukses (privacy={privacy})."
+                    ),
                 })
             except Exception as exc:
                 results.append({
