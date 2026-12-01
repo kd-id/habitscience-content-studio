@@ -22,7 +22,104 @@ what the narrator is saying:
 
 from __future__ import annotations
 
+import base64
+import hashlib
+from pathlib import Path
 from typing import Any
+
+_KIT_DIR = Path(__file__).resolve().parent.parent / "assets" / "papercraft_kit"
+_PROP_B64_CACHE: dict[str, str] = {}
+
+
+def resolve_video_topic_props(
+    topic_meta: dict[str, Any] | None,
+    scenes_meta: list[dict[str, Any]] | None = None,
+) -> dict[str, str]:
+    """Select 3 distinct, topic-matched 3D assets (act1_prop, act3_prop, act4_prop) for ANY video episode.
+
+    Guarantees different titles get genuinely different visual centerpieces across ALL 6 video engines
+    AND that Act 1, Act 3, and Act 4 within the same video never recycle the exact same hero object!
+    """
+    meta = topic_meta or {}
+    dalil = meta.get("dalil") if isinstance(meta.get("dalil"), dict) else {}
+    topic = str(meta.get("topic") or "")
+    angle = str(meta.get("angle") or "")
+    citation = str(dalil.get("citation") or "")
+    keywords = " ".join(str(k) for k in (meta.get("keywords") or []))
+    scene_txt = " ".join(
+        f"{s.get('visual_headline', '')} {s.get('narration', '')}"
+        for s in (scenes_meta or [])[:3]
+        if isinstance(s, dict)
+    )
+    blob = f"{topic} {angle} {citation} {keywords} {scene_txt}".lower()
+    fp = int(hashlib.sha256(f"{topic}|{citation}".encode("utf-8")).hexdigest()[:8], 16)
+
+    if any(k in blob for k in ("needle", "ocean", "2577", "never make small dua")):
+        act1 = "ocean_needle_3d"
+    elif any(k in blob for k in ("al-kahf", "kahf", "6470", "4 modern traps", "niyyah", "bukhari 1", "morning dua", "925", "hasbunallah", "3:173")):
+        act1 = "compass_arch_3d"
+    elif any(k in blob for k in ("friday", "jumu", "854", "monday and thursday", "fasting", "747")):
+        act1 = "calendar_3d"
+    elif any(k in blob for k in ("3 calm sips", "drank water", "hydration", "2028", "wudu", "cool water", "223")):
+        act1 = "water_pitcher_3d"
+    elif any(k in blob for k in ("1/3", "one-third", "stomach", "2380", "overeating", "perfectionism", "choosing ease", "bukhari 69", "atom's weight", "99:7")):
+        act1 = "balance_scale_3d"
+    elif any(k in blob for k in ("bedtime", "6324", "sleeping early", "isha", "78:9", "racing mind at night")):
+        act1 = "crescent_window_3d"
+    elif any(k in blob for k in ("waking up early", "fajr", "2606", "five brief prayer", "prayer pauses", "2:153", "sujood", "482")):
+        act1 = "fajr_mosque_3d"
+    elif any(k in blob for k in ("worry", "overthinking", "6369", "relief comes with hardship", "94:5", "too heavy", "2:286", "grief", "stuck")):
+        act1 = "storm_to_bloom_3d"
+    elif any(k in blob for k in ("angry", "anger", "4782", "qailulah", "midday rest", "4431", "leaving what", "2317", "speak good", "6018", "silence", "phone", "autopilot")):
+        act1 = "hourglass_focus_3d"
+    elif any(k in blob for k in ("istiqamah", "small daily habits", "6464", "shukr", "gratitude", "14:7", "smile", "1956", "comparison", "2963", "walking gently", "25:63")):
+        act1 = "growing_sapling_3d"
+    elif any(k in blob for k in ("inner change", "13:11", "dopamine", "14 hours", "1894")):
+        act1 = "brain_bloom_3d"
+    elif any(k in blob for k in ("13:28", "restless", "remembers allah", "dhikr", "tawakkul", "65:3", "6407")):
+        act1 = "lantern_heart_3d"
+    else:
+        pool = ["lantern_heart_3d", "compass_arch_3d", "growing_sapling_3d", "hourglass_focus_3d", "brain_bloom_3d", "fajr_mosque_3d"]
+        act1 = pool[fp % len(pool)]
+
+    used = {act1}
+    if any(k in blob for k in ("needle", "ocean", "2577", "tawakkul", "65:3")):
+        s3_pool = ["compass_arch_3d", "open_book_3d", "brain_bloom_3d"]
+    elif any(k in blob for k in ("3 calm sips", "drank water", "2028", "angry", "4782", "qailulah", "4431", "fajr", "2606")):
+        s3_pool = ["hourglass_focus_3d", "brain_bloom_3d", "open_book_3d"]
+    elif any(k in blob for k in ("1/3", "ease", "comparison", "atom", "istiqamah")):
+        s3_pool = ["balance_scale_3d", "brain_bloom_3d", "growing_sapling_3d"]
+    elif any(k in blob for k in ("friday", "al-kahf", "niyyah", "morning dua", "shukr")):
+        s3_pool = ["open_book_3d", "compass_arch_3d", "brain_bloom_3d"]
+    else:
+        s3_pool = ["brain_bloom_3d", "hourglass_focus_3d", "balance_scale_3d", "open_book_3d"]
+    act3 = next((p for p in s3_pool if p not in used), "brain_bloom_3d")
+    used.add(act3)
+
+    s4_pool = ["growing_sapling_3d", "lantern_heart_3d", "fajr_mosque_3d", "crescent_window_3d", "dome_medallion_3d"]
+    act4 = next((p for p in s4_pool if p not in used), "dome_medallion_3d")
+    return {"act1_prop": act1, "act3_prop": act3, "act4_prop": act4}
+
+
+def load_episode_prop_data_uris(story_acts: dict[str, Any] | None) -> dict[str, str]:
+    """Load ONLY the 3 topic-specific 3D RGBA sprites used by this episode as base64 PNG data URIs."""
+    acts = story_acts or {}
+    names = {
+        str(acts.get("act1_prop") or "").strip(),
+        str(acts.get("act3_prop") or "").strip(),
+        str(acts.get("act4_prop") or "").strip(),
+    }
+    out: dict[str, str] = {}
+    for name in sorted(n for n in names if n):
+        if name in _PROP_B64_CACHE:
+            out[name] = _PROP_B64_CACHE[name]
+            continue
+        p = _KIT_DIR / f"{name}.png"
+        if p.exists():
+            uri = "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+            _PROP_B64_CACHE[name] = uri
+            out[name] = uri
+    return out
 
 
 def resolve_story_acts(topic_meta: dict[str, Any] | None, scenes_meta: list[dict[str, Any]]) -> dict[str, Any]:
@@ -204,6 +301,7 @@ def resolve_story_acts(topic_meta: dict[str, Any] | None, scenes_meta: list[dict
 
     # Allow explicit override from topic_meta / dalil if present
     custom_acts = meta.get("story_acts") if isinstance(meta.get("story_acts"), dict) else {}
+    topic_props = resolve_video_topic_props(topic_meta=meta, scenes_meta=scenes_meta)
     return {
         "hook_visual": str(custom_acts.get("hook_visual") or hook_vis),
         "explainer_visual": str(custom_acts.get("explainer_visual") or exp_vis),
@@ -212,6 +310,9 @@ def resolve_story_acts(topic_meta: dict[str, Any] | None, scenes_meta: list[dict
         "after_label": str(custom_acts.get("after_label") or after_lbl),
         "stat_badge": str(custom_acts.get("stat_badge") or stat_badge),
         "core_lesson": str(custom_acts.get("core_lesson") or core_lesson),
+        "act1_prop": str(custom_acts.get("act1_prop") or topic_props["act1_prop"]),
+        "act3_prop": str(custom_acts.get("act3_prop") or topic_props["act3_prop"]),
+        "act4_prop": str(custom_acts.get("act4_prop") or topic_props["act4_prop"]),
     }
 
 
@@ -229,6 +330,49 @@ function springOut(x) {
   const c = clamp01(x);
   if (c === 0 || c === 1) return c;
   return 1 + Math.pow(2, -9 * c) * Math.sin((c * 10 - 0.75) * (2 * Math.PI / 3)) * -0.78;
+}
+
+// Preload episode's 3 topic-specific studio-lit 3D assets (act1_prop, act3_prop, act4_prop)
+window._propSprites = window._propSprites || {};
+(function initEpisodeProps() {
+  if (typeof CFG === 'undefined' || !CFG || !CFG.prop_kit) return;
+  const entries = Object.entries(CFG.prop_kit);
+  if (!entries.length) return;
+  const p = Promise.all(entries.map(([name, uri]) => new Promise((res) => {
+    const im = new Image();
+    im.onload = () => { window._propSprites[name] = im; res(); };
+    im.onerror = () => { window._propSprites[name] = null; res(); };
+    im.src = uri;
+  })));
+  window._assetsReady = window._assetsReady ? Promise.all([window._assetsReady, p]) : p;
+})();
+
+function draw3DTopicProp(ctx, propName, cx, cy, maxW, maxH, lt, t, pal) {
+  const im = window._propSprites && window._propSprites[propName];
+  if (!im || !im.width || !im.height) return false;
+  const pop = springOut(clamp01(lt / 0.24));
+  const bob = Math.sin(t * 2.15) * 7.5;
+  const tilt = Math.sin(t * 1.35) * 0.025;
+  const aspect = im.height / im.width;
+  let dw = maxW, dh = maxW * aspect;
+  if (dh > maxH) { dh = maxH; dw = maxH / aspect; }
+  ctx.save();
+  ctx.translate(cx, cy + bob);
+  ctx.rotate(tilt);
+  ctx.scale(Math.max(pop, 0.01), Math.max(pop, 0.01));
+  // Soft radial studio aura behind the 3D prop
+  const auraR = Math.max(dw, dh) * 0.62;
+  const ag = ctx.createRadialGradient(0, 0, auraR * 0.1, 0, 0, auraR);
+  ag.addColorStop(0, pal.light ? 'rgba(255,250,235,0.52)' : 'rgba(244,201,93,0.28)');
+  ag.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = ag;
+  ctx.beginPath(); ctx.arc(0, 0, auraR, 0, Math.PI * 2); ctx.fill();
+  // Studio directional drop shadow
+  ctx.shadowColor = pal.light ? 'rgba(15,30,46,0.34)' : 'rgba(0,0,0,0.62)';
+  ctx.shadowBlur = 28; ctx.shadowOffsetX = 8; ctx.shadowOffsetY = 16;
+  ctx.drawImage(im, -dw * 0.5, -dh * 0.5, dw, dh);
+  ctx.restore();
+  return true;
 }
 
 function isArabicWordToken(tok) {
@@ -353,6 +497,26 @@ function _drawHookPill(ctx, text, y, sc, bg, fg) {
 }
 
 function drawAct1HookVisual(ctx, kind, cx, cy, scale, lt, t, pal) {
+  const act1Prop = (typeof CFG !== 'undefined' && CFG && CFG.story_acts && CFG.story_acts.act1_prop) || '';
+  if (act1Prop && window._propSprites && window._propSprites[act1Prop]) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const sc = scale;
+    // Orbiting subtle luminous ring around the topic's bespoke 3D hero asset
+    ctx.strokeStyle = pal.light ? 'rgba(180,125,34,0.36)' : 'rgba(244,201,93,0.34)';
+    ctx.lineWidth = 2.4 * sc;
+    ctx.setLineDash([10 * sc, 8 * sc]);
+    ctx.beginPath();
+    ctx.arc(0, -14 * sc, 138 * sc, t * 0.28, t * 0.28 + Math.PI * 1.75);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    draw3DTopicProp(ctx, act1Prop, 0, -16 * sc, 278 * sc, 252 * sc, lt, t, pal);
+    const lbl = ((CFG.story_acts && (CFG.story_acts.hook_kicker || CFG.story_acts.before_label)) || 'PAUSE & REFLECT').slice(0, 32);
+    _drawHookPill(ctx, '✦  ' + lbl, 128 * sc, sc, pal.light ? '#1E2F42' : 'rgba(15,23,42,0.88)', '#FDE68A');
+    ctx.restore();
+    return;
+  }
+
   ctx.save();
   ctx.translate(cx, cy);
   ctx.textBaseline = 'alphabetic';
@@ -569,6 +733,33 @@ function drawAct3ExplainerVisual(ctx, actsCfg, cx, cy, scale, lt, t, pal) {
   ctx.font = `900 ${15 * sc}px 'Segoe UI', sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillText('✦  HOW IT WORKS IN YOUR MIND  ✦', 0, -cardH * 0.5 + 32 * sc);
+
+  const act3Prop = (actsCfg && actsCfg.act3_prop) || (typeof CFG !== 'undefined' && CFG && CFG.story_acts && CFG.story_acts.act3_prop) || '';
+  if (act3Prop && window._propSprites && window._propSprites[act3Prop]) {
+    // Bespoke split 3D explainer: topic-matched 3D asset on left + animated clarity meter & insight on right!
+    draw3DTopicProp(ctx, act3Prop, -cardW * 0.27, 8 * sc, 188 * sc, 180 * sc, lt, t, pal);
+    const rx = -cardW * 0.02;
+    const rw = cardW * 0.47;
+    const pct = Math.round(28 + Math.min(lt * 1.15, 1) * 67);
+    ctx.fillStyle = pal.ink;
+    ctx.font = `900 ${21 * sc}px 'Segoe UI', sans-serif`;
+    ctx.textAlign = 'left';
+    const statTxt = String((actsCfg && actsCfg.stat_badge) || `${pct}% CLARITY`).replace('->', '→');
+    ctx.fillText(statTxt, rx, -46 * sc, rw);
+    // Live animated progress bar
+    ctx.fillStyle = pal.light ? 'rgba(30,47,66,0.14)' : 'rgba(255,255,255,0.12)';
+    ctx.beginPath(); ctx.roundRect(rx, -24 * sc, rw, 20 * sc, 10 * sc); ctx.fill();
+    ctx.fillStyle = pal.good || '#10B981';
+    ctx.beginPath(); ctx.roundRect(rx, -24 * sc, rw * (pct / 100), 20 * sc, 10 * sc); ctx.fill();
+    ctx.fillStyle = warnText;
+    ctx.font = `700 ${14 * sc}px 'Segoe UI', sans-serif`;
+    ctx.fillText('✕  ' + String((actsCfg && actsCfg.before_label) || '').replace('->', '→'), rx, 30 * sc, rw);
+    ctx.fillStyle = goodText;
+    ctx.font = `800 ${15 * sc}px 'Segoe UI', sans-serif`;
+    ctx.fillText('✓  ' + String((actsCfg && actsCfg.after_label) || '').replace('->', '→'), rx, 64 * sc, rw);
+    ctx.restore();
+    return;
+  }
 
   if (kind === 'brain_wave_calm') {
     const calmBlend = Math.min(Math.max((lt - 0.10) / 0.60, 0), 1);

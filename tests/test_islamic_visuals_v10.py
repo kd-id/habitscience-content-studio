@@ -421,6 +421,35 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertTrue(bp["carousel_social"].get("caption_instagram"))
             self.assertTrue(bp["carousel_social"].get("slides"))
 
+    def test_v15_all_video_engines_embed_distinct_topic_matched_3d_assets(self) -> None:
+        from src.islamic_story_acts import load_episode_prop_data_uris
+
+        seen_act1: set[str] = set()
+        for pid, bank in PILLAR_TOPIC_BANKS.items():
+            item = bank[0]
+            acts = resolve_story_acts({"topic": item["topic"], "angle": item["angle"], "keywords": item["keywords"], "dalil": item["dalil"]}, [])
+            self.assertNotEqual(acts["act1_prop"], acts["act3_prop"])
+            self.assertNotEqual(acts["act1_prop"], acts["act4_prop"])
+            seen_act1.add(acts["act1_prop"])
+            uris = load_episode_prop_data_uris(acts)
+            self.assertIn(acts["act1_prop"], uris)
+            self.assertIn(acts["act3_prop"], uris)
+        self.assertEqual(len(seen_act1), 7, f"Expected 7 distinct flagship video Act 1 3D props, got {seen_act1}")
+
+        # Verify all 6 Islamic video modes embed `prop_kit` and `draw3DTopicProp`
+        sample = PILLAR_TOPIC_BANKS["quran_mental_peace"][0]
+        acts = resolve_story_acts({"topic": sample["topic"], "angle": sample["angle"], "dalil": sample["dalil"]}, [])
+        dalil_p = _resolve_dalil_payload(topic_meta={"topic": sample["topic"], "dalil": sample["dalil"]}, scenes_meta=[])
+        payload = {
+            "fps": 24, "total_dur": 30.0, "dalil": dalil_p, "story_acts": acts,
+            "scenes": [{"idx": 0, "start": 0.0, "end": 30.0, "badge": "REFLECT", "headline": "Quiet Mind"}],
+            "captions": [], "rms": [0.3] * 24,
+        }
+        for mode in ISLAMIC_VISUAL_MODES:
+            html_doc = build_islamic_visual_html(mode, payload, 720, 1280)
+            self.assertIn("data:image/png;base64,", html_doc, f"{mode} missing embedded 3D prop sprite")
+            self.assertIn("draw3DTopicProp", html_doc, f"{mode} missing draw3DTopicProp renderer")
+
     def test_four_act_storytelling_staging_across_all_30_topics_and_6_modes(self) -> None:
         # Every single curated topic must resolve a valid 4-Act visual plan
         valid_hooks = {"phone_chaos", "anger_heat", "heavy_wall", "rushing_calendar", "comparison_scroll", "needle_ocean", "racing_mind"}

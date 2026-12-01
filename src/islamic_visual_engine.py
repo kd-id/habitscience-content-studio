@@ -36,7 +36,7 @@ from typing import Any
 
 from src.arabic_audio import ArabicRecitationResult, resolve_dalil_arabic_audio
 from src.html_motion_overlay import find_chrome_executable
-from src.islamic_story_acts import STORY_ACTS_JS, resolve_story_acts
+from src.islamic_story_acts import STORY_ACTS_JS, load_episode_prop_data_uris, resolve_story_acts
 from src.islamic_visual_templates_extra import (
     build_cinematic_metaphor_html,
     build_nature_transform_html,
@@ -1688,6 +1688,8 @@ def build_islamic_visual_html(mode: str, payload: dict[str, Any], width: int, he
             topic_meta={"topic": dalil_info.get("topic", ""), "dalil": dalil_info},
             scenes_meta=p.get("scenes") or [],
         )
+    if not p.get("prop_kit"):
+        p["prop_kit"] = load_episode_prop_data_uris(p["story_acts"])
     m = (mode or "islamic_luminous_sky").lower().strip()
     if m == "islamic_nature_transform":
         return build_nature_transform_html(p, _load_amiri_font_css(), width, height)
@@ -1983,6 +1985,7 @@ def render_islamic_visual_video_for_pipeline(
         "total_dur": round(final_dur, 3),
         "dalil": dalil_payload,
         "story_acts": story_acts,
+        "prop_kit": load_episode_prop_data_uris(story_acts),
         "arabic_window": arabic_window,
         "scenes": scene_items,
         "captions": captions,

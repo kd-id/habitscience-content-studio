@@ -573,18 +573,21 @@ function renderSceneContent(idx, localT, dur, t) {{
       scale: sunPop, rot: t * 0.24, shadowX: 8, shadowY: 14, shadowBlur: 20,
     }});
 
+    const heroS1 = (STORY && STORY.act1_prop && SPRITES[STORY.act1_prop]) ? STORY.act1_prop : 'calendar_3d';
     const calU = clamp01((localT - 0.28) / 0.65);
     const calSc = springOut(calU);
     const calY = H * (IS_SHORT ? 0.54 : 0.50) + (1 - easeOutCubic(calU)) * 220;
     const calX = W * (IS_SHORT ? 0.68 : 0.69);
     const calRot = Math.sin(t * 1.4) * 0.022;
     const calW = U * (IS_SHORT ? 0.49 : 0.44);
-    const calIm = SPRITES['calendar_3d'];
+    const calIm = SPRITES[heroS1];
     const calH = calIm ? calW * (calIm.height / calIm.width) : calW * 1.2;
-    drawSprite('calendar_3d', calX, calY, calW, {{
+    drawSprite(heroS1, calX, calY, calW, {{
       scale: calSc, rot: calRot, shadowX: 12, shadowY: 20, shadowBlur: 24,
     }});
-    drawCalendarDatesOnSprite(calX, calY, calW, calH, calRot, calSc, localT, t);
+    if (heroS1 === 'calendar_3d') {{
+      drawCalendarDatesOnSprite(calX, calY, calW, calH, calRot, calSc, localT, t);
+    }}
 
     drawAnimatedPresenter(
       'presenter_point', -190, W * (IS_SHORT ? 0.24 : 0.36), H * 0.90,
