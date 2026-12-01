@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-11-30 19:13:39 WIB",
+  "updated_at_wib": "2026-12-01 08:52:53 WIB",
   "platform_status": {
     "youtube": "OK",
     "instagram": "OK",
@@ -8,72 +8,74 @@
   },
   "account_stats": {
     "yt_subscribers": 1,
-    "yt_channel_views": 229,
+    "yt_channel_views": 244,
     "ig_followers": 193,
     "fb_followers": 1410
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": 128,
+    "delta_total_views": 68,
     "delta_yt_subs": 0,
     "delta_ig_followers": 0,
     "delta_fb_followers": 0
   },
   "rising_videos": [
     {
-      "id": "NNySn6HJEug",
-      "title": "Why Your Mind Stays Restless Until Dhikr 🌙 #Shorts",
+      "id": "kfNF21fCd0M",
+      "title": "Why Surah Al-Kahf Guards Your Mind Every Friday #Shorts",
       "platform": "YouTube Shorts",
-      "url": "https://youtu.be/NNySn6HJEug",
-      "views": 106,
-      "delta_views": 74,
-      "likes": 9,
-      "comments": 2
-    },
-    {
-      "id": "18092158598292089",
-      "title": "Half your exhaustion isn't from the work you do. It's from trying to control things y",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgTk-93IGnZ",
-      "views": 1535,
-      "delta_views": 40,
-      "likes": 50,
-      "comments": 0
-    },
-    {
-      "id": "1652558323218217",
-      "title": "Do you ever feel mentally drained even when you haven't done much physical work? Ofte",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1652558323218217/",
-      "views": 180,
+      "url": "https://youtu.be/kfNF21fCd0M",
+      "views": 18,
       "delta_views": 18,
-      "likes": 3,
-      "comments": 0
-    },
-    {
-      "id": "18045489899833689",
-      "title": "Ever feel fired up on Monday—then completely burned out by Thursday? The Prophet taug",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgRuAuEFoQ-",
-      "views": 104,
-      "delta_views": 6,
       "likes": 0,
-      "comments": 2
+      "comments": 0
     },
     {
       "id": "Kq85KJpngiE",
       "title": "Why Your Mind Stays Restless Until It Remembers Allah (13:28)",
       "platform": "YouTube Long",
       "url": "https://youtu.be/Kq85KJpngiE",
-      "views": 2,
-      "delta_views": 2,
+      "views": 18,
+      "delta_views": 16,
       "likes": 0,
       "comments": 0
+    },
+    {
+      "id": "18092158598292089",
+      "title": "Half your exhaustion isn't from the work you do. It's from trying to control things y",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgTk-93IGnZ",
+      "views": 1547,
+      "delta_views": 12,
+      "likes": 51,
+      "comments": 0
+    },
+    {
+      "id": "NNySn6HJEug",
+      "title": "Why Your Mind Stays Restless Until Dhikr 🌙 #Shorts",
+      "platform": "YouTube Shorts",
+      "url": "https://youtu.be/NNySn6HJEug",
+      "views": 118,
+      "delta_views": 12,
+      "likes": 9,
+      "comments": 2
+    },
+    {
+      "id": "18045489899833689",
+      "title": "Ever feel fired up on Monday—then completely burned out by Thursday? The Prophet taug",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgRuAuEFoQ-",
+      "views": 111,
+      "delta_views": 7,
+      "likes": 0,
+      "comments": 2
     }
   ],
   "video_views_snapshot": {
-    "NNySn6HJEug": 106,
-    "Kq85KJpngiE": 2,
+    "kfNF21fCd0M": 18,
+    "03WUYvEn8UU": 0,
+    "NNySn6HJEug": 118,
+    "Kq85KJpngiE": 18,
     "9K5N7ma3z54": 14,
     "pf0p1RqBXLU": 6,
     "8Mhpatu-7mA": 88,
@@ -96,20 +98,20 @@
     "1652558323218217": 180,
     "2077774979598606": 246,
     "1510049704375994": 232,
-    "1092383197231972": 211,
+    "1092383197231972": 213,
     "1573159581524597": 205,
-    "1090882473996836": 203,
+    "1090882473996836": 204,
     "2549115875498049": 191,
     "1673817127530424": 292,
     "2216336289276832": 219,
     "1163653472977576": 205,
     "1147155471226922": 118,
     "1679406323549773": 203,
-    "18092158598292089": 1535,
+    "18092158598292089": 1547,
     "18075248843780823": 78,
     "18104722376060918": 356,
     "17915632344378920": 151,
-    "18045489899833689": 104,
+    "18045489899833689": 111,
     "18126340543944817": 155,
     "18046791887841749": 235,
     "18024089387952095": 653,
@@ -117,9 +119,9 @@
     "18002292969021014": 174,
     "18141534982724268": 3
   },
-  "public_video_count": 44,
-  "scheduled_or_draft_count": 17,
-  "total_views_all_platforms": 6488,
+  "public_video_count": 46,
+  "scheduled_or_draft_count": 15,
+  "total_views_all_platforms": 6556,
   "top_videos": [
     {
       "platform": "Threads",
@@ -130,11 +132,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-11-29T00:48:08+0000",
-      "views": 1535,
-      "likes": 50,
+      "views": 1547,
+      "likes": 51,
       "comments": 0,
       "saves": 0,
-      "score": 1835.0,
+      "score": 1853.0,
       "is_studio_video": true,
       "pillar": "Reflective Hadith & Qur'an Metaphors"
     },
@@ -287,11 +289,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-11-28T14:32:59+0000",
-      "views": 211,
+      "views": 213,
       "likes": 2,
       "comments": 0,
       "saves": 0,
-      "score": 223.0,
+      "score": 225.0,
       "is_studio_video": true,
       "visual_style": "islamic_paper_craft",
       "pillar": "Sunnah Craft Stories"
@@ -461,17 +463,23 @@
   ],
   "style_leaderboard": {
     "short": {
+      "islamic_particle_map": {
+        "videos": 5,
+        "total_views": 556,
+        "avg_views": 111.2,
+        "avg_score": 118.4
+      },
       "islamic_gold_visualizer": {
         "videos": 4,
-        "total_views": 557,
-        "avg_views": 139.2,
-        "avg_score": 161.8
+        "total_views": 569,
+        "avg_views": 142.2,
+        "avg_score": 164.8
       },
       "islamic_paper_craft": {
         "videos": 4,
-        "total_views": 430,
-        "avg_views": 107.5,
-        "avg_score": 112.0
+        "total_views": 432,
+        "avg_views": 108.0,
+        "avg_score": 112.5
       },
       "pov_3d_toon": {
         "videos": 4,
@@ -485,12 +493,6 @@
         "avg_views": 92.8,
         "avg_score": 118.2
       },
-      "islamic_particle_map": {
-        "videos": 4,
-        "total_views": 538,
-        "avg_views": 134.5,
-        "avg_score": 143.5
-      },
       "islamic_luminous_sky": {
         "videos": 1,
         "total_views": 205,
@@ -499,17 +501,23 @@
       },
       "islamic_nature_transform": {
         "videos": 1,
-        "total_views": 203,
-        "avg_views": 203.0,
-        "avg_score": 215.0
+        "total_views": 204,
+        "avg_views": 204.0,
+        "avg_score": 216.0
       }
     },
     "long": {
+      "islamic_particle_map": {
+        "videos": 1,
+        "total_views": 0,
+        "avg_views": 0.0,
+        "avg_score": 0.0
+      },
       "islamic_gold_visualizer": {
         "videos": 1,
-        "total_views": 2,
-        "avg_views": 2.0,
-        "avg_score": 2.0
+        "total_views": 18,
+        "avg_views": 18.0,
+        "avg_score": 18.0
       },
       "islamic_paper_craft": {
         "videos": 1,
@@ -526,17 +534,23 @@
     }
   },
   "pillar_leaderboard": {
+    "Sunnah & Brain Science Map": {
+      "videos": 9,
+      "total_views": 1287,
+      "avg_views": 143.0,
+      "avg_score": 149.7
+    },
     "Qur'an Wisdom & Mental Peace": {
       "videos": 8,
-      "total_views": 1212,
-      "avg_views": 151.5,
-      "avg_score": 168.0
+      "total_views": 1240,
+      "avg_views": 155.0,
+      "avg_score": 171.5
     },
     "Sunnah Craft Stories": {
       "videos": 8,
-      "total_views": 761,
-      "avg_views": 95.1,
-      "avg_score": 98.9
+      "total_views": 763,
+      "avg_views": 95.4,
+      "avg_score": 99.1
     },
     "Everyday Focus & Habits": {
       "videos": 4,
@@ -546,27 +560,21 @@
     },
     "Reflective Hadith & Qur'an Metaphors": {
       "videos": 8,
-      "total_views": 2141,
-      "avg_views": 267.6,
-      "avg_score": 319.4
-    },
-    "Sunnah & Brain Science Map": {
-      "videos": 7,
-      "total_views": 1269,
-      "avg_views": 181.3,
-      "avg_score": 189.9
+      "total_views": 2153,
+      "avg_views": 269.1,
+      "avg_score": 321.6
     },
     "Prophetic Habits & Daily Sunnah": {
       "videos": 3,
-      "total_views": 309,
-      "avg_views": 103.0,
-      "avg_score": 119.0
+      "total_views": 316,
+      "avg_views": 105.3,
+      "avg_score": 121.3
     },
     "Minute Wisdom & Healing Duas": {
       "videos": 3,
-      "total_views": 358,
-      "avg_views": 119.3,
-      "avg_score": 127.3
+      "total_views": 359,
+      "avg_views": 119.7,
+      "avg_score": 127.7
     }
   },
   "interaction_summary": {
@@ -585,10 +593,10 @@
   "recommended_sequels": [
     {
       "topic": "Part 2: Half your exhaustion isn't from the work you do. It's from — What Happens Next in Your Brain",
-      "angle": "Direct sequel expanding on our top-performing video (1535 views on Threads) with deeper neuroscience + 3-step fix",
+      "angle": "Direct sequel expanding on our top-performing video (1547 views on Threads) with deeper neuroscience + 3-step fix",
       "hook": "Everyone loved our breakdown on Half your exhaustion isn't from the work you —here is Part 2 showing what happens inside your brain next.",
       "source_video_id": "18092158598292089",
-      "source_views": 1535,
+      "source_views": 1547,
       "keywords": [
         "half",
         "your",
