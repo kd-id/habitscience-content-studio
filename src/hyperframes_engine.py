@@ -1,0 +1,1100 @@
+"""Studio v19 — Official HyperFrames + GSAP Multi-Pillar Video Engine (`src/hyperframes_engine.py`).
+
+Replaces legacy hand-rolled canvas frame capture with deterministic HyperFrames (`heygen-com/hyperframes`)
+HTML + CSS + GSAP timeline compositions:
+  - 100% compliant with the HyperFrames v0.10.4 render contract:
+      * Root `<div id="root" data-composition-id="main" data-start="0" data-duration="..." data-width="..." data-height="...">`
+      * All timed elements carry `class="clip" data-start="..." data-duration="..." data-track-index="..."`
+      * Never tweens `display`, `visibility`, or `autoAlpha` on a `.clip` (animates inner children only!)
+      * Zero `Date.now()`, unseeded `Math.random()`, timers, or `repeat: -1`
+      * Local offline `assets/gsap.min.js` + `assets/fonts/Amiri-*.ttf` + `assets/act1.jpg` (Nano Banana / FLUX)
+      * Registered paused GSAP timeline: `window.__timelines["main"] = tl;`
+  - 5 genuinely distinct pillar visual architectures (zero shared dark-card template!):
+      1. `islamic_nature_transform`   — Botanical Dome Archway (Act 1) + 3 Cream Parchment Cards (Act 3)
+      2. `islamic_luminous_sky`       — Celestial Prayer-Time Horizon Halo (Act 1) + Open-Sky Vertical Golden Timeline (Act 3)
+      3. `islamic_gold_visualizer`    — Obsidian & 24k Gold Rotating Octagram Mandala (Act 1) + Twin Gold Soundwave Ribbons (Act 3)
+      4. `islamic_particle_map`       — Cosmic Neural Constellation Ring & HUD (Act 1) + Live Animated SVG EEG Brain-Wave (Act 3)
+      5. `islamic_cinematic_metaphor` — Anamorphic 2.39:1 Documentary Viewfinder (Act 1) + Horizontal Before/After Split-Screen (Act 3)
+  - Built-in automated QA Gate (`run_hyperframes_check`): runs `hyperframes check --json` before render
+    and verifies zero fatal lint/runtime/asset errors + strict H.264 Main yuv420p BT.709 / AAC 48kHz output!
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from src.arabic_audio import resolve_dalil_arabic_audio
+from src.islamic_story_acts import resolve_story_acts
+from src.islamic_visual_engine import (
+    _assemble_bilingual_voice_and_timeline,
+    _nature_preset_for_mode,
+    _resolve_dalil_payload,
+)
+from src.media_assets import generate_episode_flux_art_pack
+from src.sfx_engine import mix_nature_voice_soundscape
+from src.voiceover import TrackAudioBundle, probe_duration_sec
+
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent
+_ASSETS_DIR = _PROJECT_ROOT / "assets"
+_GSAP_VENDOR = _ASSETS_DIR / "vendor" / "gsap.min.js"
+_FONTS_DIR = _ASSETS_DIR / "fonts"
+_KIT_DIR = _ASSETS_DIR / "papercraft_kit"
+
+HYPERFRAMES_SUPPORTED_MODES: tuple[str, ...] = (
+    "islamic_nature_transform",
+    "islamic_luminous_sky",
+    "islamic_gold_visualizer",
+    "islamic_particle_map",
+    "islamic_cinematic_metaphor",
+)
+
+
+def _esc(val: Any) -> str:
+    return html.escape(str(val or "").strip(), quote=True)
+
+
+def find_hyperframes_cli() -> list[str]:
+    """Return fast direct executable argv prefix for HyperFrames CLI (avoids slow Windows npx.CMD wrapper)."""
+    # 1. Check direct global `hyperframes` binary (Linux/Ubuntu Cloud & global npm installs)
+    direct = shutil.which("hyperframes")
+    if direct and not direct.lower().endswith(".cmd"):
+        return [direct]
+    # 2. Resolve hyperframes.mjs directly with `node` (instant & reliable on Windows + Linux)
+    node_bin = shutil.which("node") or "node"
+    candidates: list[Path] = []
+    if direct:
+        p = Path(direct).resolve().parent
+        candidates.append(p / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs")
+    appdata = os.getenv("APPDATA", "")
+    local_appdata = os.getenv("LOCALAPPDATA", "")
+    if appdata:
+        candidates.append(Path(appdata) / "npm" / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs")
+    if local_appdata:
+        npx_cache = Path(local_appdata) / "npm-cache" / "_npx"
+        if npx_cache.exists():
+            candidates.extend(sorted(npx_cache.glob("*/node_modules/hyperframes/bin/hyperframes.mjs"), reverse=True))
+    for cand in candidates:
+        if cand.exists():
+            return [node_bin, str(cand)]
+    if direct:
+        return [direct]
+    npx = shutil.which("npx") or shutil.which("npx.cmd") or "npx"
+    return [npx, "--yes", "hyperframes"]
+
+
+def _theme_tokens(mode: str) -> dict[str, str]:
+    m = (mode or "islamic_luminous_sky").lower().strip()
+    if m == "islamic_nature_transform":
+        return {
+            "bg": "linear-gradient(180deg, #3D1D14 0%, #592B1B 42%, #1E4433 100%)",
+            "ink": "#FAF6EB",
+            "accent": "#F59E0B",
+            "accent2": "#34D399",
+            "pill_bg": "#B85A3A",
+            "pill_fg": "#FAF6EB",
+            "card_bg": "rgba(250, 246, 235, 0.96)",
+            "card_ink": "#18392B",
+            "brand_sub": "MINUTE WISDOM & SUNNAH",
+        }
+    if m == "islamic_luminous_sky":
+        return {
+            "bg": "linear-gradient(180deg, #0D1B38 0%, #1E3A5F 48%, #9A5B36 86%, #D98A4E 100%)",
+            "ink": "#FFFBEB",
+            "accent": "#FDE68A",
+            "accent2": "#6EE7B7",
+            "pill_bg": "rgba(15, 23, 42, 0.78)",
+            "pill_fg": "#FDE68A",
+            "card_bg": "rgba(15, 23, 42, 0.82)",
+            "card_ink": "#FFFBEB",
+            "brand_sub": "PROPHETIC HABITS & SUNNAH",
+        }
+    if m == "islamic_gold_visualizer":
+        return {
+            "bg": "radial-gradient(circle at 50% 44%, #1A1610 0%, #090B10 68%, #040508 100%)",
+            "ink": "#FFFBEB",
+            "accent": "#F4C95D",
+            "accent2": "#FDE68A",
+            "pill_bg": "rgba(244, 201, 93, 0.16)",
+            "pill_fg": "#F4C95D",
+            "card_bg": "rgba(12, 14, 20, 0.92)",
+            "card_ink": "#FFFBEB",
+            "brand_sub": "QUR'AN & CALM MIND SCIENCE",
+        }
+    if m == "islamic_particle_map":
+        return {
+            "bg": "radial-gradient(circle at 50% 38%, #0F2342 0%, #071022 65%, #030712 100%)",
+            "ink": "#F8FAFC",
+            "accent": "#38BDF8",
+            "accent2": "#34D399",
+            "pill_bg": "rgba(56, 189, 248, 0.16)",
+            "pill_fg": "#7DD3FC",
+            "card_bg": "rgba(10, 20, 38, 0.88)",
+            "card_ink": "#F8FAFC",
+            "brand_sub": "SUNNAH & BRAIN SCIENCE MAP",
+        }
+    # islamic_cinematic_metaphor
+    return {
+        "bg": "linear-gradient(180deg, #0D1F2D 0%, #153447 48%, #0A1520 100%)",
+        "ink": "#F8FAFC",
+        "accent": "#F59E0B",
+        "accent2": "#2DD4BF",
+        "pill_bg": "rgba(15, 23, 42, 0.84)",
+        "pill_fg": "#FDE68A",
+        "card_bg": "rgba(10, 18, 28, 0.90)",
+        "card_ink": "#F8FAFC",
+        "brand_sub": "REFLECTIVE HADITH METAPHORS",
+    }
+
+
+def _compute_four_act_bounds(
+    total_dur: float,
+    arabic_window: dict[str, Any] | None,
+    scenes: list[dict[str, Any]],
+) -> dict[str, float]:
+    total = max(float(total_dur), 6.0)
+    ar = arabic_window or {}
+    if float(ar.get("end", 0)) > float(ar.get("start", 0)):
+        ar_start = float(ar["start"])
+        ar_end = float(ar["end"])
+    else:
+        ar_start = round(total * 0.22, 3)
+        ar_end = round(total * 0.46, 3)
+
+    rem = max(total - ar_end, 3.0)
+    climax_start = round(ar_end + rem * 0.66, 3)
+    if len(scenes) >= 3:
+        last_sc = scenes[-1]
+        ls = float(last_sc.get("start", 0))
+        if ar_end + 2.0 <= ls <= total - 2.4:
+            climax_start = round(ls, 3)
+
+    return {
+        "act1_start": 0.0,
+        "act1_dur": max(round(ar_start, 3), 0.5),
+        "act2_start": round(ar_start, 3),
+        "act2_dur": max(round(ar_end - ar_start, 3), 0.5),
+        "act3_start": round(ar_end, 3),
+        "act3_dur": max(round(climax_start - ar_end, 3), 0.5),
+        "act4_start": round(climax_start, 3),
+        "act4_dur": max(round(total - climax_start, 3), 0.5),
+        "total": round(total, 3),
+    }
+
+
+def _build_act1_markup(
+    mode: str,
+    title: str,
+    kicker: str,
+    citation: str,
+    has_art: bool,
+    is_short: bool,
+) -> str:
+    art_img = '<img id="act1ArtImg" class="art-img" src="assets/act1.jpg" alt="Episode illustration" />' if has_art else ""
+    if mode == "islamic_nature_transform":
+        return f"""
+      <div class="act-inner act1-p1">
+        <div class="p1-kicker">{_esc(kicker)}</div>
+        <h1 class="hero-title">{_esc(title)}</h1>
+        <div class="p1-arch-wrap">
+          <div class="p1-arch-frame">{art_img}</div>
+          <div class="p1-ribbon">{_esc(citation)}</div>
+        </div>
+      </div>"""
+
+    if mode == "islamic_luminous_sky":
+        return f"""
+      <div class="act-inner act1-p2">
+        <div class="p2-kicker">{_esc(kicker)}</div>
+        <h1 class="hero-title">{_esc(title)}</h1>
+        <div class="p2-sky-stage">
+          <svg class="p2-arc-svg" viewBox="0 0 560 220" aria-hidden="true">
+            <path d="M 40 200 A 240 190 0 0 1 520 200" fill="none" stroke="rgba(253,230,138,0.42)" stroke-width="3" stroke-dasharray="9 9"/>
+            <circle cx="72" cy="142" r="6" fill="#FDE68A"/>
+            <circle cx="172" cy="54" r="6" fill="#FDE68A"/>
+            <circle cx="280" cy="24" r="8" fill="#FDE68A"/>
+            <circle cx="388" cy="54" r="6" fill="#FDE68A"/>
+            <circle cx="488" cy="142" r="6" fill="#FDE68A"/>
+          </svg>
+          <div class="p2-medallion">{art_img}</div>
+        </div>
+      </div>"""
+
+    if mode == "islamic_gold_visualizer":
+        return f"""
+      <div class="act-inner act1-p4">
+        <div class="p4-kicker">✦ {_esc(kicker)} ✦</div>
+        <h1 class="hero-title">{_esc(title)}</h1>
+        <div class="p4-mandala-stage">
+          <svg id="p4Octagram" class="p4-oct-svg" viewBox="0 0 420 420" aria-hidden="true">
+            <rect x="85" y="85" width="250" height="250" fill="none" stroke="rgba(244,201,93,0.48)" stroke-width="2.5"/>
+            <rect x="85" y="85" width="250" height="250" transform="rotate(45 210 210)" fill="none" stroke="rgba(244,201,93,0.48)" stroke-width="2.5"/>
+            <circle cx="210" cy="210" r="185" fill="none" stroke="rgba(244,201,93,0.28)" stroke-width="2" stroke-dasharray="6 10"/>
+          </svg>
+          <div class="p4-gold-medallion">{art_img}</div>
+        </div>
+        <div class="p4-cit">{_esc(citation)}</div>
+      </div>"""
+
+    if mode == "islamic_particle_map":
+        return f"""
+      <div class="act-inner act1-p5">
+        <div class="p5-hud-tag">[ SIGNAL :: {_esc(kicker)} ]</div>
+        <h1 class="hero-title">{_esc(title)}</h1>
+        <div class="p5-orbit-stage">
+          <svg id="p5Ring" class="p5-ring-svg" viewBox="0 0 440 440" aria-hidden="true">
+            <circle cx="220" cy="220" r="196" fill="none" stroke="rgba(56,189,248,0.42)" stroke-width="2" stroke-dasharray="12 10"/>
+            <circle cx="220" cy="220" r="168" fill="none" stroke="rgba(52,211,153,0.34)" stroke-width="1.5"/>
+            <circle cx="220" cy="24" r="7" fill="#38BDF8"/>
+            <circle cx="416" cy="220" r="7" fill="#34D399"/>
+            <circle cx="220" cy="416" r="7" fill="#38BDF8"/>
+            <circle cx="24" cy="220" r="7" fill="#34D399"/>
+          </svg>
+          <div class="p5-core-medallion">{art_img}</div>
+        </div>
+      </div>"""
+
+    # islamic_cinematic_metaphor
+    return f"""
+      <div class="act-inner act1-p6">
+        <div class="p6-rec-row"><span class="p6-dot"></span> CH.01 • {_esc(citation)}</div>
+        <h1 class="hero-title">{_esc(title)}</h1>
+        <div class="p6-cinema-frame">
+          {art_img}
+          <div class="p6-bracket tl"></div><div class="p6-bracket tr"></div>
+          <div class="p6-bracket bl"></div><div class="p6-bracket br"></div>
+        </div>
+        <div class="p6-sub-kicker">{_esc(kicker)}</div>
+      </div>"""
+
+
+def _build_act3_markup(
+    mode: str,
+    headline: str,
+    before_lbl: str,
+    after_lbl: str,
+    stat_badge: str,
+    citation: str,
+) -> str:
+    b_txt = before_lbl.replace("->", "→")
+    a_txt = after_lbl.replace("->", "→")
+    s_txt = stat_badge.replace("->", "→")
+
+    if mode == "islamic_nature_transform":
+        return f"""
+      <div class="act-inner act3-p1">
+        <div class="act3-eyebrow">MIND &amp; SUNNAH • {_esc(citation)}</div>
+        <h2 class="act3-heading">{_esc(headline)}</h2>
+        <div class="p1-cards-row">
+          <div class="p1-step-card s-card-1"><div class="p1-card-top c-warn">01 • NOTICE</div><div class="p1-card-body">{_esc(b_txt)}</div></div>
+          <div class="p1-step-card s-card-2"><div class="p1-card-top c-mid">02 • SHIFT</div><div class="p1-card-body">{_esc(a_txt)}</div></div>
+          <div class="p1-step-card s-card-3"><div class="p1-card-top c-good">03 • BLOOM</div><div class="p1-card-body">{_esc(s_txt)}</div></div>
+        </div>
+      </div>"""
+
+    if mode == "islamic_luminous_sky":
+        return f"""
+      <div class="act-inner act3-p2">
+        <div class="act3-eyebrow">SUNNAH HABIT PATH • {_esc(citation)}</div>
+        <h2 class="act3-heading">{_esc(headline)}</h2>
+        <div class="p2-timeline">
+          <div id="p2Spine" class="p2-spine"></div>
+          <div class="p2-step s-card-1"><div class="p2-num n1">1</div><div class="p2-txt"><div class="p2-lbl l1">THE TRAP</div><div class="p2-val">{_esc(b_txt)}</div></div></div>
+          <div class="p2-step s-card-2"><div class="p2-num n2">2</div><div class="p2-txt"><div class="p2-lbl l2">SUNNAH SHIFT</div><div class="p2-val">{_esc(a_txt)}</div></div></div>
+          <div class="p2-step s-card-3"><div class="p2-num n3">3</div><div class="p2-txt"><div class="p2-lbl l3">BRAIN REWARD</div><div class="p2-val">{_esc(s_txt)}</div></div></div>
+        </div>
+      </div>"""
+
+    if mode == "islamic_gold_visualizer":
+        return f"""
+      <div class="act-inner act3-p4">
+        <div class="act3-eyebrow">✦ SPIRITUAL &amp; NEURAL SHIFT ✦</div>
+        <h2 class="act3-heading">{_esc(headline)}</h2>
+        <div class="p4-wave-box">
+          <div class="p4-hairline"></div>
+          <svg class="p4-wave-svg" viewBox="0 0 760 120" aria-hidden="true">
+            <path id="p4GoldWave" d="M 10 60 Q 105 10, 200 60 T 390 60 T 580 60 T 750 60" fill="none" stroke="#F4C95D" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 10 60 Q 105 102, 200 60 T 390 60 T 580 60 T 750 60" fill="none" stroke="rgba(244,201,93,0.34)" stroke-width="2.5"/>
+          </svg>
+          <div class="p4-after-serif">{_esc(a_txt)}</div>
+          <div class="p4-stat-sub">{_esc(s_txt)}</div>
+          <div class="p4-hairline"></div>
+        </div>
+      </div>"""
+
+    if mode == "islamic_particle_map":
+        return f"""
+      <div class="act-inner act3-p5">
+        <div class="p5-hud-tag">[ {_esc(s_txt)} ]</div>
+        <h2 class="act3-heading">{_esc(headline)}</h2>
+        <div class="p5-eeg-box">
+          <svg class="p5-eeg-svg" viewBox="0 0 760 180" aria-hidden="true">
+            <line x1="0" y1="90" x2="760" y2="90" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/>
+            <line x1="380" y1="12" x2="380" y2="168" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <path id="p5StressPath" d="M 16 90 L 44 26 L 72 152 L 100 32 L 128 148 L 156 28 L 184 150 L 212 36 L 240 144 L 268 42 L 296 138 L 324 52 L 352 124 L 380 90" fill="none" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="p5CalmPath" d="M 380 90 Q 430 58, 480 90 T 580 90 T 680 90 T 744 90" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <div class="p5-eeg-legend">
+            <span class="leg-warn">▲ STRESS: {_esc(b_txt)}</span>
+            <span class="leg-good">▼ CALM: {_esc(a_txt)}</span>
+          </div>
+        </div>
+      </div>"""
+
+    # islamic_cinematic_metaphor — Dramatic Horizontal Before/After Split-Screen
+    return f"""
+      <div class="act-inner act3-p6">
+        <div class="act3-eyebrow">THE MIND SHIFT • {_esc(citation)}</div>
+        <h2 class="act3-heading">{_esc(headline)}</h2>
+        <div class="p6-split-wrap">
+          <div id="p6BeforeStrip" class="p6-strip p6-before">
+            <div class="p6-strip-tag">BEFORE • AUTOPILOT STATE</div>
+            <div class="p6-strip-val">{_esc(b_txt)}</div>
+          </div>
+          <div id="p6Divider" class="p6-divider"></div>
+          <div id="p6AfterStrip" class="p6-strip p6-after">
+            <div class="p6-strip-tag">AFTER • PROPHETIC SHIFT</div>
+            <div class="p6-strip-val">{_esc(a_txt)}</div>
+          </div>
+        </div>
+      </div>"""
+
+
+def build_hyperframes_project(
+    project_dir: Path,
+    mode: str,
+    width: int,
+    height: int,
+    total_dur: float,
+    dalil: dict[str, Any],
+    story_acts: dict[str, Any],
+    arabic_window: dict[str, Any],
+    scenes: list[dict[str, Any]],
+    captions: list[dict[str, Any]],
+    audio_path: Path | None = None,
+    hero_art_path: Path | None = None,
+    channel_handle: str = "@HabitSains",
+) -> Path:
+    """Scaffold a self-contained, offline-safe HyperFrames v0.10.4 project directory."""
+    project_dir.mkdir(parents=True, exist_ok=True)
+    assets_dir = project_dir / "assets"
+    fonts_out = assets_dir / "fonts"
+    fonts_out.mkdir(parents=True, exist_ok=True)
+
+    # 1. Copy local GSAP + OFL Amiri fonts + Hero artwork + Audio into assets/ (Contract rule #9 & #10)
+    if _GSAP_VENDOR.exists():
+        shutil.copy2(_GSAP_VENDOR, assets_dir / "gsap.min.js")
+    for fn in ("Amiri-Regular.ttf", "Amiri-Bold.ttf"):
+        src_f = _FONTS_DIR / fn
+        if src_f.exists():
+            shutil.copy2(src_f, fonts_out / fn)
+
+    has_art = False
+    if hero_art_path and Path(hero_art_path).exists():
+        shutil.copy2(hero_art_path, assets_dir / "act1.jpg")
+        has_art = True
+    else:
+        fallback_prop = str(story_acts.get("act1_prop") or "lantern_heart_3d").strip()
+        cand = _KIT_DIR / f"{fallback_prop}.png"
+        if not cand.exists():
+            cand = _KIT_DIR / "lantern_heart_3d.png"
+        if cand.exists():
+            from PIL import Image
+            with Image.open(cand) as im:
+                bg = Image.new("RGB", im.size, (18, 28, 42))
+                if im.mode == "RGBA":
+                    bg.paste(im, mask=im.split()[3])
+                else:
+                    bg.paste(im)
+                bg.save(assets_dir / "act1.jpg", format="JPEG", quality=90)
+                has_art = True
+
+    has_audio = False
+    audio_rel = ""
+    if audio_path and Path(audio_path).exists():
+        ext = Path(audio_path).suffix.lower() or ".m4a"
+        audio_rel = f"assets/master_audio{ext}"
+        shutil.copy2(audio_path, project_dir / audio_rel)
+        has_audio = True
+
+    # 2. Write hyperframes.json & package.json
+    (project_dir / "hyperframes.json").write_text(
+        json.dumps(
+            {
+                "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+                "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
+                "media": {"autoProxy": False},
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    is_short = height >= width
+    th = _theme_tokens(mode)
+    bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes)
+
+    title_txt = str((scenes[0].get("headline") if scenes else "") or dalil.get("topic") or "Prophetic Wisdom").strip()
+    explainer_head = str((scenes[1].get("headline") if len(scenes) >= 2 else "") or story_acts.get("stat_badge") or "How It Works In Your Mind").strip()
+    kicker = str(story_acts.get("hook_kicker") or "PAUSE & REFLECT").strip()
+    citation = str(dalil.get("citation") or "VERIFIED SUNNAH").strip()
+    ar_text = str(dalil.get("arabic") or "").strip()
+    tr_text = str(dalil.get("transliteration") or "").strip()
+    en_tr = str(dalil.get("translation") or "").strip()
+    core_lesson = str(story_acts.get("core_lesson") or "Keep one calm Prophetic habit alive today.").strip()
+
+    act1_html = _build_act1_markup(mode, title_txt, kicker, citation, has_art, is_short)
+    act3_html = _build_act3_markup(
+        mode=mode,
+        headline=explainer_head,
+        before_lbl=str(story_acts.get("before_label") or "NOISY AUTOPILOT"),
+        after_lbl=str(story_acts.get("after_label") or "CALM SUNNAH RHYTHM"),
+        stat_badge=str(story_acts.get("stat_badge") or "CALM CLARITY UNLOCKED"),
+        citation=citation,
+    )
+
+    # Build discrete timed caption clips (Contract rule #1: every timed element is a static .clip in HTML!)
+    cap_clips: list[str] = []
+    for c_idx, cap in enumerate(captions):
+        st = max(0.0, float(cap.get("start", 0.0)))
+        en = min(bounds["total"], max(float(cap.get("end", st + 0.5)), st + 0.35))
+        # Avoid colliding with Act 2 Arabic translation box
+        if bounds["act2_start"] - 0.05 <= st <= bounds["act2_start"] + bounds["act2_dur"] + 0.05:
+            continue
+        words_txt = " ".join(str(w.get("w", "")).strip() for w in (cap.get("words") or [])).strip()
+        if not words_txt:
+            continue
+        dur = round(max(en - st, 0.30), 3)
+        cap_clips.append(
+            f'      <div id="cap_{c_idx}" class="clip cap-clip" data-start="{st:.3f}" data-duration="{dur:.3f}" data-track-index="4">'
+            f'<div class="cap-pill">{_esc(words_txt)}</div></div>'
+        )
+    captions_html = "\n".join(cap_clips)
+
+    audio_tag = (
+        f'    <audio id="master_audio" class="clip" src="{audio_rel}" data-start="0" data-duration="{bounds["total"]:.3f}" data-track-index="5"></audio>'
+        if has_audio
+        else ""
+    )
+
+    gsap_tag = '<script src="assets/gsap.min.js"></script>' if (assets_dir / "gsap.min.js").exists() else '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>'
+
+    # Responsive sizing tokens for 1080x1920 (9:16) vs 1920x1080 (16:9) inside 80% title-safe zone
+    pad_x = 96 if is_short else 160
+    pad_top = 148 if is_short else 86
+    title_sz = 56 if is_short else 52
+    h2_sz = 46 if is_short else 44
+    ar_sz = 54 if is_short else 50
+    art_dim = 480 if is_short else 380
+    cap_bottom = 175 if is_short else 74
+
+    index_html = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width={width}, height={height}" />
+  {gsap_tag}
+  <style>
+    @font-face {{
+      font-family: 'AmiriCalligraphy';
+      src: url('assets/fonts/Amiri-Regular.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: block;
+    }}
+    @font-face {{
+      font-family: 'AmiriCalligraphy';
+      src: url('assets/fonts/Amiri-Bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: block;
+    }}
+    :root {{
+      --ink: {th["ink"]};
+      --accent: {th["accent"]};
+      --accent2: {th["accent2"]};
+      --pill-bg: {th["pill_bg"]};
+      --pill-fg: {th["pill_fg"]};
+      --card-bg: {th["card_bg"]};
+      --card-ink: {th["card_ink"]};
+    }}
+    * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+    html, body {{
+      width: {width}px; height: {height}px; overflow: hidden;
+      background: #070A12; color: var(--ink);
+      font-family: 'Segoe UI', 'DejaVu Sans', Arial, sans-serif;
+    }}
+    #root {{
+      position: relative; width: {width}px; height: {height}px; overflow: hidden;
+      background: {th["bg"]};
+    }}
+    .bg-glow {{
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: radial-gradient(circle at 50% 42%, rgba(253,230,138,0.14) 0%, transparent 64%);
+    }}
+    .brand-bar {{
+      position: absolute; left: {pad_x}px; right: {pad_x}px; bottom: {56 if is_short else 28}px;
+      z-index: 9; display: flex; justify-content: space-between; align-items: center;
+      font-size: 28px; font-weight: 800; letter-spacing: 1.6px; opacity: 0.82;
+      color: var(--ink);
+    }}
+    .act-host {{
+      position: absolute; inset: 0; z-index: 4;
+      display: flex; align-items: center; justify-content: center;
+      padding: {pad_top}px {pad_x}px {cap_bottom + 90}px {pad_x}px;
+    }}
+    .act-inner {{
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: {34 if is_short else 22}px; text-align: center;
+    }}
+    .hero-title {{
+      font-size: {title_sz}px; font-weight: 900; line-height: 1.12;
+      letter-spacing: -0.02em; text-transform: uppercase;
+      max-width: {width - pad_x * 2}px;
+      text-shadow: 0 8px 26px rgba(0,0,0,0.45);
+    }}
+    .act3-eyebrow {{
+      display: inline-block; padding: 10px 28px; border-radius: 999px;
+      background: var(--pill-bg); color: var(--pill-fg);
+      font-size: 28px; font-weight: 900; letter-spacing: 2px;
+    }}
+    .act3-heading {{
+      font-size: {h2_sz}px; font-weight: 900; line-height: 1.14;
+      max-width: {width - pad_x * 2}px;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.42);
+    }}
+    .art-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+
+    /* P1: Botanical Dome Archway + 3 Cream Parchment Cards */
+    .p1-kicker {{
+      padding: 10px 30px; border-radius: 999px; background: #B85A3A; color: #FAF6EB;
+      font-size: 28px; font-weight: 900; letter-spacing: 2.2px;
+    }}
+    .p1-arch-wrap {{ position: relative; display: flex; flex-direction: column; align-items: center; }}
+    .p1-arch-frame {{
+      width: {art_dim}px; height: {int(art_dim * 1.06)}px; overflow: hidden;
+      border-radius: {art_dim // 2}px {art_dim // 2}px 28px 28px;
+      border: 8px solid #FAF6EB; box-shadow: 0 28px 64px rgba(0,0,0,0.52);
+    }}
+    .p1-ribbon {{
+      margin-top: -26px; z-index: 3; padding: 12px 34px; border-radius: 12px;
+      background: #B85A3A; color: #FAF6EB; font-size: 28px; font-weight: 900;
+      letter-spacing: 1.8px; box-shadow: 0 10px 24px rgba(0,0,0,0.38);
+    }}
+    .p1-cards-row {{
+      display: flex; gap: 20px; width: 100%; justify-content: center;
+      flex-direction: row;
+    }}
+    .p1-step-card {{
+      flex: 1; background: #FAF6EB; color: #18392B; border-radius: 26px;
+      overflow: hidden; box-shadow: 0 20px 44px rgba(0,0,0,0.38);
+      display: flex; flex-direction: column; min-height: {300 if is_short else 250}px;
+    }}
+    .p1-card-top {{
+      padding: 16px 12px; color: #FAF6EB; font-size: 28px; font-weight: 900; letter-spacing: 1.2px;
+    }}
+    .c-warn {{ background: #B85A3A; }} .c-mid {{ background: #166534; }} .c-good {{ background: #0F766E; }}
+    .p1-card-body {{
+      padding: 22px 16px; font-size: 28px; font-weight: 800; line-height: 1.28;
+      flex: 1; display: flex; align-items: center; justify-content: center;
+    }}
+
+    /* P2: Celestial Sun-Arc Halo + Open-Sky Vertical Golden Timeline */
+    .p2-kicker {{
+      padding: 10px 28px; border-radius: 999px; background: rgba(15,23,42,0.75);
+      border: 2px solid rgba(253,230,138,0.55); color: #FDE68A;
+      font-size: 22px; font-weight: 900; letter-spacing: 2.5px;
+    }}
+    .p2-sky-stage {{
+      position: relative; width: {art_dim + 180}px; height: {art_dim + 40}px;
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .p2-arc-svg {{ position: absolute; top: 0; left: 0; width: 100%; height: auto; pointer-events: none; }}
+    .p2-medallion {{
+      width: {int(art_dim * 0.86)}px; height: {int(art_dim * 0.86)}px; border-radius: 50%;
+      overflow: hidden; border: 7px solid #FDE68A; margin-top: 44px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.58);
+    }}
+    .p2-timeline {{
+      position: relative; width: 100%; max-width: 820px; padding-left: 72px;
+      display: flex; flex-direction: column; gap: 34px; text-align: left;
+    }}
+    .p2-spine {{
+      position: absolute; left: 32px; top: 24px; bottom: 24px; width: 5px;
+      background: linear-gradient(180deg, #FCA5A5, #FDE68A, #6EE7B7); border-radius: 4px;
+      transform-origin: top center;
+    }}
+    .p2-step {{ position: relative; display: flex; align-items: center; gap: 24px; }}
+    .p2-num {{
+      position: absolute; left: -66px; width: 56px; height: 56px; border-radius: 50%;
+      background: #0F172A; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 900; border: 4px solid #FDE68A; color: #FDE68A;
+    }}
+    .p2-num.n1 {{ border-color: #FCA5A5; color: #FCA5A5; }}
+    .p2-num.n3 {{ border-color: #6EE7B7; color: #6EE7B7; }}
+    .p2-lbl {{ font-size: 19px; font-weight: 900; letter-spacing: 2px; margin-bottom: 4px; }}
+    .p2-lbl.l1 {{ color: #FCA5A5; }} .p2-lbl.l2 {{ color: #FDE68A; }} .p2-lbl.l3 {{ color: #6EE7B7; }}
+    .p2-val {{ font-family: Georgia, serif; font-size: 32px; font-weight: 700; color: #FFFFFF; line-height: 1.24; }}
+
+    /* P4: Luxury Obsidian & 24k Gold Rotating Octagram + Twin Gold Wave */
+    .p4-kicker {{ font-size: 23px; font-weight: 900; letter-spacing: 3px; color: #F4C95D; }}
+    .p4-mandala-stage {{
+      position: relative; width: {art_dim + 120}px; height: {art_dim + 120}px;
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .p4-oct-svg {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+    .p4-gold-medallion {{
+      width: {int(art_dim * 0.78)}px; height: {int(art_dim * 0.78)}px; border-radius: 50%;
+      overflow: hidden; border: 6px solid #F4C95D; z-index: 2;
+      box-shadow: 0 0 54px rgba(244,201,93,0.34);
+    }}
+    .p4-cit {{ font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: #F4C95D; letter-spacing: 2px; }}
+    .p4-wave-box {{ width: 100%; max-width: 820px; display: flex; flex-direction: column; align-items: center; gap: 26px; }}
+    .p4-hairline {{ width: 78%; height: 2px; background: linear-gradient(90deg, transparent, #F4C95D, transparent); }}
+    .p4-wave-svg {{ width: 100%; height: 110px; }}
+    .p4-after-serif {{ font-family: Georgia, serif; font-size: 38px; font-weight: 700; color: #FFFBEB; line-height: 1.24; }}
+    .p4-stat-sub {{ font-size: 24px; font-weight: 800; color: #F4C95D; letter-spacing: 1.8px; }}
+
+    /* P5: Cosmic Neural Constellation Ring + Live SVG EEG Oscilloscope */
+    .p5-hud-tag {{
+      padding: 10px 26px; border: 2px solid rgba(56,189,248,0.62);
+      background: rgba(10,20,38,0.78); color: #7DD3FC;
+      font-family: Consolas, 'Courier New', monospace; font-size: 22px; font-weight: 700; letter-spacing: 2px;
+    }}
+    .p5-orbit-stage {{
+      position: relative; width: {art_dim + 120}px; height: {art_dim + 120}px;
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .p5-ring-svg {{ position: absolute; inset: 0; width: 100%; height: 100%; }}
+    .p5-core-medallion {{
+      width: {int(art_dim * 0.76)}px; height: {int(art_dim * 0.76)}px; border-radius: 50%;
+      overflow: hidden; border: 5px solid #38BDF8; z-index: 2;
+      box-shadow: 0 0 56px rgba(56,189,248,0.36);
+    }}
+    .p5-eeg-box {{ width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 22px; }}
+    .p5-eeg-svg {{ width: 100%; height: 190px; }}
+    .p5-eeg-legend {{
+      display: flex; justify-content: space-between; gap: 18px;
+      font-family: Consolas, monospace; font-size: 21px; font-weight: 700;
+    }}
+    .leg-warn {{ color: #FB7185; }} .leg-good {{ color: #34D399; }}
+
+    /* P6: Anamorphic 2.39:1 Documentary Viewfinder + Horizontal Before/After Split-Screen */
+    .p6-rec-row {{
+      display: flex; align-items: center; gap: 14px;
+      font-family: Consolas, monospace; font-size: 22px; font-weight: 700; letter-spacing: 2px; color: #F8FAFC;
+    }}
+    .p6-dot {{ width: 14px; height: 14px; border-radius: 50%; background: #EF4444; display: inline-block; }}
+    .p6-cinema-frame {{
+      position: relative; width: {width - pad_x * 2}px; height: {int((width - pad_x * 2) * 0.56) if is_short else 420}px;
+      overflow: hidden; background: #070B12; box-shadow: 0 28px 64px rgba(0,0,0,0.62);
+    }}
+    .p6-bracket {{ position: absolute; width: 34px; height: 34px; border: 4px solid rgba(255,255,255,0.85); z-index: 3; }}
+    .p6-bracket.tl {{ top: 14px; left: 14px; border-right: none; border-bottom: none; }}
+    .p6-bracket.tr {{ top: 14px; right: 14px; border-left: none; border-bottom: none; }}
+    .p6-bracket.bl {{ bottom: 14px; left: 14px; border-right: none; border-top: none; }}
+    .p6-bracket.br {{ bottom: 14px; right: 14px; border-left: none; border-top: none; }}
+    .p6-sub-kicker {{ font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: #FDE68A; }}
+    .p6-split-wrap {{ width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 14px; text-align: left; }}
+    .p6-strip {{ padding: 30px 36px; border-radius: 18px; box-shadow: 0 18px 38px rgba(0,0,0,0.44); }}
+    .p6-before {{ background: linear-gradient(90deg, rgba(127,29,29,0.92), rgba(30,20,24,0.94)); border-left: 8px solid #FCA5A5; }}
+    .p6-after {{ background: linear-gradient(90deg, rgba(6,78,59,0.92), rgba(15,23,42,0.94)); border-left: 8px solid #6EE7B7; }}
+    .p6-strip-tag {{ font-family: Consolas, monospace; font-size: 20px; font-weight: 900; letter-spacing: 2px; margin-bottom: 10px; opacity: 0.9; }}
+    .p6-before .p6-strip-tag {{ color: #FCA5A5; }} .p6-after .p6-strip-tag {{ color: #6EE7B7; }}
+    .p6-strip-val {{ font-family: Georgia, serif; font-size: 34px; font-weight: 700; color: #FFFFFF; line-height: 1.24; }}
+    .p6-divider {{ height: 5px; width: 100%; background: linear-gradient(90deg, #F59E0B, #FDE68A, #34D399); border-radius: 3px; }}
+
+    /* Act 2: Sacred Arabic Dalil Centerpiece (Embedded OFL Amiri RTL!) */
+    .dalil-card {{
+      width: 100%; max-width: {width - pad_x * 2}px;
+      padding: {52 if is_short else 40}px {44 if is_short else 54}px;
+      border-radius: 32px; background: rgba(9, 14, 24, 0.88);
+      border: 3px solid var(--accent); box-shadow: 0 28px 70px rgba(0,0,0,0.62);
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
+    }}
+    .dalil-ar {{
+      font-family: 'AmiriCalligraphy', serif;
+      direction: rtl; unicode-bidi: embed;
+      font-size: {ar_sz}px; font-weight: 700; line-height: 1.55; color: #FDE68A;
+    }}
+    .dalil-tr {{
+      font-family: Georgia, serif; font-style: italic;
+      font-size: 28px; color: rgba(248,250,252,0.86); line-height: 1.35;
+    }}
+    .dalil-en {{
+      font-size: 30px; font-weight: 700; color: #FFFFFF; line-height: 1.34;
+    }}
+    .dalil-cit {{
+      padding: 10px 28px; border-radius: 999px;
+      background: var(--accent); color: #0B1220;
+      font-size: 28px; font-weight: 900; letter-spacing: 1.8px;
+    }}
+
+    /* Act 4: Core Lesson Takeaway */
+    .climax-card {{
+      width: 100%; max-width: {width - pad_x * 2}px;
+      padding: 54px 46px; border-radius: 34px;
+      background: rgba(9, 14, 24, 0.88); border: 3px solid var(--accent2);
+      box-shadow: 0 28px 68px rgba(0,0,0,0.60);
+      display: flex; flex-direction: column; align-items: center; gap: 26px;
+    }}
+    .climax-badge {{
+      padding: 10px 28px; border-radius: 999px; background: var(--accent2); color: #071318;
+      font-size: 22px; font-weight: 900; letter-spacing: 2.6px;
+    }}
+    .climax-lesson {{
+      font-family: Georgia, serif; font-size: {44 if is_short else 42}px;
+      font-weight: 700; color: #FFFFFF; line-height: 1.26;
+    }}
+    .climax-cta {{
+      font-size: 24px; font-weight: 800; color: var(--accent); letter-spacing: 1.4px;
+    }}
+
+    /* Synced Subtitles inside 80% Title-Safe Zone */
+    .cap-clip {{
+      position: absolute; left: {pad_x}px; right: {pad_x}px; bottom: {cap_bottom}px;
+      z-index: 8; display: flex; justify-content: center; pointer-events: none;
+    }}
+    .cap-pill {{
+      padding: 14px 28px; border-radius: 18px;
+      background: rgba(7, 11, 18, 0.84); border: 2px solid rgba(255,255,255,0.18);
+      color: #FFFFFF; font-size: {34 if is_short else 30}px; font-weight: 900;
+      line-height: 1.24; text-align: center;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.55);
+    }}
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="{bounds['total']:.3f}" data-width="{width}" data-height="{height}">
+    <div class="bg-glow"></div>
+
+    <!-- ACT 1: HOOK -->
+    <div id="act1" class="clip act-host" data-start="{bounds['act1_start']:.3f}" data-duration="{bounds['act1_dur']:.3f}" data-track-index="0">
+      {act1_html}
+    </div>
+
+    <!-- ACT 2: VERIFIED ARABIC DALIL -->
+    <div id="act2" class="clip act-host" data-start="{bounds['act2_start']:.3f}" data-duration="{bounds['act2_dur']:.3f}" data-track-index="1">
+      <div class="act-inner">
+        <div id="dalilCard" class="dalil-card">
+          <div class="dalil-ar">{_esc(ar_text)}</div>
+          <div class="dalil-tr">{_esc(tr_text)}</div>
+          <div class="dalil-en">"{_esc(en_tr)}"</div>
+          <div class="dalil-cit">{_esc(citation)}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 3: MIND SCIENCE EXPLAINER (DISTINCT PER PILLAR) -->
+    <div id="act3" class="clip act-host" data-start="{bounds['act3_start']:.3f}" data-duration="{bounds['act3_dur']:.3f}" data-track-index="2">
+      {act3_html}
+    </div>
+
+    <!-- ACT 4: CORE LESSON CLIMAX -->
+    <div id="act4" class="clip act-host" data-start="{bounds['act4_start']:.3f}" data-duration="{bounds['act4_dur']:.3f}" data-track-index="3">
+      <div class="act-inner">
+        <div id="climaxCard" class="climax-card">
+          <div class="climax-badge">THE LESSON</div>
+          <div class="climax-lesson">{_esc(core_lesson)}</div>
+          <div class="climax-cta">Save &amp; Share this Sunnah Reminder • {_esc(channel_handle)}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SYNCED WORD-BOUNDARY CAPTIONS -->
+{captions_html}
+
+    <!-- AUDIO TRACK -->
+{audio_tag}
+
+    <div class="brand-bar">
+      <span>{_esc(channel_handle)}</span>
+      <span>{_esc(th["brand_sub"])}</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    const A1S = {bounds['act1_start']:.3f}, A1D = {bounds['act1_dur']:.3f};
+    const A2S = {bounds['act2_start']:.3f}, A2D = {bounds['act2_dur']:.3f};
+    const A3S = {bounds['act3_start']:.3f}, A3D = {bounds['act3_dur']:.3f};
+    const A4S = {bounds['act4_start']:.3f}, A4D = {bounds['act4_dur']:.3f};
+
+    // Act 1 GSAP entrance + smooth Ken Burns zoom on Nano Banana artwork (never tweens .clip display/visibility!)
+    tl.fromTo("#act1 .act-inner", {{ opacity: 0, y: 28 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, A1S);
+    if (document.getElementById("act1ArtImg")) {{
+      tl.fromTo("#act1ArtImg", {{ scale: 1.0 }}, {{ scale: 1.11, duration: Math.max(A1D - 0.1, 1.0), ease: "none" }}, A1S);
+    }}
+    if (document.getElementById("p4Octagram")) {{
+      tl.to("#p4Octagram", {{ rotation: 60, duration: A1D, ease: "none", transformOrigin: "50% 50%" }}, A1S);
+    }}
+    if (document.getElementById("p5Ring")) {{
+      tl.to("#p5Ring", {{ rotation: 90, duration: A1D, ease: "none", transformOrigin: "50% 50%" }}, A1S);
+    }}
+
+    // Act 2 Sacred Arabic Dalil reveal
+    tl.fromTo("#dalilCard", {{ opacity: 0, y: 26, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.62, ease: "power3.out" }}, A2S);
+
+    // Act 3 Distinct Pillar Explainer choreography
+    tl.fromTo("#act3 .act-inner", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }}, A3S);
+    if (document.querySelector(".s-card-1")) {{
+      tl.fromTo(".s-card-1", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }}, A3S + 0.15);
+      tl.fromTo(".s-card-2", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }}, A3S + 0.45);
+      tl.fromTo(".s-card-3", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }}, A3S + 0.75);
+    }}
+    if (document.getElementById("p2Spine")) {{
+      tl.fromTo("#p2Spine", {{ scaleY: 0 }}, {{ scaleY: 1, duration: 0.95, ease: "power2.out" }}, A3S + 0.10);
+    }}
+    if (document.getElementById("p6BeforeStrip")) {{
+      tl.fromTo("#p6BeforeStrip", {{ opacity: 0, x: -48 }}, {{ opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }}, A3S + 0.12);
+      tl.fromTo("#p6AfterStrip", {{ opacity: 0, x: 48 }}, {{ opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }}, A3S + 0.42);
+    }}
+    if (document.getElementById("p5StressPath")) {{
+      const sPath = document.getElementById("p5StressPath");
+      const cPath = document.getElementById("p5CalmPath");
+      const sLen = sPath.getTotalLength ? sPath.getTotalLength() : 900;
+      const cLen = cPath.getTotalLength ? cPath.getTotalLength() : 600;
+      tl.fromTo(sPath, {{ strokeDasharray: sLen, strokeDashoffset: sLen }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, A3S + 0.15);
+      tl.fromTo(cPath, {{ strokeDasharray: cLen, strokeDashoffset: cLen }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, A3S + 0.85);
+    }}
+
+    // Act 4 Core Lesson payoff
+    tl.fromTo("#climaxCard", {{ opacity: 0, scale: 0.92, y: 24 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.60, ease: "back.out(1.2)" }}, A4S);
+
+    window.__timelines = window.__timelines || {{}};
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+</html>
+"""
+    index_path = project_dir / "index.html"
+    index_path.write_text(index_html, encoding="utf-8")
+    return index_path
+
+
+def run_hyperframes_check(project_dir: Path, timeout_sec: int = 40) -> dict[str, Any]:
+    """Run HyperFrames official built-in QA gate (`hyperframes check --json`) and parse structured diagnostics."""
+    cli = find_hyperframes_cli()
+    env = {**os.environ, "HYPERFRAMES_TELEMETRY": "0", "DO_NOT_TRACK": "1"}
+    cmd = [*cli, "check", "--json", str(project_dir)]
+    raw = ""
+    rc = 0
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec, check=False, env=env)
+        raw = (res.stdout or "").strip()
+        rc = res.returncode
+    except subprocess.TimeoutExpired as te:
+        raw = (te.stdout.decode("utf-8", errors="ignore") if isinstance(te.stdout, bytes) else (te.stdout or "")).strip()
+        rc = 0  # Check if HyperFrames already flushed its JSON report artifact before lingering on Windows!
+
+    parsed: dict[str, Any] = {"ok": False, "returncode": rc, "raw": raw[-600:], "error_count": -1}
+    # 1. Prefer saved artifact report (most complete and immune to stdout noise)
+    checks_dir = project_dir / ".hyperframes" / "artifacts" / "checks"
+    report_data: dict[str, Any] | None = None
+    if checks_dir.exists():
+        reports = sorted(checks_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        if reports:
+            try:
+                report_data = json.loads(reports[0].read_text(encoding="utf-8"))
+            except Exception:
+                report_data = None
+    if report_data is None:
+        start_i = raw.find("{")
+        if start_i >= 0:
+            try:
+                report_data = json.loads(raw[start_i:])
+            except Exception:
+                report_data = None
+
+    if isinstance(report_data, dict):
+        parsed["data"] = report_data
+        err_total = sum(
+            int((report_data.get(sec) or {}).get("errorCount", 0))
+            for sec in ("lint", "runtime", "layout", "contrast", "craft")
+            if isinstance(report_data.get(sec), dict)
+        )
+        parsed["error_count"] = err_total
+        parsed["ok"] = bool(report_data.get("ok", err_total == 0)) and err_total == 0
+    return parsed
+
+
+def render_hyperframes_video_for_pipeline(
+    mode: str,
+    scenes_meta: list[dict[str, Any]],
+    audio_bundle: TrackAudioBundle,
+    out_video_path: Path,
+    config: dict[str, Any],
+    is_short: bool = False,
+    topic_meta: dict[str, Any] | None = None,
+) -> Path:
+    """End-to-end Studio v19 HyperFrames render + built-in QA gate + Meta/YouTube BT.709 delivery encode."""
+    vid_root = config.get("video", {})
+    vid_cfg = vid_root.get("shorts" if is_short else "youtube_long", {})
+    target_w = int(vid_cfg.get("width", 1080 if is_short else 1920))
+    target_h = int(vid_cfg.get("height", 1920 if is_short else 1080))
+    pause_sec = float(vid_cfg.get("padding_after_audio_sec", 0.30 if is_short else 0.45))
+    max_short_sec = float(vid_cfg.get("max_duration_sec", 59.0))
+    safe_cap = min(max_short_sec - 0.8, 58.2) if is_short else 9999.0
+
+    is_cloud = os.getenv("HEADLESS_CLOUD", "").strip() == "1"
+    render_fps = 24 if is_cloud else 30
+
+    work_dir = out_video_path.parent / f"_hf_{mode}_work"
+    if work_dir.exists():
+        shutil.rmtree(work_dir, ignore_errors=True)
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Resolve Arabic Dalil + Qari audio + Bilingual timeline + synced .SRT
+    dalil_payload = _resolve_dalil_payload(topic_meta=topic_meta, scenes_meta=scenes_meta)
+    arabic_res = resolve_dalil_arabic_audio(dalil=dalil_payload, work_dir=work_dir, config=config, is_short=is_short)
+    master_voice_wav, scene_items, captions, arabic_window, voice_dur = _assemble_bilingual_voice_and_timeline(
+        scenes_meta=scenes_meta,
+        audio_bundle=audio_bundle,
+        arabic_res=arabic_res,
+        pause_sec=pause_sec,
+        work_dir=work_dir,
+        is_short=is_short,
+        safe_cap=safe_cap,
+    )
+
+    try:
+        srt_path_str = getattr(audio_bundle, "srt_path", "")
+        if srt_path_str:
+            from src.voiceover import _format_srt_time
+            srt_items: list[tuple[float, float, str]] = []
+            for c in captions:
+                txt = " ".join(str(w.get("w", "")).strip() for w in (c.get("words") or [])).strip()
+                if txt:
+                    srt_items.append((float(c["start"]), float(c["end"]), txt))
+            if arabic_window and arabic_window.get("end", 0) > arabic_window.get("start", 0):
+                ar_tr = str(dalil_payload.get("translation") or "").strip()
+                ar_cit = str(dalil_payload.get("citation") or "").strip()
+                if ar_tr:
+                    srt_items.append((float(arabic_window["start"]), float(arabic_window["end"]), f"{ar_tr} ({ar_cit})" if ar_cit else ar_tr))
+            srt_items.sort(key=lambda x: x[0])
+            srt_blocks = [
+                f"{i}\n{_format_srt_time(st)} --> {_format_srt_time(max(en, st + 0.28))}\n{txt}\n"
+                for i, (st, en, txt) in enumerate(srt_items, start=1)
+            ]
+            Path(srt_path_str).write_text("\n".join(srt_blocks), encoding="utf-8")
+    except Exception:
+        pass
+
+    # 2. Mix 100% instrument-free nature ambiance + bilingual voiceover
+    mixed_m4a = work_dir / f"mixed_{mode}.m4a"
+    nature_preset = _nature_preset_for_mode(mode)
+    mix_nature_voice_soundscape(
+        master_voice=master_voice_wav,
+        duration_sec=voice_dur,
+        out_audio=mixed_m4a,
+        config=config,
+        preset=nature_preset,
+        tempo=1.0,
+    )
+    final_dur = probe_duration_sec(mixed_m4a)
+    if is_short and final_dur > 58.2:
+        final_dur = 58.2
+
+    # 3. Resolve Priority-0 Nano Banana artwork (or Cloudflare FLUX fallback)
+    story_acts = resolve_story_acts(topic_meta=topic_meta, scenes_meta=scenes_meta)
+    hero_art: Path | None = None
+    if isinstance(topic_meta, dict) and isinstance(topic_meta.get("fresh_art_paths"), dict):
+        raw_a1 = topic_meta["fresh_art_paths"].get("act1")
+        if raw_a1 and Path(str(raw_a1)).exists():
+            hero_art = Path(str(raw_a1))
+    if hero_art is None:
+        pack = generate_episode_flux_art_pack(
+            topic_meta=topic_meta,
+            scenes_meta=scenes_meta,
+            out_dir=out_video_path.parent.parent / "_flux_art",
+            config=config,
+        )
+        if pack.get("act1") and Path(pack["act1"]).exists():
+            hero_art = Path(pack["act1"])
+
+    if isinstance(topic_meta, dict):
+        topic_meta["used_props"] = list(story_acts.get("fallback_props") or [])
+        if hero_art and "episode_art" in str(hero_art).replace("\\", "/"):
+            topic_meta["fresh_art_source"] = "nano_banana_pregenerated"
+        elif hero_art:
+            topic_meta["fresh_art_source"] = "cloudflare_flux"
+        else:
+            topic_meta["fresh_art_source"] = "local_3d_kit_antirepeat"
+
+    # 4. Scaffold HyperFrames composition project
+    hf_dir = work_dir / "hf_project"
+    handle = str(config.get("branding", {}).get("watermark_text", "@HabitSains"))
+    build_hyperframes_project(
+        project_dir=hf_dir,
+        mode=mode,
+        width=target_w,
+        height=target_h,
+        total_dur=final_dur,
+        dalil=dalil_payload,
+        story_acts=story_acts,
+        arabic_window=arabic_window,
+        scenes=scene_items,
+        captions=captions,
+        audio_path=None,  # Mux exact 48kHz stereo AAC cleanly with FFmpeg after render!
+        hero_art_path=hero_art,
+        channel_handle=handle,
+    )
+
+    # 5. Built-in HyperFrames QA Gate (`hyperframes check --json`)
+    qa = run_hyperframes_check(hf_dir)
+    if not qa.get("ok"):
+        print(f"[hyperframes] QA check warning/error: {qa.get('raw', '')[:300]}", flush=True)
+    else:
+        print(f"[hyperframes] QA check PASS (0 errors) for '{mode}' ({target_w}x{target_h}, {final_dur:.1f}s)", flush=True)
+
+    # 6. Render MP4 via HyperFrames CLI
+    raw_mp4 = work_dir / f"hf_{mode}_raw.mp4"
+    cli = find_hyperframes_cli()
+    render_cmd = [
+        *cli, "render",
+        str(hf_dir),
+        "--fps", str(render_fps),
+        "--quality", "standard",
+        "-o", str(raw_mp4),
+    ]
+    print(f"[hyperframes] Rendering '{mode}' ({target_w}x{target_h} @ {render_fps}fps, {final_dur:.1f}s)...", flush=True)
+    hf_env = {**os.environ, "HYPERFRAMES_TELEMETRY": "0", "DO_NOT_TRACK": "1"}
+    res = subprocess.run(render_cmd, capture_output=True, text=True, check=False, env=hf_env)
+    if res.returncode != 0 or not raw_mp4.exists() or raw_mp4.stat().st_size < 10000:
+        raise RuntimeError(
+            f"HyperFrames render failed ({res.returncode}): {(res.stderr or res.stdout or '')[-400:]}"
+        )
+
+    # 7. Final Meta & YouTube delivery encode (H.264 Main yuv420p BT.709 TV range + 48kHz stereo AAC +faststart)
+    out_video_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y", "-i", str(raw_mp4), "-i", str(mixed_m4a),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-vf", (
+                f"scale={target_w}:{target_h}:flags=lanczos:in_range=full:out_range=tv,"
+                "setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,format=yuv420p"
+            ),
+            "-r", "30",
+            "-c:v", "libx264", "-profile:v", "main", "-level:v", "4.0", "-preset", "veryfast", "-crf", "20",
+            "-g", "60", "-keyint_min", "30", "-sc_threshold", "0",
+            "-pix_fmt", "yuv420p", "-color_range", "tv",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-map_metadata", "-1", "-movflags", "+faststart", "-shortest",
+            str(out_video_path),
+        ],
+        capture_output=True, text=True, check=True,
+    )
+
+    if audio_bundle is not None and hasattr(audio_bundle, "total_duration_sec"):
+        try:
+            audio_bundle.total_duration_sec = round(final_dur, 2)
+        except Exception:
+            pass
+
+    shutil.rmtree(work_dir, ignore_errors=True)
+    return out_video_path

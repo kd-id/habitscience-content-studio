@@ -92,6 +92,8 @@ video:
   #   "motion_hybrid"      (v4):   Programmatic Motion Graphics
   #   "ken_burns_images"   (v3):   Illustrated AI art + Ken Burns
   engine_mode: "hybrid_cozy_3dpov"
+  # Studio v19: Render all 5 Islamic visual modes via official HyperFrames + GSAP engine (with built-in QA gate)
+  use_hyperframes: true
   # Beda gaya visual otomatis per Pillar Studio v10 (100% berbeda antar 3 slot harian!)
   pillar_visual_styles: true
   # Closed-Loop Visual Style Optimizer (fallback bila pillar_visual_styles: false)
@@ -180,14 +182,9 @@ content_pillars:
       visual_style_short: "islamic_nature_transform"
     - id: "prophetic_habits"
       label: "Prophetic Habits & Daily Sunnah"
-      description: "Daily Prophetic routines (Fajr Barakah, Qailulah nap, Istiqamah, early sleep, morning Dua) over 5-prayer sky & mosque water reflections."
+      description: "Daily Prophetic routines (Qailulah nap, Istiqamah, early sleep, morning Dua, Prophetic focus minimalism) over 5-prayer sky & mosque water reflections."
       visual_style_long: "islamic_luminous_sky"
       visual_style_short: "islamic_luminous_sky"
-    - id: "sunnah_paper_story"
-      label: "Sunnah Craft Stories"
-      description: "Warm pastel 3D paper-cutout diorama explainers bringing beloved Prophetic habits (Jumu'ah, Niyyah, smiling, fasting, focus minimalism) to life."
-      visual_style_long: "islamic_paper_craft"
-      visual_style_short: "islamic_paper_craft"
     - id: "quran_mental_peace"
       label: "Qur'an Wisdom & Mental Peace"
       description: "Contemplative obsidian & 24k gold sunburst visualizer with uncut Syaikh Mishary Alafasy tilawah & word-by-word Arabic/English karaoke."

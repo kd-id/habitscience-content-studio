@@ -100,22 +100,29 @@ class TestIslamicVisualsV10(unittest.TestCase):
     def test_config_routes_six_distinct_v10_modes_and_nature_only_audio(self) -> None:
         cfg = load_config()
         self.assertEqual(cfg["video"].get("ambient_bgm_mode"), "nature_only")
+        self.assertTrue(cfg["video"].get("use_hyperframes", False))
         rot = cfg["content_pillars"]["rotation"]
         self.assertEqual(
             [p["id"] for p in rot],
             [
                 "minute_wisdom_dua",
                 "prophetic_habits",
-                "sunnah_paper_story",
                 "quran_mental_peace",
                 "sunnah_particle_map",
                 "hadith_cinematic_story",
                 "islamic_science_qa_pov",
             ],
         )
-        self.assertEqual([p["visual_style_short"] for p in rot], list(ISLAMIC_VISUAL_MODES) + ["pov_3d_toon"])
-        self.assertEqual([p["visual_style_long"] for p in rot][:6], list(ISLAMIC_VISUAL_MODES))
-        self.assertEqual(rot[6]["visual_style_short"], "pov_3d_toon")
+        expected_short = [
+            "islamic_nature_transform",
+            "islamic_luminous_sky",
+            "islamic_gold_visualizer",
+            "islamic_particle_map",
+            "islamic_cinematic_metaphor",
+            "pov_3d_toon",
+        ]
+        self.assertEqual([p["visual_style_short"] for p in rot], expected_short)
+        self.assertEqual(rot[-1]["visual_style_short"], "pov_3d_toon")
 
     def test_select_topic_and_fallback_blueprint_preserve_verified_dalil(self) -> None:
         cfg = load_config()
@@ -427,7 +434,11 @@ class TestIslamicVisualsV10(unittest.TestCase):
         seen_act1: set[str] = set()
         for pid, bank in PILLAR_TOPIC_BANKS.items():
             item = bank[0]
-            acts = resolve_story_acts({"topic": item["topic"], "angle": item["angle"], "keywords": item["keywords"], "dalil": item["dalil"]}, [])
+            acts = resolve_story_acts(
+                {"topic": item["topic"], "angle": item["angle"], "keywords": item["keywords"], "dalil": item["dalil"]},
+                [],
+                history_file=Path("output/_nonexistent_test_hist.json"),
+            )
             self.assertNotEqual(acts["act1_prop"], acts["act3_prop"])
             self.assertNotEqual(acts["act1_prop"], acts["act4_prop"])
             seen_act1.add(acts["act1_prop"])
@@ -673,6 +684,35 @@ class TestIslamicVisualsV10(unittest.TestCase):
         self.assertEqual(acts["fresh_art_source"], "nano_banana_pregenerated")
         self.assertEqual(acts["act1_prop"], "fresh_act1")
         self.assertTrue(uris["fresh_act1"].startswith("data:image/jpeg;base64,"))
+
+    def test_v19_hyperframes_all_5_pillars_build_valid_contract(self) -> None:
+        from src.hyperframes_engine import HYPERFRAMES_SUPPORTED_MODES, build_hyperframes_project
+
+        sample = PILLAR_TOPIC_BANKS["minute_wisdom_dua"][2]
+        meta = {"topic": sample["topic"], "angle": sample["angle"], "dalil": sample["dalil"]}
+        scenes = [
+            {"idx": 0, "start": 0.0, "end": 5.0, "headline": sample["topic"]},
+            {"idx": 1, "start": 5.0, "end": 12.0, "headline": sample["angle"]},
+            {"idx": 2, "start": 12.0, "end": 16.0, "headline": "Calm Daily Rhythm"},
+        ]
+        acts = resolve_story_acts(meta, scenes)
+        dalil_p = _resolve_dalil_payload(meta, scenes)
+        with tempfile.TemporaryDirectory() as td:
+            for mode in HYPERFRAMES_SUPPORTED_MODES:
+                for w, h in ((1080, 1920), (1920, 1080)):
+                    pdir = Path(td) / f"{mode}_{w}x{h}"
+                    idx_html = build_hyperframes_project(
+                        project_dir=pdir, mode=mode, width=w, height=h, total_dur=16.0,
+                        dalil=dalil_p, story_acts=acts, arabic_window={"start": 4.8, "end": 8.2},
+                        scenes=scenes, captions=[{"start": 0.4, "end": 3.5, "words": [{"w": "Calm"}, {"w": "mind"}]}],
+                    )
+                    html_txt = idx_html.read_text(encoding="utf-8")
+                    self.assertIn('data-composition-id="main"', html_txt)
+                    self.assertIn('window.__timelines["main"] = tl', html_txt)
+                    self.assertIn("AmiriCalligraphy", html_txt)
+                    self.assertNotIn("'Amiri'", html_txt)
+                    self.assertTrue((pdir / "assets" / "gsap.min.js").exists())
+                    self.assertTrue((pdir / "assets" / "fonts" / "Amiri-Bold.ttf").exists())
 
 
 if __name__ == "__main__":

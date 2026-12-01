@@ -9,6 +9,7 @@ from src.broll_fetcher import fetch_broll_sequence, fetch_pexels_broll_clip
 from src.cozy_diorama_engine import render_cozy_diorama_video_for_pipeline
 from src.habitsains_3d_pov_engine import render_pov_3d_toon_video_for_pipeline
 from src.html_motion_overlay import HtmlOverlayRenderer
+from src.hyperframes_engine import HYPERFRAMES_SUPPORTED_MODES, render_hyperframes_video_for_pipeline
 from src.islamic_visual_engine import ISLAMIC_VISUAL_MODES, render_islamic_visual_video_for_pipeline
 from src.minimal_line_engine import render_minimal_line_video_for_pipeline
 from src.motion_engine import render_motion_scene_segment
@@ -183,6 +184,24 @@ def build_video_from_scenes(
     handle = str(config.get("branding", {}).get("watermark_text", "@HabitSains"))
 
     if video_mode in ISLAMIC_VISUAL_MODES:
+        use_hf = bool(video_root.get("use_hyperframes", True))
+        if use_hf and video_mode in HYPERFRAMES_SUPPORTED_MODES:
+            try:
+                render_hyperframes_video_for_pipeline(
+                    mode=video_mode,
+                    scenes_meta=scenes_meta or [],
+                    audio_bundle=audio_bundle,
+                    out_video_path=out_video_path,
+                    config=config,
+                    is_short=is_short,
+                    topic_meta=topic_meta,
+                )
+                return probe_video_info(out_video_path)
+            except Exception as _hfe:
+                print(
+                    f"[video] HyperFrames fallback -> native Islamic engine ({type(_hfe).__name__}): {str(_hfe)[:200]}",
+                    flush=True,
+                )
         render_islamic_visual_video_for_pipeline(
             mode=video_mode,
             scenes_meta=scenes_meta or [],

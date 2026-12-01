@@ -104,6 +104,16 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Setup Node.js 22 & HyperFrames CLI (Studio v19)
+        if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install HyperFrames CLI globally
+        if: steps.guard.outputs.skip != 'true'
+        run: npm install -g hyperframes@0.10.4 && hyperframes telemetry disable || true
+
       - name: Install FFmpeg & Linux TrueType + Arabic Calligraphy fonts
         if: steps.guard.outputs.skip != 'true'
         run: |
