@@ -193,7 +193,12 @@ def load_episode_prop_data_uris(
                 fresh_loaded += 1
 
     if fresh_loaded > 0:
-        acts["fresh_art_source"] = "cloudflare_flux"
+        is_pregen = any(
+            "episode_art" in str(fresh_art_paths.get(s, "")).replace("\\", "/")
+            for s in ("act1", "act3", "act4")
+            if isinstance(fresh_art_paths, dict) and fresh_art_paths.get(s)
+        )
+        acts["fresh_art_source"] = "nano_banana_pregenerated" if is_pregen else "cloudflare_flux"
     else:
         acts.setdefault("fresh_art_source", "local_3d_kit_antirepeat")
 

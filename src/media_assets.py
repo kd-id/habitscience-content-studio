@@ -365,6 +365,56 @@ _ISLAMIC_ADAB_GUARD = (
 )
 
 
+_EPISODE_ART_ROOT = Path(__file__).resolve().parent.parent / "assets" / "episode_art"
+
+
+def resolve_pregenerated_episode_art(
+    topic_meta: dict[str, Any] | None,
+    episode_art_root: Path | None = None,
+) -> dict[str, Path]:
+    """Priority 0: Look up bespoke Nano Banana pre-generated episode art in `assets/episode_art/<slug>/`.
+
+    Allows weekly Antigravity Automations (using Nano Banana `image-generator`) to pre-stock
+    museum-grade unique artwork for upcoming episodes so GitHub Actions Cloud uses 0 Cloudflare
+    neurons and 100% bespoke art across Video, Carousel, and YouTube Thumbnail!
+    """
+    root = episode_art_root or _EPISODE_ART_ROOT
+    if not root.exists():
+        return {}
+    meta = topic_meta or {}
+    topic = str(meta.get("topic") or "").strip()
+    if not topic:
+        return {}
+
+    from src.config_loader import slugify
+
+    slug48 = slugify(topic, max_length=48)
+    slug36 = slugify(topic, max_length=36)
+    cand_dir: Path | None = None
+    for s in (slug48, slug36):
+        d = root / s
+        if d.is_dir():
+            cand_dir = d
+            break
+    if cand_dir is None and len(slug48) >= 18:
+        prefix = slug48[:24]
+        for sub in sorted(root.iterdir()):
+            if sub.is_dir() and (sub.name.startswith(prefix) or slug48.startswith(sub.name[:24])):
+                cand_dir = sub
+                break
+    if cand_dir is None:
+        return {}
+
+    found: dict[str, Path] = {}
+    for slot in ("act1", "act3", "act4"):
+        for ext in (".jpg", ".jpeg", ".png", ".webp"):
+            p = cand_dir / f"{slot}{ext}"
+            if p.exists() and p.stat().st_size > 4000:
+                found[slot] = p
+                break
+    return found
+
+
 def generate_episode_flux_art_pack(
     topic_meta: dict[str, Any] | None,
     scenes_meta: list[dict[str, Any]] | None,
@@ -372,13 +422,18 @@ def generate_episode_flux_art_pack(
     config: dict[str, Any],
     max_size: int = 640,
 ) -> dict[str, Path]:
-    """Studio v16 — Generate 3 brand-new, episode-specific Cloudflare FLUX artworks (act1, act3, act4).
-
-    Guarantees EVERY new published episode has 100% fresh visual centerpieces tailored to its exact
-    topic, storyboard scenes, and active pillar's signature aesthetic — never recycling published art!
-    Caches within `out_dir` so Long (16:9), Shorts (9:16), and Carousel of the same episode reuse
-    the same 3 freshly generated images (only 3 fast API calls per episode, ~10-12s total, Rp 0).
+    """Studio v18 — Resolve episode-specific bespoke artwork:
+      Priority 0: Pre-generated Nano Banana art pack in `assets/episode_art/<slug>/` (0 API calls, 0 limit!)
+      Priority 1: Freshly generated Cloudflare FLUX.1-schnell -> Lucid-Origin -> Pollinations fallback.
     """
+    pregen = resolve_pregenerated_episode_art(topic_meta)
+    if pregen:
+        print(
+            f"[media] Priority-0 Nano Banana art pack loaded ({len(pregen)} scenes) -> {next(iter(pregen.values())).parent.name}",
+            flush=True,
+        )
+        return pregen
+
     ai_cfg = config.get("ai") or {}
     if not ai_cfg.get("use_cloudflare_flux", True):
         return {}

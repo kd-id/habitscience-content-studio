@@ -654,6 +654,26 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertIn('alt="fresh_flux_thumb"', t_html)
             self.assertIn("data:image/jpeg;base64,", t_html)
 
+    def test_v18_priority0_nano_banana_episode_art_resolves_without_network(self) -> None:
+        from src.islamic_story_acts import load_episode_prop_data_uris
+        from src.media_assets import generate_episode_flux_art_pack, resolve_pregenerated_episode_art
+
+        # Tonight's upcoming unpublished episode MUST resolve directly from assets/episode_art/
+        meta = {"topic": "Why the Prophet Told Angry People to Sit Down Right Away (Body-Brain Reset)", "pillar": "minute_wisdom_dua"}
+        pre = resolve_pregenerated_episode_art(meta)
+        self.assertIn("act1", pre)
+        self.assertTrue(pre["act1"].exists())
+
+        # generate_episode_flux_art_pack returns Priority-0 Nano Banana pack even with use_cloudflare_flux=False!
+        pack = generate_episode_flux_art_pack(meta, [], Path("output/_unused_tmp"), {"ai": {"use_cloudflare_flux": False}})
+        self.assertEqual(pack.get("act1"), pre["act1"])
+
+        acts = {"act1_prop": "calendar_3d", "act3_prop": "open_book_3d", "act4_prop": "dome_medallion_3d"}
+        uris = load_episode_prop_data_uris(acts, fresh_art_paths=pack)
+        self.assertEqual(acts["fresh_art_source"], "nano_banana_pregenerated")
+        self.assertEqual(acts["act1_prop"], "fresh_act1")
+        self.assertTrue(uris["fresh_act1"].startswith("data:image/jpeg;base64,"))
+
 
 if __name__ == "__main__":
     unittest.main()
