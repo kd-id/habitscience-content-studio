@@ -656,14 +656,20 @@ def build_topic_matched_pov_3d_episode(
             ],
             "phone_cta_urgent": "CHOOSE CALM",
             "swarm_badges": ["NOISE", "STRESS", "RUSH", "FOG", "DOUBT", "SCROLL"],
-            "scan_hdr": "SUNNAH × BRAIN SCAN",
-            "scan_stat": q_stat,
-            "scan_note": "Verified Sunnah + Calm Mind",
+            "scan_title": "SUNNAH × BRAIN SCAN",
+            "scan_stat": _clamp_prop(q_stat, 14, "CALM RESET"),
+            "scan_sub": "PROPHETIC HABIT -> CALM MIND",
+            "scan_left_lbl": "DAILY NOISE",
+            "scan_right_lbl": "SUNNAH CALM",
+            "scan_footer": "VERIFIED SUNNAH + SCIENCE",
+            "laptop_hdr": "TODAY • SUNNAH SHIFT",
+            "laptop_due": "TRY TODAY",
             "laptop_title": clean_laptop_title,
-            "laptop_status": "CLEAR MIND • PEACEFUL FOCUS",
-            "end_title": "WHICH ONE WILL YOU TRY?",
-            "opt_a": opt_a,
-            "opt_b": opt_b,
+            "laptop_status": "|  (Clear mind, peaceful focus)",
+            "laptop_callout": "1 QUIET SUNNAH = REAL CLARITY",
+            "end_top": "PART 1 • WHICH WILL YOU TRY?",
+            "option_a": _clamp_prop(opt_a.upper(), 44, "TRY THE SUNNAH HABIT TODAY"),
+            "option_b": _clamp_prop(opt_b.upper(), 44, "STAY ON AUTOPILOT & SCROLL"),
             "end_sub": end_sub_line,
         }
         dialogue = [
@@ -676,14 +682,10 @@ def build_topic_matched_pov_3d_episode(
             {"beat": "agree", "speaker": "pov", "text": "Okay, I am actually trying this today — no more running on autopilot."},
             {"beat": "ping", "speaker": "partner", "text": "Hold on — what will you choose right now? Comment A or B below!"},
         ]
-        return {"props": props, "dialogue": dialogue}
-
-    is_survival = (
+    elif (
         pillar == "pov_survival"
         or any(k in low for k in ("72 hour", "24 hour", "survive", "challenge", "resets the clock", "locked in", "brain battery", "zero screen", "no phone"))
-    )
-
-    if is_survival:
+    ):
         is_night = any(k in low for k in ("midnight", "11:42", "sleep", "night", "tomorrow"))
         loc_main = "YOUR BEDROOM • 11:42 PM" if is_night else "CHALLENGE • HOUR 1"
         phone_time = "11:42" if is_night else "01:00"
@@ -1967,11 +1969,29 @@ def generate_content_blueprint(
         return loaded
 
     gemini_result, used_model = _generate_with_gemini(idea, config)
-    if gemini_result is not None:
+    fallback_bp = _build_structured_fallback(idea, config)
+    if isinstance(gemini_result, dict):
         blueprint = gemini_result
         mode = f"gemini_api:{used_model}"
+        # Guard against malformed Gemini sections (e.g., carousel_social returned as a list of slides!)
+        for sec_key in ("youtube_long", "shorts_reels_tiktok", "carousel_social"):
+            sec_val = blueprint.get(sec_key)
+            fb_sec = fallback_bp.get(sec_key, {})
+            if isinstance(sec_val, list):
+                merged = dict(fb_sec)
+                if sec_key == "carousel_social" and sec_val and isinstance(sec_val[0], dict):
+                    merged["slides"] = sec_val[:5]
+                elif sec_key in ("youtube_long", "shorts_reels_tiktok") and sec_val and isinstance(sec_val[0], dict):
+                    merged["scenes"] = sec_val
+                blueprint[sec_key] = merged
+            elif not isinstance(sec_val, dict):
+                blueprint[sec_key] = dict(fb_sec)
+            else:
+                for req_k, req_v in fb_sec.items():
+                    if not sec_val.get(req_k):
+                        sec_val[req_k] = req_v
     else:
-        blueprint = _build_structured_fallback(idea, config)
+        blueprint = fallback_bp
         mode = "structured_local_template"
 
     active_pillar = getattr(idea, "pillar", "")

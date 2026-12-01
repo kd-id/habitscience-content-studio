@@ -389,15 +389,37 @@ class TestIslamicVisualsV10(unittest.TestCase):
         src_edge = inspect.getsource(voiceover._synthesize_single_scene_edge)
         self.assertIn('boundary="WordBoundary"', src_edge)
 
-        # Verify Pillar #7 3D POV Q&A script builds cleanly for Islamic Science topics
-        from src.scriptwriter import build_topic_matched_pov_3d_episode
-        ep = build_topic_matched_pov_3d_episode(
-            topic="Why Does Prostration (Sujood) Instantly Lower Mental Stress?",
-            pillar="islamic_science_qa_pov",
+        # Verify Pillar #7 3D POV Q&A script builds & normalizes cleanly for ALL 5 Islamic Science topics!
+        from src.scriptwriter import build_topic_matched_pov_3d_episode, normalize_pov_3d_episode
+        for item in PILLAR_TOPIC_BANKS["islamic_science_qa_pov"]:
+            raw_ep = build_topic_matched_pov_3d_episode(topic=item["topic"], pillar="islamic_science_qa_pov")
+            ep = normalize_pov_3d_episode(raw_ep, topic=item["topic"], pillar="islamic_science_qa_pov")
+            self.assertEqual(len(ep["dialogue"]), 8)
+            self.assertEqual(ep["dialogue"][0]["beat"], "intro")
+            self.assertIn("scan_title", ep["props"])
+            self.assertIn("option_a", ep["props"])
+            self.assertIn("scene_env", ep["props"])
+            self.assertIn("ISLAMIC SCIENCE", ep["props"]["series_eyebrow"])
+
+        # Verify malformed Gemini carousel_social (list instead of dict) never crashes generate_content_blueprint
+        from src.ideation import TopicIdea
+        cfg = load_config()
+        idea = TopicIdea(
+            topic="Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In?",
+            angle="Circadian clarity", hook="Wake up sharp", source="test",
+            pillar="islamic_science_qa_pov", pillar_label="Islamic Science Q&A (3D POV)",
+            dalil=PILLAR_TOPIC_BANKS["islamic_science_qa_pov"][0]["dalil"],
         )
-        self.assertEqual(len(ep["dialogue"]), 8)
-        self.assertEqual(ep["dialogue"][0]["beat"], "intro")
-        self.assertIn("ISLAMIC SCIENCE", ep["props"]["series_eyebrow"])
+        malformed_gem = {
+            "youtube_long": {"title": "Fajr Brain", "scenes": [{"scene_no": 1, "narration": "Test"}]},
+            "shorts_reels_tiktok": {"title": "Fajr Short", "scenes": [{"scene_no": 1, "narration": "Test"}]},
+            "carousel_social": [{"slide_no": 1, "headline": "Fajr", "body": "Body"}],  # list instead of dict!
+        }
+        with patch("src.scriptwriter._generate_with_gemini", return_value=(malformed_gem, "gemini-3.6-flash")):
+            bp = generate_content_blueprint(idea, cfg)
+            self.assertIsInstance(bp["carousel_social"], dict)
+            self.assertTrue(bp["carousel_social"].get("caption_instagram"))
+            self.assertTrue(bp["carousel_social"].get("slides"))
 
     def test_four_act_storytelling_staging_across_all_30_topics_and_6_modes(self) -> None:
         # Every single curated topic must resolve a valid 4-Act visual plan
