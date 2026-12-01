@@ -195,80 +195,75 @@ def _build_act1_markup(
     has_art: bool,
     is_short: bool,
 ) -> str:
-    art_img = '<img id="act1ArtImg" class="art-img" src="assets/act1.jpg" alt="Episode illustration" />' if has_art else ""
+    """Studio v20: Full-bleed cinematic artwork fills 100% of the screen (no tiny pasted box!),
+    paired with each pillar's distinct architectural framing & editorial typography!"""
+    bg_layer = (
+        '<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap>'
+        '<img id="act1ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 1 cinematic scene" data-layout-allow-overflow data-layout-allow-overlap /></div>'
+        '<div class="cinema-scrim" data-layout-allow-overlap></div>'
+        if has_art
+        else ""
+    )
     if mode == "islamic_nature_transform":
         return f"""
-      <div class="act-inner act1-p1">
+      {bg_layer}
+      <div class="act-inner act1-p1 fullbleed-layout">
         <div class="p1-kicker">{_esc(kicker)}</div>
         <h1 class="hero-title">{_esc(title)}</h1>
-        <div class="p1-arch-wrap">
-          <div class="p1-arch-frame">{art_img}</div>
-          <div class="p1-ribbon">{_esc(citation)}</div>
-        </div>
+        <div class="fb-spacer"></div>
+        <div class="p1-ribbon">{_esc(citation)}</div>
       </div>"""
 
     if mode == "islamic_luminous_sky":
         return f"""
-      <div class="act-inner act1-p2">
+      {bg_layer}
+      <div class="act-inner act1-p2 fullbleed-layout">
         <div class="p2-kicker">{_esc(kicker)}</div>
         <h1 class="hero-title">{_esc(title)}</h1>
-        <div class="p2-sky-stage">
-          <svg class="p2-arc-svg" viewBox="0 0 560 220" aria-hidden="true">
-            <path d="M 40 200 A 240 190 0 0 1 520 200" fill="none" stroke="rgba(253,230,138,0.42)" stroke-width="3" stroke-dasharray="9 9"/>
-            <circle cx="72" cy="142" r="6" fill="#FDE68A"/>
-            <circle cx="172" cy="54" r="6" fill="#FDE68A"/>
-            <circle cx="280" cy="24" r="8" fill="#FDE68A"/>
-            <circle cx="388" cy="54" r="6" fill="#FDE68A"/>
-            <circle cx="488" cy="142" r="6" fill="#FDE68A"/>
-          </svg>
-          <div class="p2-medallion">{art_img}</div>
-        </div>
+        <svg class="p2-arc-overlay" viewBox="0 0 800 180" aria-hidden="true">
+          <path d="M 50 165 A 360 220 0 0 1 750 165" fill="none" stroke="rgba(253,230,138,0.55)" stroke-width="3" stroke-dasharray="10 10"/>
+          <circle cx="140" cy="108" r="6" fill="#FDE68A"/><circle cx="400" cy="34" r="9" fill="#FDE68A"/><circle cx="660" cy="108" r="6" fill="#FDE68A"/>
+        </svg>
+        <div class="fb-spacer"></div>
       </div>"""
 
     if mode == "islamic_gold_visualizer":
         return f"""
-      <div class="act-inner act1-p4">
+      {bg_layer}
+      <div class="act-inner act1-p4 fullbleed-layout">
         <div class="p4-kicker">✦ {_esc(kicker)} ✦</div>
         <h1 class="hero-title">{_esc(title)}</h1>
-        <div class="p4-mandala-stage">
-          <svg id="p4Octagram" class="p4-oct-svg" viewBox="0 0 420 420" aria-hidden="true">
-            <rect x="85" y="85" width="250" height="250" fill="none" stroke="rgba(244,201,93,0.48)" stroke-width="2.5"/>
-            <rect x="85" y="85" width="250" height="250" transform="rotate(45 210 210)" fill="none" stroke="rgba(244,201,93,0.48)" stroke-width="2.5"/>
-            <circle cx="210" cy="210" r="185" fill="none" stroke="rgba(244,201,93,0.28)" stroke-width="2" stroke-dasharray="6 10"/>
-          </svg>
-          <div class="p4-gold-medallion">{art_img}</div>
-        </div>
+        <svg id="p4Octagram" class="p4-oct-overlay" viewBox="0 0 420 420" aria-hidden="true">
+          <rect x="75" y="75" width="270" height="270" fill="none" stroke="rgba(244,201,93,0.45)" stroke-width="2.5"/>
+          <rect x="75" y="75" width="270" height="270" transform="rotate(45 210 210)" fill="none" stroke="rgba(244,201,93,0.45)" stroke-width="2.5"/>
+        </svg>
         <div class="p4-cit">{_esc(citation)}</div>
       </div>"""
 
     if mode == "islamic_particle_map":
         return f"""
-      <div class="act-inner act1-p5">
+      {bg_layer}
+      <div class="act-inner act1-p5 fullbleed-layout">
         <div class="p5-hud-tag">[ SIGNAL :: {_esc(kicker)} ]</div>
         <h1 class="hero-title">{_esc(title)}</h1>
-        <div class="p5-orbit-stage">
-          <svg id="p5Ring" class="p5-ring-svg" viewBox="0 0 440 440" aria-hidden="true">
-            <circle cx="220" cy="220" r="196" fill="none" stroke="rgba(56,189,248,0.42)" stroke-width="2" stroke-dasharray="12 10"/>
-            <circle cx="220" cy="220" r="168" fill="none" stroke="rgba(52,211,153,0.34)" stroke-width="1.5"/>
-            <circle cx="220" cy="24" r="7" fill="#38BDF8"/>
-            <circle cx="416" cy="220" r="7" fill="#34D399"/>
-            <circle cx="220" cy="416" r="7" fill="#38BDF8"/>
-            <circle cx="24" cy="220" r="7" fill="#34D399"/>
-          </svg>
-          <div class="p5-core-medallion">{art_img}</div>
-        </div>
+        <svg id="p5Ring" class="p5-ring-overlay" viewBox="0 0 440 440" aria-hidden="true">
+          <circle cx="220" cy="220" r="196" fill="none" stroke="rgba(56,189,248,0.48)" stroke-width="2.5" stroke-dasharray="14 10"/>
+          <circle cx="220" cy="24" r="7" fill="#38BDF8"/><circle cx="416" cy="220" r="7" fill="#34D399"/>
+          <circle cx="220" cy="416" r="7" fill="#38BDF8"/><circle cx="24" cy="220" r="7" fill="#34D399"/>
+        </svg>
+        <div class="fb-spacer"></div>
       </div>"""
 
-    # islamic_cinematic_metaphor
+    # islamic_cinematic_metaphor — Full-Bleed Anamorphic Documentary Viewfinder
     return f"""
-      <div class="act-inner act1-p6">
+      {bg_layer}
+      <div class="p6-letterbox-top"></div><div class="p6-letterbox-bot"></div>
+      <div class="p6-bracket tl"></div><div class="p6-bracket tr"></div>
+      <div class="p6-bracket bl"></div><div class="p6-bracket br"></div>
+      <div class="act-inner act1-p6 fullbleed-layout">
         <div class="p6-rec-row"><span class="p6-dot"></span> CH.01 • {_esc(citation)}</div>
         <h1 class="hero-title">{_esc(title)}</h1>
-        <div class="p6-cinema-frame">
-          {art_img}
-          <div class="p6-bracket tl"></div><div class="p6-bracket tr"></div>
-          <div class="p6-bracket bl"></div><div class="p6-bracket br"></div>
-        </div>
+        <div class="fb-spacer"></div>
         <div class="p6-sub-kicker">{_esc(kicker)}</div>
       </div>"""
 
@@ -378,6 +373,7 @@ def build_hyperframes_project(
     captions: list[dict[str, Any]],
     audio_path: Path | None = None,
     hero_art_path: Path | None = None,
+    act3_art_path: Path | None = None,
     channel_handle: str = "@HabitSains",
 ) -> Path:
     """Scaffold a self-contained, offline-safe HyperFrames v0.10.4 project directory."""
@@ -413,6 +409,14 @@ def build_hyperframes_project(
                     bg.paste(im)
                 bg.save(assets_dir / "act1.jpg", format="JPEG", quality=90)
                 has_art = True
+
+    has_act3_art = False
+    if act3_art_path and Path(act3_art_path).exists():
+        shutil.copy2(act3_art_path, assets_dir / "act3.jpg")
+        has_act3_art = True
+    elif has_art and (assets_dir / "act1.jpg").exists():
+        shutil.copy2(assets_dir / "act1.jpg", assets_dir / "act3.jpg")
+        has_act3_art = True
 
     has_audio = False
     audio_rel = ""
@@ -542,13 +546,40 @@ def build_hyperframes_project(
     .act-host {{
       position: absolute; inset: 0; z-index: 4;
       display: flex; align-items: center; justify-content: center;
-      padding: {pad_top}px {pad_x}px {cap_bottom + 90}px {pad_x}px;
+      padding: {pad_top}px {pad_x}px {cap_bottom + 170}px {pad_x}px;
+      overflow: hidden;
+    }}
+    /* Studio v20: Full-Bleed Cinematic Multi-Scene Backdrops (ZERO pasted box look!) */
+    .cinema-bg-wrap {{
+      position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }}
+    .cinema-bg-img {{
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }}
+    .cinema-scrim {{
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6,10,18,0.82) 0%, rgba(6,10,18,0.22) 38%, rgba(6,10,18,0.18) 62%, rgba(6,10,18,0.86) 100%);
+    }}
+    .cinema-scrim-deep {{
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6,10,18,0.86) 0%, rgba(6,10,18,0.68) 50%, rgba(6,10,18,0.88) 100%);
     }}
     .act-inner {{
+      position: relative; z-index: 3;
       width: 100%; height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: {34 if is_short else 22}px; text-align: center;
+      gap: {30 if is_short else 20}px; text-align: center;
     }}
+    .fullbleed-layout {{
+      justify-content: flex-start;
+      padding-top: {32 if is_short else 16}px;
+    }}
+    .fb-spacer {{ flex: 1; min-height: 20px; }}
+    .p2-arc-overlay {{ width: 92%; max-width: 820px; height: auto; pointer-events: none; opacity: 0.92; }}
+    .p4-oct-overlay {{ width: {340 if is_short else 260}px; height: {340 if is_short else 260}px; margin: auto; pointer-events: none; opacity: 0.72; }}
+    .p5-ring-overlay {{ width: {360 if is_short else 260}px; height: {360 if is_short else 260}px; margin: auto; pointer-events: none; opacity: 0.78; }}
+    .p6-letterbox-top {{ position: absolute; top: 0; left: 0; right: 0; height: {110 if is_short else 64}px; background: #04060A; z-index: 2; pointer-events: none; }}
+    .p6-letterbox-bot {{ position: absolute; bottom: 0; left: 0; right: 0; height: {120 if is_short else 64}px; background: #04060A; z-index: 2; pointer-events: none; }}
     .hero-title {{
       font-size: {title_sz}px; font-weight: 900; line-height: 1.12;
       letter-spacing: -0.02em; text-transform: uppercase;
@@ -579,7 +610,7 @@ def build_hyperframes_project(
       border: 8px solid #FAF6EB; box-shadow: 0 28px 64px rgba(0,0,0,0.52);
     }}
     .p1-ribbon {{
-      margin-top: -26px; z-index: 3; padding: 12px 34px; border-radius: 12px;
+      margin-top: 0; z-index: 3; padding: 12px 34px; border-radius: 12px;
       background: #B85A3A; color: #FAF6EB; font-size: 28px; font-weight: 900;
       letter-spacing: 1.8px; box-shadow: 0 10px 24px rgba(0,0,0,0.38);
     }}
@@ -741,15 +772,15 @@ def build_hyperframes_project(
       display: flex; flex-direction: column; align-items: center; gap: 26px;
     }}
     .climax-badge {{
-      padding: 10px 28px; border-radius: 999px; background: var(--accent2); color: #071318;
-      font-size: 22px; font-weight: 900; letter-spacing: 2.6px;
+      padding: 10px 30px; border-radius: 999px; background: var(--accent2); color: #071318;
+      font-size: 28px; font-weight: 900; letter-spacing: 2.2px;
     }}
     .climax-lesson {{
       font-family: Georgia, serif; font-size: {44 if is_short else 42}px;
       font-weight: 700; color: #FFFFFF; line-height: 1.26;
     }}
     .climax-cta {{
-      font-size: 24px; font-weight: 800; color: var(--accent); letter-spacing: 1.4px;
+      font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: 1.2px;
     }}
 
     /* Synced Subtitles inside 80% Title-Safe Zone */
@@ -777,6 +808,7 @@ def build_hyperframes_project(
 
     <!-- ACT 2: VERIFIED ARABIC DALIL -->
     <div id="act2" class="clip act-host" data-start="{bounds['act2_start']:.3f}" data-duration="{bounds['act2_dur']:.3f}" data-track-index="1">
+      {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act2ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 2 atmospheric backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_art else ''}
       <div class="act-inner">
         <div id="dalilCard" class="dalil-card">
           <div class="dalil-ar">{_esc(ar_text)}</div>
@@ -787,13 +819,15 @@ def build_hyperframes_project(
       </div>
     </div>
 
-    <!-- ACT 3: MIND SCIENCE EXPLAINER (DISTINCT PER PILLAR) -->
+    <!-- ACT 3: MIND SCIENCE EXPLAINER (DISTINCT PER PILLAR + FRESH FULL-BLEED SCENE!) -->
     <div id="act3" class="clip act-host" data-start="{bounds['act3_start']:.3f}" data-duration="{bounds['act3_dur']:.3f}" data-track-index="2">
+      {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act3ArtImg" class="cinema-bg-img" src="assets/act3.jpg" alt="Act 3 cinematic scene" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_act3_art else ''}
       {act3_html}
     </div>
 
     <!-- ACT 4: CORE LESSON CLIMAX -->
     <div id="act4" class="clip act-host" data-start="{bounds['act4_start']:.3f}" data-duration="{bounds['act4_dur']:.3f}" data-track-index="3">
+      {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act4ArtImg" class="cinema-bg-img" src="assets/act3.jpg" alt="Act 4 finale backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_act3_art else ''}
       <div class="act-inner">
         <div id="climaxCard" class="climax-card">
           <div class="climax-badge">THE LESSON</div>
@@ -822,10 +856,19 @@ def build_hyperframes_project(
     const A3S = {bounds['act3_start']:.3f}, A3D = {bounds['act3_dur']:.3f};
     const A4S = {bounds['act4_start']:.3f}, A4D = {bounds['act4_dur']:.3f};
 
-    // Act 1 GSAP entrance + smooth Ken Burns zoom on Nano Banana artwork (never tweens .clip display/visibility!)
+    // Act 1 GSAP entrance + smooth Full-Bleed Ken Burns camera zoom & drift!
     tl.fromTo("#act1 .act-inner", {{ opacity: 0, y: 28 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, A1S);
     if (document.getElementById("act1ArtImg")) {{
-      tl.fromTo("#act1ArtImg", {{ scale: 1.0 }}, {{ scale: 1.11, duration: Math.max(A1D - 0.1, 1.0), ease: "none" }}, A1S);
+      tl.fromTo("#act1ArtImg", {{ scale: 1.04, x: -16 }}, {{ scale: 1.16, x: 16, duration: Math.max(A1D - 0.05, 1.0), ease: "none" }}, A1S);
+    }}
+    if (document.getElementById("act2ArtImg")) {{
+      tl.fromTo("#act2ArtImg", {{ scale: 1.12 }}, {{ scale: 1.04, duration: Math.max(A2D - 0.05, 1.0), ease: "none" }}, A2S);
+    }}
+    if (document.getElementById("act3ArtImg")) {{
+      tl.fromTo("#act3ArtImg", {{ scale: 1.04, x: 16 }}, {{ scale: 1.15, x: -16, duration: Math.max(A3D - 0.05, 1.0), ease: "none" }}, A3S);
+    }}
+    if (document.getElementById("act4ArtImg")) {{
+      tl.fromTo("#act4ArtImg", {{ scale: 1.05 }}, {{ scale: 1.14, duration: Math.max(A4D - 0.05, 1.0), ease: "none" }}, A4S);
     }}
     if (document.getElementById("p4Octagram")) {{
       tl.to("#p4Octagram", {{ rotation: 60, duration: A1D, ease: "none", transformOrigin: "50% 50%" }}, A1S);
@@ -998,22 +1041,28 @@ def render_hyperframes_video_for_pipeline(
     if is_short and final_dur > 58.2:
         final_dur = 58.2
 
-    # 3. Resolve Priority-0 Nano Banana artwork (or Cloudflare FLUX fallback)
+    # 3. Resolve Priority-0 Nano Banana artwork (act1 + act3) or Cloudflare FLUX fallback
     story_acts = resolve_story_acts(topic_meta=topic_meta, scenes_meta=scenes_meta)
     hero_art: Path | None = None
+    act3_art: Path | None = None
     if isinstance(topic_meta, dict) and isinstance(topic_meta.get("fresh_art_paths"), dict):
         raw_a1 = topic_meta["fresh_art_paths"].get("act1")
+        raw_a3 = topic_meta["fresh_art_paths"].get("act3")
         if raw_a1 and Path(str(raw_a1)).exists():
             hero_art = Path(str(raw_a1))
-    if hero_art is None:
+        if raw_a3 and Path(str(raw_a3)).exists():
+            act3_art = Path(str(raw_a3))
+    if hero_art is None or act3_art is None:
         pack = generate_episode_flux_art_pack(
             topic_meta=topic_meta,
             scenes_meta=scenes_meta,
             out_dir=out_video_path.parent.parent / "_flux_art",
             config=config,
         )
-        if pack.get("act1") and Path(pack["act1"]).exists():
+        if hero_art is None and pack.get("act1") and Path(pack["act1"]).exists():
             hero_art = Path(pack["act1"])
+        if act3_art is None and pack.get("act3") and Path(pack["act3"]).exists():
+            act3_art = Path(pack["act3"])
 
     if isinstance(topic_meta, dict):
         topic_meta["used_props"] = list(story_acts.get("fallback_props") or [])
@@ -1040,6 +1089,7 @@ def render_hyperframes_video_for_pipeline(
         captions=captions,
         audio_path=None,  # Mux exact 48kHz stereo AAC cleanly with FFmpeg after render!
         hero_art_path=hero_art,
+        act3_art_path=act3_art,
         channel_handle=handle,
     )
 
