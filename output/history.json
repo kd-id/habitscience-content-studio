@@ -534,5 +534,33 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-01_211840_why-the-prophet-told-angry-people-to/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-01_221223_leaving-what-doesnt-concern-you-the",
+    "slug": "leaving-what-doesnt-concern-you-the-original-pro",
+    "topic": "Leaving What Doesn't Concern You: The Original Prophetic Focus Rule",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-01 22:19:15 WIB",
+    "publish_mode": "dry-run",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "water_pitcher_3d",
+      "balance_scale_3d",
+      "lantern_heart_3d"
+    ],
+    "external_ids": {},
+    "counts": {
+      "total": 8,
+      "published": 0,
+      "scheduled": 0,
+      "drafted": 0,
+      "dry_run_ready": 8,
+      "pending_setup": 0,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-01_221223_leaving-what-doesnt-concern-you-the/PUBLISH_REPORT.md"
   }
 ]
