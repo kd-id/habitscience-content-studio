@@ -470,5 +470,34 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-11-29_074208_tawakkul-why-releasing-outcomes-free/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-01_141324_why-does-waking-up-for-fajr-make-you",
+    "slug": "why-does-waking-up-for-fajr-make-your-brain-shar",
+    "topic": "Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In?",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D POV)",
+    "generated_at_wib": "2026-12-01 14:23:18 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "pov_3d_toon",
+    "external_ids": {
+      "YouTube Long (16:9)": "lhYfAnUTzn0",
+      "YouTube Shorts (9:16)": "h-n2jAkqS_E",
+      "Instagram Reels": "18104300540421209",
+      "Instagram Carousel": "18223517956347466",
+      "X & Threads": "threads:18453910531120861",
+      "Facebook Page Reels": "1206250688496035"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-01_141324_why-does-waking-up-for-fajr-make-you/PUBLISH_REPORT.md"
   }
 ]
