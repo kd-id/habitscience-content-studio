@@ -499,5 +499,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-01_141324_why-does-waking-up-for-fajr-make-you/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-01_211840_why-the-prophet-told-angry-people-to",
+    "slug": "why-the-prophet-told-angry-people-to-sit-down-ri",
+    "topic": "Why the Prophet Told Angry People to Sit Down Right Away (Body-Brain Reset)",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-01 21:29:07 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "hourglass_focus_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "FWJNmdFIYaM",
+      "YouTube Shorts (9:16)": "1ZFUNrzRBhU",
+      "Instagram Reels": "18175808152499468",
+      "Instagram Carousel": "18119935646025176",
+      "X & Threads": "threads:18118145477612829",
+      "Facebook Page Reels": "2325011264958195"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-01_211840_why-the-prophet-told-angry-people-to/PUBLISH_REPORT.md"
   }
 ]
