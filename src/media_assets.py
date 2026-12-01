@@ -221,67 +221,109 @@ def _create_studio_backdrop(
     return Image.alpha_composite(base, glow)
 
 
+def _save_image_bytes(img_bytes: bytes, out_path: Path) -> Path:
+    img = Image.open(BytesIO(img_bytes)).convert("RGB")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    if out_path.suffix.lower() in (".jpg", ".jpeg"):
+        img.save(out_path, format="JPEG", quality=88, optimize=True)
+    else:
+        img.save(out_path, format="PNG")
+    return out_path
+
+
+def _try_pollinations_flux_image(prompt: str, aspect_ratio: str, out_path: Path) -> Path | None:
+    """Layer 3 FREE zero-key AI image fallback via Pollinations.ai (used only if Cloudflare is down/limited)."""
+    from urllib.parse import quote
+    import hashlib
+
+    if aspect_ratio == "9:16":
+        w, h = 768, 1280
+    elif aspect_ratio == "16:9":
+        w, h = 1280, 768
+    else:
+        w, h = 768, 768
+
+    seed = int(hashlib.sha256(f"{prompt}|{out_path.name}".encode("utf-8")).hexdigest()[:8], 16) % 999999
+    encoded = quote(prompt[:900], safe="")
+    url = f"https://image.pollinations.ai/prompt/{encoded}?width={w}&height={h}&nologo=true&seed={seed}"
+    try:
+        resp = requests.get(url, timeout=45)
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if resp.status_code == 200 and "image/" in ctype and len(resp.content) > 5000:
+            _save_image_bytes(resp.content, out_path)
+            print(f"[media] Generated FREE Pollinations fallback artwork -> {out_path.name}", flush=True)
+            return out_path
+        print(f"[media] Pollinations fallback HTTP {resp.status_code} ({ctype[:40]})", flush=True)
+    except Exception as exc:
+        print(f"[media] Pollinations fallback failed ({type(exc).__name__}): {str(exc)[:120]}", flush=True)
+    return None
+
+
 def _try_cloudflare_flux_image(prompt: str, aspect_ratio: str, config: dict[str, Any], out_path: Path) -> Path | None:
-    """FREE Cloud AI image generator via Cloudflare Workers AI (FLUX.1-schnell — 10,000 free neurons/day)."""
+    """4-Layer FREE Cloud AI Image Engine:
+    Layer 1: Cloudflare Workers AI `@cf/black-forest-labs/flux-1-schnell` (steps=6, crisp detail)
+    Layer 2: Cloudflare Workers AI `@cf/leonardo/lucid-origin` (auto-fallback on FLUX error/limit)
+    Layer 3: Pollinations.ai zero-key FLUX HTTP fallback (if Cloudflare account is down/exhausted)
+    Layer 4: Handled upstream by anti-repeat local 3D sprite kit (`used_props` in history.json).
+    """
     ai_cfg = config.get("ai", {})
     if not ai_cfg.get("use_cloudflare_flux", True):
-        return None
-    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not api_token:
         return None
 
     visual_cfg = config.get("visual", {})
     prefix = str(visual_cfg.get("prompt_prefix", "")).strip()
     full_prompt = f"{prefix} Visual subject ({aspect_ratio} composition): {prompt}".strip() if prefix else prompt
 
-    model = str(ai_cfg.get("cloudflare_image_model", "@cf/black-forest-labs/flux-1-schnell")).strip()
-    url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
 
-    # Cloudflare Workers AI FLUX.1-schnell strictly accepts ONLY {"prompt", "steps"} (1..8).
-    # Sending num_steps/width/height/seed triggers HTTP 400 AiError (code 5006).
-    payload: dict[str, Any] = {"prompt": full_prompt[:1800], "steps": 4}
-    if "flux-1-schnell" not in model.lower():
-        if aspect_ratio == "9:16":
-            w, h = 768, 1344
-        elif aspect_ratio == "3:4":
-            w, h = 896, 1152
-        else:
-            w, h = 1344, 768
-        payload = {"prompt": full_prompt[:1800], "num_steps": 6, "width": w, "height": h}
+    if account_id and api_token:
+        primary_model = str(ai_cfg.get("cloudflare_image_model", "@cf/black-forest-labs/flux-1-schnell")).strip()
+        fallback_model = str(ai_cfg.get("cloudflare_fallback_model", "@cf/leonardo/lucid-origin")).strip()
+        cf_candidates = [primary_model]
+        if fallback_model and fallback_model != primary_model:
+            cf_candidates.append(fallback_model)
 
-    try:
-        resp = requests.post(
-            url,
-            headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
-            json=payload,
-            timeout=90,
-        )
-        if resp.status_code != 200:
-            print(f"[media] Cloudflare FLUX HTTP {resp.status_code}: {resp.text[:160]}", flush=True)
-            return None
-
-        ctype = (resp.headers.get("Content-Type") or "").lower()
-        img_bytes: bytes | None = None
-        if "image/" in ctype:
-            img_bytes = resp.content
-        else:
-            data = resp.json()
-            b64 = (data.get("result") or {}).get("image")
-            if b64:
-                img_bytes = base64.b64decode(b64)
-
-        if img_bytes:
-            img = Image.open(BytesIO(img_bytes)).convert("RGB")
-            out_path.parent.mkdir(parents=True, exist_ok=True)
-            if out_path.suffix.lower() in (".jpg", ".jpeg"):
-                img.save(out_path, format="JPEG", quality=88, optimize=True)
+        for layer_idx, model in enumerate(cf_candidates, start=1):
+            url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
+            # FLUX.1-schnell strictly accepts {"prompt", "steps"} (1..8); Lucid-Origin accepts {"prompt"}
+            if "flux-1-schnell" in model.lower():
+                payload: dict[str, Any] = {"prompt": full_prompt[:1800], "steps": 6}
             else:
-                img.save(out_path, format="PNG")
-            print(f"[media] Generated FREE Cloudflare FLUX artwork -> {out_path.name}", flush=True)
-            return out_path
-    except Exception as exc:
-        print(f"[media] Cloudflare FLUX failed ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
+                payload = {"prompt": full_prompt[:1800]}
+
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
+                    json=payload,
+                    timeout=65,
+                )
+                if resp.status_code != 200:
+                    print(f"[media] Cloudflare L{layer_idx} ({model}) HTTP {resp.status_code}: {resp.text[:140]}", flush=True)
+                    continue
+
+                ctype = (resp.headers.get("Content-Type") or "").lower()
+                img_bytes: bytes | None = None
+                if "image/" in ctype:
+                    img_bytes = resp.content
+                else:
+                    data = resp.json()
+                    b64 = (data.get("result") or {}).get("image")
+                    if b64:
+                        img_bytes = base64.b64decode(b64)
+
+                if img_bytes and len(img_bytes) > 4000:
+                    _save_image_bytes(img_bytes, out_path)
+                    tag = "FLUX.1-schnell" if layer_idx == 1 else f"fallback {model.split('/')[-1]}"
+                    print(f"[media] Generated FREE Cloudflare {tag} artwork -> {out_path.name}", flush=True)
+                    return out_path
+            except Exception as exc:
+                print(f"[media] Cloudflare L{layer_idx} ({model}) failed ({type(exc).__name__}): {str(exc)[:120]}", flush=True)
+
+    # Layer 3: Pollinations.ai zero-key free fallback (only if Cloudflare keys missing or both CF models failed)
+    if ai_cfg.get("use_pollinations_fallback", True):
+        return _try_pollinations_flux_image(full_prompt, aspect_ratio, out_path)
     return None
 
 
@@ -337,11 +379,11 @@ def generate_episode_flux_art_pack(
     Caches within `out_dir` so Long (16:9), Shorts (9:16), and Carousel of the same episode reuse
     the same 3 freshly generated images (only 3 fast API calls per episode, ~10-12s total, Rp 0).
     """
-    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not api_token:
+    ai_cfg = config.get("ai") or {}
+    if not ai_cfg.get("use_cloudflare_flux", True):
         return {}
-    if not (config.get("ai") or {}).get("use_cloudflare_flux", True):
+    has_cf = bool(os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.getenv("CLOUDFLARE_API_TOKEN", "").strip())
+    if not has_cf and not ai_cfg.get("use_pollinations_fallback", True):
         return {}
 
     meta = topic_meta or {}

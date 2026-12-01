@@ -557,6 +557,53 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 self.assertIn("_propRoundRect", html_doc, f"{mode} missing _propRoundRect")
                 self.assertIn("fresh_act1", html_doc, f"{mode} missing fresh_act1")
 
+    def test_v16_four_layer_image_fallback_chain_l1_to_l2_to_l3(self) -> None:
+        import base64
+        import os
+        import tempfile
+        from io import BytesIO
+        from unittest.mock import MagicMock, patch
+        from PIL import Image
+        from src.media_assets import _try_cloudflare_flux_image
+
+        buf = BytesIO()
+        im = Image.new("RGB", (256, 256), (40, 110, 90))
+        px = im.load()
+        for y in range(0, 256, 2):
+            for x in range(0, 256, 2):
+                px[x, y] = ((40 + x) % 256, (110 + y) % 256, (90 + x + y) % 256)
+        im.save(buf, format="JPEG", quality=92)
+        valid_jpg = buf.getvalue()
+        valid_b64 = base64.b64encode(valid_jpg).decode("ascii")
+
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            cfg = {"ai": {"use_cloudflare_flux": True, "use_pollinations_fallback": True}, "visual": {}}
+
+            # Case A: L1 (FLUX) returns 429 rate-limit -> auto-falls back to L2 (Leonardo Lucid-Origin)
+            r_429 = MagicMock(status_code=429, text="rate limit", headers={"Content-Type": "application/json"})
+            r_l2_ok = MagicMock(status_code=200, headers={"Content-Type": "application/json"})
+            r_l2_ok.json.return_value = {"result": {"image": valid_b64}}
+            with patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "acct", "CLOUDFLARE_API_TOKEN": "tok"}):
+                with patch("src.media_assets.requests.post", side_effect=[r_429, r_l2_ok]) as m_post:
+                    out_l2 = _try_cloudflare_flux_image("calm courtyard", "1:1", cfg, td_path / "l2.jpg")
+                    self.assertIsNotNone(out_l2)
+                    self.assertTrue(out_l2.exists())
+                    self.assertEqual(m_post.call_count, 2)
+                    self.assertIn("lucid-origin", m_post.call_args_list[1].args[0])
+
+            # Case B: Both L1 & L2 fail (503) -> auto-falls back to L3 (Pollinations zero-key)
+            r_503 = MagicMock(status_code=503, text="down", headers={"Content-Type": "application/json"})
+            r_l3_ok = MagicMock(status_code=200, headers={"Content-Type": "image/jpeg"}, content=valid_jpg)
+            with patch.dict(os.environ, {"CLOUDFLARE_ACCOUNT_ID": "acct", "CLOUDFLARE_API_TOKEN": "tok"}):
+                with patch("src.media_assets.requests.post", side_effect=[r_503, r_503]):
+                    with patch("src.media_assets.requests.get", return_value=r_l3_ok) as m_get:
+                        out_l3 = _try_cloudflare_flux_image("calm courtyard", "1:1", cfg, td_path / "l3.jpg")
+                        self.assertIsNotNone(out_l3)
+                        self.assertTrue(out_l3.exists())
+                        self.assertEqual(m_get.call_count, 1)
+                        self.assertIn("pollinations.ai", m_get.call_args.args[0])
+
 
 if __name__ == "__main__":
     unittest.main()
