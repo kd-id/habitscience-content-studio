@@ -487,6 +487,76 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertIn("drawAct3ExplainerVisual", html, f"{mode} missing drawAct3ExplainerVisual")
             self.assertIn("THE LESSON", html.upper(), f"{mode} missing Act 4 Core Lesson card")
 
+    def test_v16_fresh_flux_art_and_strict_antirepeat_history(self) -> None:
+        import json
+        import tempfile
+        from PIL import Image
+        from src.islamic_story_acts import (
+            get_recently_used_props,
+            load_episode_prop_data_uris,
+            resolve_video_topic_props,
+        )
+
+        # 1) Anti-repeat history: props used in recent published episodes are skipped on fallback
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            hist_file = td_path / "history.json"
+            hist_file.write_text(
+                json.dumps([
+                    {"topic": "Old Ep 1", "used_props": ["ocean_needle_3d", "compass_arch_3d", "growing_sapling_3d"]},
+                    {"topic": "Old Ep 2", "used_props": ["lantern_heart_3d", "brain_bloom_3d", "fajr_mosque_3d"]},
+                ]),
+                encoding="utf-8",
+            )
+            recent = get_recently_used_props(history_file=hist_file, lookback=5)
+            self.assertIn("ocean_needle_3d", recent)
+            self.assertIn("lantern_heart_3d", recent)
+
+            picked = resolve_video_topic_props(
+                {"topic": "Never Make Small Dua (Needle Over Ocean)", "dalil": {"citation": "SAHIH MUSLIM 2577"}},
+                recently_used_props=recent,
+            )
+            self.assertNotIn(picked["act1_prop"], recent)
+            self.assertNotIn(picked["act3_prop"], recent)
+            self.assertNotIn(picked["act4_prop"], recent)
+            self.assertEqual(len({picked["act1_prop"], picked["act3_prop"], picked["act4_prop"]}), 3)
+
+            # 2) Fresh FLUX art pack overrides static sprites with fresh_act1/act3/act4 data URIs
+            fresh_paths: dict[str, Path] = {}
+            for slot, color in (("act1", (30, 90, 70)), ("act3", (22, 40, 88)), ("act4", (180, 120, 40))):
+                p = td_path / f"flux_{slot}.jpg"
+                im = Image.new("RGB", (512, 512), color)
+                # Ensure file size > 4000 bytes with non-uniform noise pattern
+                px = im.load()
+                for y in range(0, 512, 2):
+                    for x in range(0, 512, 2):
+                        px[x, y] = ((color[0] + x) % 256, (color[1] + y) % 256, (color[2] + x + y) % 256)
+                im.save(p, format="JPEG", quality=90)
+                fresh_paths[slot] = p
+
+            acts = {"act1_prop": "calendar_3d", "act3_prop": "open_book_3d", "act4_prop": "dome_medallion_3d"}
+            uris = load_episode_prop_data_uris(acts, fresh_art_paths=fresh_paths)
+            self.assertEqual(acts["fresh_art_source"], "cloudflare_flux")
+            self.assertEqual(acts["act1_prop"], "fresh_act1")
+            self.assertEqual(acts["act3_prop"], "fresh_act3")
+            self.assertEqual(acts["act4_prop"], "fresh_act4")
+            self.assertTrue(uris["fresh_act1"].startswith("data:image/jpeg;base64,"))
+            self.assertTrue(uris["fresh_act3"].startswith("data:image/jpeg;base64,"))
+            self.assertTrue(uris["fresh_act4"].startswith("data:image/jpeg;base64,"))
+
+            # 3) All 6 video modes wire _propRoundRect + isFreshFlux card renderer cleanly
+            sample = PILLAR_TOPIC_BANKS["minute_wisdom_dua"][1]
+            dalil_p = _resolve_dalil_payload(topic_meta={"topic": sample["topic"], "dalil": sample["dalil"]}, scenes_meta=[])
+            payload = {
+                "fps": 24, "total_dur": 30.0, "dalil": dalil_p, "story_acts": acts, "prop_kit": uris,
+                "scenes": [{"idx": 0, "start": 0.0, "end": 30.0, "badge": "WISDOM", "headline": sample["topic"]}],
+                "captions": [], "rms": [0.3] * 24,
+            }
+            for mode in ISLAMIC_VISUAL_MODES:
+                html_doc = build_islamic_visual_html(mode, payload, 720, 1280)
+                self.assertIn("_propRoundRect", html_doc, f"{mode} missing _propRoundRect")
+                self.assertIn("fresh_act1", html_doc, f"{mode} missing fresh_act1")
+
 
 if __name__ == "__main__":
     unittest.main()

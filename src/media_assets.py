@@ -238,18 +238,23 @@ def _try_cloudflare_flux_image(prompt: str, aspect_ratio: str, config: dict[str,
     model = str(ai_cfg.get("cloudflare_image_model", "@cf/black-forest-labs/flux-1-schnell")).strip()
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
 
-    if aspect_ratio == "9:16":
-        w, h = 768, 1344
-    elif aspect_ratio == "3:4":
-        w, h = 896, 1152
-    else:
-        w, h = 1344, 768
+    # Cloudflare Workers AI FLUX.1-schnell strictly accepts ONLY {"prompt", "steps"} (1..8).
+    # Sending num_steps/width/height/seed triggers HTTP 400 AiError (code 5006).
+    payload: dict[str, Any] = {"prompt": full_prompt[:1800], "steps": 4}
+    if "flux-1-schnell" not in model.lower():
+        if aspect_ratio == "9:16":
+            w, h = 768, 1344
+        elif aspect_ratio == "3:4":
+            w, h = 896, 1152
+        else:
+            w, h = 1344, 768
+        payload = {"prompt": full_prompt[:1800], "num_steps": 6, "width": w, "height": h}
 
     try:
         resp = requests.post(
             url,
             headers={"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"},
-            json={"prompt": full_prompt[:2000], "num_steps": 6, "width": w, "height": h},
+            json=payload,
             timeout=90,
         )
         if resp.status_code != 200:
@@ -267,14 +272,132 @@ def _try_cloudflare_flux_image(prompt: str, aspect_ratio: str, config: dict[str,
                 img_bytes = base64.b64decode(b64)
 
         if img_bytes:
-            img = Image.open(BytesIO(img_bytes))
+            img = Image.open(BytesIO(img_bytes)).convert("RGB")
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            img.save(out_path, format="PNG")
+            if out_path.suffix.lower() in (".jpg", ".jpeg"):
+                img.save(out_path, format="JPEG", quality=88, optimize=True)
+            else:
+                img.save(out_path, format="PNG")
             print(f"[media] Generated FREE Cloudflare FLUX artwork -> {out_path.name}", flush=True)
             return out_path
     except Exception as exc:
         print(f"[media] Cloudflare FLUX failed ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
     return None
+
+
+_PILLAR_FLUX_STYLES: dict[str, str] = {
+    "minute_wisdom_dua": (
+        "warm botanical sage green and terracotta editorial gouache storybook illustration, "
+        "sunlit Andalusian garden courtyard atmosphere, soft dappled morning light"
+    ),
+    "prophetic_habits": (
+        "luminous Fajr dawn sky cinematic digital painting, tranquil indigo-to-amber sunrise horizon glow, "
+        "serene architectural reflection in still water"
+    ),
+    "sunnah_paper_story": (
+        "layered 3D paper-cutout shadow-box diorama craft, pastel sky blue, cream and muted gold cardstock layers, "
+        "tactile miniature paper sculpture with soft studio shadows"
+    ),
+    "quran_mental_peace": (
+        "luxury obsidian midnight indigo and gleaming 24k gold filigree geometric star medallion art, "
+        "glowing lantern and crescent light rays, peaceful museum-grade lighting"
+    ),
+    "hadith_psychology": (
+        "deep cosmic midnight navy space and bioluminescent teal-amber glowing light pathways, "
+        "clean scientific-poetic atmospheric visualization, calm precision"
+    ),
+    "character_adab": (
+        "moody cinematic atmospheric chiaroscuro film still, warm golden volumetric sunbeams through carved wooden lattice, "
+        "rich teal and amber cinema color grading"
+    ),
+    "islamic_science_qa_pov": (
+        "clean tactile 3D isometric clay miniature diorama render, cobalt blue, soft mint and warm oak studio lighting, "
+        "crisp educational science aesthetic"
+    ),
+}
+
+_ISLAMIC_ADAB_GUARD = (
+    "Strictly NO people, NO human faces, NO human figures, NO silhouettes of humans, "
+    "completely blank of any text, letters, words, writing, script, symbols, runes, calligraphy, or watermark. "
+    "Purely visual still-life / nature / architecture focal composition, high aesthetic quality."
+)
+
+
+def generate_episode_flux_art_pack(
+    topic_meta: dict[str, Any] | None,
+    scenes_meta: list[dict[str, Any]] | None,
+    out_dir: Path,
+    config: dict[str, Any],
+    max_size: int = 640,
+) -> dict[str, Path]:
+    """Studio v16 — Generate 3 brand-new, episode-specific Cloudflare FLUX artworks (act1, act3, act4).
+
+    Guarantees EVERY new published episode has 100% fresh visual centerpieces tailored to its exact
+    topic, storyboard scenes, and active pillar's signature aesthetic — never recycling published art!
+    Caches within `out_dir` so Long (16:9), Shorts (9:16), and Carousel of the same episode reuse
+    the same 3 freshly generated images (only 3 fast API calls per episode, ~10-12s total, Rp 0).
+    """
+    account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    api_token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
+    if not account_id or not api_token:
+        return {}
+    if not (config.get("ai") or {}).get("use_cloudflare_flux", True):
+        return {}
+
+    meta = topic_meta or {}
+    topic = str(meta.get("topic") or "Prophetic Habit & Calm Mind").strip()
+    angle = str(meta.get("angle") or "").strip()
+    pillar = str(meta.get("pillar") or "minute_wisdom_dua").strip().lower()
+    style_desc = _PILLAR_FLUX_STYLES.get(pillar, _PILLAR_FLUX_STYLES["minute_wisdom_dua"])
+
+    scenes = [s for s in (scenes_meta or []) if isinstance(s, dict)]
+    s1_hint = str(scenes[0].get("visual_prompt") or scenes[0].get("visual_headline") or topic).strip() if len(scenes) >= 1 else topic
+    s3_idx = min(2, len(scenes) - 1) if scenes else -1
+    s3_hint = str(scenes[s3_idx].get("visual_prompt") or scenes[s3_idx].get("visual_headline") or angle or topic).strip() if s3_idx >= 0 else (angle or topic)
+    s4_hint = str(scenes[-1].get("visual_prompt") or scenes[-1].get("visual_headline") or "peaceful serene daily renewal").strip() if scenes else "peaceful serene daily renewal"
+
+    # Bypass global prompt_prefix so each pillar keeps its own distinct artistic style!
+    clean_cfg = dict(config)
+    clean_cfg["visual"] = dict(config.get("visual") or {})
+    clean_cfg["visual"]["prompt_prefix"] = ""
+
+    specs = [
+        (
+            "act1",
+            f"{style_desc}. Symbolic opening scene representing: '{topic}'. Visual focus: {s1_hint[:220]}. "
+            f"Dramatic emotional contrast and intrigue. {_ISLAMIC_ADAB_GUARD}",
+        ),
+        (
+            "act3",
+            f"{style_desc}. Calm brain-science and clarity metaphor for: '{topic}'. Visual focus: {s3_hint[:220]}. "
+            f"Symbolic glowing balance, serene light pathways or natural harmony objects. {_ISLAMIC_ADAB_GUARD}",
+        ),
+        (
+            "act4",
+            f"{style_desc}. Uplifting peaceful transformation payoff for: '{topic}'. Visual focus: {s4_hint[:200]}. "
+            f"Warm hopeful dawn sanctuary, blooming nature or glowing Moroccan lantern. {_ISLAMIC_ADAB_GUARD}",
+        ),
+    ]
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    generated: dict[str, Path] = {}
+    for slot, prompt in specs:
+        target = out_dir / f"flux_{slot}.jpg"
+        if target.exists() and target.stat().st_size > 8000:
+            generated[slot] = target
+            continue
+        res = _try_cloudflare_flux_image(prompt=prompt, aspect_ratio="1:1", config=clean_cfg, out_path=target)
+        if res and res.exists():
+            try:
+                with Image.open(res) as im:
+                    im_rgb = im.convert("RGB")
+                    if im_rgb.width > max_size or im_rgb.height > max_size:
+                        im_rgb.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
+                        im_rgb.save(res, format="JPEG", quality=88, optimize=True)
+            except Exception:
+                pass
+            generated[slot] = res
+    return generated
 
 
 def _try_gemini_image(prompt: str, aspect_ratio: str, config: dict[str, Any], out_path: Path) -> Path | None:

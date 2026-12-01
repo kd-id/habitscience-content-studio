@@ -55,8 +55,10 @@ def build_paper_craft_25d_html(
     dynamically driven by any episode's `scenes`, `story_acts`, and exact `arabic_window.word_timings`.
     """
     p = dict(payload)
-    if not p.get("kit"):
-        p["kit"] = _load_kit_data_uris(kit_dir)
+    kit_merged = dict(p.get("kit") or _load_kit_data_uris(kit_dir))
+    if isinstance(p.get("prop_kit"), dict):
+        kit_merged.update(p["prop_kit"])
+    p["kit"] = kit_merged
     cfg_json = json.dumps(p, ensure_ascii=False)
     is_short = height >= width
 
@@ -338,7 +340,28 @@ function drawSprite(name, cx, cy, targetW, opts = {{}}) {{
 
   const pivX = opts.pivotX !== undefined ? opts.pivotX : 0.5;
   const pivY = opts.pivotY !== undefined ? opts.pivotY : 0.5;
-  ctx.drawImage(im, -drawW * pivX, -drawH * pivY, drawW, drawH);
+  const x0 = -drawW * pivX;
+  const y0 = -drawH * pivY;
+  if (String(name || '').startsWith('fresh_')) {{
+    // Studio v16: Render fresh per-episode FLUX illustration as a tactile 3D cream cardstock cutout frame!
+    const pad = Math.max(8, Math.round(drawW * 0.035));
+    const rad = 18;
+    ctx.fillStyle = '#FAF6EB';
+    _propRoundRect(ctx, x0 - pad, y0 - pad, drawW + pad * 2, drawH + pad * 2, rad + 4);
+    ctx.fill();
+    ctx.shadowColor = 'rgba(0,0,0,0)';
+    ctx.save();
+    _propRoundRect(ctx, x0, y0, drawW, drawH, rad);
+    ctx.clip();
+    ctx.drawImage(im, x0, y0, drawW, drawH);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(201, 150, 58, 0.65)';
+    ctx.lineWidth = 2.5;
+    _propRoundRect(ctx, x0 - pad, y0 - pad, drawW + pad * 2, drawH + pad * 2, rad + 4);
+    ctx.stroke();
+  }} else {{
+    ctx.drawImage(im, x0, y0, drawW, drawH);
+  }}
   ctx.restore();
 }}
 

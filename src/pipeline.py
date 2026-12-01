@@ -13,6 +13,7 @@ from src.config_loader import get_project_paths, load_config, slugify
 from src.ideation import load_history, select_topic
 from src.media_assets import (
     generate_carousel_slides,
+    generate_episode_flux_art_pack,
     generate_long_scene_images,
     generate_short_scene_images,
     generate_youtube_thumbnail,
@@ -152,7 +153,18 @@ def run_pipeline(
     (carousel_dir / "metadata.json").write_text(json.dumps(blueprint.get("carousel_social", {}), ensure_ascii=False, indent=2), encoding="utf-8")
     _write_social_captions_md(blueprint, carousel_dir / "captions_all_platforms.md")
 
-    print("[3/7] Membuat aset visual (Thumbnail 16:9, Scene 16:9 & 9:16, Carousel 5 slide 4:5)...", flush=True)
+    print("[3/7] Membuat aset visual (Fresh FLUX Art Pack, Thumbnail 16:9, Scene 16:9 & 9:16, Carousel 5 slide 4:5)...", flush=True)
+    flux_art_pack = generate_episode_flux_art_pack(
+        topic_meta=blueprint.get("meta"),
+        scenes_meta=blueprint.get("shorts_reels_tiktok", {}).get("scenes") or blueprint.get("youtube_long", {}).get("scenes"),
+        out_dir=run_dir / "_flux_art",
+        config=config,
+    )
+    if flux_art_pack:
+        blueprint.setdefault("meta", {})["fresh_art_paths"] = {k: str(v) for k, v in flux_art_pack.items()}
+        blueprint["meta"]["fresh_art_source"] = "cloudflare_flux"
+        print(f"[3/7] Fresh Cloudflare FLUX Art Pack siap ({len(flux_art_pack)} ilustrasi unik episode ini).", flush=True)
+
     thumb_bg = None
     if custom_assets_dir and custom_assets_dir.exists():
         for ext in (".png", ".jpg", ".jpeg", ".webp"):
@@ -161,8 +173,19 @@ def run_pipeline(
                 thumb_bg = cand
                 break
     thumb_path = generate_youtube_thumbnail(blueprint, config, yt_long_dir / "thumbnail.png", custom_bg=thumb_bg)
-    long_scene_imgs = generate_long_scene_images(blueprint, config, yt_long_dir / "scenes", custom_assets_dir=custom_assets_dir)
-    short_scene_imgs = generate_short_scene_images(blueprint, config, shorts_dir / "scenes", custom_assets_dir=custom_assets_dir)
+    # Programmatic video engines (Studio v10-v16 Islamic modes & 3D POV) already consume the fresh 3-art FLUX pack
+    # directly inside HTML5 Canvas; avoid 10 redundant legacy scene FLUX calls when those engines are active!
+    _prog_modes = {
+        "islamic_nature_transform", "islamic_luminous_sky", "islamic_paper_craft",
+        "islamic_gold_visualizer", "islamic_particle_map", "islamic_cinematic_metaphor",
+        "pov_3d_toon", "cozy_diorama", "minimal_line_story",
+    }
+    _scene_img_cfg = config
+    if opt_long in _prog_modes and opt_short in _prog_modes:
+        _scene_img_cfg = dict(config)
+        _scene_img_cfg["ai"] = {**dict(config.get("ai") or {}), "use_cloudflare_flux": False}
+    long_scene_imgs = generate_long_scene_images(blueprint, _scene_img_cfg, yt_long_dir / "scenes", custom_assets_dir=custom_assets_dir)
+    short_scene_imgs = generate_short_scene_images(blueprint, _scene_img_cfg, shorts_dir / "scenes", custom_assets_dir=custom_assets_dir)
     carousel_slides = generate_carousel_slides(blueprint, config, carousel_dir, custom_assets_dir=custom_assets_dir)
 
     print("[4/7] Memproduksi neural voiceover (Edge TTS) & subtitle .SRT sinkron...", flush=True)

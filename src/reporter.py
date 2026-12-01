@@ -299,6 +299,8 @@ def generate_publish_report(
             "publish_mode": publish_summary.get("publish_mode"),
             "visual_style_long": meta.get("visual_style_long", ""),
             "visual_style_short": meta.get("visual_style_short", ""),
+            "fresh_art_source": meta.get("fresh_art_source", ""),
+            "used_props": list(meta.get("used_props") or []),
             "external_ids": ext_ids,
             "counts": publish_summary.get("counts", {}),
             "report_md": str(report_md_path),

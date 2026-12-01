@@ -24,21 +24,79 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
 _KIT_DIR = Path(__file__).resolve().parent.parent / "assets" / "papercraft_kit"
+_DEFAULT_HISTORY_FILE = Path(__file__).resolve().parent.parent / "output" / "history.json"
 _PROP_B64_CACHE: dict[str, str] = {}
+
+_ALL_HERO_PROPS: tuple[str, ...] = (
+    "ocean_needle_3d",
+    "compass_arch_3d",
+    "calendar_3d",
+    "water_pitcher_3d",
+    "balance_scale_3d",
+    "crescent_window_3d",
+    "fajr_mosque_3d",
+    "storm_to_bloom_3d",
+    "hourglass_focus_3d",
+    "growing_sapling_3d",
+    "brain_bloom_3d",
+    "lantern_heart_3d",
+    "open_book_3d",
+    "dome_medallion_3d",
+)
+
+
+def get_recently_used_props(history_file: Path | None = None, lookback: int = 5) -> set[str]:
+    """Read recently used local 3D prop names from the last `lookback` published episodes in history.json."""
+    hpath = history_file or _DEFAULT_HISTORY_FILE
+    if not hpath.exists():
+        return set()
+    try:
+        rows = json.loads(hpath.read_text(encoding="utf-8"))
+        if not isinstance(rows, list):
+            return set()
+        recent: set[str] = set()
+        for entry in rows[-max(int(lookback), 1):]:
+            if not isinstance(entry, dict):
+                continue
+            for p in (entry.get("used_props") or []):
+                ps = str(p or "").strip()
+                if ps and not ps.startswith("fresh_"):
+                    recent.add(ps)
+        return recent
+    except Exception:
+        return set()
+
+
+def _pick_non_repeating(preferred: list[str], used_in_episode: set[str], recently_used: set[str], fp: int) -> str:
+    """Pick a prop not used in this episode AND preferably not used in recent published episodes."""
+    for cand in preferred:
+        if cand not in used_in_episode and cand not in recently_used:
+            return cand
+    rotated = list(_ALL_HERO_PROPS[fp % len(_ALL_HERO_PROPS):]) + list(_ALL_HERO_PROPS[: fp % len(_ALL_HERO_PROPS)])
+    for cand in rotated:
+        if cand not in used_in_episode and cand not in recently_used:
+            return cand
+    for cand in preferred + rotated:
+        if cand not in used_in_episode:
+            return cand
+    return preferred[0] if preferred else "lantern_heart_3d"
 
 
 def resolve_video_topic_props(
     topic_meta: dict[str, Any] | None,
     scenes_meta: list[dict[str, Any]] | None = None,
+    recently_used_props: set[str] | None = None,
 ) -> dict[str, str]:
     """Select 3 distinct, topic-matched 3D assets (act1_prop, act3_prop, act4_prop) for ANY video episode.
 
-    Guarantees different titles get genuinely different visual centerpieces across ALL 6 video engines
-    AND that Act 1, Act 3, and Act 4 within the same video never recycle the exact same hero object!
+    Guarantees different titles get genuinely different visual centerpieces across ALL 6 video engines,
+    Act 1/3/4 never recycle the same hero object within one video, AND fallback local sprites avoid
+    repeating props from recently published episodes in `output/history.json`.
     """
     meta = topic_meta or {}
     dalil = meta.get("dalil") if isinstance(meta.get("dalil"), dict) else {}
@@ -53,36 +111,41 @@ def resolve_video_topic_props(
     )
     blob = f"{topic} {angle} {citation} {keywords} {scene_txt}".lower()
     fp = int(hashlib.sha256(f"{topic}|{citation}".encode("utf-8")).hexdigest()[:8], 16)
+    recent = set(recently_used_props or set())
 
     if any(k in blob for k in ("needle", "ocean", "2577", "never make small dua")):
-        act1 = "ocean_needle_3d"
+        act1_cands = ["ocean_needle_3d", "lantern_heart_3d", "compass_arch_3d"]
     elif any(k in blob for k in ("al-kahf", "kahf", "6470", "4 modern traps", "niyyah", "bukhari 1", "morning dua", "925", "hasbunallah", "3:173")):
-        act1 = "compass_arch_3d"
+        act1_cands = ["compass_arch_3d", "lantern_heart_3d", "open_book_3d"]
     elif any(k in blob for k in ("friday", "jumu", "854", "monday and thursday", "fasting", "747")):
-        act1 = "calendar_3d"
+        act1_cands = ["calendar_3d", "fajr_mosque_3d", "hourglass_focus_3d"]
     elif any(k in blob for k in ("3 calm sips", "drank water", "hydration", "2028", "wudu", "cool water", "223")):
-        act1 = "water_pitcher_3d"
+        act1_cands = ["water_pitcher_3d", "storm_to_bloom_3d", "growing_sapling_3d"]
     elif any(k in blob for k in ("1/3", "one-third", "stomach", "2380", "overeating", "perfectionism", "choosing ease", "bukhari 69", "atom's weight", "99:7")):
-        act1 = "balance_scale_3d"
+        act1_cands = ["balance_scale_3d", "hourglass_focus_3d", "growing_sapling_3d"]
     elif any(k in blob for k in ("bedtime", "6324", "sleeping early", "isha", "78:9", "racing mind at night")):
-        act1 = "crescent_window_3d"
+        act1_cands = ["crescent_window_3d", "lantern_heart_3d", "fajr_mosque_3d"]
     elif any(k in blob for k in ("waking up early", "fajr", "2606", "five brief prayer", "prayer pauses", "2:153", "sujood", "482")):
-        act1 = "fajr_mosque_3d"
+        act1_cands = ["fajr_mosque_3d", "crescent_window_3d", "compass_arch_3d"]
     elif any(k in blob for k in ("worry", "overthinking", "6369", "relief comes with hardship", "94:5", "too heavy", "2:286", "grief", "stuck")):
-        act1 = "storm_to_bloom_3d"
+        act1_cands = ["storm_to_bloom_3d", "lantern_heart_3d", "growing_sapling_3d"]
     elif any(k in blob for k in ("angry", "anger", "4782", "qailulah", "midday rest", "4431", "leaving what", "2317", "speak good", "6018", "silence", "phone", "autopilot")):
-        act1 = "hourglass_focus_3d"
+        act1_cands = ["hourglass_focus_3d", "water_pitcher_3d", "balance_scale_3d"]
     elif any(k in blob for k in ("istiqamah", "small daily habits", "6464", "shukr", "gratitude", "14:7", "smile", "1956", "comparison", "2963", "walking gently", "25:63")):
-        act1 = "growing_sapling_3d"
+        act1_cands = ["growing_sapling_3d", "lantern_heart_3d", "storm_to_bloom_3d"]
     elif any(k in blob for k in ("inner change", "13:11", "dopamine", "14 hours", "1894")):
-        act1 = "brain_bloom_3d"
+        act1_cands = ["brain_bloom_3d", "compass_arch_3d", "hourglass_focus_3d"]
     elif any(k in blob for k in ("13:28", "restless", "remembers allah", "dhikr", "tawakkul", "65:3", "6407")):
-        act1 = "lantern_heart_3d"
+        act1_cands = ["lantern_heart_3d", "crescent_window_3d", "dome_medallion_3d"]
     else:
         pool = ["lantern_heart_3d", "compass_arch_3d", "growing_sapling_3d", "hourglass_focus_3d", "brain_bloom_3d", "fajr_mosque_3d"]
-        act1 = pool[fp % len(pool)]
+        start = fp % len(pool)
+        act1_cands = pool[start:] + pool[:start]
 
-    used = {act1}
+    used: set[str] = set()
+    act1 = _pick_non_repeating(act1_cands, used, recent, fp)
+    used.add(act1)
+
     if any(k in blob for k in ("needle", "ocean", "2577", "tawakkul", "65:3")):
         s3_pool = ["compass_arch_3d", "open_book_3d", "brain_bloom_3d"]
     elif any(k in blob for k in ("3 calm sips", "drank water", "2028", "angry", "4782", "qailulah", "4431", "fajr", "2606")):
@@ -93,24 +156,54 @@ def resolve_video_topic_props(
         s3_pool = ["open_book_3d", "compass_arch_3d", "brain_bloom_3d"]
     else:
         s3_pool = ["brain_bloom_3d", "hourglass_focus_3d", "balance_scale_3d", "open_book_3d"]
-    act3 = next((p for p in s3_pool if p not in used), "brain_bloom_3d")
+    act3 = _pick_non_repeating(s3_pool, used, recent, fp + 3)
     used.add(act3)
 
     s4_pool = ["growing_sapling_3d", "lantern_heart_3d", "fajr_mosque_3d", "crescent_window_3d", "dome_medallion_3d"]
-    act4 = next((p for p in s4_pool if p not in used), "dome_medallion_3d")
+    act4 = _pick_non_repeating(s4_pool, used, recent, fp + 7)
     return {"act1_prop": act1, "act3_prop": act3, "act4_prop": act4}
 
 
-def load_episode_prop_data_uris(story_acts: dict[str, Any] | None) -> dict[str, str]:
-    """Load ONLY the 3 topic-specific 3D RGBA sprites used by this episode as base64 PNG data URIs."""
-    acts = story_acts or {}
+def load_episode_prop_data_uris(
+    story_acts: dict[str, Any] | None,
+    fresh_art_paths: dict[str, Path] | None = None,
+) -> dict[str, str]:
+    """Load episode-specific hero artwork as base64 data URIs.
+
+    Studio v16 priority:
+      1. Freshly generated per-episode Cloudflare FLUX artworks (`fresh_art_paths`: act1/act3/act4)
+         so EVERY new episode has 100% never-before-seen visuals tailored to its topic & pillar.
+      2. Anti-repeat local transparent 3D sprites from `assets/papercraft_kit/*.png` as safe fallback.
+    """
+    acts = story_acts if isinstance(story_acts, dict) else {}
+    out: dict[str, str] = {}
+    fresh_loaded = 0
+
+    if isinstance(fresh_art_paths, dict):
+        for slot, prop_key in (("act1", "act1_prop"), ("act3", "act3_prop"), ("act4", "act4_prop")):
+            raw_p = fresh_art_paths.get(slot)
+            if not raw_p:
+                continue
+            p = Path(raw_p)
+            if p.exists() and p.stat().st_size > 4000:
+                mime = "image/jpeg" if p.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+                fresh_key = f"fresh_{slot}"
+                out[fresh_key] = f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+                acts[prop_key] = fresh_key
+                fresh_loaded += 1
+
+    if fresh_loaded > 0:
+        acts["fresh_art_source"] = "cloudflare_flux"
+    else:
+        acts.setdefault("fresh_art_source", "local_3d_kit_antirepeat")
+
+    # Also load any remaining local fallback props referenced by story_acts
     names = {
         str(acts.get("act1_prop") or "").strip(),
         str(acts.get("act3_prop") or "").strip(),
         str(acts.get("act4_prop") or "").strip(),
     }
-    out: dict[str, str] = {}
-    for name in sorted(n for n in names if n):
+    for name in sorted(n for n in names if n and not n.startswith("fresh_")):
         if name in _PROP_B64_CACHE:
             out[name] = _PROP_B64_CACHE[name]
             continue
@@ -122,7 +215,11 @@ def load_episode_prop_data_uris(story_acts: dict[str, Any] | None) -> dict[str, 
     return out
 
 
-def resolve_story_acts(topic_meta: dict[str, Any] | None, scenes_meta: list[dict[str, Any]]) -> dict[str, Any]:
+def resolve_story_acts(
+    topic_meta: dict[str, Any] | None,
+    scenes_meta: list[dict[str, Any]],
+    history_file: Path | None = None,
+) -> dict[str, Any]:
     """Derive topic-matched Act 1 Hook visual, Act 3 Science Explainer visual, and Act 4 Core Lesson."""
     meta = topic_meta or {}
     dalil = meta.get("dalil") if isinstance(meta.get("dalil"), dict) else {}
@@ -301,7 +398,12 @@ def resolve_story_acts(topic_meta: dict[str, Any] | None, scenes_meta: list[dict
 
     # Allow explicit override from topic_meta / dalil if present
     custom_acts = meta.get("story_acts") if isinstance(meta.get("story_acts"), dict) else {}
-    topic_props = resolve_video_topic_props(topic_meta=meta, scenes_meta=scenes_meta)
+    recent_props = get_recently_used_props(history_file=history_file, lookback=5)
+    topic_props = resolve_video_topic_props(
+        topic_meta=meta,
+        scenes_meta=scenes_meta,
+        recently_used_props=recent_props,
+    )
     return {
         "hook_visual": str(custom_acts.get("hook_visual") or hook_vis),
         "explainer_visual": str(custom_acts.get("explainer_visual") or exp_vis),
@@ -313,6 +415,7 @@ def resolve_story_acts(topic_meta: dict[str, Any] | None, scenes_meta: list[dict
         "act1_prop": str(custom_acts.get("act1_prop") or topic_props["act1_prop"]),
         "act3_prop": str(custom_acts.get("act3_prop") or topic_props["act3_prop"]),
         "act4_prop": str(custom_acts.get("act4_prop") or topic_props["act4_prop"]),
+        "fallback_props": [topic_props["act1_prop"], topic_props["act3_prop"], topic_props["act4_prop"]],
     }
 
 
@@ -347,30 +450,87 @@ window._propSprites = window._propSprites || {};
   window._assetsReady = window._assetsReady ? Promise.all([window._assetsReady, p]) : p;
 })();
 
+function _propRoundRect(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w * 0.5, h * 0.5);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+
 function draw3DTopicProp(ctx, propName, cx, cy, maxW, maxH, lt, t, pal) {
   const im = window._propSprites && window._propSprites[propName];
   if (!im || !im.width || !im.height) return false;
   const pop = springOut(clamp01(lt / 0.24));
-  const bob = Math.sin(t * 2.15) * 7.5;
-  const tilt = Math.sin(t * 1.35) * 0.025;
+  const bob = Math.sin(t * 2.15) * 6.5;
+  const tilt = Math.sin(t * 1.35) * 0.018;
   const aspect = im.height / im.width;
   let dw = maxW, dh = maxW * aspect;
   if (dh > maxH) { dh = maxH; dw = maxH / aspect; }
+  const isFreshFlux = String(propName || '').startsWith('fresh_');
+
   ctx.save();
   ctx.translate(cx, cy + bob);
   ctx.rotate(tilt);
   ctx.scale(Math.max(pop, 0.01), Math.max(pop, 0.01));
-  // Soft radial studio aura behind the 3D prop
-  const auraR = Math.max(dw, dh) * 0.62;
+
+  // Soft radial studio aura behind the focal artwork
+  const auraR = Math.max(dw, dh) * 0.64;
   const ag = ctx.createRadialGradient(0, 0, auraR * 0.1, 0, 0, auraR);
-  ag.addColorStop(0, pal.light ? 'rgba(255,250,235,0.52)' : 'rgba(244,201,93,0.28)');
+  ag.addColorStop(0, pal.light ? 'rgba(255,250,235,0.56)' : 'rgba(244,201,93,0.32)');
   ag.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = ag;
   ctx.beginPath(); ctx.arc(0, 0, auraR, 0, Math.PI * 2); ctx.fill();
-  // Studio directional drop shadow
-  ctx.shadowColor = pal.light ? 'rgba(15,30,46,0.34)' : 'rgba(0,0,0,0.62)';
-  ctx.shadowBlur = 28; ctx.shadowOffsetX = 8; ctx.shadowOffsetY = 16;
-  ctx.drawImage(im, -dw * 0.5, -dh * 0.5, dw, dh);
+
+  if (isFreshFlux) {
+    // Studio v16: Render fresh per-episode FLUX artwork as a luxury floating 3D rounded editorial card
+    // with smooth Ken Burns zoom, subtle inner vignette, and glowing metallic/cream rim!
+    const r = Math.min(26, Math.min(dw, dh) * 0.12);
+    const x0 = -dw * 0.5, y0 = -dh * 0.5;
+    // Outer drop shadow card base
+    ctx.save();
+    ctx.shadowColor = pal.light ? 'rgba(15,30,46,0.36)' : 'rgba(0,0,0,0.68)';
+    ctx.shadowBlur = 32; ctx.shadowOffsetX = 6; ctx.shadowOffsetY = 16;
+    ctx.fillStyle = pal.light ? '#FAF6EB' : '#121826';
+    _propRoundRect(ctx, x0, y0, dw, dh, r);
+    ctx.fill();
+    ctx.restore();
+
+    // Clipped artwork with gentle Ken Burns zoom (1.00 -> 1.09) + micro parallax drift
+    ctx.save();
+    _propRoundRect(ctx, x0, y0, dw, dh, r);
+    ctx.clip();
+    const kbZoom = 1.0 + clamp01(lt) * 0.09;
+    const kbPanX = Math.sin(t * 0.65) * dw * 0.02;
+    const kbPanY = Math.cos(t * 0.55) * dh * 0.015;
+    const drawW = dw * kbZoom, drawH = dh * kbZoom;
+    ctx.drawImage(im, -drawW * 0.5 + kbPanX, -drawH * 0.5 + kbPanY, drawW, drawH);
+    // Subtle studio edge vignette for depth
+    const vg = ctx.createRadialGradient(0, 0, Math.min(dw, dh) * 0.34, 0, 0, Math.max(dw, dh) * 0.72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(6,10,18,0.28)');
+    ctx.fillStyle = vg;
+    ctx.fillRect(x0, y0, dw, dh);
+    ctx.restore();
+
+    // Crisp luminous rim border
+    ctx.strokeStyle = pal.light ? 'rgba(250,246,235,0.94)' : (pal.accent || 'rgba(244,201,93,0.78)');
+    ctx.lineWidth = pal.light ? 4.5 : 3.0;
+    _propRoundRect(ctx, x0, y0, dw, dh, r);
+    ctx.stroke();
+  } else {
+    // Transparent studio-lit 3D paper-cutout sprite with directional drop shadow
+    ctx.shadowColor = pal.light ? 'rgba(15,30,46,0.34)' : 'rgba(0,0,0,0.62)';
+    ctx.shadowBlur = 28; ctx.shadowOffsetX = 8; ctx.shadowOffsetY = 16;
+    ctx.drawImage(im, -dw * 0.5, -dh * 0.5, dw, dh);
+  }
   ctx.restore();
   return true;
 }

@@ -1900,6 +1900,7 @@ def render_islamic_visual_video_for_pipeline(
     config: dict[str, Any],
     is_short: bool = False,
     topic_meta: dict[str, Any] | None = None,
+    fresh_art_paths: dict[str, Path] | None = None,
 ) -> Path:
     """Render any of the 3 Studio v10 Islamic Luminous Visuals modes to Meta/YT-compliant MP4."""
     from playwright.sync_api import sync_playwright
@@ -1979,13 +1980,40 @@ def render_islamic_visual_video_for_pipeline(
     rms_env = _extract_audio_rms_envelope(mixed_m4a, fps=fps, duration_sec=final_dur)
 
     story_acts = resolve_story_acts(topic_meta=topic_meta, scenes_meta=scenes_meta)
+    resolved_fresh_art: dict[str, Path] = {}
+    if isinstance(fresh_art_paths, dict) and fresh_art_paths:
+        resolved_fresh_art = {k: Path(v) for k, v in fresh_art_paths.items() if v}
+    elif isinstance(topic_meta, dict) and isinstance(topic_meta.get("fresh_art_paths"), dict):
+        resolved_fresh_art = {k: Path(v) for k, v in topic_meta["fresh_art_paths"].items() if v}
+    elif os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip() and os.getenv("CLOUDFLARE_API_TOKEN", "").strip():
+        try:
+            from src.media_assets import generate_episode_flux_art_pack
+            flux_cache_dir = out_video_path.parent.parent / "_flux_art"
+            resolved_fresh_art = generate_episode_flux_art_pack(
+                topic_meta=topic_meta,
+                scenes_meta=scenes_meta,
+                out_dir=flux_cache_dir,
+                config=config,
+            )
+        except Exception as _fe:
+            print(f"[video] Optional FLUX art pack skipped ({type(_fe).__name__}): {_fe}", flush=True)
+
+    prop_kit_uris = load_episode_prop_data_uris(story_acts, fresh_art_paths=resolved_fresh_art)
+    if isinstance(topic_meta, dict):
+        topic_meta["used_props"] = list(story_acts.get("fallback_props") or [
+            story_acts.get("act1_prop", ""),
+            story_acts.get("act3_prop", ""),
+            story_acts.get("act4_prop", ""),
+        ])
+        topic_meta["fresh_art_source"] = str(story_acts.get("fresh_art_source") or "local_3d_kit_antirepeat")
+
     render_payload: dict[str, Any] = {
         "mode": mode,
         "fps": fps,
         "total_dur": round(final_dur, 3),
         "dalil": dalil_payload,
         "story_acts": story_acts,
-        "prop_kit": load_episode_prop_data_uris(story_acts),
+        "prop_kit": prop_kit_uris,
         "arabic_window": arabic_window,
         "scenes": scene_items,
         "captions": captions,
