@@ -886,12 +886,31 @@ def _build_diorama_carousel_html(
             for i in range(1, 6)
         )
 
+    import base64 as _b64
+
+    kit = dict(kit)
+    fresh_art = meta.get("fresh_art_paths") if isinstance(meta.get("fresh_art_paths"), dict) else {}
+    has_fresh_s1 = False
+    has_fresh_s3 = False
+    for _slot, _key in (("act1", "fresh_act1"), ("act3", "fresh_act3")):
+        _raw = fresh_art.get(_slot)
+        if _raw:
+            _fp = Path(str(_raw))
+            if _fp.exists() and _fp.stat().st_size > 4000:
+                _mime = "image/jpeg" if _fp.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+                kit[_key] = f"data:{_mime};base64," + _b64.b64encode(_fp.read_bytes()).decode("ascii")
+                if _slot == "act1":
+                    has_fresh_s1 = True
+                elif _slot == "act3":
+                    has_fresh_s3 = True
+
     def sprite_uri(key: str) -> str:
         return kit.get(key) or kit.get("lantern_heart_3d") or kit.get("calendar_3d") or ""
 
-    # ── BUILD SLIDE 1 BODY (3 Distinct Tactile Diorama Cover Layouts + 12 Topic Hero Props!) ──
-    s1_prop = asset_plan["slide1_prop"]
+    # ── BUILD SLIDE 1 BODY (Fresh Cloudflare FLUX hero FIRST, anti-repeat 3D kit fallback!) ──
+    s1_prop = "fresh_act1" if has_fresh_s1 else asset_plan["slide1_prop"]
     s1_layout = asset_plan["slide1_layout"]
+    s1_img_style = ' style="border-radius:36px;border:10px solid #FAF6EB;box-shadow:0 26px 52px rgba(12,24,38,0.42);object-fit:cover;"' if has_fresh_s1 else ""
     if s1_prop == "calendar_3d":
         slide1_stage = f"""
   {clouds_s1}
@@ -913,7 +932,7 @@ def _build_diorama_carousel_html(
     {render_cutout_lines(t1_lines, 'md')}
   </div>
   <div class="hero-center-wrap">
-    <img class="sp-hero" src="{sprite_uri(s1_prop)}" alt="{_esc(s1_prop)}">
+    <img class="sp-hero" src="{sprite_uri(s1_prop)}"{s1_img_style} alt="{_esc(s1_prop)}">
   </div>"""
     elif s1_layout == "left_hero":
         tag_stat = _esc(str(story_acts.get("stat_badge") or citation).replace("->", "→"))
@@ -923,7 +942,7 @@ def _build_diorama_carousel_html(
     {render_cutout_lines(t1_lines, 'md')}
   </div>
   <div class="hero-left-wrap">
-    <img class="sp-hero" src="{sprite_uri(s1_prop)}" alt="{_esc(s1_prop)}">
+    <img class="sp-hero" src="{sprite_uri(s1_prop)}"{s1_img_style} alt="{_esc(s1_prop)}">
   </div>
   <div class="cover-note-card">
     <div class="cnc-cit">{citation}</div>
@@ -936,7 +955,7 @@ def _build_diorama_carousel_html(
     {render_cutout_lines(t1_lines, 'md')}
   </div>
   <div class="hero-right-wrap">
-    <img class="sp-hero" src="{sprite_uri(s1_prop)}" alt="{_esc(s1_prop)}">
+    <img class="sp-hero" src="{sprite_uri(s1_prop)}"{s1_img_style} alt="{_esc(s1_prop)}">
   </div>
   <img class="sp-pres" src="{kit['presenter_point']}" style="width:330px;left:64px;bottom:154px;" alt="">"""
 
@@ -978,9 +997,10 @@ def _build_diorama_carousel_html(
     </div>
   </div>"""
 
-    # ── BUILD SLIDE 3 BODY (Open Book + Sunburst OR Topic-Specific Sculpted Prop + Paper Seal!) ──
-    s3_prop = asset_plan["slide3_prop"]
-    if asset_plan["slide3_stage"] == "open_book":
+    # ── BUILD SLIDE 3 BODY (Fresh Cloudflare FLUX act3 FIRST, else Topic-Specific 3D Prop!) ──
+    s3_prop = "fresh_act3" if has_fresh_s3 else asset_plan["slide3_prop"]
+    s3_img_style = ' style="border-radius:32px;border:10px solid #FAF6EB;box-shadow:0 24px 48px rgba(12,24,38,0.40);object-fit:cover;"' if has_fresh_s3 else ""
+    if not has_fresh_s3 and asset_plan["slide3_stage"] == "open_book":
         slide3_stage = f"""
   <div class="s3-sun-wrap">
     <img src="{kit['sunburst_3d']}" alt="">
@@ -995,7 +1015,7 @@ def _build_diorama_carousel_html(
         slide3_stage = f"""
   <div class="stage-halo {'dark-halo' if th['dark'] else 'light-halo'}" style="top:310px;"></div>
   <div class="s3-prop-wrap">
-    <img class="sp-hero" src="{sprite_uri(s3_prop)}" alt="{_esc(s3_prop)}">
+    <img class="sp-hero" src="{sprite_uri(s3_prop)}"{s3_img_style} alt="{_esc(s3_prop)}">
   </div>
   <div class="s3-paper-seal">
     <div class="s3-seal-ring">

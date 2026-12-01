@@ -604,6 +604,56 @@ class TestIslamicVisualsV10(unittest.TestCase):
                         self.assertEqual(m_get.call_count, 1)
                         self.assertIn("pollinations.ai", m_get.call_args.args[0])
 
+    def test_v171_carousel_and_thumbnail_embed_fresh_flux_art(self) -> None:
+        import tempfile
+        from PIL import Image
+        from src.islamic_carousel_engine import build_islamic_carousel_html
+        from src.islamic_thumbnail_engine import build_high_ctr_thumbnail_html
+
+        cfg = load_config()
+        sample = PILLAR_TOPIC_BANKS["minute_wisdom_dua"][1]
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            f1 = td_path / "flux_act1.jpg"
+            f3 = td_path / "flux_act3.jpg"
+            for p, col in ((f1, (30, 80, 60)), (f3, (60, 40, 90))):
+                im = Image.new("RGB", (320, 320), col)
+                px = im.load()
+                for y in range(0, 320, 2):
+                    for x in range(0, 320, 2):
+                        px[x, y] = ((col[0] + x) % 256, (col[1] + y) % 256, (col[2] + x + y) % 256)
+                im.save(p, format="JPEG", quality=90)
+
+            bp = {
+                "meta": {
+                    "topic": sample["topic"],
+                    "angle": sample["angle"],
+                    "hook": sample["hook"],
+                    "pillar": "minute_wisdom_dua",
+                    "channel_handle": "@HabitSains",
+                    "dalil": sample["dalil"],
+                    "fresh_art_paths": {"act1": str(f1), "act3": str(f3)},
+                },
+                "youtube_long": {"title": sample["topic"], "scenes": []},
+                "carousel_social": {
+                    "slides": [
+                        {"slide_no": 1, "badge": "COVER", "headline": sample["topic"], "body": sample["hook"], "highlight": ""},
+                        {"slide_no": 2, "badge": "SOURCE", "headline": "Verified Wisdom", "body": "Reflect slowly.", "highlight": sample["dalil"]["citation"]},
+                        {"slide_no": 3, "badge": "SCIENCE", "headline": "Brain Science", "body": "Calms the nervous system.", "highlight": ""},
+                        {"slide_no": 4, "badge": "PRACTICE", "headline": "Try Today", "body": "1) Sit down. 2) Breathe. 3) Pause.", "highlight": ""},
+                        {"slide_no": 5, "badge": "KEEPSAKE", "headline": "Hold Peace", "body": "Save & share.", "highlight": ""},
+                    ]
+                },
+            }
+            c_html, _ = build_islamic_carousel_html(bp, cfg)
+            self.assertIn('alt="fresh_act1"', c_html)
+            self.assertIn('alt="fresh_act3"', c_html)
+            self.assertIn("data:image/jpeg;base64,", c_html)
+
+            t_html, _ = build_high_ctr_thumbnail_html(bp, cfg)
+            self.assertIn('alt="fresh_flux_thumb"', t_html)
+            self.assertIn("data:image/jpeg;base64,", t_html)
+
 
 if __name__ == "__main__":
     unittest.main()

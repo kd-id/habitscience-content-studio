@@ -459,6 +459,24 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
     kit = _load_kit_data_uris() if theme == "sunnah_paper_story" else {}
     right_html, pal = _right_visual_html(theme, dalil, hook, kit)
 
+    # Studio v17.1: If this episode has freshly generated Cloudflare FLUX artwork (`fresh_art_paths.act1`),
+    # showcase THAT brand-new episode-specific illustration on the right hero stage instead of old static sprites!
+    fresh_art = meta.get("fresh_art_paths") if isinstance(meta.get("fresh_art_paths"), dict) else {}
+    raw_f1 = fresh_art.get("act1")
+    if raw_f1:
+        fp1 = Path(str(raw_f1))
+        if fp1.exists() and fp1.stat().st_size > 4000:
+            import base64 as _b64
+            mime1 = "image/jpeg" if fp1.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+            f1_uri = f"data:{mime1};base64," + _b64.b64encode(fp1.read_bytes()).decode("ascii")
+            right_tag = _esc(hook.get("right_tag") or "WATCH NOW")
+            right_html = f"""
+            <div style="position:relative;width:540px;height:540px;display:flex;align-items:center;justify-content:center;">
+              <div style="position:absolute;inset:24px;border-radius:36px;background:radial-gradient(circle, {pal['hi']}55 0%, transparent 72%);filter:blur(22px);"></div>
+              <img src="{f1_uri}" alt="fresh_flux_thumb" style="position:relative;z-index:2;width:490px;height:490px;object-fit:cover;border-radius:34px;border:6px solid {pal['hi']};box-shadow:0 28px 64px rgba(0,0,0,0.68);">
+              <div style="position:absolute;bottom:14px;right:18px;z-index:4;padding:12px 24px;border-radius:14px;background:{pal['badge_bg']};color:{pal['badge_fg']};font-size:24px;font-weight:900;letter-spacing:1.8px;box-shadow:0 12px 28px rgba(0,0,0,0.55);border:2px solid rgba(255,255,255,0.28);">{right_tag}</div>
+            </div>"""
+
     lines = hook["lines"]
     hi_idx = hook["hi_idx"]
     max_len = max((len(ln) for ln in lines), default=8)
