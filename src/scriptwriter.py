@@ -94,6 +94,22 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
 }
 
 
+def _load_competitor_hook_block() -> str:
+    """Optionally inject weekly competitor winning hook patterns from output/competitor_insights.json."""
+    p = Path(__file__).resolve().parent.parent / "output" / "competitor_insights.json"
+    if not p.exists():
+        return ""
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        pats = [str(x).strip() for x in (data.get("winning_hook_patterns") or []) if str(x).strip()][:3]
+        if not pats:
+            return ""
+        lines = "\n".join(f"- {x}" for x in pats)
+        return f"\nWEEKLY COMPETITOR HOOK INTELLIGENCE (apply style only, never copy titles):\n{lines}\n"
+    except Exception:
+        return ""
+
+
 def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
     channel = config.get("channel", {})
     lang = channel.get("language", "en")
@@ -110,6 +126,7 @@ def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
                 f"- Translation: {dalil.get('translation', '')}\n"
                 f"- Verified Citation: {dalil.get('citation', '')}\n"
             )
+        dalil_block += _load_competitor_hook_block()
 
         # ANTI-RANCU ISOLATION: Studio v10 Islamic formats get a pure, dedicated prompt with ZERO legacy POV bloat!
         if pillar_id in ISLAMIC_FORMAT_PROFILES:

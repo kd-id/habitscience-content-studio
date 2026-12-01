@@ -105,6 +105,25 @@ class AnalyticsOptimizerTest(unittest.TestCase):
         self.assertEqual(pboard["Everyday Focus & Habits"]["avg_views"], 650.0)
         self.assertEqual(pboard["Fun Everyday Science"]["avg_views"], 180.0)
 
+    def test_weekly_competitor_research_and_draft_queue(self) -> None:
+        from src.competitor_research import run_weekly_competitor_research
+
+        mock_vids = [
+            {"video_id": "abc1", "url": "https://youtu.be/abc1", "title": "Why 3 Morning Duas Calm Anxiety Fast?", "channel": "Demo", "published_at": "2026-11-20", "query": "test", "views": 50000, "likes": 4000, "comments": 120, "engagement_pct": 8.72, "score": 93600.0},
+            {"video_id": "abc2", "url": "https://youtu.be/abc2", "title": "How Fajr Rewires Your Brain in 7 Days", "channel": "Demo2", "published_at": "2026-11-18", "query": "test", "views": 25000, "likes": 1800, "comments": 90, "engagement_pct": 8.28, "score": 45700.0},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            out = run_weekly_competitor_research(
+                project_root=Path(td),
+                config_path=Path("config/channel_config.yaml").resolve(),
+                offline_mock_videos=mock_vids,
+            )
+            self.assertEqual(out["competitor_videos_analyzed"], 2)
+            self.assertTrue(len(out["winning_hook_patterns"]) >= 2)
+            self.assertTrue(len(out["weekly_draft_queue"]) >= 6)
+            self.assertTrue((Path(td) / "output" / "competitor_insights.json").exists())
+            self.assertTrue((Path(td) / "output" / "competitor_research_weekly.md").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
