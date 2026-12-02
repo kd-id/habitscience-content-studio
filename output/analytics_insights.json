@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-12-02 17:47:14 WIB",
+  "updated_at_wib": "2026-12-02 19:17:25 WIB",
   "platform_status": {
     "youtube": "OK",
     "instagram": "OK",
@@ -14,63 +14,12 @@
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": -1394,
+    "delta_total_views": 0,
     "delta_yt_subs": 0,
     "delta_ig_followers": 0,
-    "delta_fb_followers": -1
+    "delta_fb_followers": 0
   },
-  "rising_videos": [
-    {
-      "id": "1476168471387134",
-      "title": "Your brain is wired to hunt for what is missing—until one daily habit from Surah Ibra",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1476168471387134/",
-      "views": 205,
-      "delta_views": 205,
-      "likes": 0,
-      "comments": 0
-    },
-    {
-      "id": "1206250688496035",
-      "title": "Wait—if you sleep longer, shouldn't you feel sharper? Here is why waking up early for",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1206250688496035/",
-      "views": 147,
-      "delta_views": 147,
-      "likes": 0,
-      "comments": 0
-    },
-    {
-      "id": "18118145477612829",
-      "title": "When anger hits, your body prepares to fight. Standing tall makes reactive words spil",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgaMgp_m7B6",
-      "views": 146,
-      "delta_views": 146,
-      "likes": 2,
-      "comments": 0
-    },
-    {
-      "id": "18453910531120861",
-      "title": "Wait—if you sleep longer, shouldn't you feel sharper? Here is why waking up early for",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgZbx99FsSX",
-      "views": 129,
-      "delta_views": 129,
-      "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "18138433948674292",
-      "title": "Your brain is wired to hunt for what is missing—until one daily habit from Surah Ibra",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgavZ0uI7CZ",
-      "views": 112,
-      "delta_views": 112,
-      "likes": 2,
-      "comments": 0
-    }
-  ],
+  "rising_videos": [],
   "video_views_snapshot": {
     "Aj0lzHK_GOE": 30,
     "zaTtlf0PhR8": 2,
