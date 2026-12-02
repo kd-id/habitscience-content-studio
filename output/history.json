@@ -597,5 +597,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-02_021809_the-science-of-shukr-how-gratitude-r/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-02_113155_why-real-life-change-always-starts-i",
+    "slug": "why-real-life-change-always-starts-inside-your-d",
+    "topic": "Why Real Life Change Always Starts Inside Your Daily Habits (Ar-Ra'd 13:11)",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-02 11:46:55 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "ocean_needle_3d",
+      "open_book_3d",
+      "dome_medallion_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "50nq_jCUYQE",
+      "YouTube Shorts (9:16)": "cog1OPqDMk8",
+      "Instagram Reels": "18136595335764432",
+      "Instagram Carousel": "18119780210024946",
+      "X & Threads": "threads:17926603713220784",
+      "Facebook Page Reels": "2557610261427854"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-02_113155_why-real-life-change-always-starts-i/PUBLISH_REPORT.md"
   }
 ]
