@@ -632,5 +632,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-02_113155_why-real-life-change-always-starts-i/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-02_142504_the-4-word-quranic-anchor-that-stops",
+    "slug": "the-4-word-quranic-anchor-that-stops-spiraling-a",
+    "topic": "The 4-Word Qur'anic Anchor That Stops Spiraling Anxiety (Ali 'Imran 3:173)",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-02 14:38:36 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "compass_arch_3d",
+      "calendar_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "DOPTaTIxaRA",
+      "YouTube Shorts (9:16)": "yaDUe5Y9nN8",
+      "Instagram Reels": "18095839448205700",
+      "Instagram Carousel": "17957526780300083",
+      "X & Threads": "threads:18138505196499324",
+      "Facebook Page Reels": "1707356794259070"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-02_142504_the-4-word-quranic-anchor-that-stops/PUBLISH_REPORT.md"
   }
 ]
