@@ -605,6 +605,19 @@ def build_hyperframes_project(
       position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background: linear-gradient(180deg, rgba(6,10,18,0.86) 0%, rgba(6,10,18,0.68) 50%, rgba(6,10,18,0.88) 100%);
     }}
+    /* Studio v20.2: 2.5D Parallax Volumetric Light Sweep + Floating Bokeh Motes */
+    .cinema-light-sweep {{
+      position: absolute; top: -20%; left: -45%; width: 70%; height: 140%;
+      z-index: 2; pointer-events: none;
+      background: linear-gradient(112deg, transparent 22%, rgba(253,230,138,0.16) 50%, transparent 78%);
+    }}
+    .cinema-motes {{
+      position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+    }}
+    .cinema-mote {{
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253,230,138,0.72) 0%, rgba(253,230,138,0) 72%);
+    }}
     .act-inner {{
       position: relative; z-index: 3;
       width: 100%; height: 100%;
@@ -869,7 +882,16 @@ def build_hyperframes_project(
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="{bounds['total']:.3f}" data-width="{width}" data-height="{height}">
-    <div class="bg-glow"></div>
+    <div class="bg-glow" data-layout-allow-overlap></div>
+    <div id="cinemaSweep" class="cinema-light-sweep" data-layout-allow-overflow data-layout-allow-overlap></div>
+    <div class="cinema-motes" data-layout-allow-overflow data-layout-allow-overlap>
+      <div class="cinema-mote cm1" style="left:14%;top:78%;width:16px;height:16px;" data-layout-allow-overflow data-layout-allow-overlap></div>
+      <div class="cinema-mote cm2" style="left:32%;top:64%;width:12px;height:12px;" data-layout-allow-overflow data-layout-allow-overlap></div>
+      <div class="cinema-mote cm3" style="left:58%;top:82%;width:20px;height:20px;" data-layout-allow-overflow data-layout-allow-overlap></div>
+      <div class="cinema-mote cm4" style="left:76%;top:70%;width:14px;height:14px;" data-layout-allow-overflow data-layout-allow-overlap></div>
+      <div class="cinema-mote cm5" style="left:86%;top:86%;width:18px;height:18px;" data-layout-allow-overflow data-layout-allow-overlap></div>
+      <div class="cinema-mote cm6" style="left:24%;top:42%;width:11px;height:11px;" data-layout-allow-overflow data-layout-allow-overlap></div>
+    </div>
 
     <!-- ACT 1: HOOK -->
     <div id="act1" class="clip act-host" data-start="{bounds['act1_start']:.3f}" data-duration="{bounds['act1_dur']:.3f}" data-track-index="0">
@@ -926,19 +948,35 @@ def build_hyperframes_project(
     const A3S = {bounds['act3_start']:.3f}, A3D = {bounds['act3_dur']:.3f};
     const A4S = {bounds['act4_start']:.3f}, A4D = {bounds['act4_dur']:.3f};
 
-    // Act 1 GSAP entrance + smooth Full-Bleed Ken Burns camera zoom & drift!
+    // Studio v20.2: 2.5D Dynamic Multi-Stage Cinema Camera Choreography + Parallax Light Sweep + Floating Motes!
+    const TOT = {bounds['total']:.3f};
+    if (document.getElementById("cinemaSweep")) {{
+      tl.fromTo("#cinemaSweep", {{ xPercent: -10, opacity: 0.45 }}, {{ xPercent: 185, opacity: 0.85, duration: TOT, ease: "sine.inOut" }}, 0);
+    }}
+    [".cm1", ".cm2", ".cm3", ".cm4", ".cm5", ".cm6"].forEach((sel, idx) => {{
+      const el = document.querySelector(sel);
+      if (el) {{
+        const driftX = (idx % 2 === 0 ? 1 : -1) * (28 + idx * 9);
+        tl.fromTo(el, {{ y: 0, x: 0, opacity: 0.28 }}, {{ y: -(220 + idx * 35), x: driftX, opacity: 0.78, duration: TOT, ease: "none" }}, 0);
+      }}
+    }});
+
+    // Act 1: Dramatic Dolly-In + Micro Camera Tilt
     tl.fromTo("#act1 .act-inner", {{ opacity: 0, y: 28 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, A1S);
     if (document.getElementById("act1ArtImg")) {{
-      tl.fromTo("#act1ArtImg", {{ scale: 1.04, x: -16 }}, {{ scale: 1.16, x: 16, duration: Math.max(A1D - 0.05, 1.0), ease: "none" }}, A1S);
+      tl.fromTo("#act1ArtImg", {{ scale: 1.22, x: -36, y: 18, rotation: -1.3 }}, {{ scale: 1.07, x: 26, y: -14, rotation: 0.9, duration: Math.max(A1D - 0.05, 1.0), ease: "sine.inOut" }}, A1S);
     }}
+    // Act 2: Slow Reverent Vertical Crane-Up
     if (document.getElementById("act2ArtImg")) {{
-      tl.fromTo("#act2ArtImg", {{ scale: 1.12 }}, {{ scale: 1.04, duration: Math.max(A2D - 0.05, 1.0), ease: "none" }}, A2S);
+      tl.fromTo("#act2ArtImg", {{ scale: 1.18, y: 26, rotation: 0.5 }}, {{ scale: 1.06, y: -22, rotation: -0.4, duration: Math.max(A2D - 0.05, 1.0), ease: "sine.inOut" }}, A2S);
     }}
+    // Act 3: Lateral Cinema Tracking Shot across brand-new Scene 2 (act3.jpg)
     if (document.getElementById("act3ArtImg")) {{
-      tl.fromTo("#act3ArtImg", {{ scale: 1.04, x: 16 }}, {{ scale: 1.15, x: -16, duration: Math.max(A3D - 0.05, 1.0), ease: "none" }}, A3S);
+      tl.fromTo("#act3ArtImg", {{ scale: 1.14, x: 42, y: -12, rotation: 0.9 }}, {{ scale: 1.24, x: -40, y: 14, rotation: -0.8, duration: Math.max(A3D - 0.05, 1.0), ease: "sine.inOut" }}, A3S);
     }}
+    // Act 4: Wide Hero Pull-Back Reveal
     if (document.getElementById("act4ArtImg")) {{
-      tl.fromTo("#act4ArtImg", {{ scale: 1.05 }}, {{ scale: 1.14, duration: Math.max(A4D - 0.05, 1.0), ease: "none" }}, A4S);
+      tl.fromTo("#act4ArtImg", {{ scale: 1.22, y: -14 }}, {{ scale: 1.05, y: 10, duration: Math.max(A4D - 0.05, 1.0), ease: "power1.out" }}, A4S);
     }}
     if (document.getElementById("p4Octagram")) {{
       tl.to("#p4Octagram", {{ rotation: 60, duration: A1D, ease: "none", transformOrigin: "50% 50%" }}, A1S);
