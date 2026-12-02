@@ -667,5 +667,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-02_142504_the-4-word-quranic-anchor-that-stops/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-02_211838_what-actually-happens-to-your-brain",
+    "slug": "what-actually-happens-to-your-brain-during-14-ho",
+    "topic": "What Actually Happens to Your Brain During 14 Hours of Sunnah Fasting?",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-02 21:29:42 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "compass_arch_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "2qm098htqLc",
+      "YouTube Shorts (9:16)": "wDne98BuXB0",
+      "Instagram Reels": "18182798455447070",
+      "Instagram Carousel": "18001172691056956",
+      "X & Threads": "threads:17921180535516357",
+      "Facebook Page Reels": "2576600372851922"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-02_211838_what-actually-happens-to-your-brain/PUBLISH_REPORT.md"
   }
 ]
