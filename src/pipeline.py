@@ -178,7 +178,7 @@ def run_pipeline(
     _prog_modes = {
         "islamic_nature_transform", "islamic_luminous_sky", "islamic_paper_craft",
         "islamic_gold_visualizer", "islamic_particle_map", "islamic_cinematic_metaphor",
-        "pov_3d_toon", "cozy_diorama", "minimal_line_story",
+        "islamic_science_qa_3d", "pov_3d_toon", "cozy_diorama", "minimal_line_story",
     }
     _scene_img_cfg = config
     if opt_long in _prog_modes and opt_short in _prog_modes:

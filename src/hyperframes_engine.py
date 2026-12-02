@@ -52,6 +52,7 @@ HYPERFRAMES_SUPPORTED_MODES: tuple[str, ...] = (
     "islamic_gold_visualizer",
     "islamic_particle_map",
     "islamic_cinematic_metaphor",
+    "islamic_science_qa_3d",
 )
 
 
@@ -137,6 +138,18 @@ def _theme_tokens(mode: str) -> dict[str, str]:
             "card_bg": "rgba(10, 20, 38, 0.88)",
             "card_ink": "#F8FAFC",
             "brand_sub": "SUNNAH & BRAIN SCIENCE MAP",
+        }
+    if m == "islamic_science_qa_3d":
+        return {
+            "bg": "radial-gradient(circle at 50% 36%, #14325C 0%, #0A1B36 62%, #050D1C 100%)",
+            "ink": "#F8FAFC",
+            "accent": "#38BDF8",
+            "accent2": "#34D399",
+            "pill_bg": "#0284C7",
+            "pill_fg": "#FFFFFF",
+            "card_bg": "rgba(10, 24, 48, 0.90)",
+            "card_ink": "#F8FAFC",
+            "brand_sub": "ISLAMIC SCIENCE 3D Q&A",
         }
     # islamic_cinematic_metaphor
     return {
@@ -254,6 +267,16 @@ def _build_act1_markup(
         <div class="fb-spacer"></div>
       </div>"""
 
+    if mode == "islamic_science_qa_3d":
+        return f"""
+      {bg_layer}
+      <div class="act-inner act1-p7 fullbleed-layout">
+        <div class="p7-qa-badge">Q&amp;A • ISLAMIC SCIENCE 3D</div>
+        <h1 class="hero-title">{_esc(title)}</h1>
+        <div class="fb-spacer"></div>
+        <div class="p7-source-pill">{_esc(citation)}</div>
+      </div>"""
+
     # islamic_cinematic_metaphor — Full-Bleed Anamorphic Documentary Viewfinder
     return f"""
       {bg_layer}
@@ -339,6 +362,24 @@ def _build_act3_markup(
             <span class="leg-good">▼ CALM: {_esc(a_txt)}</span>
           </div>
         </div>
+      </div>"""
+
+    if mode == "islamic_science_qa_3d":
+        return f"""
+      <div class="act-inner act3-p7">
+        <div class="p7-qa-badge">THE SCIENCE ANSWER • {_esc(citation)}</div>
+        <h2 class="act3-heading">{_esc(headline)}</h2>
+        <div class="p7-lab-grid">
+          <div class="p7-lab-card p7-lab-myth s-card-1">
+            <div class="p7-lab-hdr">BEFORE / COMMON MYTH</div>
+            <div class="p7-lab-txt">{_esc(b_txt)}</div>
+          </div>
+          <div class="p7-lab-card p7-lab-fact s-card-2">
+            <div class="p7-lab-hdr">WHAT SCIENCE + SUNNAH SHOW</div>
+            <div class="p7-lab-txt">{_esc(a_txt)}</div>
+          </div>
+        </div>
+        <div class="p7-stat-chip s-card-3">✦ {_esc(s_txt)} ✦</div>
       </div>"""
 
     # islamic_cinematic_metaphor — Dramatic Horizontal Before/After Split-Screen
@@ -736,6 +777,35 @@ def build_hyperframes_project(
     .p6-before .p6-strip-tag {{ color: #FCA5A5; }} .p6-after .p6-strip-tag {{ color: #6EE7B7; }}
     .p6-strip-val {{ font-family: Georgia, serif; font-size: 34px; font-weight: 700; color: #FFFFFF; line-height: 1.24; }}
     .p6-divider {{ height: 5px; width: 100%; background: linear-gradient(90deg, #F59E0B, #FDE68A, #34D399); border-radius: 3px; }}
+
+    /* P6/7: Islamic Science 3D Q&A Lab Cards */
+    .p7-qa-badge {{
+      padding: 12px 32px; border-radius: 999px;
+      background: linear-gradient(90deg, #0284C7, #0D9488); color: #FFFFFF;
+      font-size: 28px; font-weight: 900; letter-spacing: 2px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.45);
+    }}
+    .p7-source-pill {{
+      padding: 12px 30px; border-radius: 14px;
+      background: rgba(10, 24, 48, 0.88); border: 2px solid #38BDF8; color: #7DD3FC;
+      font-size: 28px; font-weight: 900; letter-spacing: 1.8px;
+    }}
+    .p7-lab-grid {{
+      display: flex; gap: 22px; width: 100%; max-width: 880px; justify-content: center;
+    }}
+    .p7-lab-card {{
+      flex: 1; padding: 28px 24px; border-radius: 26px; text-align: left;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.48); display: flex; flex-direction: column; gap: 14px;
+    }}
+    .p7-lab-myth {{ background: rgba(127, 29, 29, 0.86); border: 3px solid #FCA5A5; }}
+    .p7-lab-fact {{ background: rgba(6, 78, 59, 0.88); border: 3px solid #34D399; }}
+    .p7-lab-hdr {{ font-family: Consolas, monospace; font-size: 28px; font-weight: 900; letter-spacing: 1.2px; color: #FDE68A; }}
+    .p7-lab-txt {{ font-size: 30px; font-weight: 800; line-height: 1.28; color: #FFFFFF; }}
+    .p7-stat-chip {{
+      padding: 14px 34px; border-radius: 999px;
+      background: rgba(10, 24, 48, 0.90); border: 3px solid #34D399; color: #6EE7B7;
+      font-size: 28px; font-weight: 900; letter-spacing: 1.6px;
+    }}
 
     /* Act 2: Sacred Arabic Dalil Centerpiece (Embedded OFL Amiri RTL!) */
     .dalil-card {{

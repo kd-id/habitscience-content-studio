@@ -119,10 +119,10 @@ class TestIslamicVisualsV10(unittest.TestCase):
             "islamic_gold_visualizer",
             "islamic_particle_map",
             "islamic_cinematic_metaphor",
-            "pov_3d_toon",
+            "islamic_science_qa_3d",
         ]
         self.assertEqual([p["visual_style_short"] for p in rot], expected_short)
-        self.assertEqual(rot[-1]["visual_style_short"], "pov_3d_toon")
+        self.assertEqual(rot[-1]["visual_style_short"], "islamic_science_qa_3d")
 
     def test_select_topic_and_fallback_blueprint_preserve_verified_dalil(self) -> None:
         cfg = load_config()

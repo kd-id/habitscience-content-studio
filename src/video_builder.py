@@ -183,7 +183,7 @@ def build_video_from_scenes(
         video_mode = "islamic_luminous_sky"
     handle = str(config.get("branding", {}).get("watermark_text", "@HabitSains"))
 
-    if video_mode in ISLAMIC_VISUAL_MODES:
+    if video_mode in ISLAMIC_VISUAL_MODES or video_mode in HYPERFRAMES_SUPPORTED_MODES:
         use_hf = bool(video_root.get("use_hyperframes", True))
         if use_hf and video_mode in HYPERFRAMES_SUPPORTED_MODES:
             try:
@@ -202,8 +202,9 @@ def build_video_from_scenes(
                     f"[video] HyperFrames fallback -> native Islamic engine ({type(_hfe).__name__}): {str(_hfe)[:200]}",
                     flush=True,
                 )
+        fallback_mode = video_mode if video_mode in ISLAMIC_VISUAL_MODES else "islamic_particle_map"
         render_islamic_visual_video_for_pipeline(
-            mode=video_mode,
+            mode=fallback_mode,
             scenes_meta=scenes_meta or [],
             audio_bundle=audio_bundle,
             out_video_path=out_video_path,

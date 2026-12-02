@@ -144,7 +144,7 @@ class TestPov3DSyncAndPillars(unittest.TestCase):
                 "islamic_gold_visualizer",
                 "islamic_particle_map",
                 "islamic_cinematic_metaphor",
-                "pov_3d_toon",
+                "islamic_science_qa_3d",
             ],
         )
 
