@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-12-01 22:50:47 WIB",
+  "updated_at_wib": "2026-12-01 23:24:00 WIB",
   "competitor_videos_analyzed": 15,
   "top_competitor_videos": [
     {
@@ -45,7 +45,7 @@
       "video_id": "Qq1OfM0Z8Yo",
       "url": "https://www.youtube.com/watch?v=Qq1OfM0Z8Yo",
       "title": "From Stress to Peace | How to Find Peace in Islam | Mufti Menk",
-      "channel": "Deeni Talks.50K Views.1hour ago۔\n\n\n\n...",
+      "channel": "Deeni Talks",
       "published_at": "2026-11-03",
       "query": "quran mental peace anxiety reminder",
       "views": 22684,
@@ -160,8 +160,10 @@
     }
   ],
   "winning_hook_patterns": [
-    "Specific Number Anchor ('3 Calm Sips', '4-Word Anchor', '20-Min Rest', '14 Hours') increases saves.",
-    "Faith + Modern Brain Science Bridge (pairing Qur'an/Sunnah with calm nervous system / focus clarity)."
+    "Specific Number Anchor ('3 Beautiful Duas', '4 Steps ONLY', '7 Morning Habits', '3 Calm Sips', '20-Min Rest', '14 Hours') drives high saves and completion.",
+    "Faith + Modern Brain Science Bridge (pairing Qur'an/Sunnah habits like Fajr, Salah, Dhikr, Qailulah, and Fasting with cortisol calm, nervous-system reset, and alpha-wave focus).",
+    "Immediate State-Shift Relief Hook ('From Stress to Peace', 'Quiet Cure for Overthinking', 'When Life Feels Too Heavy -> 4-Word Anchor') combined with plain Grade-6 curiosity questions ('Why ...?', 'What Happens When ...?').",
+    "Actionable Daily/Weekly Reset Cadence ('40 Days Fajr Reset', '5 Daily Prayer Pauses', 'Post-Fajr Deep Work Block') encourages repeat viewing and sharing."
   ],
   "top_competitor_titles": [
     "🤍 Dua for Mental Peace | Find Peace in Allah's Remembrance #shorts",
@@ -169,7 +171,31 @@
     "3 Beautiful Duas to Remove Anxiety & Find Peace of Mind 🤲💙 | Islamic Reminder #Shorts",
     "From Stress to Peace | How to Find Peace in Islam | Mufti Menk",
     "How to Have Barakah In Your Time | 4 Steps ONLY",
-    "Obat Paling Ampuh Saat Hati Gelisah dan Pikiran Terlalu Penuh (Overthinking)"
+    "The Neuroscience of Fajr | 40 Days Morning Routine For Brain Reset",
+    "The Quiet Cure for Overthinking | Soothing Qur'an Reminder",
+    "Read This When You're Broken Quran Reminder for Anxiety #IslamicShorts"
+  ],
+  "weekly_web_trend_signals": [
+    {
+      "theme": "Neuroscience of Salah, Dhikr & Qur'an Recitation (#sunnahandscience, #neurosunnah)",
+      "observed_hook_style": "Framing 5 daily prayers, rhythmic Dhikr, and pre-sleep Sunnah routines as built-in nervous-system resets (lowering stress hormones, quieting racing thoughts, boosting calm alpha-wave focus without dense jargon).",
+      "best_fit_pillars": ["quran_mental_peace", "sunnah_particle_map", "islamic_science_qa_pov"]
+    },
+    {
+      "theme": "Overthinking & Heavy-Heart Emergency Anchors (Surah 3:173, 2:286, 13:28)",
+      "observed_hook_style": "Direct emotional validation in the first 2 seconds ('Read This When You're Broken', 'The Quiet Cure for Overthinking') immediately followed by a soothing, short verified verse or Dua.",
+      "best_fit_pillars": ["hadith_cinematic_story", "minute_wisdom_dua", "quran_mental_peace"]
+    },
+    {
+      "theme": "Post-Fajr Deep Work, Qailulah & Early-Isha Recovery Blueprints",
+      "observed_hook_style": "Pairing Prophetic time architecture (barakah early morning, 20-minute Qailulah midday nap, sleeping early after Isha) with tangible modern productivity wins (beating 2 PM crashes and doomscrolling burnout).",
+      "best_fit_pillars": ["prophetic_habits", "islamic_science_qa_pov"]
+    },
+    {
+      "theme": "Sustainable Islamic Habit Psychology (Yaqeen 'Habits to Win Here and Hereafter' & Muraqabah)",
+      "observed_hook_style": "Contrasting perfectionism/burnout cycles against Prophetic ease, small consistent steps (Istiqamah), and mindful pauses (3 calm sips, guarding words).",
+      "best_fit_pillars": ["minute_wisdom_dua", "sunnah_particle_map", "prophetic_habits"]
+    }
   ],
   "weekly_draft_queue": [
     {
@@ -180,6 +206,8 @@
       "hook": "Your brain is wired to hunt for what is missing—until one daily habit from Surah Ibrahim flips the entire switch.",
       "angle": "Why authentic gratitude interrupts worry loops and trains your attention to notice hidden blessings",
       "citation": "QUR'AN 14:7",
+      "has_act1_art": true,
+      "has_act3_art": true,
       "has_nano_banana_art": true
     },
     {
@@ -190,6 +218,8 @@
       "hook": "Waiting for circumstances to change first keeps you stuck for years. Surah Ar-Ra'd reveals where every real shift starts.",
       "angle": "How the Qur'anic law of inner change matches modern habit psychology step for step",
       "citation": "QUR'AN 13:11",
+      "has_act1_art": true,
+      "has_act3_art": true,
       "has_nano_banana_art": true
     },
     {
@@ -200,7 +230,9 @@
       "hook": "When fear spirals fast, your mind doesn't need ten long arguments—it needs one unshakable anchor from Surah Ali 'Imran.",
       "angle": "How repeating a grounded phrase of trust interrupts worst-case thoughts and steadies your breathing",
       "citation": "QUR'AN 3:173",
-      "has_nano_banana_art": true
+      "has_act1_art": true,
+      "has_act3_art": false,
+      "has_nano_banana_art": false
     },
     {
       "slot": 4,
@@ -210,6 +242,8 @@
       "hook": "Think skipping breakfast makes your brain slow? Look at what science says happens inside your mind during a Sunnah fast.",
       "angle": "Why fasting clears midday mental fog, boosts brain repair signals, and strengthens calm self-control",
       "citation": "SAHIH AL-BUKHARI 1894",
+      "has_act1_art": false,
+      "has_act3_art": false,
       "has_nano_banana_art": false
     },
     {
@@ -220,6 +254,8 @@
       "hook": "Making your daily routine harsh and extreme isn't discipline—it is the fastest way to quit. Look at the Prophetic balance.",
       "angle": "How lowering friction and welcoming gentle progress keeps your heart and mind steady for life",
       "citation": "SAHIH AL-BUKHARI 69",
+      "has_act1_art": true,
+      "has_act3_art": true,
       "has_nano_banana_art": true
     },
     {
@@ -230,7 +266,9 @@
       "hook": "Hit a heavy wall every afternoon at 2 PM? Long before modern sleep labs, the Sunnah gave us the 20-minute Qailulah reset.",
       "angle": "The forgotten Sunnah of brief midday rest and why modern sleep science calls it the ultimate afternoon reset",
       "citation": "SAHIH AL-JAMI' 4431",
-      "has_nano_banana_art": true
+      "has_act1_art": true,
+      "has_act3_art": false,
+      "has_nano_banana_art": false
     },
     {
       "slot": 7,
@@ -240,7 +278,9 @@
       "hook": "What if burnout happens because you never step off the treadmill all day? Look at the built-in rhythm of Salah and patience.",
       "angle": "Why stepping away five times a day for Sabr and Salah interrupts stress hormones naturally",
       "citation": "QUR'AN 2:153",
-      "has_nano_banana_art": true
+      "has_act1_art": true,
+      "has_act3_art": false,
+      "has_nano_banana_art": false
     },
     {
       "slot": 8,
@@ -250,7 +290,9 @@
       "hook": "We talk and comment more than any generation in history—yet feel more drained than ever. Listen to this two-option Prophetic filter.",
       "angle": "How stepping back from reactive chatter and gossip preserves emotional calm and deep focus",
       "citation": "SAHIH AL-BUKHARI 6018",
-      "has_nano_banana_art": true
+      "has_act1_art": true,
+      "has_act3_art": false,
+      "has_nano_banana_art": false
     },
     {
       "slot": 9,
@@ -260,7 +302,9 @@
       "hook": "On the days you whisper 'I can't handle this anymore,' remember this exact reassurance from the closing of Surah Al-Baqarah.",
       "angle": "How remembering you already carry the strength for today restores steady problem-solving calm",
       "citation": "QUR'AN 2:286",
-      "has_nano_banana_art": true
+      "has_act1_art": true,
+      "has_act3_art": false,
+      "has_nano_banana_art": false
     },
     {
       "slot": 10,
@@ -270,6 +314,8 @@
       "hook": "Why does a single quiet Sujood lift a weight off your chest faster than an hour of scrolling? Let's look at the body-brain science.",
       "angle": "How placing your forehead gently on the ground calms your nervous system, slows your breath, and settles racing worry",
       "citation": "SAHIH MUSLIM 482",
+      "has_act1_art": false,
+      "has_act3_art": false,
       "has_nano_banana_art": false
     },
     {
@@ -280,6 +326,8 @@
       "hook": "Even the way you drink a glass of water can train your mind to slow down—here is the quiet three-sip Sunnah.",
       "angle": "How pausing to breathe three times while drinking calms your nervous system and resets rushing habits",
       "citation": "SAHIH MUSLIM 2028",
+      "has_act1_art": false,
+      "has_act3_art": false,
       "has_nano_banana_art": false
     },
     {
@@ -290,11 +338,27 @@
       "hook": "Staying up scrolling after midnight feels like free time—until it quietly steals tomorrow's peace and clarity.",
       "angle": "How honoring night as a peaceful covering restores emotional calm and sharp morning energy",
       "citation": "QUR'AN 78:9-10",
+      "has_act1_art": false,
+      "has_act3_art": false,
       "has_nano_banana_art": false
     }
   ],
   "episodes_needing_nano_banana_art": [
+    "the-4-word-quranic-anchor-that-stops-spiraling-a",
+    "qailulah-why-a-20-minute-prophetic-midday-rest-r",
+    "how-five-brief-prayer-pauses-reset-daily-stress",
+    "speak-good-or-stay-quiet-why-guarding-your-words",
+    "when-life-feels-too-heavy-the-promise-of-surah-a",
     "why-the-prophet-drank-water-in-3-calm-sips-mindf",
     "why-sleeping-early-after-isha-heals-your-mind-de"
-  ]
+  ],
+  "missing_art_slots": {
+    "the-4-word-quranic-anchor-that-stops-spiraling-a": ["act3"],
+    "qailulah-why-a-20-minute-prophetic-midday-rest-r": ["act3"],
+    "how-five-brief-prayer-pauses-reset-daily-stress": ["act3"],
+    "speak-good-or-stay-quiet-why-guarding-your-words": ["act3"],
+    "when-life-feels-too-heavy-the-promise-of-surah-a": ["act3"],
+    "why-the-prophet-drank-water-in-3-calm-sips-mindf": ["act1", "act3"],
+    "why-sleeping-early-after-isha-heals-your-mind-de": ["act1", "act3"]
+  }
 }
