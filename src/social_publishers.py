@@ -650,12 +650,21 @@ def publish_facebook_reel_direct(
             return {"handled": True, "status": "FAILED", "external_id": video_id, "url": "", "notes": f"FB Reels finish gagal ({fin_resp.status_code}): {fin_resp.text[:220]}"}
 
         res_status = "PUBLISHED" if video_state == "PUBLISHED" else ("SCHEDULED" if video_state == "SCHEDULED" else "DRAFTED")
-        sched_note = f", scheduled_unix={scheduled_publish_ts}" if video_state == "SCHEDULED" else ""
+        if video_state == "SCHEDULED" and scheduled_publish_ts:
+            from datetime import datetime, timedelta, timezone as _tz
+            wib_str = datetime.fromtimestamp(int(scheduled_publish_ts), tz=_tz(timedelta(hours=7))).strftime("%Y-%m-%d %H:%M WIB")
+            sched_note = f", terjadwal tayang {wib_str}"
+        else:
+            sched_note = ""
         return {
             "handled": True,
             "status": res_status,
             "external_id": video_id,
-            "url": f"https://www.facebook.com/reel/{video_id}" if video_state == "PUBLISHED" else "https://business.facebook.com/latest/content_library",
+            "url": (
+                f"https://www.facebook.com/reel/{video_id}"
+                if video_state in ("PUBLISHED", "SCHEDULED")
+                else "https://business.facebook.com/latest/content_library"
+            ),
             "notes": f"Facebook Page Reel sukses ({video_state}, video_id={video_id}{sched_note}).",
         }
     except Exception as exc:
