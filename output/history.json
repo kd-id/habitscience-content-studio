@@ -737,5 +737,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-03_022828_why-perfectionism-kills-good-habitsa/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-03_141934_qailulah-why-a-20-minute-prophetic-m",
+    "slug": "qailulah-why-a-20-minute-prophetic-midday-rest-r",
+    "topic": "Qailulah: Why a 20-Minute Prophetic Midday Rest Recharges Your Brain",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-03 14:40:18 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "water_pitcher_3d",
+      "lantern_heart_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "iw23GhHmPOY",
+      "YouTube Shorts (9:16)": "m7WRcBXqelQ",
+      "Instagram Reels": "17999886843043026",
+      "Instagram Carousel": "18508528480102366",
+      "X & Threads": "threads:18112407812354668",
+      "Facebook Page Reels": "1147181884858196"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-03_141934_qailulah-why-a-20-minute-prophetic-m/PUBLISH_REPORT.md"
   }
 ]
