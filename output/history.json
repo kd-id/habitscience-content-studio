@@ -805,5 +805,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-03_211835_how-five-brief-prayer-pauses-reset-d/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-04_022411_speak-good-or-stay-quiet-why-guardin",
+    "slug": "speak-good-or-stay-quiet-why-guarding-your-words",
+    "topic": "Speak Good or Stay Quiet: Why Guarding Your Words Sharpens Your Mind",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-04 02:33:43 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "dome_medallion_3d",
+      "open_book_3d",
+      "ocean_needle_3d"
+    ],
+    "external_ids": {
+      "Instagram Reels": "18108094634010376",
+      "Instagram Carousel": "17919154404498041",
+      "X & Threads": "threads:18380749210301348",
+      "Facebook Page Reels": "2235879597024127"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 1,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 4,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-04_022411_speak-good-or-stay-quiet-why-guardin/PUBLISH_REPORT.md"
   }
 ]
