@@ -772,5 +772,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-03_141934_qailulah-why-a-20-minute-prophetic-m/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-03_211835_how-five-brief-prayer-pauses-reset-d",
+    "slug": "how-five-brief-prayer-pauses-reset-daily-stress",
+    "topic": "How Five Brief Prayer Pauses Reset Daily Stress Before Burnout Hits (2:153)",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-03 21:30:10 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "fajr_mosque_3d",
+      "crescent_window_3d",
+      "storm_to_bloom_3d"
+    ],
+    "external_ids": {
+      "Instagram Reels": "18113596256338166",
+      "Instagram Carousel": "18458839597127789",
+      "X & Threads": "threads:18095322749295307",
+      "Facebook Page Reels": "1776670880551447"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 1,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 4,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-03_211835_how-five-brief-prayer-pauses-reset-d/PUBLISH_REPORT.md"
   }
 ]
