@@ -73,17 +73,24 @@ def _get_youtube_service(project_root: Path):
         creds = Credentials.from_authorized_user_file(str(token_path))
 
     if not creds or not creds.valid:
+        refresh_err = ""
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-            if not env_token_raw:
-                token_path.parent.mkdir(parents=True, exist_ok=True)
-                token_path.write_text(creds.to_json(), encoding="utf-8")
-        else:
+            try:
+                creds.refresh(Request())
+                if not env_token_raw:
+                    token_path.parent.mkdir(parents=True, exist_ok=True)
+                    token_path.write_text(creds.to_json(), encoding="utf-8")
+            except Exception as exc:
+                refresh_err = str(exc)
+                creds = None
+        if not creds or not creds.valid:
             is_headless = bool(os.getenv("CI") or os.getenv("GITHUB_ACTIONS") or os.getenv("HEADLESS_CLOUD"))
             if is_headless:
+                detail = f" ({refresh_err})" if refresh_err else ""
                 return None, (
-                    "Mode cloud/headless tidak dapat membuka browser login OAuth. "
-                    "Jalankan `python -m src.auth_youtube` sekali di PC lokal, lalu simpan hasilnya ke secret YOUTUBE_TOKEN_JSON."
+                    f"Token OAuth YouTube expired/revoked di mode cloud{detail}. "
+                    "Jalankan `python -m src.auth_youtube` sekali di PC lokal lalu update secret `YOUTUBE_TOKEN_JSON` "
+                    "(set OAuth Consent Screen Google Cloud ke 'In production' agar tidak expired setiap 7 hari)."
                 )
             if env_secret_raw and not secrets_path.exists():
                 secrets_path.parent.mkdir(parents=True, exist_ok=True)
