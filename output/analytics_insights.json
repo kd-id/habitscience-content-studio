@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-12-04 19:16:54 WIB",
+  "updated_at_wib": "2026-12-05 03:50:20 WIB",
   "platform_status": {
     "youtube": "OK",
     "instagram": "OK",
@@ -8,77 +8,82 @@
   },
   "account_stats": {
     "yt_subscribers": 1,
-    "yt_channel_views": 424,
+    "yt_channel_views": 440,
     "ig_followers": 193,
     "fb_followers": 1410
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": 158,
-    "delta_yt_subs": 1,
+    "delta_total_views": 658,
+    "delta_yt_subs": 0,
     "delta_ig_followers": 0,
     "delta_fb_followers": 0
   },
   "rising_videos": [
     {
-      "id": "rCe4y7-nBzE",
-      "title": "Why Small Daily Habits Beat Big Bursts of Motivation... #Shorts",
-      "platform": "YouTube Shorts",
-      "url": "https://youtu.be/rCe4y7-nBzE",
-      "views": 86,
-      "delta_views": 86,
-      "likes": 3,
+      "id": "18103227371433067",
+      "title": "Even the way you drink water can heal your nervous system. The Prophet (pbuh) drank i",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgieNboGBMa",
+      "views": 425,
+      "delta_views": 425,
+      "likes": 4,
       "comments": 0
     },
     {
-      "id": "Aj0lzHK_GOE",
-      "title": "Why You Should Never Make Small Duas #Shorts",
-      "platform": "YouTube Shorts",
-      "url": "https://youtu.be/Aj0lzHK_GOE",
-      "views": 36,
-      "delta_views": 36,
-      "likes": 6,
-      "comments": 0
-    },
-    {
-      "id": "kfNF21fCd0M",
-      "title": "Why Surah Al-Kahf Guards Your Mind Every Friday #Shorts",
-      "platform": "YouTube Shorts",
-      "url": "https://youtu.be/kfNF21fCd0M",
-      "views": 29,
-      "delta_views": 29,
+      "id": "1180721781171234",
+      "title": "Why does a single quiet Sujood lift a weight off your chest faster than an hour of sc",
+      "platform": "Facebook Page Reels",
+      "url": "https://www.facebook.com/reel/1180721781171234/",
+      "views": 238,
+      "delta_views": 238,
       "likes": 1,
       "comments": 0
     },
     {
-      "id": "zaTtlf0PhR8",
-      "title": "A Needle in the Ocean: Why You Must Never Make Small Duas",
-      "platform": "YouTube Long",
-      "url": "https://youtu.be/zaTtlf0PhR8",
-      "views": 6,
-      "delta_views": 6,
+      "id": "18354930982248029",
+      "title": "On the days you feel like giving up, hold on to Surah Al-Baqarah 2:286: 'Allah does n",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/DghL1-2lfH2",
+      "views": 583,
+      "delta_views": 121,
+      "likes": 22,
+      "comments": 1
+    },
+    {
+      "id": "17959979994296221",
+      "title": "Why does a single quiet Sujood lift a weight off your chest faster than an hour of sc",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/Dgh7rZ5EeUL",
+      "views": 99,
+      "delta_views": 99,
       "likes": 0,
       "comments": 0
     },
     {
-      "id": "DvVr3oCl-Bw",
-      "title": "Feeling Stuck? The Prophetic Dua That Clears Mental Weight",
-      "platform": "YouTube Long",
-      "url": "https://youtu.be/DvVr3oCl-Bw",
-      "views": 1,
-      "delta_views": 1,
-      "likes": 0,
+      "id": "2157056078272993",
+      "title": "When life feels too heavy to carry, remember this timeless promise from the Holy Qur'",
+      "platform": "Facebook Page Reels",
+      "url": "https://www.facebook.com/reel/2157056078272993/",
+      "views": 53,
+      "delta_views": 53,
+      "likes": 1,
       "comments": 0
     }
   ],
   "video_views_snapshot": {
-    "rCe4y7-nBzE": 86,
+    "LJPlu7xS6OI": 13,
+    "z95t5-IYv8A": 0,
+    "rCe4y7-nBzE": 89,
     "wXdjYJmOir8": 0,
     "E-pLAl4244o": 0,
     "DvVr3oCl-Bw": 1,
     "Aj0lzHK_GOE": 36,
     "zaTtlf0PhR8": 6,
-    "kfNF21fCd0M": 29,
+    "18120424256465963": 0,
+    "17958395268299923": 0,
+    "17965988471999959": 0,
+    "18086790272724497": 0,
     "18129701941905107": 0,
     "17869905027677725": 0,
     "17919154404498041": 0,
@@ -90,35 +95,33 @@
     "18051523184823982": 0,
     "17915055846577705": 0,
     "18001172691056956": 0,
-    "18182798455447070": 0,
-    "17957526780300083": 0,
-    "18095839448205700": 0,
-    "18119780210024946": 0,
-    "2235879597024127": 263,
+    "1180721781171234": 238,
+    "2157056078272993": 53,
+    "2235879597024127": 271,
     "1776670880551447": 201,
-    "1147181884858196": 217,
+    "1147181884858196": 219,
     "1874795396988098": 229,
     "2576600372851922": 248,
     "1707356794259070": 235,
     "2557610261427854": 182,
     "1476168471387134": 214,
     "2325011264958195": 0,
-    "1206250688496035": 148,
-    "18354930982248029": 462,
-    "18380749210301348": 15,
-    "18095322749295307": 105,
-    "18112407812354668": 28,
-    "18009483878794920": 49,
+    "18103227371433067": 425,
+    "17959979994296221": 99,
+    "18354930982248029": 583,
+    "18380749210301348": 16,
+    "18095322749295307": 106,
+    "18112407812354668": 29,
+    "18009483878794920": 50,
     "17921180535516357": 65,
     "18138505196499324": 115,
     "17926603713220784": 68,
     "18138433948674292": 115,
-    "18118145477612829": 149,
-    "18453910531120861": 131
+    "18118145477612829": 149
   },
-  "public_video_count": 43,
-  "scheduled_or_draft_count": 18,
-  "total_views_all_platforms": 3397,
+  "public_video_count": 46,
+  "scheduled_or_draft_count": 17,
+  "total_views_all_platforms": 4055,
   "top_videos": [
     {
       "platform": "Threads",
@@ -129,13 +132,30 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-04T07:37:49+0000",
-      "views": 462,
-      "likes": 15,
+      "views": 583,
+      "likes": 22,
       "comments": 1,
       "saves": 0,
-      "score": 570.0,
+      "score": 733.0,
       "is_studio_video": true,
       "pillar": "Reflective Hadith & Qur'an Metaphors"
+    },
+    {
+      "platform": "Threads",
+      "format": "text",
+      "id": "18103227371433067",
+      "title": "Even the way you drink water can heal your nervous system. The Prophet (pbuh) drank i",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgieNboGBMa",
+      "privacy": "public",
+      "publish_at": "",
+      "published_at": "2026-12-04T19:37:33+0000",
+      "views": 425,
+      "likes": 4,
+      "comments": 0,
+      "saves": 0,
+      "score": 449.0,
+      "is_studio_video": true,
+      "pillar": "Minute Wisdom & Healing Duas"
     },
     {
       "platform": "Facebook Page Reels",
@@ -146,11 +166,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-03T19:33:37+0000",
-      "views": 263,
+      "views": 271,
       "likes": 2,
       "comments": 0,
       "saves": 0,
-      "score": 275.0,
+      "score": 283.0,
       "is_studio_video": true,
       "visual_style": "islamic_particle_map",
       "pillar": "Sunnah & Brain Science Map"
@@ -169,6 +189,24 @@
       "comments": 0,
       "saves": 0,
       "score": 254.0,
+      "is_studio_video": true,
+      "visual_style": "islamic_science_qa_3d",
+      "pillar": "Islamic Science Q&A (3D)"
+    },
+    {
+      "platform": "Facebook Page Reels",
+      "format": "short",
+      "id": "1180721781171234",
+      "title": "Why does a single quiet Sujood lift a weight off your chest faster than an hour of sc",
+      "url": "https://www.facebook.com/reel/1180721781171234/",
+      "privacy": "public",
+      "publish_at": "",
+      "published_at": "2026-12-04T14:35:51+0000",
+      "views": 238,
+      "likes": 1,
+      "comments": 0,
+      "saves": 0,
+      "score": 244.0,
       "is_studio_video": true,
       "visual_style": "islamic_science_qa_3d",
       "pillar": "Islamic Science Q&A (3D)"
@@ -218,11 +256,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-03T07:40:10+0000",
-      "views": 217,
+      "views": 219,
       "likes": 0,
       "comments": 0,
       "saves": 0,
-      "score": 217.0,
+      "score": 219.0,
       "is_studio_video": true,
       "visual_style": "islamic_luminous_sky",
       "pillar": "Prophetic Habits & Daily Sunnah"
@@ -262,44 +300,73 @@
       "is_studio_video": true,
       "visual_style": "islamic_gold_visualizer",
       "pillar": "Qur'an Wisdom & Mental Peace"
-    },
-    {
-      "platform": "Facebook Page Reels",
-      "format": "short",
-      "id": "2557610261427854",
-      "title": "Are you waiting for life to get easier before you build good habits? Surah Ar-Ra'd (1",
-      "url": "https://www.facebook.com/reel/2557610261427854/",
-      "privacy": "public",
-      "publish_at": "",
-      "published_at": "2026-12-02T04:46:46+0000",
-      "views": 182,
-      "likes": 1,
-      "comments": 0,
-      "saves": 0,
-      "score": 188.0,
-      "is_studio_video": true,
-      "visual_style": "islamic_particle_map",
-      "pillar": "Sunnah & Brain Science Map"
-    },
-    {
-      "platform": "Threads",
-      "format": "text",
-      "id": "18118145477612829",
-      "title": "When anger hits, your body prepares to fight. Standing tall makes reactive words spil",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgaMgp_m7B6",
-      "privacy": "public",
-      "publish_at": "",
-      "published_at": "2026-12-01T14:28:57+0000",
-      "views": 149,
-      "likes": 2,
-      "comments": 0,
-      "saves": 0,
-      "score": 161.0,
-      "is_studio_video": true,
-      "pillar": "Minute Wisdom & Healing Duas"
     }
   ],
   "scheduled_queue": [
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "CqcwVv9cjk4",
+      "title": "Why the Prophet Drank Water in 3 Calm Sips #Shorts",
+      "url": "https://studio.youtube.com/video/CqcwVv9cjk4/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-16T19:00:00Z",
+      "published_at": "2026-12-04T19:35:29Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "6eC2MSrBqcs",
+      "title": "Why the Prophet Drank Water in 3 Calm Sips (Mindful Hydration Science)",
+      "url": "https://studio.youtube.com/video/6eC2MSrBqcs/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-16T16:00:00Z",
+      "published_at": "2026-12-04T19:35:24Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "iuNXQk15kxs",
+      "title": "Why Does Prostration (Sujood) Instantly Lower Mental... #Shorts",
+      "url": "https://studio.youtube.com/video/iuNXQk15kxs/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-15T19:00:00Z",
+      "published_at": "2026-12-04T14:34:12Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "otLi89rEtzU",
+      "title": "Why Does Prostration (Sujood) Instantly Lower Mental Stress?",
+      "url": "https://studio.youtube.com/video/otLi89rEtzU/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-15T16:00:00Z",
+      "published_at": "2026-12-04T14:34:07Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
     {
       "platform": "YouTube Shorts",
       "format": "short",
@@ -395,118 +462,60 @@
       "saves": 0,
       "score": 0.0,
       "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "yaDUe5Y9nN8",
-      "title": "The 4-Word Qur'anic Anchor That Stops Spiraling... #Shorts",
-      "url": "https://studio.youtube.com/video/yaDUe5Y9nN8/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-11T19:00:00Z",
-      "published_at": "2026-12-02T07:36:30Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Long",
-      "format": "long",
-      "id": "DOPTaTIxaRA",
-      "title": "The 4-Word Qur'anic Anchor That Stops Spiraling Anxiety (Ali...",
-      "url": "https://studio.youtube.com/video/DOPTaTIxaRA/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-11T16:00:00Z",
-      "published_at": "2026-12-02T07:36:26Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "cog1OPqDMk8",
-      "title": "Why Real Life Change Always Starts Inside #Shorts",
-      "url": "https://studio.youtube.com/video/cog1OPqDMk8/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-10T19:00:00Z",
-      "published_at": "2026-12-02T04:44:39Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Long",
-      "format": "long",
-      "id": "50nq_jCUYQE",
-      "title": "Why Real Life Change Always Starts Inside Your Habits",
-      "url": "https://studio.youtube.com/video/50nq_jCUYQE/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-10T16:00:00Z",
-      "published_at": "2026-12-02T04:44:33Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
     }
   ],
   "style_leaderboard": {
     "short": {
+      "islamic_paper_craft": {
+        "videos": 1,
+        "total_views": 13,
+        "avg_views": 13.0,
+        "avg_score": 25.0
+      },
       "islamic_luminous_sky": {
         "videos": 3,
-        "total_views": 303,
-        "avg_views": 101.0,
-        "avg_score": 107.0
+        "total_views": 308,
+        "avg_views": 102.7,
+        "avg_score": 108.7
       },
       "islamic_nature_transform": {
-        "videos": 4,
+        "videos": 5,
         "total_views": 229,
-        "avg_views": 57.2,
-        "avg_score": 58.8
+        "avg_views": 45.8,
+        "avg_score": 48.2
       },
       "islamic_cinematic_metaphor": {
         "videos": 4,
-        "total_views": 271,
-        "avg_views": 67.8,
-        "avg_score": 79.8
+        "total_views": 324,
+        "avg_views": 81.0,
+        "avg_score": 91.5
+      },
+      "islamic_science_qa_3d": {
+        "videos": 3,
+        "total_views": 486,
+        "avg_views": 162.0,
+        "avg_score": 166.0
       },
       "islamic_particle_map": {
-        "videos": 4,
-        "total_views": 474,
-        "avg_views": 118.5,
-        "avg_score": 129.0
+        "videos": 3,
+        "total_views": 453,
+        "avg_views": 151.0,
+        "avg_score": 165.0
       },
       "islamic_gold_visualizer": {
         "videos": 3,
         "total_views": 415,
         "avg_views": 138.3,
         "avg_score": 148.3
-      },
-      "islamic_science_qa_3d": {
-        "videos": 2,
-        "total_views": 248,
-        "avg_views": 124.0,
-        "avg_score": 130.0
-      },
-      "pov_3d_toon": {
-        "videos": 1,
-        "total_views": 148,
-        "avg_views": 148.0,
-        "avg_score": 148.0
       }
     },
     "long": {
+      "islamic_paper_craft": {
+        "videos": 1,
+        "total_views": 0,
+        "avg_views": 0.0,
+        "avg_score": 0.0
+      },
       "islamic_luminous_sky": {
         "videos": 1,
         "total_views": 0,
@@ -528,47 +537,47 @@
     }
   },
   "pillar_leaderboard": {
+    "Sunnah Craft Stories": {
+      "videos": 2,
+      "total_views": 13,
+      "avg_views": 6.5,
+      "avg_score": 12.5
+    },
     "Prophetic Habits & Daily Sunnah": {
       "videos": 6,
-      "total_views": 331,
-      "avg_views": 55.2,
-      "avg_score": 58.2
+      "total_views": 337,
+      "avg_views": 56.2,
+      "avg_score": 59.2
     },
     "Minute Wisdom & Healing Duas": {
-      "videos": 8,
-      "total_views": 428,
-      "avg_views": 53.5,
-      "avg_score": 56.5
+      "videos": 11,
+      "total_views": 854,
+      "avg_views": 77.6,
+      "avg_score": 82.5
     },
     "Reflective Hadith & Qur'an Metaphors": {
-      "videos": 9,
-      "total_views": 854,
-      "avg_views": 94.9,
-      "avg_score": 112.9
+      "videos": 8,
+      "total_views": 1028,
+      "avg_views": 128.5,
+      "avg_score": 153.2
+    },
+    "Islamic Science Q&A (3D)": {
+      "videos": 7,
+      "total_views": 650,
+      "avg_views": 92.9,
+      "avg_score": 94.6
     },
     "Sunnah & Brain Science Map": {
-      "videos": 8,
-      "total_views": 557,
-      "avg_views": 69.6,
-      "avg_score": 74.9
+      "videos": 6,
+      "total_views": 537,
+      "avg_views": 89.5,
+      "avg_score": 96.5
     },
     "Qur'an Wisdom & Mental Peace": {
       "videos": 6,
-      "total_views": 635,
-      "avg_views": 105.8,
-      "avg_score": 113.8
-    },
-    "Islamic Science Q&A (3D)": {
-      "videos": 4,
-      "total_views": 313,
-      "avg_views": 78.2,
-      "avg_score": 81.2
-    },
-    "Islamic Science Q&A (3D POV)": {
-      "videos": 2,
-      "total_views": 279,
-      "avg_views": 139.5,
-      "avg_score": 142.5
+      "total_views": 636,
+      "avg_views": 106.0,
+      "avg_score": 114.0
     }
   },
   "interaction_summary": {
@@ -576,53 +585,53 @@
     "top_votes": []
   },
   "system_health": {
-    "total_episodes": 32,
+    "total_episodes": 34,
     "next_youtube_date": ""
   },
   "winning_patterns": [
-    "Validating emotional burnout and cognitive overstimulation before offering solace yields the highest resonance and engagement.",
-    "Reframing modern neuroscience through timeless spiritual anchors (e.g., dopamine fatigue vs. mindful silence, chronic stress vs. Surah Al-Baqarah) outperforms generic productivity tips.",
-    "Counter-intuitive problem hooks (debunking extreme discipline, questioning social chatter drain) immediately stop the scroll by addressing daily somatic fatigue."
+    "Bridging emotional exhaustion directly to nervous system relief: Content validating severe mental burnout alongside calming spiritual anchors (Al-Baqarah 2:286, Sujood vs scrolling) outperformed all abstract topics.",
+    "Microscopic habit biology: Framing seemingly simple prophetic routines (drinking posture, conscious silence) as precise biomechanical hacks for parasympathetic activation.",
+    "Contrast-driven hooks: Comparing hyper-modern toxic habits (doomscrolling, non-stop commenting) against instantaneous physical stillness triggers."
   ],
   "recommended_sequels": [
     {
-      "topic": "The Neuroscience of Silence: Why Your Brain Craves Sukut",
-      "angle": "Direct sequel to the high-performing Reel on digital exhaustion and non-stop talking.",
-      "hook": "Your brain spends 40% of its energy processing speech—here is the exact neurochemistry of what happens when you practice intentional silence.",
+      "topic": "The Sunnah Sleep Position That Flushes Brain Waste",
+      "angle": "Directly expands on the #2 viral hit linking prophetic physical routines to neurobiology and nervous system repair.",
+      "hook": "Sleeping on your right side isn't just tradition—neuroscientists found it accelerates your brain's glymphatic waste clearance.",
       "keywords": [
-        "dopamine detox",
+        "glymphatic system",
+        "sunnah habits",
+        "nervous system repair",
+        "sleep neuroscience"
+      ]
+    },
+    {
+      "topic": "Why Sujood Resets Your Vagus Nerve in 30 Seconds",
+      "angle": "Follows up on the top burnout and Sujood posts by explaining the exact physiological mechanism that lifts chest heaviness.",
+      "hook": "If your chest feels heavy with anxiety, here is what 30 quiet seconds of Sujood does to your vagal tone.",
+      "keywords": [
+        "sujood vagus nerve",
+        "cortisol reset",
+        "spiritual neuroscience",
+        "anxiety relief"
+      ]
+    },
+    {
+      "topic": "Why 10 Minutes of Total Silence Repairs Dopamine",
+      "angle": "Capitalizes on the strong interest in communicative exhaustion, offering an actionable neuro-habit based on prophetic silence.",
+      "hook": "We speak and consume non-stop, but brain scans prove why 10 minutes of intentional silence restores your prefrontal cortex.",
+      "keywords": [
+        "intentional silence",
+        "dopamine recovery",
         "brain fatigue",
-        "prophetic silence",
-        "neuroscience"
-      ]
-    },
-    {
-      "topic": "When You Can't Take It: The Neuroscience of 2:286",
-      "angle": "Follows up on the #1 ranked post by linking the promise of Surah Al-Baqarah 2:286 to your nervous system's stress ceiling.",
-      "hook": "When your amygdala hits maximum threshold, your brain tricks you into thinking you are breaking—here is the biological truth behind your limits.",
-      "keywords": [
-        "burnout recovery",
-        "surah baqarah",
-        "stress response",
-        "mental resilience"
-      ]
-    },
-    {
-      "topic": "The 2 PM Energy Crash: Sunnah Qaylulah vs Adenosine",
-      "angle": "Builds on the afternoon slump and breakfast/fasting reels by explaining how prophetic midday rest resets neurochemistry.",
-      "hook": "If you crash hard at 2 PM every day, you do not need more coffee—you need the exact 15-minute neurological reset the Sunnah perfected.",
-      "keywords": [
-        "afternoon slump",
-        "qaylulah nap",
-        "adenosine reset",
-        "circadian rhythm"
+        "prophetic wisdom"
       ]
     }
   ],
   "vote_tally": {},
   "next_style_plan": {
     "long_style": "cozy_diorama",
-    "short_style": "islamic_gold_visualizer",
-    "reason": "exploit_best(long=cozy_diorama,short=islamic_gold_visualizer)"
+    "short_style": "islamic_science_qa_3d",
+    "reason": "exploit_best(long=cozy_diorama,short=islamic_science_qa_3d)"
   }
 }
