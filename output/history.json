@@ -906,5 +906,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-04_211813_why-does-prostration-sujood-instantl/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-05_022231_why-the-prophet-drank-water-in-3-cal",
+    "slug": "why-the-prophet-drank-water-in-3-calm-sips-mindf",
+    "topic": "Why the Prophet Drank Water in 3 Calm Sips (Mindful Hydration Science)",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-05 02:37:48 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "balance_scale_3d",
+      "hourglass_focus_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "6eC2MSrBqcs",
+      "YouTube Shorts (9:16)": "CqcwVv9cjk4",
+      "Instagram Reels": "17958395268299923",
+      "Instagram Carousel": "18120424256465963",
+      "X & Threads": "threads:18103227371433067",
+      "Facebook Page Reels": "997837130066543"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_022231_why-the-prophet-drank-water-in-3-cal/PUBLISH_REPORT.md"
   }
 ]
