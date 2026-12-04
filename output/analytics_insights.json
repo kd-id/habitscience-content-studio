@@ -1,77 +1,84 @@
 {
-  "updated_at_wib": "2026-12-04 19:13:43 WIB",
+  "updated_at_wib": "2026-12-04 19:16:54 WIB",
   "platform_status": {
-    "youtube": "Token OAuth YouTube expired/revoked di mode cloud (('invalid_grant: Token has been expired or revoked.', {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'})). Jalankan `python -m src.auth_youtube` sekali di PC lokal lalu update secret `YOUTUBE_TOKEN_JSON` (set OAuth Consent Screen Google Cloud ke 'In production' agar tidak expired setiap 7 hari).",
+    "youtube": "OK",
     "instagram": "OK",
     "facebook": "OK",
     "threads": "OK"
   },
   "account_stats": {
-    "yt_subscribers": 0,
-    "yt_channel_views": 0,
+    "yt_subscribers": 1,
+    "yt_channel_views": 424,
     "ig_followers": 193,
     "fb_followers": 1410
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": -1923,
-    "delta_yt_subs": -1,
+    "delta_total_views": 158,
+    "delta_yt_subs": 1,
     "delta_ig_followers": 0,
-    "delta_fb_followers": 1
+    "delta_fb_followers": 0
   },
   "rising_videos": [
     {
-      "id": "18354930982248029",
-      "title": "On the days you feel like giving up, hold on to Surah Al-Baqarah 2:286: 'Allah does n",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DghL1-2lfH2",
-      "views": 462,
-      "delta_views": 462,
-      "likes": 15,
-      "comments": 1
-    },
-    {
-      "id": "2235879597024127",
-      "title": "We talk and comment more than any generation in history—yet feel more drained than ev",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/2235879597024127/",
-      "views": 263,
-      "delta_views": 263,
-      "likes": 2,
+      "id": "rCe4y7-nBzE",
+      "title": "Why Small Daily Habits Beat Big Bursts of Motivation... #Shorts",
+      "platform": "YouTube Shorts",
+      "url": "https://youtu.be/rCe4y7-nBzE",
+      "views": 86,
+      "delta_views": 86,
+      "likes": 3,
       "comments": 0
     },
     {
-      "id": "2576600372851922",
-      "title": "Think skipping breakfast makes your brain slow? Look at what science says happens ins",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/2576600372851922/",
-      "views": 248,
-      "delta_views": 248,
+      "id": "Aj0lzHK_GOE",
+      "title": "Why You Should Never Make Small Duas #Shorts",
+      "platform": "YouTube Shorts",
+      "url": "https://youtu.be/Aj0lzHK_GOE",
+      "views": 36,
+      "delta_views": 36,
+      "likes": 6,
+      "comments": 0
+    },
+    {
+      "id": "kfNF21fCd0M",
+      "title": "Why Surah Al-Kahf Guards Your Mind Every Friday #Shorts",
+      "platform": "YouTube Shorts",
+      "url": "https://youtu.be/kfNF21fCd0M",
+      "views": 29,
+      "delta_views": 29,
       "likes": 1,
       "comments": 0
     },
     {
-      "id": "1707356794259070",
-      "title": "When fear spirals fast, your mind doesn't need ten long arguments—it needs one unshak",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1707356794259070/",
-      "views": 235,
-      "delta_views": 235,
+      "id": "zaTtlf0PhR8",
+      "title": "A Needle in the Ocean: Why You Must Never Make Small Duas",
+      "platform": "YouTube Long",
+      "url": "https://youtu.be/zaTtlf0PhR8",
+      "views": 6,
+      "delta_views": 6,
       "likes": 0,
       "comments": 0
     },
     {
-      "id": "1874795396988098",
-      "title": "Making your daily routine harsh and extreme isn't discipline—it is the fastest way to",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1874795396988098/",
-      "views": 229,
-      "delta_views": 229,
-      "likes": 1,
+      "id": "DvVr3oCl-Bw",
+      "title": "Feeling Stuck? The Prophetic Dua That Clears Mental Weight",
+      "platform": "YouTube Long",
+      "url": "https://youtu.be/DvVr3oCl-Bw",
+      "views": 1,
+      "delta_views": 1,
+      "likes": 0,
       "comments": 0
     }
   ],
   "video_views_snapshot": {
+    "rCe4y7-nBzE": 86,
+    "wXdjYJmOir8": 0,
+    "E-pLAl4244o": 0,
+    "DvVr3oCl-Bw": 1,
+    "Aj0lzHK_GOE": 36,
+    "zaTtlf0PhR8": 6,
+    "kfNF21fCd0M": 29,
     "18129701941905107": 0,
     "17869905027677725": 0,
     "17919154404498041": 0,
@@ -109,9 +116,9 @@
     "18118145477612829": 149,
     "18453910531120861": 131
   },
-  "public_video_count": 36,
-  "scheduled_or_draft_count": 0,
-  "total_views_all_platforms": 3239,
+  "public_video_count": 43,
+  "scheduled_or_draft_count": 18,
+  "total_views_all_platforms": 3397,
   "top_videos": [
     {
       "platform": "Threads",
@@ -292,38 +299,199 @@
       "pillar": "Minute Wisdom & Healing Duas"
     }
   ],
-  "scheduled_queue": [],
+  "scheduled_queue": [
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "m7WRcBXqelQ",
+      "title": "Qailulah: Why a 20-Minute Prophetic Midday Rest... #Shorts",
+      "url": "https://studio.youtube.com/video/m7WRcBXqelQ/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-14T19:00:00Z",
+      "published_at": "2026-12-03T07:37:59Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "iw23GhHmPOY",
+      "title": "Qailulah: Why a 20-Minute Prophetic Midday Rest Recharges Your Brain",
+      "url": "https://studio.youtube.com/video/iw23GhHmPOY/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-14T16:00:00Z",
+      "published_at": "2026-12-03T07:37:53Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "FlQXa830M18",
+      "title": "Why Perfectionism Kills Good Habits—and the Sunnah of... #Shorts",
+      "url": "https://studio.youtube.com/video/FlQXa830M18/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-13T19:00:00Z",
+      "published_at": "2026-12-02T19:40:22Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "DC1pcyxe7kg",
+      "title": "Why Perfectionism Kills Good Habits—and the Sunnah of Choosing Ease",
+      "url": "https://studio.youtube.com/video/DC1pcyxe7kg/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-13T16:00:00Z",
+      "published_at": "2026-12-02T19:40:17Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "wDne98BuXB0",
+      "title": "What Actually Happens to Your Brain During 14 Hours of... #Shorts",
+      "url": "https://studio.youtube.com/video/wDne98BuXB0/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-12T19:00:00Z",
+      "published_at": "2026-12-02T14:27:57Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "2qm098htqLc",
+      "title": "What Actually Happens to Your Brain During 14 Hours of Sunnah...",
+      "url": "https://studio.youtube.com/video/2qm098htqLc/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-12T16:00:00Z",
+      "published_at": "2026-12-02T14:27:51Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "yaDUe5Y9nN8",
+      "title": "The 4-Word Qur'anic Anchor That Stops Spiraling... #Shorts",
+      "url": "https://studio.youtube.com/video/yaDUe5Y9nN8/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-11T19:00:00Z",
+      "published_at": "2026-12-02T07:36:30Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "DOPTaTIxaRA",
+      "title": "The 4-Word Qur'anic Anchor That Stops Spiraling Anxiety (Ali...",
+      "url": "https://studio.youtube.com/video/DOPTaTIxaRA/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-11T16:00:00Z",
+      "published_at": "2026-12-02T07:36:26Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "cog1OPqDMk8",
+      "title": "Why Real Life Change Always Starts Inside #Shorts",
+      "url": "https://studio.youtube.com/video/cog1OPqDMk8/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-10T19:00:00Z",
+      "published_at": "2026-12-02T04:44:39Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "50nq_jCUYQE",
+      "title": "Why Real Life Change Always Starts Inside Your Habits",
+      "url": "https://studio.youtube.com/video/50nq_jCUYQE/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-10T16:00:00Z",
+      "published_at": "2026-12-02T04:44:33Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    }
+  ],
   "style_leaderboard": {
     "short": {
-      "islamic_cinematic_metaphor": {
+      "islamic_luminous_sky": {
         "videos": 3,
-        "total_views": 235,
-        "avg_views": 78.3,
-        "avg_score": 82.3
+        "total_views": 303,
+        "avg_views": 101.0,
+        "avg_score": 107.0
+      },
+      "islamic_nature_transform": {
+        "videos": 4,
+        "total_views": 229,
+        "avg_views": 57.2,
+        "avg_score": 58.8
+      },
+      "islamic_cinematic_metaphor": {
+        "videos": 4,
+        "total_views": 271,
+        "avg_views": 67.8,
+        "avg_score": 79.8
       },
       "islamic_particle_map": {
-        "videos": 3,
-        "total_views": 445,
-        "avg_views": 148.3,
-        "avg_score": 160.3
+        "videos": 4,
+        "total_views": 474,
+        "avg_views": 118.5,
+        "avg_score": 129.0
       },
       "islamic_gold_visualizer": {
         "videos": 3,
         "total_views": 415,
         "avg_views": 138.3,
         "avg_score": 148.3
-      },
-      "islamic_luminous_sky": {
-        "videos": 2,
-        "total_views": 217,
-        "avg_views": 108.5,
-        "avg_score": 108.5
-      },
-      "islamic_nature_transform": {
-        "videos": 3,
-        "total_views": 229,
-        "avg_views": 76.3,
-        "avg_score": 78.3
       },
       "islamic_science_qa_3d": {
         "videos": 2,
@@ -338,38 +506,57 @@
         "avg_score": 148.0
       }
     },
-    "long": {}
+    "long": {
+      "islamic_luminous_sky": {
+        "videos": 1,
+        "total_views": 0,
+        "avg_views": 0.0,
+        "avg_score": 0.0
+      },
+      "islamic_nature_transform": {
+        "videos": 1,
+        "total_views": 1,
+        "avg_views": 1.0,
+        "avg_score": 1.0
+      },
+      "islamic_cinematic_metaphor": {
+        "videos": 1,
+        "total_views": 6,
+        "avg_views": 6.0,
+        "avg_score": 6.0
+      }
+    }
   },
   "pillar_leaderboard": {
+    "Prophetic Habits & Daily Sunnah": {
+      "videos": 6,
+      "total_views": 331,
+      "avg_views": 55.2,
+      "avg_score": 58.2
+    },
+    "Minute Wisdom & Healing Duas": {
+      "videos": 8,
+      "total_views": 428,
+      "avg_views": 53.5,
+      "avg_score": 56.5
+    },
     "Reflective Hadith & Qur'an Metaphors": {
-      "videos": 7,
-      "total_views": 812,
-      "avg_views": 116.0,
-      "avg_score": 134.0
+      "videos": 9,
+      "total_views": 854,
+      "avg_views": 94.9,
+      "avg_score": 112.9
     },
     "Sunnah & Brain Science Map": {
-      "videos": 7,
-      "total_views": 528,
-      "avg_views": 75.4,
-      "avg_score": 80.6
+      "videos": 8,
+      "total_views": 557,
+      "avg_views": 69.6,
+      "avg_score": 74.9
     },
     "Qur'an Wisdom & Mental Peace": {
       "videos": 6,
       "total_views": 635,
       "avg_views": 105.8,
       "avg_score": 113.8
-    },
-    "Prophetic Habits & Daily Sunnah": {
-      "videos": 4,
-      "total_views": 245,
-      "avg_views": 61.2,
-      "avg_score": 61.2
-    },
-    "Minute Wisdom & Healing Duas": {
-      "videos": 6,
-      "total_views": 427,
-      "avg_views": 71.2,
-      "avg_score": 75.2
     },
     "Islamic Science Q&A (3D)": {
       "videos": 4,
@@ -393,48 +580,49 @@
     "next_youtube_date": ""
   },
   "winning_patterns": [
-    "Specific time-based morning/afternoon dopamine traps (e.g. 7 AM, 2 PM crash)",
-    "Concrete brain metrics (-40% focus, 23-minute attention residue)",
-    "Interactive A/B survival choice cliffhangers driving Part 2 anticipation"
+    "Validating emotional burnout and cognitive overstimulation before offering solace yields the highest resonance and engagement.",
+    "Reframing modern neuroscience through timeless spiritual anchors (e.g., dopamine fatigue vs. mindful silence, chronic stress vs. Surah Al-Baqarah) outperforms generic productivity tips.",
+    "Counter-intuitive problem hooks (debunking extreme discipline, questioning social chatter drain) immediately stop the scroll by addressing daily somatic fatigue."
   ],
   "recommended_sequels": [
     {
-      "topic": "Part 2: On the days you feel like giving up, hold on to Surah Al-B — What Happens Next in Your Brain",
-      "angle": "Direct sequel expanding on our top-performing video (462 views on Threads) with deeper neuroscience + 3-step fix",
-      "hook": "Everyone loved our breakdown on On the days you feel like giving up, hold on —here is Part 2 showing what happens inside your brain next.",
-      "source_video_id": "18354930982248029",
-      "source_views": 462,
+      "topic": "The Neuroscience of Silence: Why Your Brain Craves Sukut",
+      "angle": "Direct sequel to the high-performing Reel on digital exhaustion and non-stop talking.",
+      "hook": "Your brain spends 40% of its energy processing speech—here is the exact neurochemistry of what happens when you practice intentional silence.",
       "keywords": [
-        "the",
-        "days",
-        "you",
-        "feel",
-        "like",
-        "part 2",
+        "dopamine detox",
+        "brain fatigue",
+        "prophetic silence",
         "neuroscience"
       ]
     },
     {
-      "topic": "Part 2: We talk and comment more than any generation in history—ye — What Happens Next in Your Brain",
-      "angle": "Direct sequel expanding on our top-performing video (263 views on Facebook Page Reels) with deeper neuroscience + 3-step fix",
-      "hook": "Everyone loved our breakdown on We talk and comment more than any generation —here is Part 2 showing what happens inside your brain next.",
-      "source_video_id": "2235879597024127",
-      "source_views": 263,
+      "topic": "When You Can't Take It: The Neuroscience of 2:286",
+      "angle": "Follows up on the #1 ranked post by linking the promise of Surah Al-Baqarah 2:286 to your nervous system's stress ceiling.",
+      "hook": "When your amygdala hits maximum threshold, your brain tricks you into thinking you are breaking—here is the biological truth behind your limits.",
       "keywords": [
-        "talk",
-        "and",
-        "comment",
-        "more",
-        "than",
-        "part 2",
-        "neuroscience"
+        "burnout recovery",
+        "surah baqarah",
+        "stress response",
+        "mental resilience"
+      ]
+    },
+    {
+      "topic": "The 2 PM Energy Crash: Sunnah Qaylulah vs Adenosine",
+      "angle": "Builds on the afternoon slump and breakfast/fasting reels by explaining how prophetic midday rest resets neurochemistry.",
+      "hook": "If you crash hard at 2 PM every day, you do not need more coffee—you need the exact 15-minute neurological reset the Sunnah perfected.",
+      "keywords": [
+        "afternoon slump",
+        "qaylulah nap",
+        "adenosine reset",
+        "circadian rhythm"
       ]
     }
   ],
   "vote_tally": {},
   "next_style_plan": {
     "long_style": "cozy_diorama",
-    "short_style": "islamic_particle_map",
-    "reason": "exploit_best(long=cozy_diorama,short=islamic_particle_map)"
+    "short_style": "islamic_gold_visualizer",
+    "reason": "exploit_best(long=cozy_diorama,short=islamic_gold_visualizer)"
   }
 }
