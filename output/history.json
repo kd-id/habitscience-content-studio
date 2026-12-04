@@ -941,5 +941,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_022231_why-the-prophet-drank-water-in-3-cal/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-05_050228_why-sleeping-early-after-isha-heals",
+    "slug": "why-sleeping-early-after-isha-heals-your-mind-de",
+    "topic": "Why Sleeping Early After Isha Heals Your Mind Deeper Than Late Nights",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-05 05:33:59 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "lantern_heart_3d",
+      "water_pitcher_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "Y_squc3Jlq0",
+      "YouTube Shorts (9:16)": "W27FMv4ts3g",
+      "Instagram Reels": "17938129704144152",
+      "Instagram Carousel": "18155356945545171",
+      "X & Threads": "threads:18129185386905062",
+      "Facebook Page Reels": "2036532867012313"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_050228_why-sleeping-early-after-isha-heals/PUBLISH_REPORT.md"
   }
 ]
