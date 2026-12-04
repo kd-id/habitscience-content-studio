@@ -838,5 +838,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-04_022411_speak-good-or-stay-quiet-why-guardin/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-04_142109_when-life-feels-too-heavy-the-promis",
+    "slug": "when-life-feels-too-heavy-the-promise-of-surah-a",
+    "topic": "When Life Feels Too Heavy: The Promise of Surah Al-Baqarah 2:286",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-04 14:37:58 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "calendar_3d",
+      "compass_arch_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "Instagram Reels": "17869905027677725",
+      "Instagram Carousel": "18129701941905107",
+      "X & Threads": "threads:18354930982248029",
+      "Facebook Page Reels": "2157056078272993"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 1,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 4,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-04_142109_when-life-feels-too-heavy-the-promis/PUBLISH_REPORT.md"
   }
 ]
