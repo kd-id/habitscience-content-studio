@@ -1011,5 +1011,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_141953_why-not-a-single-tiny-good-step-is-e/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-05_211925_the-prophetic-cure-for-social-media",
+    "slug": "the-prophetic-cure-for-social-media-comparison-f",
+    "topic": "The Prophetic Cure for Social Media Comparison Fatigue (Sahih Muslim 2963)",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-05 21:40:13 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "open_book_3d",
+      "dome_medallion_3d",
+      "ocean_needle_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "w8wXyHiXZT8",
+      "YouTube Shorts (9:16)": "KtIrnCo4IrU",
+      "Instagram Reels": "18100375154407164",
+      "Instagram Carousel": "18114592472351091",
+      "X & Threads": "threads:18361757536282789",
+      "Facebook Page Reels": "1838164154085113"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_211925_the-prophetic-cure-for-social-media/PUBLISH_REPORT.md"
   }
 ]
