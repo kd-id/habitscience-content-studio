@@ -976,5 +976,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_050228_why-sleeping-early-after-isha-heals/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-05_141953_why-not-a-single-tiny-good-step-is-e",
+    "slug": "why-not-a-single-tiny-good-step-is-ever-wasted-s",
+    "topic": "Why Not a Single Tiny Good Step Is Ever Wasted (Surah Az-Zalzalah 99:7)",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-05 14:41:36 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "crescent_window_3d",
+      "fajr_mosque_3d",
+      "storm_to_bloom_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "mLzZed66ck0",
+      "YouTube Shorts (9:16)": "2mfnLIo5EjE",
+      "Instagram Reels": "18082520339751141",
+      "Instagram Carousel": "18224147371346371",
+      "X & Threads": "threads:18121242649998678",
+      "Facebook Page Reels": "2280448065877196"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_141953_why-not-a-single-tiny-good-step-is-e/PUBLISH_REPORT.md"
   }
 ]
