@@ -1081,5 +1081,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_232602_why-walking-gently-and-skipping-pett/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-06_021909_why-does-washing-with-cool-water-wud",
+    "slug": "why-does-washing-with-cool-water-wudu-reset-ange",
+    "topic": "Why Does Washing With Cool Water (Wudu) Reset Anger and Brain Fog?",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-06 02:35:59 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "brain_bloom_3d",
+      "hourglass_focus_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "Sf16BpUjRuc",
+      "YouTube Shorts (9:16)": "ttkWugrcSoI",
+      "Instagram Reels": "18039524447851586",
+      "Instagram Carousel": "18134658380491428",
+      "X & Threads": "threads:18029973176876382",
+      "Facebook Page Reels": "29156145507390262"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_021909_why-does-washing-with-cool-water-wud/PUBLISH_REPORT.md"
   }
 ]
