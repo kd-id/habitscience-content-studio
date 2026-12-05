@@ -1046,5 +1046,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_211925_the-prophetic-cure-for-social-media/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-05_232602_why-walking-gently-and-skipping-pett",
+    "slug": "why-walking-gently-and-skipping-petty-arguments",
+    "topic": "Why Walking Gently and Skipping Petty Arguments Protects Your Peace (25:63)",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-05 23:41:28 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "compass_arch_3d",
+      "calendar_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "P0JxYSzBPXM",
+      "YouTube Shorts (9:16)": "_YSYkuB8VMg",
+      "Instagram Reels": "18108871793374487",
+      "Instagram Carousel": "17920920771509650",
+      "X & Threads": "threads:18189667180427121",
+      "Facebook Page Reels": "1149971061177965"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-05_232602_why-walking-gently-and-skipping-pett/PUBLISH_REPORT.md"
   }
 ]
