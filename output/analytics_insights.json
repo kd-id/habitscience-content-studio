@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-12-06 19:13:40 WIB",
+  "updated_at_wib": "2026-12-07 03:24:55 WIB",
   "platform_status": {
     "youtube": "OK",
     "instagram": "OK",
@@ -7,77 +7,81 @@
     "threads": "OK"
   },
   "account_stats": {
-    "yt_subscribers": 1,
-    "yt_channel_views": 496,
+    "yt_subscribers": 2,
+    "yt_channel_views": 507,
     "ig_followers": 194,
-    "fb_followers": 1414
+    "fb_followers": 1416
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": 654,
-    "delta_yt_subs": 0,
-    "delta_ig_followers": 1,
-    "delta_fb_followers": 1
+    "delta_total_views": -140,
+    "delta_yt_subs": 1,
+    "delta_ig_followers": 0,
+    "delta_fb_followers": 2
   },
   "rising_videos": [
     {
-      "id": "17897908743438657",
-      "title": "The Prophet ﷺ said: 'Your smiling in the face of your brother is charity for you.' (J",
+      "id": "17932205973445610",
+      "title": "Surah Al-Kahf isn't just a Friday checklist—it's mental armor against four traps: pee",
       "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DglpS45loRn",
-      "views": 360,
-      "delta_views": 360,
-      "likes": 12,
+      "url": "https://www.threads.com/@kha_zaki94/post/DgnUScTm5-N",
+      "views": 477,
+      "delta_views": 477,
+      "likes": 3,
       "comments": 0
     },
     {
-      "id": "29156145507390262",
-      "title": "Ever notice how your whole head feels clearer right after Wudu? There is a built-in n",
+      "id": "1134125042765313",
+      "title": "How often do we carry the stress of the day directly onto our faces without realizing",
       "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/29156145507390262/",
-      "views": 256,
-      "delta_views": 256,
+      "url": "https://www.facebook.com/reel/1134125042765313/",
+      "views": 246,
+      "delta_views": 246,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "18217369453363677",
+      "title": "You can't outrun restless thoughts with more screen time. Surah Ar-Ra'd (13:28) taugh",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgnFyOZlAbS",
+      "views": 208,
+      "delta_views": 208,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "1697627678824293",
+      "title": "Why is the silence so loud at night? When we try to quiet an anxious mind with endles",
+      "platform": "Facebook Page Reels",
+      "url": "https://www.facebook.com/reel/1697627678824293/",
+      "views": 157,
+      "delta_views": 157,
       "likes": 2,
       "comments": 0
     },
     {
-      "id": "18134400265862669",
-      "title": "Most mornings begin with someone else's urgent chaos. Tomorrow, try pausing for ten q",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgmU026kdm1",
-      "views": 253,
-      "delta_views": 253,
-      "likes": 0,
-      "comments": 0
-    },
-    {
-      "id": "18029973176876382",
-      "title": "Ever notice how your whole head feels clearer right after Wudu? There is a built-in n",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DglCzk5o9XD",
-      "views": 141,
-      "delta_views": 52,
-      "likes": 2,
-      "comments": 0
-    },
-    {
-      "id": "18121242649998678",
-      "title": "You don't need to move a mountain today. The Qur'an promises that not even an atom's ",
-      "platform": "Threads",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgjxDUfG43f",
-      "views": 366,
-      "delta_views": 13,
-      "likes": 11,
+      "id": "1684405489809179",
+      "title": "Most of us begin our day reacting to screens instead of checking in with our hearts. ",
+      "platform": "Facebook Page Reels",
+      "url": "https://www.facebook.com/reel/1684405489809179/",
+      "views": 123,
+      "delta_views": 123,
+      "likes": 1,
       "comments": 0
     }
   ],
   "video_views_snapshot": {
-    "EBvzIkbBVUw": 23,
+    "QGvJFDE-5Oo": 86,
+    "gmLVyCTy9Uk": 0,
+    "EBvzIkbBVUw": 28,
     "ycnpL6cXXzs": 0,
-    "LJPlu7xS6OI": 23,
-    "z95t5-IYv8A": 0,
-    "rCe4y7-nBzE": 102,
-    "wXdjYJmOir8": 0,
+    "18093844361267722": 0,
+    "18104542463439438": 0,
+    "18124718890963297": 0,
+    "17996326343886200": 0,
+    "17981331098935362": 0,
+    "17959459680304142": 0,
     "18208225891380433": 0,
     "17964371052260485": 0,
     "18124185220980097": 0,
@@ -87,56 +91,34 @@
     "17920920771509650": 0,
     "18108871793374487": 0,
     "18114592472351091": 0,
-    "18100375154407164": 0,
-    "18224147371346371": 0,
-    "18082520339751141": 0,
-    "18155356945545171": 0,
-    "17938129704144152": 0,
-    "29156145507390262": 256,
-    "1149971061177965": 1,
+    "1697627678824293": 157,
+    "1684405489809179": 123,
+    "1134125042765313": 246,
+    "29156145507390262": 257,
+    "1149971061177965": 2,
     "1838164154085113": 0,
     "2280448065877196": 126,
-    "2036532867012313": 232,
+    "2036532867012313": 233,
     "997837130066543": 201,
     "1180721781171234": 246,
     "2157056078272993": 62,
-    "2235879597024127": 277,
-    "1776670880551447": 202,
-    "1147181884858196": 219,
-    "18134400265862669": 253,
-    "17897908743438657": 360,
+    "18172467592470639": 89,
+    "17932205973445610": 477,
+    "18217369453363677": 208,
+    "18134400265862669": 260,
+    "17897908743438657": 380,
     "18029973176876382": 141,
     "18189667180427121": 249,
-    "18361757536282789": 192,
+    "18361757536282789": 194,
     "18121242649998678": 366,
     "18129185386905062": 344,
     "18103227371433067": 582,
-    "17959979994296221": 112,
-    "18354930982248029": 614,
-    "18380749210301348": 18,
-    "18095322749295307": 108
+    "17959979994296221": 112
   },
-  "public_video_count": 43,
-  "scheduled_or_draft_count": 19,
-  "total_views_all_platforms": 5309,
+  "public_video_count": 42,
+  "scheduled_or_draft_count": 21,
+  "total_views_all_platforms": 5169,
   "top_videos": [
-    {
-      "platform": "Threads",
-      "format": "text",
-      "id": "18354930982248029",
-      "title": "On the days you feel like giving up, hold on to Surah Al-Baqarah 2:286: 'Allah does n",
-      "url": "https://www.threads.com/@kha_zaki94/post/DghL1-2lfH2",
-      "privacy": "public",
-      "publish_at": "",
-      "published_at": "2026-12-04T07:37:49+0000",
-      "views": 614,
-      "likes": 26,
-      "comments": 2,
-      "saves": 0,
-      "score": 806.0,
-      "is_studio_video": true,
-      "pillar": "Reflective Hadith & Qur'an Metaphors"
-    },
     {
       "platform": "Threads",
       "format": "text",
@@ -151,6 +133,40 @@
       "comments": 0,
       "saves": 0,
       "score": 654.0,
+      "is_studio_video": true,
+      "pillar": "Minute Wisdom & Healing Duas"
+    },
+    {
+      "platform": "Threads",
+      "format": "text",
+      "id": "17932205973445610",
+      "title": "Surah Al-Kahf isn't just a Friday checklist—it's mental armor against four traps: pee",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgnUScTm5-N",
+      "privacy": "public",
+      "publish_at": "",
+      "published_at": "2026-12-06T16:47:03+0000",
+      "views": 477,
+      "likes": 3,
+      "comments": 0,
+      "saves": 0,
+      "score": 495.0,
+      "is_studio_video": true,
+      "pillar": "Sunnah & Brain Science Map"
+    },
+    {
+      "platform": "Threads",
+      "format": "text",
+      "id": "17897908743438657",
+      "title": "The Prophet ﷺ said: 'Your smiling in the face of your brother is charity for you.' (J",
+      "url": "https://www.threads.com/@kha_zaki94/post/DglpS45loRn",
+      "privacy": "public",
+      "publish_at": "",
+      "published_at": "2026-12-06T01:12:08+0000",
+      "views": 380,
+      "likes": 16,
+      "comments": 0,
+      "saves": 0,
+      "score": 476.0,
       "is_studio_video": true,
       "pillar": "Minute Wisdom & Healing Duas"
     },
@@ -174,23 +190,6 @@
     {
       "platform": "Threads",
       "format": "text",
-      "id": "17897908743438657",
-      "title": "The Prophet ﷺ said: 'Your smiling in the face of your brother is charity for you.' (J",
-      "url": "https://www.threads.com/@kha_zaki94/post/DglpS45loRn",
-      "privacy": "public",
-      "publish_at": "",
-      "published_at": "2026-12-06T01:12:08+0000",
-      "views": 360,
-      "likes": 12,
-      "comments": 0,
-      "saves": 0,
-      "score": 432.0,
-      "is_studio_video": true,
-      "pillar": "Minute Wisdom & Healing Duas"
-    },
-    {
-      "platform": "Threads",
-      "format": "text",
       "id": "18129185386905062",
       "title": "Staying up late scrolling feels like reclaiming your time—until morning arrives with ",
       "url": "https://www.threads.com/@kha_zaki94/post/DgiyYe6G9sA",
@@ -208,35 +207,17 @@
     {
       "platform": "Facebook Page Reels",
       "format": "short",
-      "id": "2235879597024127",
-      "title": "We talk and comment more than any generation in history—yet feel more drained than ev",
-      "url": "https://www.facebook.com/reel/2235879597024127/",
-      "privacy": "public",
-      "publish_at": "",
-      "published_at": "2026-12-03T19:33:37+0000",
-      "views": 277,
-      "likes": 2,
-      "comments": 0,
-      "saves": 0,
-      "score": 289.0,
-      "is_studio_video": true,
-      "visual_style": "islamic_particle_map",
-      "pillar": "Sunnah & Brain Science Map"
-    },
-    {
-      "platform": "Facebook Page Reels",
-      "format": "short",
       "id": "29156145507390262",
       "title": "Ever notice how your whole head feels clearer right after Wudu? There is a built-in n",
       "url": "https://www.facebook.com/reel/29156145507390262/",
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-05T19:35:52+0000",
-      "views": 256,
+      "views": 257,
       "likes": 2,
       "comments": 0,
       "saves": 0,
-      "score": 268.0,
+      "score": 269.0,
       "is_studio_video": true,
       "visual_style": "islamic_science_qa_3d",
       "pillar": "Islamic Science Q&A (3D)"
@@ -267,13 +248,31 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-06T07:32:30+0000",
-      "views": 253,
+      "views": 260,
       "likes": 0,
       "comments": 0,
       "saves": 0,
-      "score": 253.0,
+      "score": 260.0,
       "is_studio_video": true,
       "pillar": "Prophetic Habits & Daily Sunnah"
+    },
+    {
+      "platform": "Facebook Page Reels",
+      "format": "short",
+      "id": "1134125042765313",
+      "title": "How often do we carry the stress of the day directly onto our faces without realizing",
+      "url": "https://www.facebook.com/reel/1134125042765313/",
+      "privacy": "public",
+      "publish_at": "",
+      "published_at": "2026-12-06T01:12:10+0000",
+      "views": 246,
+      "likes": 1,
+      "comments": 0,
+      "saves": 0,
+      "score": 252.0,
+      "is_studio_video": true,
+      "visual_style": "islamic_nature_transform",
+      "pillar": "Minute Wisdom & Healing Duas"
     },
     {
       "platform": "Facebook Page Reels",
@@ -295,6 +294,102 @@
     }
   ],
   "scheduled_queue": [
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "5IfI8dvEQnw",
+      "title": "Dip a Needle in the Ocean: Why Your Worries Are Small #Shorts",
+      "url": "https://studio.youtube.com/video/5IfI8dvEQnw/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-26T19:00:00Z",
+      "published_at": "2026-12-06T19:39:54Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "VKKFSK7eVtw",
+      "title": "Why Your Worries Are Just a Drop in the Ocean",
+      "url": "https://studio.youtube.com/video/VKKFSK7eVtw/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-26T16:00:00Z",
+      "published_at": "2026-12-06T19:39:50Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "a56GwKvPE9w",
+      "title": "4 Life Traps Surah Al-Kahf Destroys #Shorts",
+      "url": "https://studio.youtube.com/video/a56GwKvPE9w/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-25T19:00:00Z",
+      "published_at": "2026-12-06T16:45:18Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "7stzASdz6To",
+      "title": "The 4 Life Traps Surah Al-Kahf Heals Every Week",
+      "url": "https://studio.youtube.com/video/7stzASdz6To/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-25T16:00:00Z",
+      "published_at": "2026-12-06T16:45:14Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "QorKdzYr4Eg",
+      "title": "The 5-Word Verse for an Anxious Mind #Shorts",
+      "url": "https://studio.youtube.com/video/QorKdzYr4Eg/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-24T19:00:00Z",
+      "published_at": "2026-12-06T14:37:55Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
+    {
+      "platform": "YouTube Long",
+      "format": "long",
+      "id": "PV3az79aQ1c",
+      "title": "The 5-Word Verse That Calms a Racing Mind (Surah Ar-Ra'd 13:28)",
+      "url": "https://studio.youtube.com/video/PV3az79aQ1c/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-24T16:00:00Z",
+      "published_at": "2026-12-06T14:37:50Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
     {
       "platform": "YouTube Shorts",
       "format": "short",
@@ -358,163 +453,55 @@
       "saves": 0,
       "score": 0.0,
       "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "ttkWugrcSoI",
-      "title": "Why Does Washing With Cool Water (Wudu) Reset Anger... #Shorts",
-      "url": "https://studio.youtube.com/video/ttkWugrcSoI/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-21T19:00:00Z",
-      "published_at": "2026-12-05T19:33:40Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Long",
-      "format": "long",
-      "id": "Sf16BpUjRuc",
-      "title": "Why Does Washing With Cool Water (Wudu) Reset Anger and Brain Fog?",
-      "url": "https://studio.youtube.com/video/Sf16BpUjRuc/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-21T16:00:00Z",
-      "published_at": "2026-12-05T19:33:35Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "_YSYkuB8VMg",
-      "title": "Why You Must Stop Arguing #Shorts",
-      "url": "https://studio.youtube.com/video/_YSYkuB8VMg/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-20T19:00:00Z",
-      "published_at": "2026-12-05T16:38:55Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Long",
-      "format": "long",
-      "id": "P0JxYSzBPXM",
-      "title": "Why Walking Away Protects Your Inner Peace",
-      "url": "https://studio.youtube.com/video/P0JxYSzBPXM/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-20T16:00:00Z",
-      "published_at": "2026-12-05T16:38:52Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "KtIrnCo4IrU",
-      "title": "The Sunnah Cure for Scrolling Fatigue #Shorts",
-      "url": "https://studio.youtube.com/video/KtIrnCo4IrU/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-19T19:00:00Z",
-      "published_at": "2026-12-05T14:37:30Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Long",
-      "format": "long",
-      "id": "w8wXyHiXZT8",
-      "title": "Why Scrolling Destroys Contentment (The Sunnah Cure)",
-      "url": "https://studio.youtube.com/video/w8wXyHiXZT8/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-19T16:00:00Z",
-      "published_at": "2026-12-05T14:37:24Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
     }
   ],
   "style_leaderboard": {
     "short": {
-      "islamic_particle_map": {
-        "videos": 4,
-        "total_views": 300,
-        "avg_views": 75.0,
-        "avg_score": 81.0
-      },
-      "islamic_paper_craft": {
-        "videos": 1,
-        "total_views": 23,
-        "avg_views": 23.0,
-        "avg_score": 47.0
-      },
-      "islamic_luminous_sky": {
-        "videos": 5,
-        "total_views": 553,
-        "avg_views": 110.6,
-        "avg_score": 120.2
-      },
-      "islamic_nature_transform": {
-        "videos": 2,
-        "total_views": 201,
-        "avg_views": 100.5,
-        "avg_score": 103.5
-      },
-      "islamic_science_qa_3d": {
-        "videos": 3,
-        "total_views": 502,
-        "avg_views": 167.3,
-        "avg_score": 173.3
-      },
       "islamic_cinematic_metaphor": {
+        "videos": 5,
+        "total_views": 150,
+        "avg_views": 30.0,
+        "avg_score": 34.8
+      },
+      "islamic_particle_map": {
         "videos": 3,
-        "total_views": 63,
-        "avg_views": 21.0,
-        "avg_score": 25.0
+        "total_views": 28,
+        "avg_views": 9.3,
+        "avg_score": 11.3
       },
       "islamic_gold_visualizer": {
         "videos": 3,
-        "total_views": 328,
-        "avg_views": 109.3,
-        "avg_score": 113.3
+        "total_views": 283,
+        "avg_views": 94.3,
+        "avg_score": 100.3
+      },
+      "islamic_luminous_sky": {
+        "videos": 3,
+        "total_views": 356,
+        "avg_views": 118.7,
+        "avg_score": 132.7
+      },
+      "islamic_nature_transform": {
+        "videos": 3,
+        "total_views": 447,
+        "avg_views": 149.0,
+        "avg_score": 153.0
+      },
+      "islamic_science_qa_3d": {
+        "videos": 3,
+        "total_views": 503,
+        "avg_views": 167.7,
+        "avg_score": 173.7
       }
     },
     "long": {
+      "islamic_cinematic_metaphor": {
+        "videos": 1,
+        "total_views": 0,
+        "avg_views": 0.0,
+        "avg_score": 0.0
+      },
       "islamic_particle_map": {
-        "videos": 1,
-        "total_views": 0,
-        "avg_views": 0.0,
-        "avg_score": 0.0
-      },
-      "islamic_paper_craft": {
-        "videos": 1,
-        "total_views": 0,
-        "avg_views": 0.0,
-        "avg_score": 0.0
-      },
-      "islamic_luminous_sky": {
         "videos": 1,
         "total_views": 0,
         "avg_views": 0.0,
@@ -523,47 +510,41 @@
     }
   },
   "pillar_leaderboard": {
+    "Reflective Hadith & Qur'an Metaphors": {
+      "videos": 10,
+      "total_views": 488,
+      "avg_views": 48.8,
+      "avg_score": 55.4
+    },
     "Sunnah & Brain Science Map": {
       "videos": 8,
-      "total_views": 510,
-      "avg_views": 63.8,
-      "avg_score": 66.8
-    },
-    "Sunnah Craft Stories": {
-      "videos": 2,
-      "total_views": 23,
-      "avg_views": 11.5,
-      "avg_score": 23.5
-    },
-    "Prophetic Habits & Daily Sunnah": {
-      "videos": 10,
-      "total_views": 1150,
-      "avg_views": 115.0,
-      "avg_score": 121.6
-    },
-    "Minute Wisdom & Healing Duas": {
-      "videos": 5,
-      "total_views": 1143,
-      "avg_views": 228.6,
-      "avg_score": 258.6
-    },
-    "Islamic Science Q&A (3D)": {
-      "videos": 6,
-      "total_views": 755,
-      "avg_views": 125.8,
-      "avg_score": 131.8
-    },
-    "Reflective Hadith & Qur'an Metaphors": {
-      "videos": 6,
-      "total_views": 926,
-      "avg_views": 154.3,
-      "avg_score": 190.3
+      "total_views": 699,
+      "avg_views": 87.4,
+      "avg_score": 90.4
     },
     "Qur'an Wisdom & Mental Peace": {
       "videos": 6,
-      "total_views": 802,
-      "avg_views": 133.7,
-      "avg_score": 147.7
+      "total_views": 857,
+      "avg_views": 142.8,
+      "avg_score": 157.8
+    },
+    "Prophetic Habits & Daily Sunnah": {
+      "videos": 6,
+      "total_views": 960,
+      "avg_views": 160.0,
+      "avg_score": 170.0
+    },
+    "Minute Wisdom & Healing Duas": {
+      "videos": 6,
+      "total_views": 1409,
+      "avg_views": 234.8,
+      "avg_score": 264.8
+    },
+    "Islamic Science Q&A (3D)": {
+      "videos": 6,
+      "total_views": 756,
+      "avg_views": 126.0,
+      "avg_score": 132.0
     }
   },
   "interaction_summary": {
@@ -571,7 +552,7 @@
     "top_votes": []
   },
   "system_health": {
-    "total_episodes": 41,
+    "total_episodes": 44,
     "next_youtube_date": ""
   },
   "winning_patterns": [
@@ -580,22 +561,6 @@
     "Interactive A/B survival choice cliffhangers driving Part 2 anticipation"
   ],
   "recommended_sequels": [
-    {
-      "topic": "Part 2: On the days you feel like giving up, hold on to Surah Al-B — What Happens Next in Your Brain",
-      "angle": "Direct sequel expanding on our top-performing video (614 views on Threads) with deeper neuroscience + 3-step fix",
-      "hook": "Everyone loved our breakdown on On the days you feel like giving up, hold on —here is Part 2 showing what happens inside your brain next.",
-      "source_video_id": "18354930982248029",
-      "source_views": 614,
-      "keywords": [
-        "the",
-        "days",
-        "you",
-        "feel",
-        "like",
-        "part 2",
-        "neuroscience"
-      ]
-    },
     {
       "topic": "Part 2: Even the way you drink water can heal your nervous system. — What Happens Next in Your Brain",
       "angle": "Direct sequel expanding on our top-performing video (582 views on Threads) with deeper neuroscience + 3-step fix",
@@ -608,6 +573,22 @@
         "way",
         "you",
         "drink",
+        "part 2",
+        "neuroscience"
+      ]
+    },
+    {
+      "topic": "Part 2: Surah Al-Kahf isn't just a Friday checklist—it's mental ar — What Happens Next in Your Brain",
+      "angle": "Direct sequel expanding on our top-performing video (477 views on Threads) with deeper neuroscience + 3-step fix",
+      "hook": "Everyone loved our breakdown on Surah Al-Kahf isn't just a Friday checklist—i—here is Part 2 showing what happens inside your brain next.",
+      "source_video_id": "17932205973445610",
+      "source_views": 477,
+      "keywords": [
+        "surah",
+        "kahf",
+        "isnt",
+        "just",
+        "friday",
         "part 2",
         "neuroscience"
       ]
