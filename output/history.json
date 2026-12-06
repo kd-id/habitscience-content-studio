@@ -1221,5 +1221,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_212341_the-5-word-verse-that-calms-a-racing/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-06_232613_the-4-life-traps-in-surah-al-kahf-th",
+    "slug": "the-4-life-traps-in-surah-al-kahf-that-test-you",
+    "topic": "The 4 Life Traps in Surah Al-Kahf That Test You Every Week",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-06 23:47:12 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "open_book_3d",
+      "dome_medallion_3d",
+      "ocean_needle_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "7stzASdz6To",
+      "YouTube Shorts (9:16)": "a56GwKvPE9w",
+      "Instagram Reels": "17996326343886200",
+      "Instagram Carousel": "18124718890963297",
+      "X & Threads": "threads:17932205973445610",
+      "Facebook Page Reels": "1646917396348167"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_232613_the-4-life-traps-in-surah-al-kahf-th/PUBLISH_REPORT.md"
   }
 ]
