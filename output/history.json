@@ -1256,5 +1256,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_232613_the-4-life-traps-in-surah-al-kahf-th/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-07_022319_dip-a-needle-in-the-ocean-why-your-d",
+    "slug": "dip-a-needle-in-the-ocean-why-your-daily-worries",
+    "topic": "Dip a Needle in the Ocean: Why Your Daily Worries Are So Small",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-07 02:41:45 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "compass_arch_3d",
+      "calendar_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "VKKFSK7eVtw",
+      "YouTube Shorts (9:16)": "5IfI8dvEQnw",
+      "Instagram Reels": "18104542463439438",
+      "Instagram Carousel": "18093844361267722",
+      "X & Threads": "threads:18172467592470639",
+      "Facebook Page Reels": "1422141809995435"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_022319_dip-a-needle-in-the-ocean-why-your-d/PUBLISH_REPORT.md"
   }
 ]
