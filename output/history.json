@@ -1116,5 +1116,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_021909_why-does-washing-with-cool-water-wud/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-06_075909_why-one-genuine-smile-is-charityand",
+    "slug": "why-one-genuine-smile-is-charityand-calms-two-ne",
+    "topic": "Why One Genuine Smile Is Charity—and Calms Two Nervous Systems at Once",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-06 08:12:18 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "balance_scale_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "a557we3Z1os",
+      "YouTube Shorts (9:16)": "3J7RiAcF-sQ",
+      "Instagram Reels": "18135192796841104",
+      "Instagram Carousel": "18124185220980097",
+      "X & Threads": "threads:17897908743438657",
+      "Facebook Page Reels": "1134125042765313"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_075909_why-one-genuine-smile-is-charityand/PUBLISH_REPORT.md"
   }
 ]
