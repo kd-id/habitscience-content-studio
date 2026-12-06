@@ -1186,5 +1186,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_141845_the-10-second-morning-dua-that-progr/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-06_212341_the-5-word-verse-that-calms-a-racing",
+    "slug": "the-5-word-verse-that-calms-a-racing-mind-surah",
+    "topic": "The 5-Word Verse That Calms a Racing Mind (Surah Ar-Ra'd 13:28)",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-06 21:40:31 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "storm_to_bloom_3d",
+      "crescent_window_3d",
+      "fajr_mosque_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "PV3az79aQ1c",
+      "YouTube Shorts (9:16)": "QorKdzYr4Eg",
+      "Instagram Reels": "17959459680304142",
+      "Instagram Carousel": "17981331098935362",
+      "X & Threads": "threads:18217369453363677",
+      "Facebook Page Reels": "1697627678824293"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_212341_the-5-word-verse-that-calms-a-racing/PUBLISH_REPORT.md"
   }
 ]
