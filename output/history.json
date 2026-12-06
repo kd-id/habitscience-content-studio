@@ -1151,5 +1151,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_075909_why-one-genuine-smile-is-charityand/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-06_141845_the-10-second-morning-dua-that-progr",
+    "slug": "the-10-second-morning-dua-that-programs-your-bra",
+    "topic": "The 10-Second Morning Dua That Programs Your Brain for Meaningful Work",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-06 14:32:39 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "lantern_heart_3d",
+      "water_pitcher_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "0X36MPlkdiQ",
+      "YouTube Shorts (9:16)": "Yk2Tu3x8h8k",
+      "Instagram Reels": "17964371052260485",
+      "Instagram Carousel": "18208225891380433",
+      "X & Threads": "threads:18134400265862669",
+      "Facebook Page Reels": "1684405489809179"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-06_141845_the-10-second-morning-dua-that-progr/PUBLISH_REPORT.md"
   }
 ]
