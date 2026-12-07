@@ -749,9 +749,89 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 self.assertIn(acts["ab_choice"]["option_a"], txt)
                 self.assertIn(acts["ab_choice"]["option_b"], txt)
                 self.assertIn("AmiriCalligraphy", txt)
+                self.assertIn('id="hostStage"', txt)
+                self.assertIn('id="hostVoiceRig"', txt)
+                for p_name in ("pose_hook", "pose_countdown", "pose_like_a", "pose_choose_ab"):
+                    self.assertTrue((pdir / "assets" / "host" / f"{p_name}.png").exists())
             qa = run_hyperframes_check(Path(td) / "v21_islamic_nature_transform", timeout_sec=60)
             self.assertTrue(qa.get("ok"), f"HyperFrames QA failed: {qa}")
             self.assertEqual(qa.get("error_count"), 0)
+
+    def test_v215_host_animator_vo_intonation_curve_and_pose_timeline(self) -> None:
+        import math
+        import struct
+        import wave
+        from src.host_animator import extract_vo_intonation_curve, resolve_host_pose_timeline
+
+        with tempfile.TemporaryDirectory() as td:
+            wav_p = Path(td) / "test_vo.wav"
+            sr = 16000
+            dur_s = 8.0
+            nframes = int(sr * dur_s)
+            samples: list[int] = []
+            for i in range(nframes):
+                t = i / sr
+                if t < 1.5 or t >= 5.5:
+                    # Active speech burst (modulated multi-tone)
+                    val = int(18000 * math.sin(2 * math.pi * 240 * t) * (0.6 + 0.4 * math.sin(2 * math.pi * 6 * t)))
+                elif 2.5 <= t <= 5.5:
+                    # Arabic recitation window (must be calmly damped to 0 in host bounce curve)
+                    val = int(16000 * math.sin(2 * math.pi * 210 * t))
+                else:
+                    val = 0
+                samples.append(max(-32767, min(32767, val)))
+            with wave.open(str(wav_p), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(struct.pack(f"<{len(samples)}h", *samples))
+
+            arabic_win = {"start": 2.5, "end": 5.5}
+            curve = extract_vo_intonation_curve(wav_p, total_dur=dur_s, arabic_window=arabic_win, sample_hz=12)
+            self.assertEqual(len(curve), 96)
+            speech_e = [curve[i][0] for i in range(3, 15)]
+            silence_e = [curve[i][0] for i in range(19, 28)]
+            arabic_e = [curve[i][0] for i in range(32, 62)]
+            tail_e = [curve[i][0] for i in range(69, 90)]
+            self.assertTrue(max(speech_e) >= 40)
+            self.assertEqual(max(silence_e), 0)
+            self.assertEqual(max(arabic_e), 0)
+            self.assertTrue(max(tail_e) >= 40)
+
+        bounds = {
+            "act1_start": 0.0,
+            "act2_start": 4.2,
+            "act3_start": 8.4,
+            "act4_start": 16.0,
+            "cta_split": 19.6,
+            "total": 26.0,
+        }
+        scenes = [
+            {"start": 0.0, "headline": "STOP QUITTING ON DAY TWO"},
+            {"start": 4.2, "headline": "SAHIH AL-BUKHARI 69"},
+            {"start": 8.4, "headline": "WHY YOUR BRAIN SHUTS DOWN"},
+            {"start": 16.0, "headline": "DON'T RUSH..."},
+            {"start": 19.6, "headline": "PICK A OR B"},
+        ]
+        captions = [
+            {"start": 0.2, "end": 1.8, "words": [{"w": "Ever"}, {"w": "quit"}, {"w": "early?"}]},
+            {"start": 2.1, "end": 3.8, "words": [{"w": "Why"}, {"w": "does"}, {"w": "shame"}, {"w": "stop?"}]},
+            {"start": 8.6, "end": 10.6, "words": [{"w": "Science"}, {"w": "shows"}, {"w": "stress."}]},
+            {"start": 11.4, "end": 14.5, "words": [{"w": "Tiny"}, {"w": "steps"}, {"w": "bring"}, {"w": "calm"}, {"w": "focus."}]},
+        ]
+        cues = resolve_host_pose_timeline(scenes, captions, {}, bounds, arabic_window={"start": 4.2, "end": 8.4}, is_short=True)
+        poses_seq = [c["pose"] for c in cues]
+        for expected in (
+            "pose_hook",
+            "pose_explain",
+            "pose_reflect",
+            "pose_aha",
+            "pose_countdown",
+            "pose_like_a",
+            "pose_subscribe_b",
+            "pose_choose_ab",
+        ):
+            self.assertIn(expected, poses_seq, f"Missing pose {expected} in {cues}")
 
 
 if __name__ == "__main__":

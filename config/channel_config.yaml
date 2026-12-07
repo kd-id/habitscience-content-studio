@@ -23,6 +23,7 @@ branding:
 
 visual:
   style: "islamic_luminous"
+  interactive_2d_host: true
   cinematic_full_bleed: true
   # Hide heavy lower-third when full-bleed art is active so animated captions shine unobstructed
   minimal_chapter_overlay: true

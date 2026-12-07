@@ -30,6 +30,11 @@ from pathlib import Path
 from typing import Any
 
 from src.arabic_audio import resolve_dalil_arabic_audio
+from src.host_animator import (
+    HOST_POSE_NAMES,
+    extract_vo_intonation_curve,
+    resolve_host_pose_timeline,
+)
 from src.islamic_story_acts import resolve_story_acts
 from src.islamic_visual_engine import (
     _assemble_bilingual_voice_and_timeline,
@@ -45,6 +50,7 @@ _ASSETS_DIR = _PROJECT_ROOT / "assets"
 _GSAP_VENDOR = _ASSETS_DIR / "vendor" / "gsap.min.js"
 _FONTS_DIR = _ASSETS_DIR / "fonts"
 _KIT_DIR = _ASSETS_DIR / "papercraft_kit"
+_HOST_2D_DIR = _ASSETS_DIR / "host_2d"
 
 HYPERFRAMES_SUPPORTED_MODES: tuple[str, ...] = (
     "islamic_nature_transform",
@@ -602,6 +608,8 @@ def build_hyperframes_project(
     hero_art_path: Path | None = None,
     act3_art_path: Path | None = None,
     channel_handle: str = "@HabitSains",
+    vo_wav_path: Path | None = None,
+    enable_2d_host: bool = True,
 ) -> Path:
     """Scaffold a self-contained, offline-safe HyperFrames v0.10.4 project directory."""
     project_dir.mkdir(parents=True, exist_ok=True)
@@ -667,8 +675,57 @@ def build_hyperframes_project(
     )
 
     is_short = height >= width
+    has_host_2d = False
+    if is_short and enable_2d_host and all((_HOST_2D_DIR / f"{p}.png").exists() for p in HOST_POSE_NAMES):
+        host_out = assets_dir / "host"
+        host_out.mkdir(parents=True, exist_ok=True)
+        for p in HOST_POSE_NAMES:
+            shutil.copy2(_HOST_2D_DIR / f"{p}.png", host_out / f"{p}.png")
+        has_host_2d = True
+
     th = _theme_tokens(mode)
     bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes, is_short=is_short)
+
+    host_poses = (
+        resolve_host_pose_timeline(
+            scenes=scenes,
+            captions=captions,
+            story_acts=story_acts,
+            bounds=bounds,
+            arabic_window=arabic_window,
+            is_short=is_short,
+        )
+        if has_host_2d
+        else []
+    )
+    vo_curve = (
+        extract_vo_intonation_curve(
+            wav_path=vo_wav_path,
+            total_dur=bounds["total"],
+            arabic_window=arabic_window,
+            captions=captions,
+            sample_hz=8,
+        )
+        if has_host_2d
+        else []
+    )
+    host_stage_html = ""
+    if has_host_2d and host_poses:
+        init_pose = host_poses[0]["pose"]
+        imgs_html = "\n".join(
+            f'          <img id="hp_{p}" class="host-pose-img" src="assets/host/{p}.png" alt="{p}" style="opacity:{1 if p == init_pose else 0};" data-layout-allow-overlap />'
+            for p in HOST_POSE_NAMES
+        )
+        host_stage_html = f"""
+    <!-- STUDIO v21.5: 2D VOICE-REACTIVE INTERACTIVE HOST -->
+    <div id="hostStage" class="host-stage" data-layout-allow-overlap>
+      <div id="hostVoiceHalo" class="host-voice-halo" data-layout-allow-overlap></div>
+      <div id="hostVoiceRig" class="host-voice-rig" data-layout-allow-overlap>
+        <div id="hostSwapRig" class="host-swap-rig" data-layout-allow-overlap>
+{imgs_html}
+        </div>
+      </div>
+    </div>"""
 
     title_txt = str((scenes[0].get("headline") if scenes else "") or dalil.get("topic") or "Prophetic Wisdom").strip()
     explainer_head = str((scenes[1].get("headline") if len(scenes) >= 2 else "") or story_acts.get("stat_badge") or "How It Works In Your Mind").strip()
@@ -741,13 +798,14 @@ def build_hyperframes_project(
     gsap_tag = '<script src="assets/gsap.min.js"></script>' if (assets_dir / "gsap.min.js").exists() else '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>'
 
     # Responsive sizing tokens for 1080x1920 (9:16) vs 1920x1080 (16:9) inside 80% title-safe zone
-    pad_x = 96 if is_short else 160
-    pad_top = 148 if is_short else 86
-    title_sz = 56 if is_short else 52
-    h2_sz = 46 if is_short else 44
-    ar_sz = 54 if is_short else 50
+    pad_x = (68 if has_host_2d else 96) if is_short else 160
+    pad_top = (112 if has_host_2d else 148) if is_short else 86
+    title_sz = (54 if has_host_2d else 56) if is_short else 52
+    h2_sz = (42 if has_host_2d else 46) if is_short else 44
+    ar_sz = (50 if has_host_2d else 54) if is_short else 50
     art_dim = 480 if is_short else 380
-    cap_bottom = 175 if is_short else 74
+    cap_bottom = 158 if (is_short and has_host_2d) else (175 if is_short else 74)
+    act_pad_bottom = 540 if (is_short and has_host_2d) else (cap_bottom + 170)
 
     index_html = f"""<!doctype html>
 <html lang="en">
@@ -798,7 +856,7 @@ def build_hyperframes_project(
     .act-host {{
       position: absolute; inset: 0; z-index: 4;
       display: flex; align-items: center; justify-content: center;
-      padding: {pad_top}px {pad_x}px {cap_bottom + 170}px {pad_x}px;
+      padding: {pad_top}px {pad_x}px {act_pad_bottom}px {pad_x}px;
       overflow: hidden;
     }}
     /* Studio v20: Full-Bleed Cinematic Multi-Scene Backdrops (ZERO pasted box look!) */
@@ -841,25 +899,25 @@ def build_hyperframes_project(
     }}
     .fb-spacer {{ flex: 1; min-height: 20px; }}
     .p2-arc-overlay {{ width: 92%; max-width: 820px; height: auto; pointer-events: none; opacity: 0.92; }}
-    .p4-oct-overlay {{ width: {340 if is_short else 260}px; height: {340 if is_short else 260}px; margin: auto; pointer-events: none; opacity: 0.72; }}
-    .p5-ring-overlay {{ width: {360 if is_short else 260}px; height: {360 if is_short else 260}px; margin: auto; pointer-events: none; opacity: 0.78; }}
-    .p6-letterbox-top {{ position: absolute; top: 0; left: 0; right: 0; height: {110 if is_short else 64}px; background: #04060A; z-index: 2; pointer-events: none; }}
-    .p6-letterbox-bot {{ position: absolute; bottom: 0; left: 0; right: 0; height: {120 if is_short else 64}px; background: #04060A; z-index: 2; pointer-events: none; }}
+    .p4-oct-overlay {{ width: {280 if (is_short and has_host_2d) else (340 if is_short else 260)}px; height: {280 if (is_short and has_host_2d) else (340 if is_short else 260)}px; margin: auto; pointer-events: none; opacity: 0.72; }}
+    .p5-ring-overlay {{ width: {290 if (is_short and has_host_2d) else (360 if is_short else 260)}px; height: {290 if (is_short and has_host_2d) else (360 if is_short else 260)}px; margin: auto; pointer-events: none; opacity: 0.78; }}
+    .p6-letterbox-top {{ position: absolute; top: 0; left: 0; right: 0; height: {96 if (is_short and has_host_2d) else (110 if is_short else 64)}px; background: #04060A; z-index: 2; pointer-events: none; }}
+    .p6-letterbox-bot {{ position: absolute; bottom: 0; left: 0; right: 0; height: {100 if (is_short and has_host_2d) else (120 if is_short else 64)}px; background: #04060A; z-index: 2; pointer-events: none; }}
     .hero-title {{
-      font-size: {60 if is_short else title_sz}px; font-weight: 900; line-height: 1.08;
+      font-size: {title_sz if (is_short and has_host_2d) else (60 if is_short else title_sz)}px; font-weight: 900; line-height: 1.08;
       letter-spacing: -0.02em; text-transform: uppercase;
       max-width: {width - pad_x * 2}px;
       text-shadow: 0 5px 0 #0B1220, 0 12px 28px rgba(0,0,0,0.68), 2px 2px 0 #0B1220, -2px -2px 0 #0B1220;
     }}
     /* Studio v21 Viral Shorts DNA (Symbolic Medallion + 4-Stage Gamified A/B CTA + Active Word Box) */
     .dna-icon-ring {{
-      width: 158px; height: 158px; border-radius: 50%;
+      width: {142 if has_host_2d else 158}px; height: {142 if has_host_2d else 158}px; border-radius: 50%;
       border: 3px solid rgba(255,255,255,0.44);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }}
     .dna-icon-card {{
-      width: 106px; height: 106px; border-radius: 26px;
+      width: {96 if has_host_2d else 106}px; height: {96 if has_host_2d else 106}px; border-radius: 26px;
       border: 5px solid #0B1220; box-shadow: 0 9px 0 #0B1220, 0 18px 34px rgba(0,0,0,0.48);
       display: flex; align-items: center; justify-content: center;
     }}
@@ -872,10 +930,10 @@ def build_hyperframes_project(
     .dna-stage {{
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 32px; text-align: center;
+      gap: {22 if has_host_2d else 32}px; text-align: center;
     }}
     .dna-head {{
-      font-size: 68px; font-weight: 900; line-height: 1.06; text-transform: uppercase;
+      font-size: {60 if has_host_2d else 68}px; font-weight: 900; line-height: 1.06; text-transform: uppercase;
       color: #FFFFFF; letter-spacing: -0.02em;
       text-shadow: 0 6px 0 #0B1220, 3px 3px 0 #0B1220, -3px -3px 0 #0B1220, 3px -3px 0 #0B1220, -3px 3px 0 #0B1220, 0 16px 32px rgba(0,0,0,0.68);
     }}
@@ -921,16 +979,33 @@ def build_hyperframes_project(
       pointer-events: none;
     }}
     .cap-pill {{
-      padding: 14px 26px; border-radius: 20px;
-      background: rgba(7, 11, 18, 0.88); border: 2px solid rgba(255,255,255,0.22);
-      color: #FFFFFF; font-size: {34 if is_short else 30}px; font-weight: 900;
-      line-height: 1.28; text-align: center;
-      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.55);
+      padding: {14 if (is_short and has_host_2d) else 14}px {20 if (is_short and has_host_2d) else 26}px; border-radius: 22px;
+      background: rgba(7, 11, 18, 0.86); border: 2px solid rgba(255,255,255,0.22);
+      color: #FFFFFF; font-size: {36 if (is_short and has_host_2d) else (34 if is_short else 30)}px; font-weight: 900;
+      line-height: 1.30; text-align: {'left' if (is_short and has_host_2d) else 'center'};
+      display: flex; flex-wrap: wrap; justify-content: {'flex-start' if (is_short and has_host_2d) else 'center'}; align-items: center; gap: 8px 10px;
+      text-shadow: 0 3px 0 #0B1220, 0 8px 16px rgba(0,0,0,0.65);
     }}
     .cap-w {{
       display: inline-block; padding: 3px 10px; border-radius: 10px;
       color: #FFFFFF; background: transparent;
+    }}
+    /* Studio v21.5: 2D Interactive Voice-Reactive Host Rig (Bottom-Left) */
+    .host-stage {{
+      position: absolute; left: 20px; bottom: 96px; width: 396px; height: 396px;
+      z-index: 8; pointer-events: none; overflow: visible;
+    }}
+    .host-voice-halo {{
+      position: absolute; left: 35px; bottom: 8px; width: 326px; height: 210px;
+      border-radius: 50%; pointer-events: none; opacity: 0.24;
+      background: radial-gradient(circle at 50% 62%, var(--accent) 0%, rgba(250,204,21,0.18) 45%, transparent 74%);
+    }}
+    .host-voice-rig, .host-swap-rig {{
+      position: absolute; inset: 0; transform-origin: 50% 94%; pointer-events: none;
+    }}
+    .host-pose-img {{
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; object-position: bottom center; display: block; pointer-events: none;
     }}
     .act3-eyebrow {{
       display: inline-block; padding: 10px 28px; border-radius: 999px;
@@ -1158,10 +1233,10 @@ def build_hyperframes_project(
       font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: 1.2px;
     }}
 
-    /* Synced Subtitles inside 80% Title-Safe Zone */
+    /* Synced Subtitles inside 80% Title-Safe Zone (Side-by-Side next to 2D Host on Shorts) */
     .cap-clip {{
-      position: absolute; left: {pad_x}px; right: {pad_x}px; bottom: {cap_bottom}px;
-      z-index: 8; display: flex; justify-content: center; pointer-events: none;
+      position: absolute; left: {422 if (is_short and has_host_2d) else pad_x}px; right: {48 if (is_short and has_host_2d) else pad_x}px; bottom: {cap_bottom}px;
+      z-index: 8; display: flex; justify-content: {'flex-start' if (is_short and has_host_2d) else 'center'}; pointer-events: none;
     }}
   </style>
 </head>
@@ -1210,6 +1285,8 @@ def build_hyperframes_project(
 
     <!-- SYNCED WORD-BOUNDARY CAPTIONS -->
 {captions_html}
+
+{host_stage_html}
 
     <!-- AUDIO TRACK -->
 {audio_tag}
@@ -1347,6 +1424,69 @@ def build_hyperframes_project(
       }}
     }});
 
+    // Studio v21.5: 2D Interactive Voice-Reactive Host Choreography (8Hz Intonation + Coalesced Breaths + Pose Cues)
+    const VO_CURVE = {json.dumps(vo_curve)};
+    const HOST_POSES = {json.dumps(host_poses)};
+    const ALL_HOST_IDS = {json.dumps([f"#hp_{p}" for p in HOST_POSE_NAMES])};
+    if (document.getElementById("hostStage") && HOST_POSES.length > 0) {{
+      const stepSec = 1.0 / 8.0;
+      let tiltDir = 1;
+      let i = 0;
+      while (i < VO_CURVE.length) {{
+        const t = +(i * stepSec).toFixed(3);
+        const [e, p, b] = VO_CURVE[i];
+        if (e === 0) {{
+          let j = i + 1;
+          while (j < VO_CURVE.length && VO_CURVE[j][0] === 0 && (j - i) < 6) {{
+            j++;
+          }}
+          const span = +((j - i) * stepSec).toFixed(3);
+          const breath = Math.sin((t + span * 0.5) * 2.1);
+          const sw = Math.sin((t + span * 0.5) * 1.1);
+          tl.to("#hostVoiceRig", {{
+            y: +(breath * -2.8).toFixed(2),
+            scaleX: +(1.0 - breath * 0.008).toFixed(4),
+            scaleY: +(1.0 + breath * 0.012).toFixed(4),
+            rotation: +(sw * 0.65).toFixed(2),
+            duration: span,
+            ease: "sine.inOut",
+          }}, t);
+          tl.to("#hostVoiceHalo", {{ scale: 0.92, opacity: 0.14, duration: span, ease: "sine.inOut" }}, t);
+          i = j;
+          continue;
+        }}
+        const en = e / 100.0;
+        const pk = p / 100.0;
+        const br = b / 100.0;
+        if (pk > 0.22) {{
+          tiltDir = -tiltDir;
+        }}
+        const bobY = -(en * 13.0 + pk * 8.0);
+        const scY = +(1.0 + en * 0.048 + pk * 0.032).toFixed(4);
+        const scX = +(1.0 - en * 0.024).toFixed(4);
+        const rot = +(tiltDir * (0.9 + en * 2.2 + br * 1.1)).toFixed(2);
+        tl.to("#hostVoiceRig", {{ y: bobY, scaleX: scX, scaleY: scY, rotation: rot, duration: stepSec, ease: "sine.inOut" }}, t);
+        tl.to("#hostVoiceHalo", {{ scale: +(0.94 + en * 0.24).toFixed(3), opacity: +(0.18 + en * 0.44).toFixed(3), duration: stepSec, ease: "sine.inOut" }}, t);
+        i++;
+      }}
+
+      tl.set(ALL_HOST_IDS, {{ opacity: 0 }}, 0);
+      tl.set("#hp_" + HOST_POSES[0].pose, {{ opacity: 1 }}, 0);
+      tl.fromTo("#hostSwapRig", {{ y: 44, scale: 0.88, opacity: 0 }}, {{ y: 0, scale: 1.0, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }}, 0);
+
+      for (let k = 1; k < HOST_POSES.length; k++) {{
+        const prevPose = HOST_POSES[k - 1].pose;
+        const curPose = HOST_POSES[k].pose;
+        const tk = HOST_POSES[k].t;
+        const tAnt = Math.max(0.0, +(tk - 0.09).toFixed(3));
+        tl.to("#hostSwapRig", {{ y: 20, scaleY: 0.90, scaleX: 1.07, duration: 0.09, ease: "power2.in" }}, tAnt);
+        tl.set("#hp_" + prevPose, {{ opacity: 0 }}, tk);
+        tl.set("#hp_" + curPose, {{ opacity: 1 }}, tk);
+        tl.to("#hostSwapRig", {{ y: -12, scaleY: 1.06, scaleX: 0.96, duration: 0.14, ease: "back.out(2.0)" }}, tk);
+        tl.to("#hostSwapRig", {{ y: 0, scaleY: 1.0, scaleX: 1.0, duration: 0.16, ease: "power2.out" }}, +(tk + 0.14).toFixed(3));
+      }}
+    }}
+
     window.__timelines = window.__timelines || {{}};
     window.__timelines["main"] = tl;
     tl.seek(0);
@@ -1359,7 +1499,7 @@ def build_hyperframes_project(
     return index_path
 
 
-def run_hyperframes_check(project_dir: Path, timeout_sec: int = 40) -> dict[str, Any]:
+def run_hyperframes_check(project_dir: Path, timeout_sec: int = 75) -> dict[str, Any]:
     """Run HyperFrames official built-in QA gate (`hyperframes check --json`) and parse structured diagnostics."""
     cli = find_hyperframes_cli()
     env = {**os.environ, "HYPERFRAMES_TELEMETRY": "0", "DO_NOT_TRACK": "1"}
@@ -1532,6 +1672,8 @@ def render_hyperframes_video_for_pipeline(
         hero_art_path=hero_art,
         act3_art_path=act3_art,
         channel_handle=handle,
+        vo_wav_path=master_voice_wav,
+        enable_2d_host=bool(config.get("visual", {}).get("interactive_2d_host", True)),
     )
 
     # 5. Built-in HyperFrames QA Gate (`hyperframes check --json`)
