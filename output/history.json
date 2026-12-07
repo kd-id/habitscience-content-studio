@@ -1291,5 +1291,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_022319_dip-a-needle-in-the-ocean-why-your-d/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-07_081748_how-does-rhythmic-dhikr-quiet-an-ove",
+    "slug": "how-does-rhythmic-dhikr-quiet-an-overactive-anxi",
+    "topic": "How Does Rhythmic Dhikr Quiet an Overactive Anxious Brain?",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-07 08:26:59 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "hourglass_focus_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "5zrK9dvjW24",
+      "YouTube Shorts (9:16)": "SAWxykZJsco",
+      "Instagram Reels": "18081165245732235",
+      "Instagram Carousel": "18126120547983191",
+      "X & Threads": "threads:18039344597906932",
+      "Facebook Page Reels": "2208394980062857"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_081748_how-does-rhythmic-dhikr-quiet-an-ove/PUBLISH_REPORT.md"
   }
 ]
