@@ -1395,5 +1395,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_211940_leaving-what-doesnt-concern-you-the/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-08_034749_why-hardship-never-comes-alone-surah",
+    "slug": "why-hardship-never-comes-alone-surah-ash-sharh-9",
+    "topic": "Why Hardship Never Comes Alone (Surah Ash-Sharh 94:5-6)",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-08 03:53:11 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "storm_to_bloom_3d",
+      "crescent_window_3d",
+      "fajr_mosque_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "irqwaMZyx8w",
+      "Instagram Reels": "18138101512775428",
+      "Instagram Carousel": "17964728985443450",
+      "X & Threads": "threads:18131869006845909",
+      "Facebook Page Reels": "1154704460626419"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-08_034749_why-hardship-never-comes-alone-surah/PUBLISH_REPORT.md"
   }
 ]
