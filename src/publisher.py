@@ -4,6 +4,7 @@ import base64
 import html
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -107,6 +108,14 @@ def _get_youtube_service(project_root: Path):
     return service, ""
 
 
+def _sanitize_youtube_text(text: str, max_len: int) -> str:
+    """Sanitize YouTube snippet metadata where `<`, `>`, or control chars trigger HTTP 400."""
+    cleaned = str(text or "").replace("->", "→").replace("<-", "←")
+    cleaned = cleaned.replace("<", "").replace(">", "")
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", cleaned)
+    return cleaned.strip()[:max_len]
+
+
 def _upload_youtube_video(
     service: Any,
     video_path: Path,
@@ -128,11 +137,27 @@ def _upload_youtube_video(
     if publish_at:
         status_obj["publishAt"] = publish_at
 
+    clean_title = _sanitize_youtube_text(title, 100) or "HabitSains Video"
+    clean_desc = _sanitize_youtube_text(description, 5000)
+    clean_tags: list[str] = []
+    seen_tags: set[str] = set()
+    tags_char_budget = 0
+    for raw_tag in (tags or []):
+        t_val = _sanitize_youtube_text(str(raw_tag).lstrip("#"), 60)
+        if not t_val or t_val.lower() in seen_tags:
+            continue
+        add_len = len(t_val) + (2 if " " in t_val else 0) + (1 if clean_tags else 0)
+        if tags_char_budget + add_len > 450 or len(clean_tags) >= 25:
+            break
+        seen_tags.add(t_val.lower())
+        clean_tags.append(t_val)
+        tags_char_budget += add_len
+
     body = {
         "snippet": {
-            "title": title[:100],
-            "description": description[:5000],
-            "tags": tags[:25],
+            "title": clean_title,
+            "description": clean_desc,
+            "tags": clean_tags,
             "categoryId": str(category_id),
         },
         "status": status_obj,
@@ -223,7 +248,7 @@ def _record_or_post_shorts_bridge(
         return
     title_hint = f" ({long_title[:65]})" if long_title else ""
     comment_text = (
-        f"Full deep dive{title_hint} -> https://youtu.be/{long_video_id}\n\n"
+        f"Full deep dive{title_hint} → https://youtu.be/{long_video_id}\n\n"
         "Which did you pick: A or B? Drop your vote below!"
     )
     if mode == "publish" and youtube_service is not None:
@@ -427,7 +452,7 @@ def publish_all_platforms(
         bridge_long_id, bridge_long_title = _resolve_bridge_long_target()
         shorts_desc = str(shorts_meta.get("caption_yt_shorts", "") or "")
         if bridge_long_id and f"youtu.be/{bridge_long_id}" not in shorts_desc:
-            shorts_desc = f"{shorts_desc}\n\nFull 8-min deep dive -> https://youtu.be/{bridge_long_id}".strip()
+            shorts_desc = f"{shorts_desc}\n\nFull 8-min deep dive → https://youtu.be/{bridge_long_id}".strip()
 
         if mode == "dry-run":
             results.append({

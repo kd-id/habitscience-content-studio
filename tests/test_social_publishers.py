@@ -469,17 +469,53 @@ class DirectSocialPublishersTest(unittest.TestCase):
         }
         with patch("src.publisher._get_youtube_service", return_value=(mock_yt, "")), patch(
             "src.publisher._upload_youtube_video", return_value=mock_upload_ret
-        ):
+        ) as mock_up:
             res = publish_all_platforms(bp, assets, self.root, pub_cfg, self.root, publish_mode="scheduled", include_long=False)
         by_plat = {r["platform"]: r for r in res["results"]}
         self.assertEqual(by_plat["YouTube Long (16:9)"]["status"], "SKIPPED_RHYTHM")
         self.assertEqual(by_plat["YouTube Shorts (9:16)"]["status"], "SCHEDULED")
+        sent_desc = mock_up.call_args.kwargs["description"]
+        self.assertIn("https://youtu.be/gmLVyCTy9Uk", sent_desc)
+        self.assertNotIn("<", sent_desc)
+        self.assertNotIn(">", sent_desc)
         # Never calls commentThreads().insert while scheduled Short is private!
         mock_yt.commentThreads.assert_not_called()
         bridge_rows = __import__("json").loads((self.root / "output" / "shorts_long_bridge.json").read_text(encoding="utf-8"))
         self.assertEqual(bridge_rows[0]["short_video_id"], "sh_new_123")
         self.assertEqual(bridge_rows[0]["long_video_id"], "gmLVyCTy9Uk")
         self.assertFalse(bridge_rows[0]["posted"])
+
+    def test_youtube_metadata_sanitizer_removes_forbidden_angle_brackets(self) -> None:
+        from src.publisher import _sanitize_youtube_text, _upload_youtube_video
+
+        self.assertEqual(_sanitize_youtube_text("Watch -> https://youtu.be/x <- now\x07", 200), "Watch → https://youtu.be/x ← now")
+        self.assertEqual(_sanitize_youtube_text("Hello <script>world</script>", 200), "Hello scriptworld/script")
+
+        mock_srv = MagicMock()
+        mock_srv.videos.return_value.insert.return_value.next_chunk.return_value = (None, {"id": "yt_ok_1"})
+        res = _upload_youtube_video(
+            service=mock_srv,
+            video_path=self.mp4,
+            title="Calm <Focus> -> Now",
+            description="Watch more -> https://youtu.be/gmLVyCTy9Uk\n<note>",
+            tags=["Sunnah", "sunnah", "#Mind -> Peace", "<bad>"],
+            category_id="27",
+            privacy_status="private",
+            made_for_kids=False,
+        )
+        self.assertEqual(res["video_id"], "yt_ok_1")
+        sent_body = mock_srv.videos.return_value.insert.call_args.kwargs["body"]
+        snip = sent_body["snippet"]
+        self.assertNotIn("<", snip["title"])
+        self.assertNotIn(">", snip["title"])
+        self.assertIn("→", snip["title"])
+        self.assertNotIn("<", snip["description"])
+        self.assertNotIn(">", snip["description"])
+        self.assertIn("→ https://youtu.be/gmLVyCTy9Uk", snip["description"])
+        self.assertEqual(snip["tags"], ["Sunnah", "Mind → Peace", "bad"])
+        # Release any handle held by MediaFileUpload before tearDown removes self.root
+        mock_srv.reset_mock()
+        __import__("gc").collect()
 
 
 if __name__ == "__main__":
