@@ -1361,5 +1361,38 @@
       "failed": 1
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_142231_monday-and-thursday-fasting-what-gen/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-07_211940_leaving-what-doesnt-concern-you-the",
+    "slug": "leaving-what-doesnt-concern-you-the-original-pro",
+    "topic": "Leaving What Doesn't Concern You: The Original Prophetic Focus Rule",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-07 21:26:18 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "water_pitcher_3d",
+      "lantern_heart_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "Instagram Reels": "18665967040043803",
+      "Instagram Carousel": "17999271012109909",
+      "X & Threads": "threads:17915757498581363",
+      "Facebook Page Reels": "1471627655174414"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 1,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 1
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_211940_leaving-what-doesnt-concern-you-the/PUBLISH_REPORT.md"
   }
 ]
