@@ -1326,5 +1326,40 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_081748_how-does-rhythmic-dhikr-quiet-an-ove/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-07_142231_monday-and-thursday-fasting-what-gen",
+    "slug": "monday-and-thursday-fasting-what-gentle-fasting",
+    "topic": "Monday and Thursday Fasting: What Gentle Fasting Does to Your Mental Clarity",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-07 14:35:37 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "balance_scale_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "6T0Xo4ziZPs",
+      "YouTube Shorts (9:16)": "ySSyOZYc05c",
+      "Instagram Reels": "17944096527396929",
+      "Instagram Carousel": "18656961361062177",
+      "X & Threads": "threads:17870634486675119",
+      "Facebook Page Reels": "1062879916823515"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 1
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_142231_monday-and-thursday-fasting-what-gen/PUBLISH_REPORT.md"
   }
 ]
