@@ -1382,16 +1382,17 @@
       "Instagram Reels": "18665967040043803",
       "Instagram Carousel": "17999271012109909",
       "X & Threads": "threads:17915757498581363",
-      "Facebook Page Reels": "1471627655174414"
+      "Facebook Page Reels": "1471627655174414",
+      "YouTube Shorts (9:16)": "rrIqfwRUp-U"
     },
     "counts": {
       "total": 8,
       "published": 3,
-      "scheduled": 1,
+      "scheduled": 2,
       "drafted": 0,
       "dry_run_ready": 0,
       "pending_setup": 2,
-      "failed": 1
+      "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-07_211940_leaving-what-doesnt-concern-you-the/PUBLISH_REPORT.md"
   }
