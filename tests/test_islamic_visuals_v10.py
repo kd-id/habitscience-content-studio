@@ -714,6 +714,45 @@ class TestIslamicVisualsV10(unittest.TestCase):
                     self.assertTrue((pdir / "assets" / "gsap.min.js").exists())
                     self.assertTrue((pdir / "assets" / "fonts" / "Amiri-Bold.ttf").exists())
 
+    def test_v21_shorts_viral_dna_word_box_and_gamified_ab_cta_all_6_pillars(self) -> None:
+        from src.hyperframes_engine import HYPERFRAMES_SUPPORTED_MODES, build_hyperframes_project, run_hyperframes_check
+
+        sample = PILLAR_TOPIC_BANKS["minute_wisdom_dua"][2]
+        meta = {"topic": sample["topic"], "angle": sample["angle"], "pillar": "minute_wisdom_dua", "dalil": sample["dalil"]}
+        scenes = [
+            {"idx": 0, "start": 0.0, "end": 4.0, "headline": "STILL OVERTHINKING?"},
+            {"idx": 1, "start": 4.0, "end": 8.0, "headline": sample["dalil"]["citation"]},
+            {"idx": 2, "start": 8.0, "end": 16.0, "headline": "WHY YOUR BRAIN CALMS"},
+            {"idx": 3, "start": 16.0, "end": 19.5, "headline": "DON'T RUSH..."},
+            {"idx": 4, "start": 19.5, "end": 26.0, "headline": "PICK A OR B"},
+        ]
+        acts = resolve_story_acts(meta, scenes)
+        self.assertIn("ab_choice", acts)
+        dalil_p = _resolve_dalil_payload(meta, scenes)
+        caps = [
+            {"start": 0.3, "end": 3.5, "words": [{"w": "Mind", "s": 0.3, "e": 1.2}, {"w": "racing?", "s": 1.2, "e": 2.8}]},
+            {"start": 16.2, "end": 19.2, "words": [{"w": "Pick", "s": 16.2, "e": 17.5}, {"w": "now.", "s": 17.5, "e": 19.0}]},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            for mode in HYPERFRAMES_SUPPORTED_MODES:
+                pdir = Path(td) / f"v21_{mode}"
+                idx_html = build_hyperframes_project(
+                    project_dir=pdir, mode=mode, width=1080, height=1920, total_dur=26.0,
+                    dalil=dalil_p, story_acts=acts, arabic_window={"start": 4.0, "end": 8.0},
+                    scenes=scenes, captions=caps,
+                )
+                txt = idx_html.read_text(encoding="utf-8")
+                self.assertIn('class="cap-w"', txt)
+                self.assertIn("DON&#x27;T RUSH...", txt)
+                self.assertIn("TAP LIKE!", txt)
+                self.assertIn("SUBSCRIBE!", txt)
+                self.assertIn(acts["ab_choice"]["option_a"], txt)
+                self.assertIn(acts["ab_choice"]["option_b"], txt)
+                self.assertIn("AmiriCalligraphy", txt)
+            qa = run_hyperframes_check(Path(td) / "v21_islamic_nature_transform", timeout_sec=60)
+            self.assertTrue(qa.get("ok"), f"HyperFrames QA failed: {qa}")
+            self.assertEqual(qa.get("error_count"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

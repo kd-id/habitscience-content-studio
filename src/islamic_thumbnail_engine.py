@@ -134,6 +134,7 @@ def _resolve_thumb_theme(blueprint: dict[str, Any], config: dict[str, Any] | Non
         "islamic_gold_visualizer": "quran_mental_peace",
         "islamic_particle_map": "sunnah_particle_map",
         "islamic_cinematic_metaphor": "hadith_cinematic_story",
+        "islamic_science_qa_3d": "islamic_science_qa_pov",
         "pov_3d_toon": "islamic_science_qa_pov",
     }
     for k in ("visual_style_short", "visual_style_long"):
@@ -511,7 +512,7 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
   /* Subtle cinema vignette so giant left hook text pops with 100% contrast even at 168px mobile feed! */
   .thumb::before {{
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg, rgba(4,7,14,0.84) 0%, rgba(4,7,14,0.62) 45%, rgba(4,7,14,0.08) 76%, rgba(4,7,14,0.22) 100%);
+    background: linear-gradient(90deg, rgba(4,7,14,0.82) 0%, rgba(4,7,14,0.56) 44%, rgba(4,7,14,0.04) 76%, rgba(4,7,14,0.14) 100%);
   }}
   .left-col {{
     position: relative; z-index: 6; width: 655px;

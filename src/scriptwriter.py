@@ -21,9 +21,9 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Gentle, deeply comforting emotional reset—starts with heaviness, worry, or anger, then washes it clean into serene hope.\n"
             "- Visual context: Hexagonal dark ember earth & flames extinguishing with steam -> falling blue teardrop into meadow pool -> sunlit wildflowers & fruit/blossom trees + 1/7..7/7 dots + Amiri Arabic calligraphy.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words.\n"
-            "- Shorts 5-beat arc (75-100 English words so Saudi Arabic Dua VO + calm English lands ~38-48s): 01 THE HEAT (name the worry/anger) -> 02 THE DUA (reflect on the verified Prophetic Dua recited right after Scene 1) -> 03 COOLING SCIENCE (how calming the body/mind extinguishes stress) -> 04 DAILY RESET (1 gentle habit) -> 05 BLOOM (save & share peace)."
+            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 STOP-THE-SCROLL HOOK -> 02 DUA MEANING -> 03 COOLING MIND SCIENCE -> 04 3-2-1 REFLECTION PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
         ),
-        "long_sections": "THE HEAT / VERIFIED PROPHETIC DUA / CALMING THE STORM / EVERYDAY MIND SCIENCE / DAILY SHIFT 1 / DAILY SHIFT 2 / STEADY PEACE / CLOSING",
+        "long_sections": "THE HEAT / REAL-LIFE MOMENT / VERIFIED PROPHETIC DUA / SUBTLE MEANING / EVERYDAY MIND SCIENCE PT 1 / EVERYDAY MIND SCIENCE PT 2 / COMMON MISTAKE #1 / COMMON MISTAKE #2 / DAILY SHIFT 1 / DAILY SHIFT 2 / 7-DAY RESET / GUIDED 60S PAUSE / CLOSING",
         "short_badge_example": "01 • CALM THE STORM",
     },
     "prophetic_habits": {
@@ -34,9 +34,9 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Warm, reassuring, practical step-by-step Prophetic habit coaching.\n"
             "- Visual context: Shifting 5-prayer sky (Fajr -> Dhuhr -> Asr -> Maghrib -> Isha) with mosque & palm silhouette reflected in calm water, showing the verified Amiri Arabic calligraphy card + glowing step dots.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words so it fits cleanly above the Arabic calligraphy card.\n"
-            "- Shorts 5-6 beat arc (80-105 English words so Arabic VO + calm English lands ~40-50s): 01 REFLECT (everyday struggle) -> 02 THE SUNNAH (exact verified Hadith/Dua) -> 03 MIND SCIENCE (why it helps your brain) -> 04 STEP 1 (tiny easy start) -> 05 SHARE PEACE (soft save/share CTA)."
+            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 VISCERAL HABIT HOOK -> 02 VERIFIED SUNNAH -> 03 BRAIN SCIENCE -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
         ),
-        "long_sections": "REFLECT / THE MODERN STRUGGLE / THE VERIFIED SUNNAH / EVERYDAY BRAIN SCIENCE / STEP 1 / STEP 2 / GENTLE CONSISTENCY / CLOSING",
+        "long_sections": "REFLECT / THE MODERN STRUGGLE / THE VERIFIED SUNNAH / EVERYDAY BRAIN SCIENCE PT 1 / WHY WILLPOWER FAILS / BRAIN SCIENCE PT 2 / STEP 1 / STEP 2 / STEP 3 / COMMON MISTAKE / 7-DAY CHALLENGE / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • REFLECT",
     },
     "sunnah_paper_story": {
@@ -45,11 +45,11 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
         "nature_audio": "dawn_breeze",
         "rhythm_rules": (
             "- Tone: Friendly, bright, crisp visual explainer—feels like a warm storybook lesson anyone from teen to adult enjoys sharing.\n"
-            "- Visual context: Pastel sky-blue 3D layered paper-cutout diorama with curling wall calendar, open 3D paper book, layered emerald paper hills, Islamic arch medallion, and a respectful faceless minimalist presenter in navy kurta.\n"
+            "- Visual context: Pastel sky-blue 3D layered paper-cutout diorama with curling wall calendar, open 3D paper book, layered emerald paper hills, Islamic arch medallion.\n"
             "- Headline rule: Keep every `visual_headline` bold and <= 4 words (renders as crisp cutout display text at top).\n"
-            "- Shorts 5-beat arc (80-105 English words so Arabic VO + bright calm English lands ~40-50s): 01 HOOK (relatable everyday question) -> 02 SUNNAH LESSON (verified Hadith meaning) -> 03 BRAIN BENEFIT (why science confirms this daily habit) -> 04 TRY TODAY (simple memorable action) -> 05 SHARE BARAKAH (warm closing)."
+            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 CURIOSITY HOOK -> 02 SUNNAH LESSON -> 03 BRAIN BENEFIT -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
         ),
-        "long_sections": "OPENING STORY / VERIFIED HADITH / WHY IT MATTERS / BRAIN & HABIT SCIENCE / PRACTICAL STEP 1 / PRACTICAL STEP 2 / WEEKLY RHYTHM / CLOSING",
+        "long_sections": "OPENING STORY / EVERYDAY QUESTION / VERIFIED HADITH / WHY IT MATTERS / BRAIN SCIENCE PT 1 / BRAIN SCIENCE PT 2 / COMMON MISTAKE / PRACTICAL STEP 1 / PRACTICAL STEP 2 / PRACTICAL STEP 3 / WEEKLY RHYTHM / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • STORY",
     },
     "quran_mental_peace": {
@@ -60,9 +60,9 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Deeply serene, intimate, unhurried late-night reflection—every sentence feels like a calm breath of peace.\n"
             "- Visual context: Pitch-black obsidian canvas with a glowing 24k gold voice-reactive radial sunburst visualizer and word-by-word gold Arabic & English karaoke. Real uncut Syaikh Mishary Alafasy Qur'an tilawah plays automatically right after Scene 1!\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words because it displays inside a sleek bottom gold insight pill.\n"
-            "- Shorts 4-5 beat arc (65-85 English words total so uncut real Qari tilawah + calm English lands cleanly ~42-53s): 01 QUIET PAIN (short 1-sentence hook before Qari recites) -> 02 DEEP MEANING (gentle nuance right after tilawah) -> 03 CALM SCIENCE (how it settles stress/overthinking) -> 04 PEACE (warm save reminder)."
+            "- Rhythm: 32-42s Shorts (55-75 English words total so uncut real Qari tilawah + English lands cleanly ~34-42s, 5 beats: 01 QUIET PAIN HOOK -> 02 DEEP MEANING -> 03 CALM SCIENCE -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA)."
         ),
-        "long_sections": "QUIET PAIN / THE AYAH / SUBTLE MEANING / CALM MIND SCIENCE / HIDDEN NOISE / DAILY ANCHOR / LIVING THE VERSE / CLOSING PEACE",
+        "long_sections": "QUIET PAIN / THE MODERN NOISE / THE AYAH / SUBTLE LINGUISTIC MEANING / CALM MIND SCIENCE PT 1 / HIDDEN NOISE / CALM MIND SCIENCE PT 2 / DAILY ANCHOR 1 / DAILY ANCHOR 2 / LIVING THE VERSE / 7-NIGHT EXPERIMENT / GUIDED BREATH / CLOSING PEACE",
         "short_badge_example": "01 • QUIET PAIN",
     },
     "sunnah_particle_map": {
@@ -71,11 +71,11 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
         "nature_audio": "calm_water",
         "rhythm_rules": (
             "- Tone: Structured, illuminating wisdom mapping—breaks timeless Prophetic frameworks into crystal-clear mental landmarks.\n"
-            "- Visual context: Mood-shifting cosmic canvas where 380+ luminous particles morph across symbolic shapes (crescent, cave arch, 1/3 balance rings, brain waves, circular 4-node summary map) above centered white-outlined subtitles and 4 milestone pills (REFLECT / SUNNAH / SCIENCE / HABIT).\n"
+            "- Visual context: Mood-shifting cosmic canvas where luminous particles morph across symbolic shapes (crescent, cave arch, 1/3 balance rings, brain waves).\n"
             "- Headline rule: Keep every `visual_headline` punchy and <= 5 words (renders in bold uppercase at the top).\n"
-            "- Shorts 5-beat arc (85-110 English words so Arabic VO + calm English lands ~42-52s): 01 FRAMEWORK HOOK (curiosity question) -> 02 VERIFIED HADITH (clear meaning) -> 03 THE SCIENCE (everyday brain/body reason) -> 04 MODERN TRAP (contrast with noisy modern habit) -> 05 DAILY SHIFT (memorable rule + save CTA)."
+            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 FRAMEWORK HOOK -> 02 VERIFIED HADITH -> 03 THE SCIENCE -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
         ),
-        "long_sections": "THE FRAMEWORK / THE VERIFIED SOURCE / BRAIN & BODY SCIENCE / THE MODERN TRAP / KEY INSIGHT 1 / KEY INSIGHT 2 / DAILY SHIFT / CLOSING",
+        "long_sections": "THE FRAMEWORK / WHY THIS TRAP WINS / THE VERIFIED SOURCE / BRAIN SCIENCE PT 1 / THE MODERN TRAP / BRAIN SCIENCE PT 2 / KEY INSIGHT 1 / KEY INSIGHT 2 / DAILY SHIFT 1 / DAILY SHIFT 2 / 7-DAY AUDIT / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • FRAMEWORK",
     },
     "hadith_cinematic_story": {
@@ -84,11 +84,11 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
         "nature_audio": "calm_water",
         "rhythm_rules": (
             "- Tone: Deeply reflective, cinematic storytelling—short poetic spoken lines that paint vivid visual metaphors (needle in the ocean, endless plain, quiet surrender at sunset).\n"
-            "- Visual context: Full-bleed atmospheric scenes shifting beat-by-beat (luminous needle + glowing drop over sunlit ocean -> midnight ocean vista -> infinite twilight plain -> mirror water ripple -> warm rose-gold sunset clouds) with crisp centered white-outlined conversational subtitles.\n"
+            "- Visual context: Full-bleed atmospheric scenes shifting beat-by-beat with crisp active highlighted storytelling subtitles.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words.\n"
-            "- Shorts 5-beat arc (80-105 English words so Arabic VO + reflective English lands ~40-50s): 01 THE IMAGE (vivid opening metaphor) -> 02 THE MEANING (what the authentic Hadith/Ayah teaches) -> 03 MIND SHIFT (moving from scarcity/fear to calm trust) -> 04 QUIET COURAGE (practical heart shift today) -> 05 SURRENDER (warm closing reminder)."
+            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 VIVID IMAGE HOOK -> 02 MEANING -> 03 MIND SHIFT -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
         ),
-        "long_sections": "THE METAPHOR / AUTHENTIC SOURCE / SEEING CLEARLY / MINDSET SCIENCE / LETTING GO / QUIET COURAGE / DAILY REFLECTION / CLOSING",
+        "long_sections": "THE METAPHOR / REAL-LIFE STORY / AUTHENTIC SOURCE / SEEING CLEARLY / MINDSET SCIENCE PT 1 / LETTING GO / MINDSET SCIENCE PT 2 / QUIET COURAGE 1 / QUIET COURAGE 2 / DAILY REFLECTION / 7-DAY SHIFT / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • METAPHOR",
     },
 }
@@ -128,9 +128,24 @@ def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
             )
         dalil_block += _load_competitor_hook_block()
 
-        # ANTI-RANCU ISOLATION: Studio v10 Islamic formats get a pure, dedicated prompt with ZERO legacy POV bloat!
-        if pillar_id in ISLAMIC_FORMAT_PROFILES:
-            prof = ISLAMIC_FORMAT_PROFILES[pillar_id]
+        # ANTI-RANCU ISOLATION: Studio v21 Islamic formats get a pure, dedicated prompt with ZERO legacy POV bloat!
+        active_profile = ISLAMIC_FORMAT_PROFILES.get(pillar_id)
+        if active_profile is None and pillar_id == "islamic_science_qa_pov":
+            active_profile = {
+                "format_name": "Format 6 (Pillar 6): Islamic Science 3D Diorama Q&A",
+                "visual_style": "islamic_science_qa_3d",
+                "nature_audio": "dawn_breeze",
+                "rhythm_rules": (
+                    "- Tone: Curious, crisp, awe-inspiring 3D educational science Q&A — immediately answers what happens in the brain/body when practicing Sunnah.\n"
+                    "- Visual context: Clean tactile 3D isometric miniature clay diorama scenes in cobalt blue, soft mint, and warm oak studio lighting.\n"
+                    "- Headline rule: Keep every `visual_headline` bold and <= 5 words.\n"
+                    "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 CURIOSITY QUESTION HOOK -> 02 VERIFIED HADITH/AYAH -> 03 3D BODY-BRAIN EXPLAINER -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+                ),
+                "long_sections": "THE SCIENCE QUESTION / EVERYDAY MYTH / VERIFIED ISLAMIC SOURCE / BRAIN & BODY SCIENCE PT 1 / BRAIN & BODY SCIENCE PT 2 / COMMON MISTAKE / PRACTICAL PROTOCOL 1 / PRACTICAL PROTOCOL 2 / 7-DAY CHALLENGE / GUIDED REFLECTION / CLOSING",
+                "short_badge_example": "01 • 3D SCIENCE Q&A",
+            }
+        if active_profile is not None:
+            prof = active_profile
             return f"""You are a Master Reflective Islamic Wisdom & Everyday Brain Science Storyteller for '{channel.get('name')}' ({channel.get('handle')}).
 You are authoring EXCLUSIVELY for ONE locked Format Package—do NOT mix styles from any other format.
 
@@ -160,9 +175,9 @@ ISLAMIC ACCURACY, ADAB & PLAIN-ENGLISH RULES (NON-NEGOTIABLE):
 Return ONLY valid JSON with this exact schema:
 {{
   "youtube_long": {{
-    "title": "Soulful high-CTR curiosity + wisdom title (max 68 chars)",
-    "alt_titles": ["A/B Alt 1", "A/B Alt 2", "A/B Alt 3"],
-    "description": "Warm YouTube description with reflective hook, verified citation, everyday science takeaways, chapter timestamps, CTA, and hashtags",
+    "title": "Search-intent SEO + curiosity title strictly MAX 60 chars using real phrases viewers search (e.g. 'Stop Overthinking at Night: Prophetic Calm Science')",
+    "alt_titles": ["A/B Alt 1 (max 60 chars)", "A/B Alt 2 (max 60 chars)", "A/B Alt 3 (max 60 chars)"],
+    "description": "Warm YouTube description with reflective hook, verified citation, everyday science takeaways, chapter timestamps spanning 8-10 minutes, CTA, and hashtags",
     "tags": ["tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8"],
     "thumbnail": {{
       "badge": "1-2 word micro stamp (e.g. QUR'AN 13:28, 1400 YRS AGO, 3-SEC RESET)",
@@ -177,24 +192,24 @@ Return ONLY valid JSON with this exact schema:
         "visual_headline": "Crisp short title (max 5 words)",
         "bullet_points": ["Point 1", "Point 2", "Point 3"],
         "on_screen_callout": "1-line calm insight",
-        "narration": "Calm, warm, thoughtful storytelling narration, 2-3 clear spoken sentences (~12-16 seconds when spoken).",
+        "narration": "Deep, warm, conversational storytelling narration (90-120 spoken words, ~38-48 seconds when spoken) so all 12 chapters combine to an 8-10 minute YouTube Long video.",
         "visual_prompt": "Serene luminous Islamic landscape or symbolic light illustration (strictly NO prophets, NO faces, NO text)"
       }}
     ]
   }},
   "shorts_reels_tiktok": {{
-    "title": "Reflective curiosity vertical title",
-    "hook_text": "3-second calm visual hook",
-    "caption_yt_shorts": "YouTube Shorts caption with verified citation + hashtags",
-    "caption_tiktok": "TikTok caption with gentle reflection question + hashtags",
+    "title": "Ultra-crisp mobile-safe vertical title strictly MAX 48 chars so it NEVER cuts off",
+    "hook_text": "2-4 word visual hook",
+    "caption_yt_shorts": "YouTube Shorts caption with verified citation + A/B question + hashtags",
+    "caption_tiktok": "TikTok caption with gentle A/B reflection question + hashtags",
     "caption_ig_reels": "Instagram Reels caption with verified citation + save/share CTA + hashtags",
     "hashtags": ["#IslamicReminders", "#Sunnah", "#QuranWisdom", "#HabitSains", "#MentalPeace"],
     "scenes": [
       {{
         "scene_no": 1,
         "badge": "{prof['short_badge_example']}",
-        "visual_headline": "Crisp short vertical headline (max 5 words)",
-        "narration": "Warm, calm, clear 1-2 sentence spoken beat (~6-8 seconds).",
+        "visual_headline": "Crisp short vertical headline (max 4 words)",
+        "narration": "Tight, high-retention 1-2 short sentences (10-16 words per beat).",
         "visual_prompt": "Serene vertical 9:16 luminous Islamic sky/geometry/nature visual (strictly NO prophets, NO faces, NO text)"
       }}
     ]
@@ -255,13 +270,24 @@ Return ONLY valid JSON with this exact schema:
     "before_label": "4-6 word everyday pain contrast (e.g. SCROLLING -> RACING MIND)",
     "after_label": "4-6 word Sunnah shift contrast (e.g. 20 QUIET MIN AFTER FAJR)",
     "stat_badge": "3-5 word brain/habit benefit badge (e.g. CALM FOCUS RESTORED)",
-    "core_lesson": "One crystal-clear, memorable 8-12 word takeaway sentence for the finale card"
+    "core_lesson": "One crystal-clear, memorable 8-12 word takeaway sentence",
+    "ab_choice": {{
+      "question": "2-4 WORD INTERACTIVE QUESTION (e.g. WHICH HITS HARDER?)",
+      "option_a": "2-3 WORD OPTION A (max 18 chars)",
+      "option_b": "2-3 WORD OPTION B (max 18 chars)",
+      "countdown_text": "DON'T RUSH..."
+    }}
   }}
 }}
 
-Strict beat counts:
-- youtube_long.scenes MUST have 8 distinct calm visual beats (~12-16s each, total ~2 minutes).
-- shorts_reels_tiktok.scenes MUST have 6 crisp vertical beats (~6-8s each, strictly under 55 seconds total).
+Strict Studio v21 beat & retention counts:
+- youtube_long.scenes MUST have 12 to 14 distinct rich chapters (~95-115 spoken words per scene, totaling ~1,200 words = 8-10 minutes!). Cover: Real-life Story Hook -> Modern Pain Loop -> Verified Reference -> Subtle Meaning -> Mind Science Pt 1 -> Why Willpower Fails -> Mind Science Pt 2 -> Common Mistake -> Practical Step 1 -> Step 2 -> 7-Day Challenge -> Guided 60s Breath Reflection -> Closing CTA.
+- shorts_reels_tiktok.scenes MUST have EXACTLY 5 crisp high-retention beats totaling 65-85 spoken English words (~30-38s total runtime, strictly under 45s!):
+  * Scene 1 (0-3s Hook): Stop-the-scroll visceral question or struggle (<= 12 words).
+  * Scene 2 (Reflection): 1 short sentence bridging into the Arabic Dalil meaning (<= 14 words).
+  * Scene 3 (Mind Science): Why your brain/body responds immediately in plain English (<= 18 words).
+  * Scene 4 (3-2-1 Pause): Reflective A/B dilemma (`"Don't rush. Three, two, one..."`, <= 14 words).
+  * Scene 5 (Gamified CTA): `"Pick A, [Option A], tap Like. Pick B, [Option B], hit Subscribe. Comment A or B!"` (<= 20 words).
 - carousel_social.slides MUST have exactly 5 slides (Cover, Verified Source/Citation, Everyday Mind Science, Gentle Daily Step, Save/Share CTA).
 """
 
@@ -1308,24 +1334,29 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
             hashtags_list.append(tag)
 
     if dalil:
+        from src.islamic_story_acts import resolve_ab_reflection_choice
+
         citation = str(dalil.get("citation") or "AUTHENTIC SUNNAH")
         translation = str(dalil.get("translation") or "")
         translit = str(dalil.get("transliteration") or "")
         pillar_lbl = getattr(idea, "pillar_label", "Prophetic Wisdom & Science")
+        ab = resolve_ab_reflection_choice(
+            {"topic": topic, "angle": idea.angle, "pillar": getattr(idea, "pillar", ""), "dalil": dalil}
+        )
         return {
             "youtube_long": {
-                "title": _truncate_words(topic, 68),
+                "title": _truncate_words(topic, 60),
                 "alt_titles": [
-                    f"{short_title} ({citation})",
-                    f"Why This Sunnah Calms Your Mind: {short_sub}",
-                    f"{short_title} — Prophetic Wisdom & Brain Science",
+                    _truncate_words(f"{short_title} ({citation})", 60),
+                    _truncate_words(f"How Sunnah Calms Your Mind: {short_sub}", 60),
+                    _truncate_words(f"{short_title} — Prophetic Brain Science", 60),
                 ],
                 "description": (
                     f"{idea.hook}\n\n"
                     f"Authentic Reference ({citation}):\n"
                     f"\"{translation}\"\n"
                     f"({translit})\n\n"
-                    f"In this calm reflection on {channel.get('name', 'HabitSains')}, we explore {topic}—connecting timeless Islamic wisdom with simple everyday brain and habit science.\n\n"
+                    f"In this 8-minute deep dive on {channel.get('name', 'HabitSains')}, we explore {topic}—connecting timeless Islamic wisdom with simple everyday brain and habit science.\n\n"
                     f"{cta_yt}\n\n"
                     + " ".join(hashtags_list)
                 ),
@@ -1339,63 +1370,117 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                 "scenes": [
                     {
                         "scene_no": 1,
-                        "section": "REFLECT",
+                        "section": "THE QUIET HOOK",
                         "visual_headline": short_sub,
-                        "bullet_points": ["A quiet modern struggle", "Timeless Prophetic guidance", "One gentle shift for today"],
+                        "bullet_points": ["A struggle almost everyone feels", "Why willpower runs dry", "What 1,400 years of wisdom sees"],
                         "on_screen_callout": citation,
-                        "narration": f"{idea.hook} Take a quiet breath for a moment and reflect on how timeless Islamic wisdom speaks directly to what our minds struggle with today.",
+                        "narration": f"{idea.hook} Take one slow breath right now and picture how often a normal day leaves your chest tight and your thoughts loud before evening even arrives. Most of us assume the problem is weak discipline, yet timeless Islamic wisdom points straight to a calmer design.",
                         "visual_prompt": "Serene twilight sky transitioning over calm water and distant mosque silhouette, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 2,
-                        "section": "THE WISDOM",
-                        "visual_headline": f"Verified Guidance: {citation}",
-                        "bullet_points": [citation, translit[:60], "Timeless clarity for the heart"],
-                        "on_screen_callout": translation[:72],
-                        "narration": f"In {citation}, we are gently reminded: {translation} Pause and let the calm weight of those words settle inside your heart.",
-                        "visual_prompt": "Antique gold geometric starlight radiating softly in obsidian night sky, strictly NO faces, NO text",
+                        "section": "THE MODERN NOISE",
+                        "visual_headline": "Why Modern Minds Stay Tired",
+                        "bullet_points": ["Nonstop alerts drain calm fuel", "Comparing highlights steals quiet joy", "Fatigue masquerades as laziness"],
+                        "on_screen_callout": "Tired brains chase distraction before peace",
+                        "narration": "Think about what your day actually feels like from morning until night. You open dozens of tiny tabs in your mind—messages, bills, unfinished goals, and endless news feeds—until even a quiet room feels noisy inside your own head. No wonder ordinary advice to just try harder runs out of steam by afternoon.",
+                        "visual_prompt": "Soft twilight clouds drifting above quiet ripples in calm water, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 3,
-                        "section": "THE SCIENCE",
-                        "visual_headline": "Why Your Brain Responds to Peace",
-                        "bullet_points": ["Lowers racing stress loops", "Restores clear steady focus", "Builds lasting calm habits"],
-                        "on_screen_callout": idea.angle[:72],
-                        "narration": f"What is remarkable is how everyday brain and habit science echoes this exact rhythm. {idea.angle}. When your daily routine aligns with peace instead of constant noise, your energy stops burning out.",
-                        "visual_prompt": "Luminous glowing particles forming calm balanced waves over deep indigo sky, strictly NO faces, NO text",
+                        "section": "THE VERIFIED SOURCE",
+                        "visual_headline": f"Authentic Guidance: {citation}",
+                        "bullet_points": [citation, translit[:60], "Direct peace for a busy heart"],
+                        "on_screen_callout": translation[:72],
+                        "narration": f"Long before modern habit apps existed, {citation} left us this clear, steady anchor: {translation}. Sit with the rhythm of those words for a few seconds—there is no panic, no harsh shaming, only a gentle doorway back to balance.",
+                        "visual_prompt": "Antique gold geometric starlight radiating softly in obsidian night sky, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 4,
-                        "section": "THE HIDDEN NOISE",
-                        "visual_headline": "What Quietly Steals Your Calm",
-                        "bullet_points": ["Nonstop rushing and alerts", "Harsh all-or-nothing pressure", "Forgetting to pause and breathe"],
-                        "on_screen_callout": "Peace starts when you step off autopilot",
-                        "narration": "Modern life pushes us to rush nonstop, compare ourselves to strangers, and expect instant results. That constant pressure leaves both the heart and the mind exhausted before evening even arrives.",
-                        "visual_prompt": "Gentle rain falling onto dark earth turning into peaceful rippling water, strictly NO faces, NO text",
+                        "section": "DEEPER NUANCE",
+                        "visual_headline": "Look Closer at the Promise",
+                        "bullet_points": ["Calmness precedes lasting strength", "Mercy trains consistency faster", "Heart intention shapes every hour"],
+                        "on_screen_callout": "Sunnah works with human nature, never against it",
+                        "narration": f"When you slow down to look closely at {citation}, something beautiful stands out. Prophetic guidance never asks you to run like a machine; it meets you right inside everyday tiredness and turns one small sincere action into real inner relief.",
+                        "visual_prompt": "Luminous warm lantern glow reflected cleanly in dark stone courtyard water, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 5,
-                        "section": "TODAY'S PRACTICE",
-                        "visual_headline": "One Gentle Step to Start Today",
-                        "bullet_points": ["Begin with one quiet minute", "Anchor your intention sincerely", "Repeat calmly every single day"],
-                        "on_screen_callout": "Small sincere consistency beats rare intensity",
-                        "narration": "You do not need to overhaul your entire life overnight. Choose one small, sincere moment today to practice this wisdom calmly, and let steady daily repetition reshape your peace of mind.",
-                        "visual_prompt": "Soft golden dawn sunrise rising over lush peaceful meadow, strictly NO faces, NO text",
+                        "section": "BRAIN SCIENCE PART 1",
+                        "visual_headline": "How Peace Resets Your Mind",
+                        "bullet_points": ["Lowers racing stress alarms", "Clears fog from scattered focus", "Signals safety to the body"],
+                        "on_screen_callout": idea.angle[:72],
+                        "narration": f"Now look at what everyday brain science shows us about this exact habit. {idea.angle}. Whenever you pause, breathe steadily, and trade frantic urgency for calm intention, your body steps out of survival mode and lets clear thinking return.",
+                        "visual_prompt": "Luminous glowing particles forming calm balanced waves over deep indigo sky, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 6,
+                        "section": "BRAIN SCIENCE PART 2",
+                        "visual_headline": "Why Tiny Pauses Rewire Days",
+                        "bullet_points": ["Small wins train steady confidence", "Lower friction beats rare intensity", "Rest restores emotional patience"],
+                        "on_screen_callout": "Consistency comes from calm design, not pressure",
+                        "narration": "Your brain learns far more from what feels easy to repeat every single day than from dramatic once-a-year promises. A calm two-minute Sunnah habit lowers internal friction so completely that your mind stops fighting you before you even begin.",
+                        "visual_prompt": "Glowing constellations forming an orderly balanced ring in twilight sky, strictly NO faces, NO text",
+                    },
+                    {
+                        "scene_no": 7,
+                        "section": "COMMON MISTAKE #1",
+                        "visual_headline": "The All-or-Nothing Trap",
+                        "bullet_points": ["Waiting for huge free hours", "Quitting after one imperfect day", "Mistaking intensity for sincerity"],
+                        "on_screen_callout": "Perfectionism quietly kills gentle consistency",
+                        "narration": "One huge mistake holds good people back: believing a spiritual or mental habit only counts if it looks massive. That all-or-nothing mindset makes you skip small sincere moments on busy days, leaving guilt where calm progress should have grown.",
+                        "visual_prompt": "Dark storm clouds gently parting to reveal warm morning light, strictly NO faces, NO text",
+                    },
+                    {
+                        "scene_no": 8,
+                        "section": "COMMON MISTAKE #2",
+                        "visual_headline": "Screens Disguised as Rest",
+                        "bullet_points": ["Fast clips leave eyes restless", "Late scrolling steals tomorrow's calm", "True recovery needs quiet space"],
+                        "on_screen_callout": "Quiet minutes heal faster than endless scrolling",
+                        "narration": "Another quiet trap is trying to heal a tired mind with thirty minutes of fast short clips. Instead of giving your brain real rest, rapid feeds keep your stress signals buzzing late into the night—stealing peace before the next day even begins.",
+                        "visual_prompt": "Gentle rain falling onto dark earth turning into peaceful rippling water, strictly NO faces, NO text",
+                    },
+                    {
+                        "scene_no": 9,
+                        "section": "STEP 1 • TODAY",
+                        "visual_headline": "Anchor One Quiet Minute First",
+                        "bullet_points": ["Pick one fixed daily trigger", "Phone out of reach first", "Renew Niyyah gently in silence"],
+                        "on_screen_callout": "Connect the habit to prayer or water",
+                        "narration": "Let us make this effortless to start today. Choose one quiet moment linked to something you already do—right after prayer, before a glass of water, or at dusk—and keep your phone out of reach for sixty calm seconds.",
+                        "visual_prompt": "Minimalist sunlit Andalusian courtyard archway with calm shade, strictly NO faces, NO text",
+                    },
+                    {
+                        "scene_no": 10,
+                        "section": "STEP 2 • THIS WEEK",
+                        "visual_headline": "Shrink the Bar Until It Feels Light",
+                        "bullet_points": ["Two peaceful minutes beat zero", "Gentle focus restores self-trust", "Consistency invites genuine Barakah"],
+                        "on_screen_callout": "Keep the step small enough for tired days",
+                        "narration": "Second, shrink the practice on heavy days until it feels lighter than resistance. Even one sincere verse reflected on slowly or one short calm pause trains your mind to stay steady when the week turns noisy.",
+                        "visual_prompt": "Soft golden dawn sunrise rising over lush peaceful meadow, strictly NO faces, NO text",
+                    },
+                    {
+                        "scene_no": 11,
+                        "section": "GUIDED 60S RESET",
+                        "visual_headline": "Pause Together Right Now",
+                        "bullet_points": ["Drop tense shoulders gently", "Exhale slower than you inhale", "Let today's worry soften"],
+                        "on_screen_callout": "Sixty calm seconds resets racing thoughts",
+                        "narration": "Before finishing this episode, let us practice for ten quiet seconds right here together. Unclench your jaw, drop your shoulders down from your ears, take one slow breath in, and let a long calm exhale carry today's rush away.",
+                        "visual_prompt": "Mirror-still lake at golden hour reflecting crescent sky, strictly NO faces, NO text",
+                    },
+                    {
+                        "scene_no": 12,
                         "section": "CLOSING",
                         "visual_headline": "Carry This Peace Forward",
-                        "bullet_points": ["Save for hard days", "Practice calmly this week", "Share the reminder"],
+                        "bullet_points": ["Try it for 7 quiet days", "Comment your reflection below", "Share with someone who needs calm"],
                         "on_screen_callout": cta_soc[:72],
-                        "narration": f"May this reminder bring clarity to your mind and quiet peace to your heart today. {cta_yt}",
+                        "narration": f"Try this gentle Sunnah shift for the next seven days and notice how much lighter your afternoons feel. Let me know in the comments which habit resonated most with you today, and {cta_yt}",
                         "visual_prompt": "Tranquil starry crescent moon glowing gently over calm reflective horizon, strictly NO faces, NO text",
                     },
                 ],
             },
             "shorts_reels_tiktok": {
-                "title": _truncate_words(topic, 56),
-                "hook_text": _truncate_words(topic, 40).upper(),
+                "title": _truncate_words(topic, 46),
+                "hook_text": _truncate_words(topic, 34).upper(),
                 "caption_yt_shorts": f"{idea.hook}\nReference: {citation}\n{cta_soc} {' '.join(hashtags_list[:4])} #Shorts",
                 "caption_tiktok": f"{idea.hook}\nSource: {citation} — {cta_soc} {' '.join(hashtags_list[:5])}",
                 "caption_ig_reels": f"{idea.hook}\n\n\"{translation}\"\n— {citation}\n\n{cta_soc}\n\n{' '.join(hashtags_list[:5])}",
@@ -1403,37 +1488,37 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                 "scenes": [
                     {
                         "scene_no": 1,
-                        "badge": "01 • REFLECT",
-                        "visual_headline": _truncate_words(topic, 36),
-                        "narration": f"{idea.hook}",
+                        "badge": "01 • HOOK",
+                        "visual_headline": _truncate_words(topic, 28),
+                        "narration": _truncate_words(f"{idea.hook}", 90),
                         "visual_prompt": "Vertical serene twilight sky and crescent over calm water, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 2,
                         "badge": "02 • WISDOM",
                         "visual_headline": citation,
-                        "narration": f"In {citation}, we are reminded: {translation}",
+                        "narration": _truncate_words(f"{citation} reminds us: {translation}", 110),
                         "visual_prompt": "Vertical luminous antique gold starlight on dark obsidian backdrop, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 3,
-                        "badge": "03 • CALM MIND",
-                        "visual_headline": "Why Your Mind Needs This",
-                        "narration": f"{idea.angle}. When you slow down and honor this simple rhythm, racing thoughts settle and real clarity returns.",
+                        "badge": "03 • BRAIN SCIENCE",
+                        "visual_headline": "Why Your Mind Calms Fast",
+                        "narration": f"{idea.angle}. One steady pause calms stress signals and brings real clarity back.",
                         "visual_prompt": "Vertical golden particles flowing into peaceful concentric ripples, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 4,
-                        "badge": "04 • PRACTICE",
-                        "visual_headline": "One Small Step Today",
-                        "narration": "Start small and sincere today. Even one quiet minute practiced with steady consistency slowly transforms your heart and focus.",
-                        "visual_prompt": "Vertical gentle sunrise over peaceful green meadow, strictly NO faces, NO text",
+                        "badge": "04 • YOUR TURN",
+                        "visual_headline": ab["countdown_text"],
+                        "narration": f"{ab['question'].capitalize()} Do not rush. Three, two, one.",
+                        "visual_prompt": "Vertical glowing stopwatch ring above tranquil water, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 5,
-                        "badge": "05 • SHARE PEACE",
-                        "visual_headline": "Save & Share This Reminder",
-                        "narration": f"{cta_soc}",
+                        "badge": "05 • PICK A OR B",
+                        "visual_headline": f"A OR B? • {ab['option_a']}",
+                        "narration": f"Pick A, {ab['option_a'].lower()}, tap Like. Pick B, {ab['option_b'].lower()}, hit Subscribe. Comment A or B!",
                         "visual_prompt": "Vertical starry night sky reflecting softly in tranquil pool, strictly NO faces, NO text",
                     },
                 ],
@@ -1502,6 +1587,14 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                 "post_threads": f"{idea.hook}\n\n\"{translation}\" ({citation})\n\nSmall calm habits practiced sincerely change far more than frantic rushing.",
                 "post_facebook": f"{idea.hook}\n\n\"{translation}\"\n— {citation}\n\n{idea.angle}.\n\n{cta_soc}\n{' '.join(hashtags_list)}",
                 "hashtags": hashtags_list,
+            },
+            "story_acts": {
+                "hook_kicker": _truncate_words(topic, 26).upper(),
+                "before_label": "NOISY AUTOPILOT & STRESS",
+                "after_label": _truncate_words(idea.angle or "CALM SUNNAH RHYTHM", 32).upper(),
+                "stat_badge": _truncate_words(citation, 24).upper(),
+                "core_lesson": _truncate_words(translation or "Keep one calm Prophetic habit alive today.", 68),
+                "ab_choice": ab,
             },
         }
 

@@ -401,6 +401,86 @@ class DirectSocialPublishersTest(unittest.TestCase):
         self.assertIn("Status Auto-Reupload", tg_html)
         self.assertIn("sudah diulang 2/2x, tetap gagal", tg_html)
 
+    def test_v21_multi_slot_prime_time_shorts_and_wed_sun_long_rhythm(self) -> None:
+        from src.config_loader import load_config
+        from src.scheduler_state import should_produce_youtube_long
+
+        cfg = load_config()
+        state_file = self.root / "schedule_state.json"
+        # Monday Dec 7, 2026 at 07:17 UTC (14:17 WIB) — all 3 Prime slots (12, 16, 21 UTC) still ahead today!
+        mon_utc = datetime(2026, 12, 7, 7, 17, 0, tzinfo=timezone.utc)
+
+        l1, s1, st1 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=True)
+        save_schedule_state(state_file, st1)
+        l2, s2, st2 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=False)
+        save_schedule_state(state_file, st2)
+        l3, s3, st3 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=False)
+        save_schedule_state(state_file, st3)
+        l4, s4, st4 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=False)
+        save_schedule_state(state_file, st4)
+
+        # 3 Shorts on the same day fill TODAY's 12:00, 16:00, 21:00 UTC Prime slots; 4th rolls to Tue 12:00 UTC!
+        self.assertEqual((s1, s2, s3), ("2026-12-07T12:00:00Z", "2026-12-07T16:00:00Z", "2026-12-07T21:00:00Z"))
+        self.assertEqual(s4, "2026-12-08T12:00:00Z")
+        self.assertIsNone(l2)
+        # First Long lands strictly on Wednesday (weekday==2) at 15:00 UTC!
+        self.assertEqual(l1, "2026-12-09T15:00:00Z")
+
+        # Since Wed Dec 9 Long is now queued (~2 days ahead, next Wed/Sun slot Sun Dec 13 is > 3 days ahead), rhythm gate skips!
+        ok_long, _ = should_produce_youtube_long(state_file, config=cfg, now_utc=mon_utc)
+        self.assertFalse(ok_long)
+        # Force flag overrides cleanly
+        ok_forced, _ = should_produce_youtube_long(state_file, config=cfg, now_utc=mon_utc, force_long=True)
+        self.assertTrue(ok_forced)
+
+        # Verify scheduled Shorts -> Long bridge queues without calling commentThreads.insert while private!
+        bp = {
+            "meta": {"topic": "Bridge Queue Test", "channel_name": "HabitSains"},
+            "youtube_long": {"title": "Long Deep Dive", "description": "", "tags": []},
+            "shorts_reels_tiktok": {"title": "Short Hook", "caption_yt_shorts": "Watch now", "hashtags": ["#Sunnah"]},
+            "carousel_social": {"caption_instagram": "C", "thread_x": ["1"]},
+        }
+        assets = {
+            "youtube_long": {"video_path": ""},
+            "shorts_reels_tiktok": {"video_path": str(self.mp4)},
+            "carousel_social": {"slide_paths": []},
+        }
+        pub_cfg = {
+            "publishing": {"default_mode": "scheduled", "save_payload_snapshots": True, "schedule": cfg["publishing"]["schedule"]},
+            "platforms": {
+                "youtube_long": {"enabled": True},
+                "youtube_shorts": {"enabled": True, "category_id": "27"},
+                "instagram_reels": {"enabled": False}, "instagram_carousel": {"enabled": False},
+                "tiktok": {"enabled": False}, "linkedin": {"enabled": False},
+                "x_threads": {"enabled": False}, "facebook": {"enabled": False},
+            },
+        }
+        out_state = self.root / "output" / "schedule_state.json"
+        out_state.parent.mkdir(parents=True, exist_ok=True)
+        save_schedule_state(out_state, {**st4, "latest_public_long_id": "gmLVyCTy9Uk", "latest_public_long_title": "Stop Overthinking"})
+        mock_yt = MagicMock()
+        mock_upload_ret = {
+            "video_id": "sh_new_123",
+            "studio_url": "https://studio.youtube.com/video/sh_new_123/edit",
+            "watch_url": "https://youtu.be/sh_new_123",
+            "privacy_status": "private",
+            "thumbnail_uploaded": False,
+            "thumb_note": "",
+        }
+        with patch("src.publisher._get_youtube_service", return_value=(mock_yt, "")), patch(
+            "src.publisher._upload_youtube_video", return_value=mock_upload_ret
+        ):
+            res = publish_all_platforms(bp, assets, self.root, pub_cfg, self.root, publish_mode="scheduled", include_long=False)
+        by_plat = {r["platform"]: r for r in res["results"]}
+        self.assertEqual(by_plat["YouTube Long (16:9)"]["status"], "SKIPPED_RHYTHM")
+        self.assertEqual(by_plat["YouTube Shorts (9:16)"]["status"], "SCHEDULED")
+        # Never calls commentThreads().insert while scheduled Short is private!
+        mock_yt.commentThreads.assert_not_called()
+        bridge_rows = __import__("json").loads((self.root / "output" / "shorts_long_bridge.json").read_text(encoding="utf-8"))
+        self.assertEqual(bridge_rows[0]["short_video_id"], "sh_new_123")
+        self.assertEqual(bridge_rows[0]["long_video_id"], "gmLVyCTy9Uk")
+        self.assertFalse(bridge_rows[0]["posted"])
+
 
 if __name__ == "__main__":
     unittest.main()

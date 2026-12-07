@@ -655,6 +655,81 @@ def _notify_telegram_replies(platform_results: list[dict[str, Any]], state: dict
         pass
 
 
+def process_pending_shorts_long_bridges(
+    project_root: Path,
+    youtube_service: Any = None,
+    dry_run: bool = False,
+    now_utc: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Post queued Shorts -> YouTube Long bridge comments once each Short's publishAt time has passed."""
+    bridge_file = project_root / "output" / "shorts_long_bridge.json"
+    if not bridge_file.exists():
+        return []
+    try:
+        rows = json.loads(bridge_file.read_text(encoding="utf-8"))
+        if not isinstance(rows, list):
+            return []
+    except Exception:
+        return []
+
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    posted_items: list[dict[str, Any]] = []
+    svc = youtube_service
+    changed = False
+
+    for entry in rows:
+        if not isinstance(entry, dict) or entry.get("posted"):
+            continue
+        short_id = str(entry.get("short_video_id") or "").strip()
+        long_id = str(entry.get("long_video_id") or "").strip()
+        comment_txt = str(entry.get("comment_text") or "").strip()
+        pub_raw = str(entry.get("publish_at") or "").strip()
+        if not short_id or not comment_txt:
+            continue
+        if pub_raw:
+            try:
+                pub_dt = datetime.fromisoformat(pub_raw.replace("Z", "+00:00"))
+                if pub_dt.tzinfo is None:
+                    pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+                if pub_dt > now:
+                    continue
+            except ValueError:
+                pass
+        if svc is None:
+            svc, _ = _get_youtube_service(project_root)
+        if svc is None:
+            break
+        if dry_run:
+            posted_items.append({"short_video_id": short_id, "long_video_id": long_id, "dry_run": True})
+            continue
+        try:
+            resp = svc.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": short_id,
+                        "topLevelComment": {"snippet": {"textOriginal": comment_txt}},
+                    }
+                },
+            ).execute()
+            entry["posted"] = True
+            entry["posted_at"] = now.isoformat()
+            entry["comment_id"] = str(resp.get("id", ""))
+            changed = True
+            posted_items.append({"short_video_id": short_id, "long_video_id": long_id, "comment_id": entry["comment_id"]})
+            time.sleep(1.0)
+        except Exception as exc:
+            msg = str(exc)
+            if "notFound" in msg or "commentsDisabled" in msg:
+                entry["posted"] = True
+                entry["skipped_reason"] = msg[:120]
+                changed = True
+
+    if changed and not dry_run:
+        bridge_file.write_text(json.dumps(rows[-120:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return posted_items
+
+
 def run_comment_bot(dry_run: bool = False, max_per_platform: int = 6) -> dict[str, Any]:
     paths = get_project_paths()
     load_dotenv(paths.root / ".env", override=False)
@@ -671,6 +746,7 @@ def run_comment_bot(dry_run: bool = False, max_per_platform: int = 6) -> dict[st
         _process_facebook_comments(config, state, max_replies=cap, dry_run=dry_run),
         _process_threads_comments(config, state, max_replies=cap, dry_run=dry_run),
     ]
+    bridged = process_pending_shorts_long_bridges(paths.root, dry_run=dry_run)
 
     if not dry_run:
         _save_reply_state(state_file, state)
@@ -679,6 +755,7 @@ def run_comment_bot(dry_run: bool = False, max_per_platform: int = 6) -> dict[st
     summary = {
         "dry_run": dry_run,
         "total_replied": sum(len(r.get("replied") or []) for r in results),
+        "bridged_shorts_to_long": bridged,
         "platforms": results,
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))

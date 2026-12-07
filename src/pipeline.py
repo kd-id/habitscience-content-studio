@@ -20,6 +20,7 @@ from src.media_assets import (
 )
 from src.publisher import publish_all_platforms, send_report_notification
 from src.reporter import generate_publish_report
+from src.scheduler_state import should_produce_youtube_long
 from src.scriptwriter import generate_content_blueprint
 from src.video_builder import build_video_from_scenes
 from src.voiceover import generate_voiceover_bundle
@@ -70,6 +71,7 @@ def run_pipeline(
     publish_mode: str | None = None,
     visual_style: str | None = None,
     skip_video: bool = False,
+    force_long: bool = False,
 ) -> dict[str, Any]:
     t0 = time.perf_counter()
     paths = get_project_paths()
@@ -137,6 +139,16 @@ def run_pipeline(
     blueprint["meta"]["visual_style_short"] = opt_short
     blueprint["meta"]["visual_style_reason"] = opt_reason
 
+    sched_state_file = paths.output_dir / "schedule_state.json"
+    if topic or force_long or effective_mode == "dry-run":
+        produce_long, long_reason = True, "explicit_or_dry_run"
+    else:
+        produce_long, long_reason = should_produce_youtube_long(
+            sched_state_file, config=config, force_long=force_long
+        )
+    blueprint["meta"]["youtube_long_skipped_rhythm"] = not produce_long
+    print(f"[2/7] Ritme YouTube Long: produce_long={produce_long} ({long_reason})", flush=True)
+
     stamp = datetime.now(WIB).strftime("%Y-%m-%d_%H%M%S")
     run_slug = slugify(blueprint["meta"]["topic"], max_length=36)
     run_id = f"{stamp}_{run_slug}"
@@ -184,30 +196,39 @@ def run_pipeline(
     if opt_long in _prog_modes and opt_short in _prog_modes:
         _scene_img_cfg = dict(config)
         _scene_img_cfg["ai"] = {**dict(config.get("ai") or {}), "use_cloudflare_flux": False}
-    long_scene_imgs = generate_long_scene_images(blueprint, _scene_img_cfg, yt_long_dir / "scenes", custom_assets_dir=custom_assets_dir)
+    long_scene_imgs = (
+        generate_long_scene_images(blueprint, _scene_img_cfg, yt_long_dir / "scenes", custom_assets_dir=custom_assets_dir)
+        if produce_long
+        else []
+    )
     short_scene_imgs = generate_short_scene_images(blueprint, _scene_img_cfg, shorts_dir / "scenes", custom_assets_dir=custom_assets_dir)
     carousel_slides = generate_carousel_slides(blueprint, config, carousel_dir, custom_assets_dir=custom_assets_dir)
 
     print("[4/7] Memproduksi neural voiceover (Edge TTS) & subtitle .SRT sinkron...", flush=True)
-    long_audio = generate_voiceover_bundle(blueprint["youtube_long"]["scenes"], yt_long_dir, config, is_short=False)
+    long_audio = (
+        generate_voiceover_bundle(blueprint["youtube_long"]["scenes"], yt_long_dir, config, is_short=False)
+        if produce_long
+        else None
+    )
     short_audio = generate_voiceover_bundle(blueprint["shorts_reels_tiktok"]["scenes"], shorts_dir, config, is_short=True)
 
-    long_video_info: dict[str, Any] = {}
+    long_video_info: dict[str, Any] = {"skipped_rhythm": True} if not produce_long else {}
     short_video_info: dict[str, Any] = {}
     long_video_path = yt_long_dir / "video_16x9.mp4"
     short_video_path = shorts_dir / "video_9x16.mp4"
 
     if not skip_video:
-        print("[5/7] Merender True Motion Video 30fps YouTube Long (16:9) & Shorts/Reels/TikTok (9:16)...", flush=True)
-        long_video_info = build_video_from_scenes(
-            long_scene_imgs,
-            long_audio,
-            long_video_path,
-            config,
-            is_short=False,
-            scenes_meta=blueprint["youtube_long"]["scenes"],
-            topic_meta=blueprint.get("meta"),
-        )
+        print("[5/7] Merender True Motion Video 30fps (Shorts 9:16" + (" + YouTube Long 16:9" if produce_long else "") + ")...", flush=True)
+        if produce_long and long_audio is not None:
+            long_video_info = build_video_from_scenes(
+                long_scene_imgs,
+                long_audio,
+                long_video_path,
+                config,
+                is_short=False,
+                scenes_meta=blueprint["youtube_long"]["scenes"],
+                topic_meta=blueprint.get("meta"),
+            )
         short_video_info = build_video_from_scenes(
             short_scene_imgs,
             short_audio,
@@ -225,11 +246,11 @@ def run_pipeline(
         "youtube_long": {
             "thumbnail_path": str(thumb_path),
             "scene_images": [str(p) for p in long_scene_imgs],
-            "audio_path": long_audio.master_audio_path,
-            "audio_duration_sec": round(long_audio.total_duration_sec, 2),
-            "voice": long_audio.voice,
-            "srt_path": long_audio.srt_path,
-            "video_path": str(long_video_path) if long_video_path.exists() else "",
+            "audio_path": long_audio.master_audio_path if long_audio else "",
+            "audio_duration_sec": round(long_audio.total_duration_sec, 2) if long_audio else 0.0,
+            "voice": long_audio.voice if long_audio else "",
+            "srt_path": long_audio.srt_path if long_audio else "",
+            "video_path": str(long_video_path) if (produce_long and long_video_path.exists()) else "",
             "video_info": long_video_info,
         },
         "shorts_reels_tiktok": {
@@ -255,6 +276,7 @@ def run_pipeline(
         config=config,
         project_root=paths.root,
         publish_mode=effective_mode,
+        include_long=produce_long,
     )
 
     elapsed = time.perf_counter() - t0
@@ -322,6 +344,7 @@ def main(argv: list[str] | None = None) -> int:
         help="Override gaya visual video (default dari config/channel_config.yaml)",
     )
     parser.add_argument("--skip-video", action="store_true", help="Lewati tahap render MP4 FFmpeg")
+    parser.add_argument("--force-long", action="store_true", help="Paksa produksi & upload YouTube Long 16:9 di run ini")
     args = parser.parse_args(argv)
 
     run_pipeline(
@@ -333,6 +356,7 @@ def main(argv: list[str] | None = None) -> int:
         publish_mode=args.publish_mode,
         visual_style=args.visual_style,
         skip_video=args.skip_video,
+        force_long=args.force_long,
     )
     return 0
 

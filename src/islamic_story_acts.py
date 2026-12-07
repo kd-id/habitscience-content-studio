@@ -220,6 +220,106 @@ def load_episode_prop_data_uris(
     return out
 
 
+def _clamp_choice_text(val: Any, max_len: int, fallback: str) -> str:
+    raw = " ".join(str(val or "").split()).strip()
+    if not raw:
+        return fallback
+    if len(raw) <= max_len:
+        return raw
+    clipped = raw[:max_len].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return clipped if len(clipped) >= 4 else raw[:max_len].rstrip()
+
+
+def resolve_ab_reflection_choice(
+    topic_meta: dict[str, Any] | None,
+    scenes_meta: list[dict[str, Any]] | None = None,
+) -> dict[str, str]:
+    """Studio v21: Derive crisp topic-matched A/B interactive CTA choices for ALL 6 pillars.
+
+    Mirrors the high-retention gamified CTA DNA (`countdown 3-2-1` -> `A = Like` -> `B = Subscribe` ->
+    `dual card A vs B + comment trigger`) while honoring calm Islamic reflection across every topic.
+    """
+    meta = topic_meta if isinstance(topic_meta, dict) else {}
+    dalil = meta.get("dalil") if isinstance(meta.get("dalil"), dict) else {}
+    topic = str(meta.get("topic") or "").strip()
+    pillar = str(meta.get("pillar") or "").strip().lower()
+    cit = str(dalil.get("citation") or "").strip()
+    scene_txt = " ".join(
+        f"{s.get('visual_headline', '')} {s.get('narration', '')}"
+        for s in (scenes_meta or [])[:3]
+        if isinstance(s, dict)
+    )
+    low = f"{topic} {meta.get('angle', '')} {cit} {scene_txt}".lower()
+
+    # Check specific topics BEFORE broad keywords (e.g., 14h fasting before midday!)
+    rules: list[tuple[tuple[str, ...], str, str, str]] = [
+        (("14 hours", "1894", "sunnah fasting"), "TRY 14H FASTING?", "MON & THURS", "START 1 DAY"),
+        (("sujood", "prostration", "482"), "HOLD LONG SUJOOD?", "TONIGHT I WILL", "PAUSE LONGER"),
+        (("wudu", "cool water", "223"), "NEXT STRESS SPIKE?", "COOL WUDU", "3 CALM BREATHS"),
+        (("3 calm sips", "drank water", "2028"), "NEXT GLASS TODAY?", "3 CALM SIPS", "PAUSE BEFORE"),
+        (("angry", "anger", "4782", "sit down"), "WHEN ANGER HITS?", "SIT DOWN NOW", "STAY SILENT"),
+        (("1/3", "one third", "stomach", "2380"), "NEXT MEAL RULE?", "STOP AT 1/3", "EAT SLOWER"),
+        (("al-kahf", "kahf", "6470"), "HARDEST LIFE TRAP?", "WEALTH CHASE", "TIME PRESSURE"),
+        (("needle", "ocean", "2577", "small dua"), "YOUR NEXT DUA?", "ASK BOLDLY", "TRUST ALLAH"),
+        (("3:173", "hasbunallah"), "WHEN PANIC HITS?", "SAY HASBUNALLAH", "STEP BACK"),
+        (("2:286", "too heavy"), "TODAY'S REMINDER?", "I CAN CARRY IT", "ONE STEP ONLY"),
+        (("13:28", "dhikr", "restless"), "CALM YOUR MIND?", "60-SEC DHIKR", "PHONE AWAY"),
+        (("94:5", "hardship", "ease"), "INSIDE THIS TRIAL?", "EASE IS HERE", "STILL GROWING"),
+        (("shukr", "gratitude", "14:7"), "BEFORE SLEEP?", "NAME 3 BLESSINGS", "SAY ALHAMDULILLAH"),
+        (("2:153", "sabr", "5 brief prayer"), "FIVE PAUSES TODAY?", "SLOW EVERY SALAH", "GUARD FOCUS"),
+        (("qailulah", "midday", "4431"), "AT THE 2 PM CRASH?", "20M QAILULAH", "NO MORE COFFEE"),
+        (("waking up early", "2606", "fajr"), "AFTER FAJR PRAYER?", "20M NO PHONE", "READ & PLAN"),
+        (("sleep", "isha", "78:9", "bedtime", "6324"), "AT 10:30 PM?", "PHONE OUTSIDE", "EARLY SLEEP"),
+        (("friday", "jumu", "854"), "THIS FRIDAY?", "GO EARLY", "UNPLUG NOISE"),
+        (("fasting", "747", "monday"), "THIS MONDAY?", "SUNNAH FAST", "NO SNACKING"),
+        (("istiqamah", "6464", "small daily", "99:7", "atom"), "WHICH WINS LIFE?", "1 TINY HABIT", "QUIET CONSISTENCY"),
+        (("niyyah", "bukhari 1", "intention"), "BEFORE STARTING?", "3-SEC NIYYAH", "PURE FOCUS"),
+        (("smile", "1956", "charity"), "TODAY'S CHARITY?", "WARM SMILE", "KIND WORD"),
+        (("speak good", "6018", "concern you", "2317", "25:63"), "NEXT NOISY CHAT?", "STAY SILENT", "WALK AWAY"),
+        (("comparison", "2963"), "STOP SCROLLING?", "YES, TONIGHT", "GRATITUDE FIRST"),
+        (("worry", "overthinking", "6369", "paralyzed", "stuck"), "WHICH HITS HARDER?", "OVERTHINKING", "PAST REGRET"),
+        (("tawakkul", "65:3"), "CARRYING STRESS?", "TRUST ALLAH", "DO MY PART"),
+    ]
+
+    q, opt_a, opt_b = "WHICH CHOICE TODAY?", "CALM SUNNAH", "QUIET FOCUS"
+    matched = False
+    for keys, rq, ra, rb in rules:
+        if any(k in low for k in keys):
+            q, opt_a, opt_b = rq, ra, rb
+            matched = True
+            break
+
+    if not matched:
+        pillar_defaults: dict[str, tuple[str, str, str]] = {
+            "minute_wisdom_dua": ("NEED THIS CALM?", "YES, AMEEN", "SHARE PEACE"),
+            "prophetic_habits": ("WHICH SUNNAH FIRST?", "20M QAILULAH", "EARLY FAJR"),
+            "quran_mental_peace": ("WHAT STEALS PEACE?", "RACING MIND", "LATE SCROLLING"),
+            "sunnah_particle_map": ("WHICH HITS HARDER?", "OVERTHINKING", "DISTRACTION"),
+            "hadith_cinematic_story": ("YOUR HEART CHOICE?", "PURE TAWAKKUL", "BRAVE DUA"),
+            "islamic_science_qa_pov": ("WHICH TO TEST?", "14H FASTING", "SUJOOD CALM"),
+        }
+        q, opt_a, opt_b = pillar_defaults.get(pillar, (q, opt_a, opt_b))
+
+    custom_acts = meta.get("story_acts") if isinstance(meta.get("story_acts"), dict) else {}
+    raw_ab = custom_acts.get("ab_choice") if isinstance(custom_acts.get("ab_choice"), dict) else {}
+    final_q = _clamp_choice_text(raw_ab.get("question"), 28, q).upper()
+    final_a = _clamp_choice_text(raw_ab.get("option_a"), 18, opt_a).upper()
+    final_b = _clamp_choice_text(raw_ab.get("option_b"), 18, opt_b).upper()
+    countdown = _clamp_choice_text(raw_ab.get("countdown_text"), 22, "DON'T RUSH...").upper()
+    cta_voice = _clamp_choice_text(
+        raw_ab.get("cta_voice"),
+        180,
+        f"Don't rush. Three, two, one. Pick A, {final_a.lower()}, tap Like. Pick B, {final_b.lower()}, hit Subscribe. Comment A or B!",
+    )
+    return {
+        "question": final_q,
+        "option_a": final_a,
+        "option_b": final_b,
+        "countdown_text": countdown,
+        "cta_voice": cta_voice,
+    }
+
+
 def resolve_story_acts(
     topic_meta: dict[str, Any] | None,
     scenes_meta: list[dict[str, Any]],
@@ -445,6 +545,7 @@ def resolve_story_acts(
         "act3_prop": str(custom_acts.get("act3_prop") or topic_props["act3_prop"]),
         "act4_prop": str(custom_acts.get("act4_prop") or topic_props["act4_prop"]),
         "fallback_props": [topic_props["act1_prop"], topic_props["act3_prop"], topic_props["act4_prop"]],
+        "ab_choice": resolve_ab_reflection_choice(meta, scenes_meta),
     }
 
 

@@ -59,11 +59,20 @@ def generate_publish_report(
     short_vinfo = assets.get("shorts_reels_tiktok", {}).get("video_info", {})
     slide_paths = assets.get("carousel_social", {}).get("slide_paths", [])
 
+    long_skipped_rhythm = bool(meta.get("youtube_long_skipped_rhythm"))
     # Automated QA checks
     qa_checks = [
         ("Thumbnail YouTube 1280x720 tersedia", bool(assets.get("youtube_long", {}).get("thumbnail_path")) and Path(assets["youtube_long"]["thumbnail_path"]).exists()),
-        ("Video YouTube Long 16:9 valid (H.264/AAC)", bool(long_vinfo.get("exists")) and long_vinfo.get("width") == 1920),
-        ("Subtitle YouTube Long (.srt) tersinkronisasi", bool(assets.get("youtube_long", {}).get("srt_path")) and Path(assets["youtube_long"]["srt_path"]).exists()),
+        (
+            "Ritme YouTube Long 2x/minggu (Rabu & Minggu) — fokus Shorts Prime Time"
+            if long_skipped_rhythm
+            else "Video YouTube Long 16:9 valid (H.264/AAC)",
+            True if long_skipped_rhythm else (bool(long_vinfo.get("exists")) and long_vinfo.get("width") == 1920),
+        ),
+        (
+            "Subtitle YouTube Long (.srt) tersinkronisasi",
+            True if long_skipped_rhythm else (bool(assets.get("youtube_long", {}).get("srt_path")) and Path(assets["youtube_long"]["srt_path"]).exists()),
+        ),
         ("Video Shorts/Reels/TikTok 9:16 valid (< 60 detik)", bool(short_vinfo.get("exists")) and float(short_vinfo.get("duration_sec", 999)) <= 60.0),
         ("Subtitle vertikal (.srt) tersinkronisasi", bool(assets.get("shorts_reels_tiktok", {}).get("srt_path")) and Path(assets["shorts_reels_tiktok"]["srt_path"]).exists()),
         (f"Carousel visual lengkap ({len(slide_paths)} slide 1080x1350)", len(slide_paths) >= 5),
@@ -269,6 +278,7 @@ def generate_publish_report(
         "topic": meta.get("topic"),
         "pillar": meta.get("pillar", ""),
         "pillar_label": meta.get("pillar_label", ""),
+        "youtube_long_skipped_rhythm": long_skipped_rhythm,
         "slug": meta.get("slug"),
         "publish_mode": publish_summary.get("publish_mode"),
         "elapsed_sec": round(elapsed_sec, 2),

@@ -221,6 +221,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           [ -f output/history.json ] && git add -f output/history.json
           [ -f output/schedule_state.json ] && git add -f output/schedule_state.json
+          [ -f output/shorts_long_bridge.json ] && git add -f output/shorts_long_bridge.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(state): update history & schedule queue for ${{ steps.run_pipeline.outputs.run_name }} [skip ci]"
             git pull --rebase --autostash origin main

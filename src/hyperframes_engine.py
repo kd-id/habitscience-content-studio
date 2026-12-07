@@ -165,10 +165,68 @@ def _theme_tokens(mode: str) -> dict[str, str]:
     }
 
 
+def _dna_pillar_icon_svg(mode: str) -> tuple[str, str]:
+    """Pure symbolic/geometric square icon card per pillar (ZERO human faces/figures)."""
+    m = (mode or "").lower().strip()
+    if m == "islamic_nature_transform":
+        return (
+            "#34D399",
+            '<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">'
+            '<path d="M32 10 C22 24, 18 34, 18 41 A14 14 0 0 0 46 41 C46 34, 42 24, 32 10 Z" fill="#0B1220" stroke="#FAF6EB" stroke-width="2.5"/>'
+            '<path d="M32 22 C28 30, 26 35, 32 45" fill="none" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>'
+            "</svg>",
+        )
+    if m == "islamic_luminous_sky":
+        return (
+            "#FACC15",
+            '<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">'
+            '<path d="M39 14 A18 18 0 1 0 50 42 A14 14 0 1 1 39 14 Z" fill="#0B1220"/>'
+            '<circle cx="44" cy="21" r="4" fill="#0B1220"/>'
+            "</svg>",
+        )
+    if m == "islamic_gold_visualizer":
+        return (
+            "#F4C95D",
+            '<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">'
+            '<rect x="16" y="16" width="32" height="32" rx="3" fill="none" stroke="#0B1220" stroke-width="4.5"/>'
+            '<rect x="16" y="16" width="32" height="32" rx="3" transform="rotate(45 32 32)" fill="none" stroke="#0B1220" stroke-width="4.5"/>'
+            '<circle cx="32" cy="32" r="6" fill="#0B1220"/>'
+            "</svg>",
+        )
+    if m == "islamic_particle_map":
+        return (
+            "#38BDF8",
+            '<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">'
+            '<circle cx="32" cy="32" r="18" fill="none" stroke="#0B1220" stroke-width="4"/>'
+            '<circle cx="32" cy="14" r="5" fill="#0B1220"/><circle cx="50" cy="32" r="5" fill="#0B1220"/>'
+            '<circle cx="32" cy="50" r="5" fill="#0B1220"/><circle cx="14" cy="32" r="5" fill="#0B1220"/>'
+            "</svg>",
+        )
+    if m == "islamic_science_qa_3d":
+        return (
+            "#60A5FA",
+            '<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">'
+            '<polygon points="32,10 52,21 52,43 32,54 12,43 12,21" fill="none" stroke="#0B1220" stroke-width="4.5" stroke-linejoin="round"/>'
+            '<polyline points="12,21 32,32 52,21" fill="none" stroke="#0B1220" stroke-width="4"/>'
+            '<line x1="32" y1="32" x2="32" y2="54" stroke="#0B1220" stroke-width="4"/>'
+            "</svg>",
+        )
+    # islamic_cinematic_metaphor
+    return (
+        "#2DD4BF",
+        '<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">'
+        '<circle cx="32" cy="32" r="19" fill="none" stroke="#0B1220" stroke-width="4"/>'
+        '<path d="M16 34 Q24 26 32 34 T48 34" fill="none" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round"/>'
+        '<path d="M20 43 Q28 37 36 43 T46 43" fill="none" stroke="#0B1220" stroke-width="3.5" stroke-linecap="round"/>'
+        "</svg>",
+    )
+
+
 def _compute_four_act_bounds(
     total_dur: float,
     arabic_window: dict[str, Any] | None,
     scenes: list[dict[str, Any]],
+    is_short: bool = False,
 ) -> dict[str, float]:
     total = max(float(total_dur), 6.0)
     ar = arabic_window or {}
@@ -177,15 +235,26 @@ def _compute_four_act_bounds(
         ar_end = float(ar["end"])
     else:
         ar_start = round(total * 0.22, 3)
-        ar_end = round(total * 0.46, 3)
+        ar_end = round(total * 0.44, 3)
 
     rem = max(total - ar_end, 3.0)
-    climax_start = round(ar_end + rem * 0.66, 3)
-    if len(scenes) >= 3:
+    climax_start = round(ar_end + rem * (0.48 if is_short else 0.66), 3)
+    if is_short and len(scenes) >= 5:
+        penult_s = float(scenes[-2].get("start", 0))
+        if ar_end + 1.5 <= penult_s <= total - 4.5:
+            climax_start = round(penult_s, 3)
+    elif len(scenes) >= 3:
         last_sc = scenes[-1]
         ls = float(last_sc.get("start", 0))
         if ar_end + 2.0 <= ls <= total - 2.4:
             climax_start = round(ls, 3)
+
+    act4_dur = max(round(total - climax_start, 3), 0.5)
+    cta_split = round(climax_start + act4_dur * 0.30, 3)
+    if is_short and len(scenes) >= 5:
+        last_s = float(scenes[-1].get("start", 0))
+        if climax_start + 1.2 <= last_s <= total - 2.4:
+            cta_split = round(last_s, 3)
 
     return {
         "act1_start": 0.0,
@@ -195,7 +264,8 @@ def _compute_four_act_bounds(
         "act3_start": round(ar_end, 3),
         "act3_dur": max(round(climax_start - ar_end, 3), 0.5),
         "act4_start": round(climax_start, 3),
-        "act4_dur": max(round(total - climax_start, 3), 0.5),
+        "act4_dur": act4_dur,
+        "cta_split": cta_split,
         "total": round(total, 3),
     }
 
@@ -208,8 +278,8 @@ def _build_act1_markup(
     has_art: bool,
     is_short: bool,
 ) -> str:
-    """Studio v20: Full-bleed cinematic artwork fills 100% of the screen (no tiny pasted box!),
-    paired with each pillar's distinct architectural framing & editorial typography!"""
+    """Studio v21: Full-bleed cinematic artwork fills 100% of viewport with viral top symbolic badge
+    and thick outlined display typography on Shorts (`contohDNA.mp4` adapted cleanly without faces)."""
     bg_layer = (
         '<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap>'
         '<img id="act1ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 1 cinematic scene" data-layout-allow-overflow data-layout-allow-overlap /></div>'
@@ -217,10 +287,17 @@ def _build_act1_markup(
         if has_art
         else ""
     )
+    icon_bg, icon_svg = _dna_pillar_icon_svg(mode)
+    top_medallion = (
+        f'<div class="dna-icon-ring"><div class="dna-icon-card" style="background:{icon_bg};">{icon_svg}</div></div>'
+        if is_short
+        else ""
+    )
     if mode == "islamic_nature_transform":
         return f"""
       {bg_layer}
       <div class="act-inner act1-p1 fullbleed-layout">
+        {top_medallion}
         <div class="p1-kicker">{_esc(kicker)}</div>
         <h1 class="hero-title">{_esc(title)}</h1>
         <div class="fb-spacer"></div>
@@ -231,6 +308,7 @@ def _build_act1_markup(
         return f"""
       {bg_layer}
       <div class="act-inner act1-p2 fullbleed-layout">
+        {top_medallion}
         <div class="p2-kicker">{_esc(kicker)}</div>
         <h1 class="hero-title">{_esc(title)}</h1>
         <svg class="p2-arc-overlay" viewBox="0 0 800 180" aria-hidden="true">
@@ -244,6 +322,7 @@ def _build_act1_markup(
         return f"""
       {bg_layer}
       <div class="act-inner act1-p4 fullbleed-layout">
+        {top_medallion}
         <div class="p4-kicker">✦ {_esc(kicker)} ✦</div>
         <h1 class="hero-title">{_esc(title)}</h1>
         <svg id="p4Octagram" class="p4-oct-overlay" viewBox="0 0 420 420" aria-hidden="true">
@@ -257,6 +336,7 @@ def _build_act1_markup(
         return f"""
       {bg_layer}
       <div class="act-inner act1-p5 fullbleed-layout">
+        {top_medallion}
         <div class="p5-hud-tag">[ SIGNAL :: {_esc(kicker)} ]</div>
         <h1 class="hero-title">{_esc(title)}</h1>
         <svg id="p5Ring" class="p5-ring-overlay" viewBox="0 0 440 440" aria-hidden="true">
@@ -271,6 +351,7 @@ def _build_act1_markup(
         return f"""
       {bg_layer}
       <div class="act-inner act1-p7 fullbleed-layout">
+        {top_medallion}
         <div class="p7-qa-badge">Q&amp;A • ISLAMIC SCIENCE 3D</div>
         <h1 class="hero-title">{_esc(title)}</h1>
         <div class="fb-spacer"></div>
@@ -284,6 +365,7 @@ def _build_act1_markup(
       <div class="p6-bracket tl"></div><div class="p6-bracket tr"></div>
       <div class="p6-bracket bl"></div><div class="p6-bracket br"></div>
       <div class="act-inner act1-p6 fullbleed-layout">
+        {top_medallion}
         <div class="p6-rec-row"><span class="p6-dot"></span> CH.01 • {_esc(citation)}</div>
         <h1 class="hero-title">{_esc(title)}</h1>
         <div class="fb-spacer"></div>
@@ -401,6 +483,110 @@ def _build_act3_markup(
       </div>"""
 
 
+def _build_act4_markup(
+    is_short: bool,
+    core_lesson: str,
+    channel_handle: str,
+    ab_choice: dict[str, str],
+) -> str:
+    """Studio v21: Shorts use 4-stage gamified A/B CTA (`contohDNA.mp4`); Long keeps calm editorial lesson card."""
+    if not is_short:
+        return f"""
+      <div class="act-inner">
+        <div id="climaxCard" class="climax-card">
+          <div class="climax-badge">THE LESSON</div>
+          <div class="climax-lesson">{_esc(core_lesson)}</div>
+          <div class="climax-cta">Save &amp; Share this Sunnah Reminder • {_esc(channel_handle)}</div>
+        </div>
+      </div>"""
+
+    q_txt = str(ab_choice.get("question") or "WHICH CHOICE TODAY?")
+    opt_a = str(ab_choice.get("option_a") or "CALM SUNNAH")
+    opt_b = str(ab_choice.get("option_b") or "QUIET FOCUS")
+    countdown_txt = str(ab_choice.get("countdown_text") or "DON'T RUSH...")
+    confetti_specs = (
+        ("dc1", "16%", "22%", "#FACC15", "-18deg"),
+        ("dc2", "27%", "16%", "#34D399", "24deg"),
+        ("dc3", "74%", "18%", "#38BDF8", "-28deg"),
+        ("dc4", "84%", "25%", "#F4C95D", "34deg"),
+        ("dc5", "18%", "39%", "#34D399", "14deg"),
+        ("dc6", "82%", "37%", "#FACC15", "-20deg"),
+    )
+    confetti_html = "".join(
+        f'<div class="dna-conf {cls}" style="left:{lf};top:{tp};background:{col};transform:rotate({rot});" data-layout-allow-overlap></div>'
+        for cls, lf, tp, col, rot in confetti_specs
+    )
+
+    return f"""
+      <div id="dnaCtaStage" class="dna-stage-stack" data-layout-allow-overlap>
+        <!-- Stage 4A: 3-2-1 Countdown Hold -->
+        <div id="dnaStageA" class="dna-stage" data-layout-allow-overlap>
+          <div class="dna-icon-ring" data-layout-allow-overlap>
+            <div class="dna-icon-card" style="background:#FB7185;" data-layout-allow-overlap>
+              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
+                <circle cx="32" cy="35" r="18" fill="none" stroke="#0B1220" stroke-width="5"/>
+                <rect x="25" y="9" width="14" height="6" rx="2" fill="#0B1220"/>
+                <line x1="32" y1="35" x2="32" y2="23" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="32" y1="35" x2="41" y2="35" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="dna-head" data-layout-allow-overlap>{_esc(countdown_txt)}</div>
+          <div class="dna-cnt-wrap" data-layout-allow-overlap>
+            <div id="dnaCnt3" class="dna-cnt-num" data-layout-allow-overlap>3</div>
+            <div id="dnaCnt2" class="dna-cnt-num" data-layout-allow-overlap>2</div>
+            <div id="dnaCnt1" class="dna-cnt-num" data-layout-allow-overlap>1</div>
+          </div>
+        </div>
+
+        <!-- Stage 4B: Choose A -> Tap Like -->
+        <div id="dnaStageB" class="dna-stage" data-layout-allow-overlap>
+          <div class="dna-yt-pill" data-layout-allow-overlap>
+            <span class="dna-yt-dot">👍</span> LIKE &nbsp;|&nbsp; 👎
+          </div>
+          <div class="dna-ab-card card-a card-float-a" data-layout-allow-overlap>
+            <div class="dna-ab-k">A.</div>
+            <div class="dna-ab-v">{_esc(opt_a)}</div>
+          </div>
+          <div class="dna-head" data-layout-allow-overlap>PICK A?<br><span class="dna-hi-gold">TAP LIKE!</span></div>
+        </div>
+
+        <!-- Stage 4C: Choose B -> Subscribe -->
+        <div id="dnaStageC" class="dna-stage" data-layout-allow-overlap>
+          <div class="dna-yt-pill" data-layout-allow-overlap>
+            🔔 <span class="dna-sub-hi">SUBSCRIBE</span> ✓
+          </div>
+          <div class="dna-ab-card card-b card-float-b" data-layout-allow-overlap>
+            <div class="dna-ab-k">B.</div>
+            <div class="dna-ab-v">{_esc(opt_b)}</div>
+          </div>
+          <div class="dna-head" data-layout-allow-overlap>PICK B?<br><span class="dna-hi-mint">SUBSCRIBE!</span></div>
+        </div>
+
+        <!-- Stage 4D: Dual Card A vs B + Comment Trigger -->
+        <div id="dnaStageD" class="dna-stage" data-layout-allow-overlap>
+          {confetti_html}
+          <div class="dna-icon-ring" data-layout-allow-overlap>
+            <div class="dna-icon-card" style="background:#FFFFFF;" data-layout-allow-overlap>
+              <div class="dna-qmark">?</div>
+            </div>
+          </div>
+          <div class="dna-head" data-layout-allow-overlap>{_esc(q_txt)}</div>
+          <div class="dna-ab-row" data-layout-allow-overlap>
+            <div class="dna-ab-card card-a" data-layout-allow-overlap>
+              <div class="dna-ab-k">A.</div>
+              <div class="dna-ab-v">{_esc(opt_a)}</div>
+            </div>
+            <div class="dna-ab-card card-b" data-layout-allow-overlap>
+              <div class="dna-ab-k">B.</div>
+              <div class="dna-ab-v">{_esc(opt_b)}</div>
+            </div>
+          </div>
+          <div class="dna-comment-pill" data-layout-allow-overlap>COMMENT A OR B! • {_esc(channel_handle)}</div>
+        </div>
+      </div>"""
+
+
 def build_hyperframes_project(
     project_dir: Path,
     mode: str,
@@ -482,7 +668,7 @@ def build_hyperframes_project(
 
     is_short = height >= width
     th = _theme_tokens(mode)
-    bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes)
+    bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes, is_short=is_short)
 
     title_txt = str((scenes[0].get("headline") if scenes else "") or dalil.get("topic") or "Prophetic Wisdom").strip()
     explainer_head = str((scenes[1].get("headline") if len(scenes) >= 2 else "") or story_acts.get("stat_badge") or "How It Works In Your Mind").strip()
@@ -492,6 +678,7 @@ def build_hyperframes_project(
     tr_text = str(dalil.get("transliteration") or "").strip()
     en_tr = str(dalil.get("translation") or "").strip()
     core_lesson = str(story_acts.get("core_lesson") or "Keep one calm Prophetic habit alive today.").strip()
+    ab_choice = story_acts.get("ab_choice") if isinstance(story_acts.get("ab_choice"), dict) else {}
 
     act1_html = _build_act1_markup(mode, title_txt, kicker, citation, has_art, is_short)
     act3_html = _build_act3_markup(
@@ -502,22 +689,46 @@ def build_hyperframes_project(
         stat_badge=str(story_acts.get("stat_badge") or "CALM CLARITY UNLOCKED"),
         citation=citation,
     )
+    act4_html = _build_act4_markup(
+        is_short=is_short,
+        core_lesson=core_lesson,
+        channel_handle=channel_handle,
+        ab_choice=ab_choice,
+    )
 
-    # Build discrete timed caption clips (Contract rule #1: every timed element is a static .clip in HTML!)
+    # Build discrete timed caption clips + WordBoundary active yellow box events (Studio v21 DNA)
     cap_clips: list[str] = []
+    word_hl_events: list[tuple[str, float, float]] = []
     for c_idx, cap in enumerate(captions):
         st = max(0.0, float(cap.get("start", 0.0)))
         en = min(bounds["total"], max(float(cap.get("end", st + 0.5)), st + 0.35))
         # Avoid colliding with Act 2 Arabic translation box
         if bounds["act2_start"] - 0.05 <= st <= bounds["act2_start"] + bounds["act2_dur"] + 0.05:
             continue
-        words_txt = " ".join(str(w.get("w", "")).strip() for w in (cap.get("words") or [])).strip()
-        if not words_txt:
+        raw_words = [w for w in (cap.get("words") or []) if str(w.get("w", "")).strip()]
+        if not raw_words:
             continue
         dur = round(max(en - st, 0.30), 3)
+        if is_short:
+            w_spans: list[str] = []
+            n_w = len(raw_words)
+            slot_d = dur / max(n_w, 1)
+            for w_idx, w_obj in enumerate(raw_words):
+                w_txt = str(w_obj.get("w", "")).strip()
+                wid = f"cw_{c_idx}_{w_idx}"
+                w_spans.append(f'<span id="{wid}" class="cap-w">{_esc(w_txt)}</span>')
+                ws = float(w_obj.get("s", st + w_idx * slot_d))
+                we = float(w_obj.get("e", ws + slot_d))
+                ws = max(st, min(ws, st + dur - 0.08))
+                we = max(ws + 0.08, min(we, st + dur))
+                word_hl_events.append((wid, round(ws, 3), round(we, 3)))
+            inner_html = "".join(w_spans)
+        else:
+            inner_html = _esc(" ".join(str(w.get("w", "")).strip() for w in raw_words))
+
         cap_clips.append(
             f'      <div id="cap_{c_idx}" class="clip cap-clip" data-start="{st:.3f}" data-duration="{dur:.3f}" data-track-index="4">'
-            f'<div class="cap-pill">{_esc(words_txt)}</div></div>'
+            f'<div class="cap-pill">{inner_html}</div></div>'
         )
     captions_html = "\n".join(cap_clips)
 
@@ -635,10 +846,91 @@ def build_hyperframes_project(
     .p6-letterbox-top {{ position: absolute; top: 0; left: 0; right: 0; height: {110 if is_short else 64}px; background: #04060A; z-index: 2; pointer-events: none; }}
     .p6-letterbox-bot {{ position: absolute; bottom: 0; left: 0; right: 0; height: {120 if is_short else 64}px; background: #04060A; z-index: 2; pointer-events: none; }}
     .hero-title {{
-      font-size: {title_sz}px; font-weight: 900; line-height: 1.12;
+      font-size: {60 if is_short else title_sz}px; font-weight: 900; line-height: 1.08;
       letter-spacing: -0.02em; text-transform: uppercase;
       max-width: {width - pad_x * 2}px;
-      text-shadow: 0 8px 26px rgba(0,0,0,0.45);
+      text-shadow: 0 5px 0 #0B1220, 0 12px 28px rgba(0,0,0,0.68), 2px 2px 0 #0B1220, -2px -2px 0 #0B1220;
+    }}
+    /* Studio v21 Viral Shorts DNA (Symbolic Medallion + 4-Stage Gamified A/B CTA + Active Word Box) */
+    .dna-icon-ring {{
+      width: 158px; height: 158px; border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.44);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 6px;
+    }}
+    .dna-icon-card {{
+      width: 106px; height: 106px; border-radius: 26px;
+      border: 5px solid #0B1220; box-shadow: 0 9px 0 #0B1220, 0 18px 34px rgba(0,0,0,0.48);
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .dna-qmark {{
+      font-size: 64px; font-weight: 900; color: #059669; line-height: 1;
+    }}
+    .dna-stage-stack {{
+      position: relative; z-index: 3; width: 100%; height: 100%;
+    }}
+    .dna-stage {{
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 32px; text-align: center;
+    }}
+    .dna-head {{
+      font-size: 68px; font-weight: 900; line-height: 1.06; text-transform: uppercase;
+      color: #FFFFFF; letter-spacing: -0.02em;
+      text-shadow: 0 6px 0 #0B1220, 3px 3px 0 #0B1220, -3px -3px 0 #0B1220, 3px -3px 0 #0B1220, -3px 3px 0 #0B1220, 0 16px 32px rgba(0,0,0,0.68);
+    }}
+    .dna-hi-gold {{ color: #FACC15; }}
+    .dna-hi-mint {{ color: #34D399; }}
+    .dna-cnt-wrap {{
+      position: relative; width: 190px; height: 190px;
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .dna-cnt-num {{
+      position: absolute; font-size: 138px; font-weight: 900; color: #FACC15; line-height: 1;
+      text-shadow: 0 8px 0 #0B1220, 4px 4px 0 #0B1220, -4px -4px 0 #0B1220, 0 18px 40px rgba(0,0,0,0.75);
+    }}
+    .dna-yt-pill {{
+      display: inline-flex; align-items: center; gap: 16px;
+      padding: 18px 38px; border-radius: 999px;
+      background: #18181B; border: 4px solid #3F3F46; color: #FFFFFF;
+      font-size: 32px; font-weight: 900; letter-spacing: 1.4px;
+      box-shadow: 0 10px 0 #09090B, 0 22px 44px rgba(0,0,0,0.58);
+    }}
+    .dna-yt-dot {{ font-size: 34px; }}
+    .dna-sub-hi {{ color: #34D399; }}
+    .dna-ab-row {{
+      display: flex; gap: 30px; justify-content: center; align-items: center;
+      width: 100%; max-width: 860px;
+    }}
+    .dna-ab-card {{
+      min-width: 290px; max-width: 390px; padding: 24px 28px; border-radius: 28px;
+      border: 6px solid #0B1220; box-shadow: 0 10px 0 #0B1220, 0 22px 44px rgba(0,0,0,0.56);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }}
+    .card-a {{ background: #FACC15; color: #0B1220; }}
+    .card-b {{ background: #34D399; color: #0B1220; }}
+    .dna-ab-k {{ font-size: 30px; font-weight: 900; letter-spacing: 1.5px; color: #0B1220; }}
+    .dna-ab-v {{ font-size: 34px; font-weight: 900; line-height: 1.15; color: #0B1220; text-transform: uppercase; }}
+    .dna-comment-pill {{
+      padding: 14px 34px; border-radius: 999px;
+      background: rgba(11, 18, 32, 0.90); border: 3px solid #FACC15; color: #FFFFFF;
+      font-size: 28px; font-weight: 900; letter-spacing: 1.6px;
+    }}
+    .dna-conf {{
+      position: absolute; width: 22px; height: 14px; border-radius: 4px; border: 2px solid #0B1220;
+      pointer-events: none;
+    }}
+    .cap-pill {{
+      padding: 14px 26px; border-radius: 20px;
+      background: rgba(7, 11, 18, 0.88); border: 2px solid rgba(255,255,255,0.22);
+      color: #FFFFFF; font-size: {34 if is_short else 30}px; font-weight: 900;
+      line-height: 1.28; text-align: center;
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 10px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.55);
+    }}
+    .cap-w {{
+      display: inline-block; padding: 3px 10px; border-radius: 10px;
+      color: #FFFFFF; background: transparent;
     }}
     .act3-eyebrow {{
       display: inline-block; padding: 10px 28px; border-radius: 999px;
@@ -871,13 +1163,6 @@ def build_hyperframes_project(
       position: absolute; left: {pad_x}px; right: {pad_x}px; bottom: {cap_bottom}px;
       z-index: 8; display: flex; justify-content: center; pointer-events: none;
     }}
-    .cap-pill {{
-      padding: 14px 28px; border-radius: 18px;
-      background: rgba(7, 11, 18, 0.84); border: 2px solid rgba(255,255,255,0.18);
-      color: #FFFFFF; font-size: {34 if is_short else 30}px; font-weight: 900;
-      line-height: 1.24; text-align: center;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.55);
-    }}
   </style>
 </head>
 <body>
@@ -917,16 +1202,10 @@ def build_hyperframes_project(
       {act3_html}
     </div>
 
-    <!-- ACT 4: CORE LESSON CLIMAX -->
+    <!-- ACT 4: CORE LESSON CLIMAX / VIRAL GAMIFIED A-B CTA -->
     <div id="act4" class="clip act-host" data-start="{bounds['act4_start']:.3f}" data-duration="{bounds['act4_dur']:.3f}" data-track-index="3">
       {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act4ArtImg" class="cinema-bg-img" src="assets/act3.jpg" alt="Act 4 finale backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_act3_art else ''}
-      <div class="act-inner">
-        <div id="climaxCard" class="climax-card">
-          <div class="climax-badge">THE LESSON</div>
-          <div class="climax-lesson">{_esc(core_lesson)}</div>
-          <div class="climax-cta">Save &amp; Share this Sunnah Reminder • {_esc(channel_handle)}</div>
-        </div>
-      </div>
+      {act4_html}
     </div>
 
     <!-- SYNCED WORD-BOUNDARY CAPTIONS -->
@@ -1011,8 +1290,62 @@ def build_hyperframes_project(
       tl.fromTo(cPath, {{ strokeDasharray: cLen, strokeDashoffset: cLen }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, A3S + 0.85);
     }}
 
-    // Act 4 Core Lesson payoff
-    tl.fromTo("#climaxCard", {{ opacity: 0, scale: 0.92, y: 24 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.60, ease: "back.out(1.2)" }}, A4S);
+    // Act 4 Core Lesson payoff (Long) or Studio v21 4-Stage Gamified A/B DNA (Shorts)
+    if (document.getElementById("climaxCard")) {{
+      tl.fromTo("#climaxCard", {{ opacity: 0, scale: 0.92, y: 24 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.60, ease: "back.out(1.2)" }}, A4S);
+    }}
+    if (document.getElementById("dnaCtaStage")) {{
+      const CTA_SPLIT = {bounds['cta_split']:.3f};
+      const REM_CTA = Math.max(A4S + A4D - CTA_SPLIT, 1.8);
+      const S_A = A4S;
+      const S_B = CTA_SPLIT;
+      const S_C = CTA_SPLIT + REM_CTA * 0.34;
+      const S_D = CTA_SPLIT + REM_CTA * 0.68;
+      const C_SPAN = Math.max(S_B - S_A, 1.2);
+      const C1 = S_A + C_SPAN * 0.33;
+      const C2 = S_A + C_SPAN * 0.66;
+
+      tl.set(["#dnaStageA", "#dnaStageB", "#dnaStageC", "#dnaStageD"], {{ opacity: 0 }}, 0);
+      tl.set(["#dnaCnt3", "#dnaCnt2", "#dnaCnt1"], {{ opacity: 0 }}, 0);
+
+      // 4A: Countdown 3-2-1 ("DON'T RUSH!")
+      tl.set("#dnaStageA", {{ opacity: 1 }}, S_A);
+      tl.fromTo("#dnaStageA", {{ y: 22 }}, {{ y: 0, duration: 0.35, ease: "back.out(1.4)" }}, S_A);
+      tl.set("#dnaCnt3", {{ opacity: 1 }}, S_A);
+      tl.fromTo("#dnaCnt3", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, S_A);
+      tl.set("#dnaCnt3", {{ opacity: 0 }}, C1);
+      tl.set("#dnaCnt2", {{ opacity: 1 }}, C1);
+      tl.fromTo("#dnaCnt2", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, C1);
+      tl.set("#dnaCnt2", {{ opacity: 0 }}, C2);
+      tl.set("#dnaCnt1", {{ opacity: 1 }}, C2);
+      tl.fromTo("#dnaCnt1", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, C2);
+
+      // 4B: Option A = Tap Like
+      tl.set("#dnaStageA", {{ opacity: 0 }}, S_B);
+      tl.set("#dnaStageB", {{ opacity: 1 }}, S_B);
+      tl.fromTo("#dnaStageB .dna-ab-card", {{ scale: 0.72, rotation: -6 }}, {{ scale: 1.0, rotation: -2, duration: 0.35, ease: "back.out(1.8)" }}, S_B);
+
+      // 4C: Option B = Subscribe
+      tl.set("#dnaStageB", {{ opacity: 0 }}, S_C);
+      tl.set("#dnaStageC", {{ opacity: 1 }}, S_C);
+      tl.fromTo("#dnaStageC .dna-ab-card", {{ scale: 0.72, rotation: 6 }}, {{ scale: 1.0, rotation: 2, duration: 0.35, ease: "back.out(1.8)" }}, S_C);
+
+      // 4D: Dual Cards A vs B + Deterministic Confetti Burst
+      tl.set("#dnaStageC", {{ opacity: 0 }}, S_D);
+      tl.set("#dnaStageD", {{ opacity: 1 }}, S_D);
+      tl.fromTo("#dnaStageD .dna-ab-card", {{ y: 36, scale: 0.80 }}, {{ y: 0, scale: 1.0, duration: 0.42, stagger: 0.10, ease: "back.out(1.7)" }}, S_D);
+      tl.fromTo("#dnaStageD .dna-conf", {{ y: 40, scale: 0.4, opacity: 0 }}, {{ y: -26, scale: 1.15, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power2.out" }}, S_D);
+    }}
+
+    // Active yellow word-box highlighting synced to WordBoundary timestamps (Studio v21)
+    const WORD_EVENTS = {json.dumps(word_hl_events)};
+    WORD_EVENTS.forEach(([wid, ws, we]) => {{
+      const el = document.getElementById(wid);
+      if (el) {{
+        tl.set(el, {{ backgroundColor: "#FACC15", color: "#0B1220", y: -3 }}, ws);
+        tl.set(el, {{ backgroundColor: "transparent", color: "#FFFFFF", y: 0 }}, we);
+      }}
+    }});
 
     window.__timelines = window.__timelines || {{}};
     window.__timelines["main"] = tl;
@@ -1146,8 +1479,8 @@ def render_hyperframes_video_for_pipeline(
         tempo=1.0,
     )
     final_dur = probe_duration_sec(mixed_m4a)
-    if is_short and final_dur > 58.2:
-        final_dur = 58.2
+    if is_short and final_dur > safe_cap:
+        final_dur = safe_cap
 
     # 3. Resolve Priority-0 Nano Banana artwork (act1 + act3) or Cloudflare FLUX fallback
     story_acts = resolve_story_acts(topic_meta=topic_meta, scenes_meta=scenes_meta)

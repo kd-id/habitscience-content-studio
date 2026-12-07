@@ -14,6 +14,7 @@ import requests
 from src.scheduler_state import (
     allocate_youtube_schedule_slots,
     compute_facebook_prime_schedule_ts,
+    load_schedule_state,
     save_schedule_state,
 )
 from src.social_publishers import (
@@ -195,6 +196,65 @@ def _dispatch_social_webhook(payload: dict[str, Any]) -> tuple[bool, str, dict[s
         return False, f"Gagal mengirim webhook: {exc}", {}
 
 
+def _post_youtube_bridge_comment(service: Any, video_id: str, comment_text: str) -> str:
+    resp = service.commentThreads().insert(
+        part="snippet",
+        body={
+            "snippet": {
+                "videoId": video_id,
+                "topLevelComment": {"snippet": {"textOriginal": comment_text}},
+            }
+        },
+    ).execute()
+    return str(resp.get("id", ""))
+
+
+def _record_or_post_shorts_bridge(
+    project_root: Path,
+    youtube_service: Any,
+    short_video_id: str,
+    long_video_id: str,
+    long_title: str,
+    mode: str,
+    shorts_publish_at: str | None,
+) -> None:
+    """Immediately post a Shorts -> Long bridge comment when public, or queue until publishAt passes."""
+    if not short_video_id or not long_video_id:
+        return
+    title_hint = f" ({long_title[:65]})" if long_title else ""
+    comment_text = (
+        f"Full deep dive{title_hint} -> https://youtu.be/{long_video_id}\n\n"
+        "Which did you pick: A or B? Drop your vote below!"
+    )
+    if mode == "publish" and youtube_service is not None:
+        try:
+            _post_youtube_bridge_comment(youtube_service, short_video_id, comment_text)
+        except Exception as exc:
+            print(f"[bridge] Komentar otomatis Shorts->Long dilewati ({short_video_id}): {exc}", flush=True)
+        return
+
+    if mode == "scheduled" and shorts_publish_at:
+        bridge_file = project_root / "output" / "shorts_long_bridge.json"
+        try:
+            rows = json.loads(bridge_file.read_text(encoding="utf-8")) if bridge_file.exists() else []
+            if not isinstance(rows, list):
+                rows = []
+        except Exception:
+            rows = []
+        if any(isinstance(r, dict) and r.get("short_video_id") == short_video_id for r in rows):
+            return
+        rows.append({
+            "short_video_id": short_video_id,
+            "long_video_id": long_video_id,
+            "long_title": long_title,
+            "publish_at": shorts_publish_at,
+            "comment_text": comment_text,
+            "posted": False,
+        })
+        bridge_file.parent.mkdir(parents=True, exist_ok=True)
+        bridge_file.write_text(json.dumps(rows[-120:], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def publish_all_platforms(
     blueprint: dict[str, Any],
     assets: dict[str, Any],
@@ -202,6 +262,7 @@ def publish_all_platforms(
     config: dict[str, Any],
     project_root: Path,
     publish_mode: str = "draft",
+    include_long: bool = True,
 ) -> dict[str, Any]:
     """
     Execute multi-platform publishing according to publish_mode:
@@ -225,23 +286,26 @@ def publish_all_platforms(
     youtube_service = None
     youtube_auth_err = ""
 
-    # Prepare distinct-date YouTube US Prime Time schedule slots when mode == 'scheduled'
+    # Prepare distinct-date / multi-slot Prime Time YouTube slots when mode == 'scheduled'
     schedule_state_file = project_root / "output" / "schedule_state.json"
+    existing_sched_state = load_schedule_state(schedule_state_file)
     yt_long_publish_at: str | None = None
     yt_shorts_publish_at: str | None = None
     pending_sched_state: dict[str, Any] | None = None
     yt_any_scheduled = False
     fb_sched_ts: int | None = None
+    uploaded_long_id = ""
+    uploaded_long_title = str(yt_long_meta.get("title", blueprint["meta"]["topic"]) or "")
 
     if mode == "scheduled":
         yt_long_publish_at, yt_shorts_publish_at, pending_sched_state = allocate_youtube_schedule_slots(
-            schedule_state_file, config=config
+            schedule_state_file, config=config, include_long=include_long
         )
         prime_hrs = tuple(config.get("publishing", {}).get("schedule", {}).get("us_prime_hours_utc", [14, 17, 21]))
         fb_sched_ts = compute_facebook_prime_schedule_ts(prime_hours_utc=prime_hrs)
 
     if mode in ("draft", "scheduled", "publish") and (
-        platforms_cfg.get("youtube_long", {}).get("enabled", True)
+        (include_long and platforms_cfg.get("youtube_long", {}).get("enabled", True))
         or platforms_cfg.get("youtube_shorts", {}).get("enabled", True)
     ):
         try:
@@ -256,7 +320,19 @@ def publish_all_platforms(
         thumb_path = Path(assets["youtube_long"]["thumbnail_path"]) if assets.get("youtube_long", {}).get("thumbnail_path") else None
         privacy = yt_cfg.get("publish_privacy", "public") if mode == "publish" else yt_cfg.get("draft_privacy", "private")
 
-        if mode == "dry-run":
+        if not include_long:
+            results.append({
+                "platform": "YouTube Long (16:9)",
+                "format": "Video 1920x1080 + Thumbnail",
+                "mode": mode,
+                "status": "SKIPPED_RHYTHM",
+                "title": yt_long_meta.get("title", ""),
+                "target_privacy": "skipped",
+                "external_id": "",
+                "url": "",
+                "notes": "Jadwal Long 2x/minggu (Rabu & Minggu) — run ini fokus Shorts Prime Time.",
+            })
+        elif mode == "dry-run":
             results.append({
                 "platform": "YouTube Long (16:9)",
                 "format": "Video 1920x1080 + Thumbnail",
@@ -282,10 +358,10 @@ def publish_all_platforms(
                     thumbnail_path=thumb_path,
                     publish_at=yt_long_publish_at,
                 )
+                uploaded_long_id = up["video_id"]
                 if mode == "scheduled" and yt_long_publish_at:
                     yt_any_scheduled = True
                 res_st = "SCHEDULED" if (mode == "scheduled" and yt_long_publish_at) else ("PUBLISHED" if mode == "publish" else "DRAFTED")
-                sched_txt = f", publishAt={yt_long_publish_at}" if yt_long_publish_at else ""
                 results.append({
                     "platform": "YouTube Long (16:9)",
                     "format": "Video 1920x1080 + Thumbnail",
@@ -326,6 +402,20 @@ def publish_all_platforms(
                 "notes": youtube_auth_err or "Video file belum tersedia atau OAuth YouTube belum dihubungkan.",
             })
 
+    def _resolve_bridge_long_target() -> tuple[str, str]:
+        if uploaded_long_id and (mode == "publish" or (yt_long_publish_at and yt_shorts_publish_at and yt_long_publish_at <= yt_shorts_publish_at)):
+            return uploaded_long_id, uploaded_long_title
+        cand_id = str(existing_sched_state.get("latest_long_video_id") or "").strip()
+        cand_title = str(existing_sched_state.get("latest_long_title") or "").strip()
+        cand_pub = str(existing_sched_state.get("latest_long_publish_at") or "").strip()
+        if cand_id and (not cand_pub or (yt_shorts_publish_at and cand_pub <= yt_shorts_publish_at) or (mode == "publish" and cand_pub <= datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))):
+            return cand_id, cand_title
+        pub_id = str(existing_sched_state.get("latest_public_long_id") or "").strip()
+        pub_title = str(existing_sched_state.get("latest_public_long_title") or "").strip()
+        if pub_id:
+            return pub_id, pub_title
+        return cand_id, cand_title
+
     # 2. YouTube Shorts (9:16)
     if platforms_cfg.get("youtube_shorts", {}).get("enabled", True):
         sh_cfg = platforms_cfg["youtube_shorts"]
@@ -334,6 +424,10 @@ def publish_all_platforms(
         short_title = shorts_meta.get("title", blueprint["meta"]["topic"])
         if "#Shorts" not in short_title:
             short_title = f"{short_title[:88]} #Shorts"
+        bridge_long_id, bridge_long_title = _resolve_bridge_long_target()
+        shorts_desc = str(shorts_meta.get("caption_yt_shorts", "") or "")
+        if bridge_long_id and f"youtu.be/{bridge_long_id}" not in shorts_desc:
+            shorts_desc = f"{shorts_desc}\n\nFull 8-min deep dive -> https://youtu.be/{bridge_long_id}".strip()
 
         if mode == "dry-run":
             results.append({
@@ -353,7 +447,7 @@ def publish_all_platforms(
                     service=youtube_service,
                     video_path=short_video,
                     title=short_title,
-                    description=shorts_meta.get("caption_yt_shorts", ""),
+                    description=shorts_desc,
                     tags=[h.lstrip("#") for h in shorts_meta.get("hashtags", [])],
                     category_id=str(sh_cfg.get("category_id", "28")),
                     privacy_status=privacy,
@@ -362,8 +456,17 @@ def publish_all_platforms(
                 )
                 if mode == "scheduled" and yt_shorts_publish_at:
                     yt_any_scheduled = True
+                if bridge_long_id:
+                    _record_or_post_shorts_bridge(
+                        project_root=project_root,
+                        youtube_service=youtube_service,
+                        short_video_id=up["video_id"],
+                        long_video_id=bridge_long_id,
+                        long_title=bridge_long_title,
+                        mode=mode,
+                        shorts_publish_at=yt_shorts_publish_at,
+                    )
                 res_st = "SCHEDULED" if (mode == "scheduled" and yt_shorts_publish_at) else ("PUBLISHED" if mode == "publish" else "DRAFTED")
-                sched_txt = f", publishAt={yt_shorts_publish_at}" if yt_shorts_publish_at else ""
                 results.append({
                     "platform": "YouTube Shorts (9:16)",
                     "format": "Video 1080x1920",
@@ -404,7 +507,22 @@ def publish_all_platforms(
                 "notes": youtube_auth_err or "OAuth YouTube belum dihubungkan.",
             })
 
-    # Persist advanced YouTube schedule date ONLY when at least one YouTube upload succeeded!
+    # Persist advanced YouTube schedule date & latest Long anchor when at least one YouTube upload succeeded!
+    if uploaded_long_id:
+        if pending_sched_state is not None:
+            pending_sched_state["latest_long_video_id"] = uploaded_long_id
+            pending_sched_state["latest_long_title"] = uploaded_long_title
+            if yt_long_publish_at:
+                pending_sched_state["latest_long_publish_at"] = yt_long_publish_at
+            if mode == "publish":
+                pending_sched_state["latest_public_long_id"] = uploaded_long_id
+                pending_sched_state["latest_public_long_title"] = uploaded_long_title
+        elif mode == "publish":
+            existing_sched_state["latest_long_video_id"] = uploaded_long_id
+            existing_sched_state["latest_long_title"] = uploaded_long_title
+            existing_sched_state["latest_public_long_id"] = uploaded_long_id
+            existing_sched_state["latest_public_long_title"] = uploaded_long_title
+            save_schedule_state(schedule_state_file, existing_sched_state)
     if yt_any_scheduled and pending_sched_state is not None:
         save_schedule_state(schedule_state_file, pending_sched_state)
 
@@ -684,7 +802,7 @@ def publish_all_platforms(
                                 service=youtube_service,
                                 video_path=s_p,
                                 title=s_title,
-                                description=shorts_meta.get("caption_yt_shorts", ""),
+                                description=shorts_desc,
                                 tags=[h.lstrip("#") for h in shorts_meta.get("hashtags", [])],
                                 category_id=str(sh_cfg.get("category_id", "28")),
                                 privacy_status=priv,
@@ -694,6 +812,16 @@ def publish_all_platforms(
                             if mode == "scheduled" and yt_shorts_publish_at and not yt_any_scheduled and pending_sched_state is not None:
                                 yt_any_scheduled = True
                                 save_schedule_state(schedule_state_file, pending_sched_state)
+                            if bridge_long_id:
+                                _record_or_post_shorts_bridge(
+                                    project_root=project_root,
+                                    youtube_service=youtube_service,
+                                    short_video_id=up["video_id"],
+                                    long_video_id=bridge_long_id,
+                                    long_title=bridge_long_title,
+                                    mode=mode,
+                                    shorts_publish_at=yt_shorts_publish_at,
+                                )
                             rec["status"] = "SCHEDULED" if (mode == "scheduled" and yt_shorts_publish_at) else ("PUBLISHED" if mode == "publish" else "DRAFTED")
                             rec["external_id"] = up["video_id"]
                             rec["url"] = up["watch_url"] if mode == "publish" else up["studio_url"]
@@ -757,6 +885,7 @@ def _format_telegram_report_html(report_summary: dict[str, Any]) -> str:
         "DRY_RUN_READY": "🧪",
         "PENDING_AUTH": "⏸",
         "READY_FOR_CONNECTOR": "⏸",
+        "SKIPPED_RHYTHM": "⏭",
         "FAILED": "❌",
     }
 

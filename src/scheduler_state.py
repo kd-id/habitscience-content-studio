@@ -39,21 +39,124 @@ def save_schedule_state(state_file: Path, state: dict[str, Any]) -> None:
     state_file.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _parse_iso_utc(raw: str) -> datetime | None:
+    txt = str(raw or "").strip()
+    if not txt:
+        return None
+    try:
+        dt = datetime.fromisoformat(txt.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _compute_next_long_dt(
+    state: dict[str, Any],
+    sched_cfg: dict[str, Any],
+    now: datetime,
+) -> datetime:
+    long_hour = int(sched_cfg.get("youtube_long_hour_utc", DEFAULT_YT_LONG_HOUR_UTC))
+    weekdays_raw = sched_cfg.get("youtube_long_weekdays")
+    weekdays = {int(w) for w in weekdays_raw} if weekdays_raw else set()
+    min_gap_days = int(sched_cfg.get("youtube_long_min_gap_days", 3))
+    last_long_dt = _parse_iso_utc(str(state.get("last_youtube_long_publish_at", "")))
+    min_dt = now + timedelta(minutes=45)
+
+    for day_off in range(0, 90):
+        d = (now + timedelta(days=day_off)).date()
+        if weekdays and d.weekday() not in weekdays:
+            continue
+        cand = datetime(d.year, d.month, d.day, long_hour, 0, 0, tzinfo=timezone.utc)
+        if cand < min_dt:
+            continue
+        if last_long_dt is not None and cand < (last_long_dt + timedelta(days=min_gap_days)):
+            continue
+        return cand
+    return (now + timedelta(days=7)).replace(hour=long_hour, minute=0, second=0, microsecond=0)
+
+
+def should_produce_youtube_long(
+    state_file: Path,
+    config: dict[str, Any] | None = None,
+    now_utc: datetime | None = None,
+    force_long: bool = False,
+) -> tuple[bool, str]:
+    """Gate YouTube Long production to configured weekdays (e.g. Wed & Sun) without queue buildup."""
+    if force_long:
+        return True, "forced"
+    sched_cfg = (config or {}).get("publishing", {}).get("schedule", {})
+    weekdays_raw = sched_cfg.get("youtube_long_weekdays")
+    if not weekdays_raw:
+        return True, "no_weekday_limit"
+
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    state = load_schedule_state(state_file)
+    next_long = _compute_next_long_dt(state, sched_cfg, now)
+    max_ahead_days = float(sched_cfg.get("max_long_queue_days", 7))
+    ahead_days = (next_long - now).total_seconds() / 86400.0
+    if ahead_days > max_ahead_days:
+        return (
+            False,
+            f"Antrean YouTube Long masih terjadwal ({ahead_days:.1f} hari ke depan > batas {max_ahead_days:g} hari); fokus Shorts Prime Time.",
+        )
+    return True, f"Slot YouTube Long berikutnya siap ({next_long.strftime('%Y-%m-%d %H:%M UTC')})."
+
+
 def allocate_youtube_schedule_slots(
     state_file: Path,
     config: dict[str, Any] | None = None,
     now_utc: datetime | None = None,
-) -> tuple[str, str, dict[str, Any]]:
-    """Allocate the next unused calendar date (distinct day!) for YouTube Long & Shorts at US Prime Time.
+    include_long: bool = True,
+) -> tuple[str | None, str, dict[str, Any]]:
+    """Allocate YouTube Long & Shorts schedule slots at global/US Prime Time.
 
-    Returns `(long_publish_at_iso, shorts_publish_at_iso, updated_state)`.
+    - When `youtube_shorts_prime_hours_utc` is configured in `config`, multiple Shorts produced
+      on the same day fill the exact configured Prime Time slots (`[12, 16, 21] UTC`) instead of
+      drifting weeks into the future.
+    - When `youtube_long_weekdays` is configured, Long queues strictly on those weekdays
+      (e.g. Wednesday & Sunday at `15:00 UTC`).
+    - When `config` omits `youtube_shorts_prime_hours_utc` (legacy/default test callers), preserves
+      one-per-distinct-calendar-day behavior (`16:00 UTC` Long, `19:00 UTC` Shorts).
     """
     now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     sched_cfg = (config or {}).get("publishing", {}).get("schedule", {})
     long_hour = int(sched_cfg.get("youtube_long_hour_utc", DEFAULT_YT_LONG_HOUR_UTC))
     shorts_hour = int(sched_cfg.get("youtube_shorts_hour_utc", DEFAULT_YT_SHORTS_HOUR_UTC))
-
+    prime_shorts_hours = sched_cfg.get("youtube_shorts_prime_hours_utc")
     state = load_schedule_state(state_file)
+
+    if prime_shorts_hours:
+        sorted_hours = sorted({int(h) for h in prime_shorts_hours})
+        min_dt = now + timedelta(minutes=45)
+        last_shorts_dt = _parse_iso_utc(str(state.get("last_youtube_shorts_publish_at", "")))
+        shorts_dt: datetime | None = None
+        for day_off in range(0, 60):
+            d = (now + timedelta(days=day_off)).date()
+            for hr in sorted_hours:
+                cand = datetime(d.year, d.month, d.day, hr, 0, 0, tzinfo=timezone.utc)
+                if cand < min_dt:
+                    continue
+                if last_shorts_dt is not None and cand <= last_shorts_dt:
+                    continue
+                shorts_dt = cand
+                break
+            if shorts_dt is not None:
+                break
+        if shorts_dt is None:
+            shorts_dt = min_dt.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+        shorts_iso = shorts_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+        state["last_youtube_shorts_publish_at"] = shorts_iso
+
+        long_iso: str | None = None
+        if include_long:
+            long_dt = _compute_next_long_dt(state, sched_cfg, now)
+            long_iso = long_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            state["last_youtube_long_publish_at"] = long_iso
+            state["last_youtube_date"] = long_dt.date().isoformat()
+
+        state["updated_at_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        return long_iso, shorts_iso, state
+
     last_date_str = str(state.get("last_youtube_date", "")).strip()
 
     # Minimum valid publish date: today if long_hour is still >= 45 min ahead, else tomorrow!
@@ -74,11 +177,12 @@ def allocate_youtube_schedule_slots(
     if shorts_dt <= long_dt:
         shorts_dt = long_dt + timedelta(hours=3)
 
-    long_iso = long_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    long_iso = long_dt.strftime("%Y-%m-%dT%H:%M:%SZ") if include_long else None
     shorts_iso = shorts_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    state["last_youtube_date"] = target_date.isoformat()
-    state["last_youtube_long_publish_at"] = long_iso
+    if include_long and long_iso:
+        state["last_youtube_date"] = target_date.isoformat()
+        state["last_youtube_long_publish_at"] = long_iso
     state["last_youtube_shorts_publish_at"] = shorts_iso
     state["updated_at_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     return long_iso, shorts_iso, state

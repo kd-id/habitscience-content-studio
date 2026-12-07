@@ -146,6 +146,11 @@ def build_weekly_draft_queue(
     """Build the ordered upcoming content draft queue across our 6 active pillars (zero duplicates)."""
     hist = load_history(history_file)
     published = {str(h.get("topic") or "").strip().lower() for h in hist}
+    last_seen: dict[str, int] = {}
+    for idx, h in enumerate(hist):
+        key = str(h.get("topic") or "").strip().lower()
+        if key:
+            last_seen[key] = idx
     rot = (config.get("content_pillars") or {}).get("rotation") or []
     last_pillar = str(hist[-1].get("pillar") or "").strip() if hist else ""
     ids = [str(p.get("id")) for p in rot if isinstance(p, dict) and p.get("id")]
@@ -154,7 +159,14 @@ def build_weekly_draft_queue(
     queues: dict[str, list[dict[str, Any]]] = {}
     for pid in ids:
         bank = PILLAR_TOPIC_BANKS.get(pid) or []
-        queues[pid] = [item for item in bank if str(item.get("topic") or "").strip().lower() not in published]
+        unused = [item for item in bank if str(item.get("topic") or "").strip().lower() not in published]
+        if unused:
+            queues[pid] = unused
+        else:
+            queues[pid] = sorted(
+                list(bank),
+                key=lambda item: last_seen.get(str(item.get("topic") or "").strip().lower(), -1),
+            )
 
     drafts: list[dict[str, Any]] = []
     cursor = start_idx
@@ -198,7 +210,8 @@ def run_weekly_competitor_research(
     )
     top_videos = videos[:12]
     patterns = _extract_hook_patterns(top_videos)
-    drafts = build_weekly_draft_queue(config=cfg, history_file=paths.history_file, count=12)
+    history_file = (root / "output" / "history.json") if project_root is not None else paths.history_file
+    drafts = build_weekly_draft_queue(config=cfg, history_file=history_file, count=12)
     needs_art = [d for d in drafts if not d["has_nano_banana_art"] and d["pillar"] != "islamic_science_qa_pov"]
 
     now_wib = datetime.now(WIB).strftime("%Y-%m-%d %H:%M:%S WIB")

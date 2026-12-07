@@ -71,10 +71,16 @@ def verify_run(run_dir: Path) -> None:
     assert (run_dir / "publish_results.json").exists()
     assert (run_dir / "social_publish_payload.json").exists()
 
-    # Verify Thumbnail & YouTube Long
+    # Verify Report JSON first so Shorts-only rhythm runs know whether Long was skipped
+    report = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
+    long_skipped = bool(report.get("youtube_long_skipped_rhythm"))
+
+    # Verify Thumbnail & YouTube Long (skip Long MP4/SRT checks cleanly on Shorts-only rhythm runs)
     check_image(run_dir / "youtube_long" / "thumbnail.png", 1280, 720)
-    long_info = check_video(run_dir / "youtube_long" / "video_16x9.mp4", 1920, 1080)
-    assert (run_dir / "youtube_long" / "subtitles.srt").read_text(encoding="utf-8").strip()
+    long_info: dict = {"skipped_rhythm": True}
+    if not long_skipped:
+        long_info = check_video(run_dir / "youtube_long" / "video_16x9.mp4", 1920, 1080)
+        assert (run_dir / "youtube_long" / "subtitles.srt").read_text(encoding="utf-8").strip()
 
     # Verify Shorts/Reels/TikTok
     short_info = check_video(run_dir / "shorts_reels_tiktok" / "video_9x16.mp4", 1080, 1920, max_sec=60.0)
@@ -87,8 +93,6 @@ def verify_run(run_dir: Path) -> None:
         check_image(s, 1080, 1350)
     assert (run_dir / "carousel_social" / "captions_all_platforms.md").exists()
 
-    # Verify Report JSON
-    report = json.loads((run_dir / "report.json").read_text(encoding="utf-8"))
     assert report["qa_passed_all"] is True, f"QA checks failed: {report['qa_checks']}"
 
     print("ALL VERIFICATION CHECKS PASSED!")
