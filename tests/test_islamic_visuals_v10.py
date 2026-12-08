@@ -1282,6 +1282,125 @@ class TestIslamicVisualsV10(unittest.TestCase):
             finally:
                 media_assets._GEMINI_IMAGE_QUOTA_EXHAUSTED = False
 
+    def test_v22_retention_shorts_mascot_thumbnails_and_high_search_longs(self) -> None:
+        from datetime import datetime, timezone
+        from src import islamic_visual_engine as ive
+        from src.hyperframes_engine import build_hyperframes_project, run_hyperframes_check
+        from src.ideation import HIGH_SEARCH_LONG_BLUEPRINTS, PILLAR_TOPIC_BANKS, TopicIdea, select_topic
+        from src.islamic_story_acts import resolve_ab_reflection_choice, resolve_story_acts
+        from src.islamic_thumbnail_engine import (
+            _pick_thumbnail_host_pose,
+            build_high_ctr_thumbnail_html,
+            render_high_ctr_youtube_thumbnail,
+        )
+        from src.scriptwriter import _build_english_fallback, _tighten_shorts_narration
+
+        cfg = load_config()
+        active_pillars = (
+            "minute_wisdom_dua",
+            "prophetic_habits",
+            "quran_mental_peace",
+            "sunnah_particle_map",
+            "hadith_cinematic_story",
+            "islamic_science_qa_pov",
+        )
+
+        # 1. All 53+ pillar topics AND all 8 HIGH_SEARCH_LONG_BLUEPRINTS tighten to <= 52 words
+        all_items = [
+            (pid, item) for pid in active_pillars for item in PILLAR_TOPIC_BANKS[pid]
+        ] + [(item["pillar"], item) for item in HIGH_SEARCH_LONG_BLUEPRINTS]
+
+        for pid, item in all_items:
+            idea = TopicIdea(
+                topic=item["topic"],
+                angle=item["angle"],
+                hook=item["hook"],
+                source="test_v22",
+                pillar=pid,
+                pillar_label=item.get("pillar_label") or pid,
+                keywords=item.get("keywords") or [],
+                dalil=item["dalil"],
+                long_format=str(item.get("long_format") or ""),
+                chapter_outline=list(item.get("chapter_outline") or []),
+            )
+            bp = _build_english_fallback(idea, cfg)
+            ab = resolve_ab_reflection_choice({"topic": item["topic"], "angle": item["angle"], "pillar": pid, "dalil": item["dalil"]})
+            self.assertNotEqual(ab["option_a"], "CALM SUNNAH", f"Missing bespoke A/B CTA for {item['topic']}")
+            sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid)
+            tot_w = sum(len(s["narration"].split()) for s in sc)
+            self.assertLessEqual(tot_w, 52, f"{item['topic']} exceeded 52 words ({tot_w})")
+            self.assertIn("three, two, one", sc[3]["narration"].lower())
+            self.assertNotIn("don't rush", sc[3]["narration"].lower())
+            self.assertTrue(sc[4]["narration"].lower().startswith("pick a"))
+            for s in sc:
+                self.assertNotIn("...", s["narration"])
+
+        # 2. High-search Long guide routing selects seasonal Rajab guide first on Dec 8, 2026 & injects 12 chapters
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            td_path = Path(td)
+            hist = td_path / "history.json"
+            hist.write_text("[]", encoding="utf-8")
+            dec8 = datetime(2026, 12, 8, tzinfo=timezone.utc)
+            long_idea = select_topic(cfg, hist, now_dt=dec8, prefer_long_guide=True)
+            self.assertTrue(long_idea.source.startswith("high_search_long:"))
+            self.assertIn("rajab", long_idea.topic.lower())
+            self.assertEqual(len(long_idea.chapter_outline or []), 12)
+            long_bp = _build_english_fallback(long_idea, cfg)
+            long_bp["meta"] = {
+                "topic": long_idea.topic,
+                "pillar": long_idea.pillar,
+                "pillar_label": long_idea.pillar_label,
+                "dalil": long_idea.dalil,
+            }
+            self.assertEqual(len(long_bp["youtube_long"]["scenes"]), 12)
+            self.assertIn("Chapters:", long_bp["youtube_long"]["description"])
+
+            # 3. HyperFrames Shorts composition keeps Frame-0 Hook & 2D Host visible at opacity: 1 and passes QA gate (0 errors)
+            pdir = td_path / "hf_v22_short"
+            meta = {"topic": all_items[0][1]["topic"], "angle": all_items[0][1]["angle"], "pillar": "minute_wisdom_dua", "dalil": all_items[0][1]["dalil"]}
+            acts = resolve_story_acts(meta, [])
+            dalil_p = ive._resolve_dalil_payload(meta, [])
+            scenes = [
+                {"idx": 0, "start": 0.0, "end": 2.8, "headline": "STOP ANGER FAST"},
+                {"idx": 1, "start": 2.8, "end": 7.4, "headline": "SUNNAH WISDOM"},
+                {"idx": 2, "start": 7.4, "end": 14.0, "headline": "POSTURE RESETS MIND"},
+                {"idx": 3, "start": 14.0, "end": 16.2, "headline": "THREE, TWO, ONE"},
+                {"idx": 4, "start": 16.2, "end": 21.8, "headline": "PICK A OR B"},
+            ]
+            caps = [
+                {"start": 0.05, "end": 2.4, "words": [{"w": "Sit", "s": 0.05, "e": 0.6}, {"w": "down", "s": 0.65, "e": 1.2}]},
+                {"start": 7.5, "end": 13.5, "words": [{"w": "Calms", "s": 7.5, "e": 8.3}, {"w": "fast.", "s": 8.4, "e": 9.2}]},
+            ]
+            idx_html = build_hyperframes_project(
+                project_dir=pdir,
+                mode="islamic_nature_transform",
+                width=1080,
+                height=1920,
+                total_dur=22.0,
+                dalil=dalil_p,
+                story_acts=acts,
+                arabic_window={"start": 2.8, "end": 7.4},
+                scenes=scenes,
+                captions=caps,
+            )
+            html_txt = idx_html.read_text(encoding="utf-8")
+            self.assertIn('tl.fromTo("#act1 .act-inner", { opacity: 1', html_txt)
+            self.assertIn('tl.fromTo("#hostSwapRig", { y: 16, scale: 0.94, opacity: 1 }', html_txt)
+            qa = run_hyperframes_check(pdir, timeout_sec=60)
+            self.assertTrue(qa.get("ok"), f"HyperFrames v22 QA failed: {qa}")
+            self.assertEqual(qa.get("error_count"), 0)
+
+            # 4. 2D Mascot Long Thumbnail embeds mascot across themes AND renders valid 1280x720 PNG
+            self.assertEqual(_pick_thumbnail_host_pose("Why Wudu Resets Anger", "islamic_science_qa_pov", {"lines": ["ANGRY?"]}), "pose_hook")
+            self.assertEqual(_pick_thumbnail_host_pose("7 Morning Habits Science", "islamic_science_qa_pov", {"lines": ["7 MORNING"]}), "pose_aha")
+            thumb_html, thumb_theme = build_high_ctr_thumbnail_html(long_bp, cfg)
+            self.assertEqual(thumb_theme, "prophetic_habits")
+            self.assertIn('alt="host_2d_mascot"', thumb_html)
+            self.assertIn("left-sub-chip", thumb_html)
+            out_png = td_path / "v22_thumb.png"
+            render_high_ctr_youtube_thumbnail(long_bp, cfg, out_png)
+            self.assertTrue(out_png.exists() and out_png.stat().st_size > 20000)
+
 
 if __name__ == "__main__":
     unittest.main()

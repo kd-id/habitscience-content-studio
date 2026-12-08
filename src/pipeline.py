@@ -93,12 +93,21 @@ def run_pipeline(
                 break
 
     print("[1/7] Riset & pemilihan topik...", flush=True)
+    sched_state_file = paths.output_dir / "schedule_state.json"
+    if topic or force_long or effective_mode == "dry-run":
+        produce_long, long_reason = True, "explicit_or_dry_run"
+    else:
+        produce_long, long_reason = should_produce_youtube_long(
+            sched_state_file, config=config, force_long=force_long
+        )
+    prefer_long_guide = bool(produce_long and not topic and not preferred_pillar)
     idea = select_topic(
         config=config,
         history_file=paths.history_file,
         manual_topic=topic,
         manual_angle=angle,
         preferred_pillar=preferred_pillar,
+        prefer_long_guide=prefer_long_guide,
     )
 
     vid_cfg = config.setdefault("video", {})
@@ -139,13 +148,6 @@ def run_pipeline(
     blueprint["meta"]["visual_style_short"] = opt_short
     blueprint["meta"]["visual_style_reason"] = opt_reason
 
-    sched_state_file = paths.output_dir / "schedule_state.json"
-    if topic or force_long or effective_mode == "dry-run":
-        produce_long, long_reason = True, "explicit_or_dry_run"
-    else:
-        produce_long, long_reason = should_produce_youtube_long(
-            sched_state_file, config=config, force_long=force_long
-        )
     blueprint["meta"]["youtube_long_skipped_rhythm"] = not produce_long
     print(f"[2/7] Ritme YouTube Long: produce_long={produce_long} ({long_reason})", flush=True)
 

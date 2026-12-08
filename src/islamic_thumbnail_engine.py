@@ -14,6 +14,7 @@ YouTube thumbnails engineered specifically to create an irresistible curiosity g
 
 from __future__ import annotations
 
+import base64
 import html
 import re
 from pathlib import Path
@@ -23,6 +24,43 @@ from src.html_motion_overlay import find_chrome_executable
 from src.islamic_story_acts import resolve_story_acts
 from src.islamic_visual_engine import _load_amiri_font_css, _resolve_dalil_payload
 from src.paper_craft_motion import _load_kit_data_uris
+
+_HOST_2D_DIR = Path(__file__).resolve().parent.parent / "assets" / "host_2d"
+_HOST_THUMB_CACHE: dict[str, str] = {}
+
+
+def _load_host_2d_data_uri(pose: str) -> str:
+    """Load curated 2D Host Mascot PNG from assets/host_2d/ as cached base64 data URI."""
+    p_name = pose.strip() or "pose_reflect"
+    if p_name in _HOST_THUMB_CACHE:
+        return _HOST_THUMB_CACHE[p_name]
+    fpath = _HOST_2D_DIR / f"{p_name}.png"
+    if not fpath.exists():
+        fpath = _HOST_2D_DIR / "pose_reflect.png"
+    if not fpath.exists():
+        return ""
+    uri = "data:image/png;base64," + base64.b64encode(fpath.read_bytes()).decode("ascii")
+    _HOST_THUMB_CACHE[p_name] = uri
+    return uri
+
+
+def _pick_thumbnail_host_pose(topic: str, theme: str, hook: dict[str, Any] | None = None) -> str:
+    """Match expressive 2D Host Mascot pose to Long thumbnail hook without breaking Islamic adab."""
+    lines_txt = " ".join((hook or {}).get("lines") or [])
+    low = f"{topic} {lines_txt} {(hook or {}).get('badge', '')}".lower()
+    if any(k in low for k in ("angry", "anger", "scroll", "burnout", "trap", "mistake", "stop", "waste", "don't", "fail", "overloaded", "ruins")):
+        return "pose_hook"
+    if any(k in low for k in ("science", "brain", "wudu", "fasting", "14h", "sujood", "7 morning", "5 sunnah", "reset", "rewire", "sharp", "organ")):
+        return "pose_aha"
+    if any(k in low for k in ("dua", "qur'an", "quran", "peace", "sleep", "isha", "rajab", "dhikr", "gratitude", "shukr", "comfort", "forgotten", "tahajjud", "ad-duha", "yunus", "isra")):
+        return "pose_reflect"
+    if theme in ("quran_mental_peace", "hadith_cinematic_story"):
+        return "pose_reflect"
+    if theme == "islamic_science_qa_pov":
+        return "pose_aha"
+    if theme == "sunnah_particle_map":
+        return "pose_hook"
+    return "pose_explain"
 
 
 def _esc(text: Any) -> str:
@@ -34,6 +72,12 @@ def _extract_focal_arabic_word(arabic: str) -> str:
     raw = [w for w in str(arabic or "").split() if any("\u0621" <= c <= "\u064A" or "\u0671" <= c <= "\u06D3" for c in w)]
     if not raw:
         return "اللَّهُ"
+    for kw in ("رَجَبُ", "الْقُلُوبُ", "يُسْرًا", "الْكَهْفِ", "الْبَحْرَ", "النُّورِ", "حَسْبُهُ", "أَدْوَمُهَا"):
+        if any(kw[:3] in w for w in raw):
+            hit = next(w for w in raw if kw[:3] in w)
+            if hit.startswith("وَرَجَب") or hit.startswith("ورجب"):
+                return "رَجَبُ"
+            return hit
     # Iconic ending word (e.g. الْقُلُوبُ, يُسْرًا, الْجُمُعَةِ, الْبَحْرَ, لَأَزِيدَنَّكُمْ) carries massive visual punch!
     last = raw[-1]
     if len(last) <= 4 and len(raw) >= 2:
@@ -63,12 +107,34 @@ def resolve_high_ctr_hook(
         (("dopamine", "coupling", "attention"), ["WHY YOU", "CAN'T", "FOCUS!"], 1, "BRAIN LAB", "DOPAMINE LOOP"),
         (("video games", "children", "teens"), ["WHAT GAMES", "DO TO KIDS'", "BRAINS"], 2, "BRAIN STUDY", "HIDDEN EFFECT"),
         (("procrastination", "laziness"), ["NOT LAZY.", "JUST", "STUCK."], 2, "BRAIN LOOP", "THE REAL CAUSE"),
+        # Seasonal & High-Search Studio v22 Long Listicle/Series hooks (most specific first)
+        (("60-day", "60 days before ramadan", "rajab to ramadan"), ["60-DAY", "RAMADAN", "RESET"], 0, "RAJAB 1448H", "START IN RAJAB"),
+        (("90-day", "3-month sacred", "ramadan burnout"), ["STOP", "RAMADAN", "BURNOUT"], 2, "RAJAB BLUEPRINT", "90-DAY HABITS"),
+        (("4 sacred months", "9:36", "rajab is here"), ["WHY ALLAH", "PAUSED THIS", "MONTH!"], 1, "QUR'AN 9:36", "RAJAB RESET"),
+        (("isra", "17:1", "night journey"), ["AFTER GRIEF,", "THIS", "HAPPENED"], 1, "QUR'AN 17:1", "RAJAB NIGHT"),
+        (("shaban", "sha'ban", "2357"), ["DON'T SKIP", "THIS MONTH!"], 1, "SHA'BAN 2357", "HIDDEN BLESSING"),
+        (("fix your routine", "sleep & fajr"), ["FIX YOUR", "NIGHT, FIX", "YOUR FAJR"], 1, "SUNNAH ROUTINE", "SLEEP & FAJR"),
+        (("3 verified duas", "healing duas"), ["3 DUAS FOR", "OVERTHINKING", "MINDS"], 1, "RAJAB GUIDE", "SAHIH RELIEF"),
+        (("7 sunnah morning", "morning habits"), ["7 MORNING", "SUNNAHS FOR", "CALM FOCUS"], 0, "SUNNAH GUIDE", "REWIRE STRESS"),
+        (("5 prophetic habits", "cure burnout"), ["5 SUNNAHS", "TO STOP", "BURNOUT"], 2, "PROPHETIC GUIDE", "DEEP FOCUS"),
+        (("neuroscience of dhikr", "6407", "remembers allah", "dhikr"), ["WHY DHIKR", "QUIETS A", "RACING MIND"], 0, "DHIKR SCIENCE", "CALM BRAIN"),
+        (("yunus", "21:87", "total darkness"), ["TRAPPED IN", "DARKNESS?", "SAY THIS"], 2, "QUR'AN 21:87", "DUA YUNUS"),
+        (("ad-duha", "93:3", "feel forgotten"), ["FEELING", "FORGOTTEN?", "READ 93:3"], 2, "QUR'AN 93:3", "HEALING HOPE"),
+        (("tahajjud", "73:6", "late-night quiet"), ["10 MINUTES", "THAT HEAL", "YOUR MIND"], 1, "TAHAJJUD 73:6", "NIGHT QUIET"),
+        (("1968", "body has a right", "hustle guilt"), ["STOP HUSTLE", "GUILT", "FOREVER"], 0, "BUKHARI 1968", "SACRED REST"),
+        (("honey", "16:69"), ["WHY QUR'AN", "PRAISES", "PURE HONEY"], 2, "QUR'AN 16:69", "SUNNAH HEALING"),
+        (("bukhari 52", "one organ", "mudghah"), ["ONE ORGAN", "CONTROLS", "EVERYTHING"], 0, "BUKHARI 52", "HEART HEALTH"),
+        (("2594", "rifq", "gentleness"), ["WHY HARSH", "HABITS", "ALWAYS FAIL"], 2, "MUSLIM 2594", "POWER OF RIFQ"),
+        (("6412", "two blessings", "free time"), ["2 BLESSINGS", "ALMOST ALL", "WASTE!"], 2, "BUKHARI 6412", "GUARD TIME"),
         # Islamic curated high-CTR hooks (most specific first!)
         (("al-kahf", "kahf", "6470", "4 modern traps"), ["4 HIDDEN", "TRAPS", "EVERY WEEK"], 1, "SURAH AL-KAHF", "GUARD YOUR MIND"),
         (("13:28", "restless", "remembers allah"), ["STILL LOUD", "INSIDE?"], 1, "QUR'AN 13:28", "18-SEC CALM"),
         (("needle", "ocean", "2577", "small dua"), ["STOP ASKING", "TOO SMALL!"], 1, "HADITH QUDSI", "1 DROP VS OCEAN"),
         (("paralyzed", "feeling stuck", "6369", "worry", "mental weight"), ["FEELING", "STUCK?", "READ THIS"], 1, "BUKHARI 6369", "INSTANT RELIEF"),
-        (("angry", "anger", "4782", "sit down"), ["ANGRY?", "SIT DOWN", "RIGHT NOW"], 0, "3-SEC RESET", "99% -> CALM"),
+        (("wudu", "cool water", "223"), ["30-SEC WUDU", "RESETS", "YOUR MIND"], 1, "ISLAMIC SCIENCE", "CALM REFLEX"),
+        (("sujood", "prostration", "482"), ["WHY SUJOOD", "CALMS", "YOUR BRAIN"], 1, "ISLAMIC SCIENCE", "STRESS DROP"),
+        (("14 hours", "1894", "sunnah fasting"), ["14H FASTING", "REBUILDS", "YOUR BRAIN"], 1, "ISLAMIC SCIENCE", "BRAIN REPAIR"),
+        (("angry", "anger", "4782", "sit down"), ["ANGRY?", "SIT DOWN", "RIGHT NOW"], 0, "3-SEC RESET", "99% → CALM"),
         (("friday", "jumu'ah", "jumuah", "854"), ["WHY FRIDAY", "HITS", "DIFFERENT"], 1, "1400 YRS AGO", "WEEKLY RESET"),
         (("waking up early", "2606", "fajr", "early morning"), ["DON'T MISS", "THIS HOUR!"], 1, "FAJR SECRET", "3X BARAKAH"),
         (("qailulah", "midday", "4431", "nap"), ["2 PM CRASH?", "20-MIN FIX"], 0, "SUNNAH NAP", "BRAIN RECHARGE"),
@@ -141,20 +207,23 @@ def _resolve_thumb_theme(blueprint: dict[str, Any], config: dict[str, Any] | Non
         v = str(meta.get(k) or "").strip().lower()
         if v in style_map:
             return style_map[v]
-    # Infer from topic/dalil when updating legacy YouTube videos
-    low = f"{meta.get('topic', '')} {(meta.get('dalil') or {}).get('citation', '')}".lower()
-    if any(k in low for k in ("13:28", "94:5", "14:7", "2:153", "99:7", "surah ar-ra'd", "dhikr")):
+    # Infer from topic/dalil/title when updating legacy YouTube videos or fallback dicts without meta
+    yt_long = blueprint.get("youtube_long") if isinstance(blueprint.get("youtube_long"), dict) else {}
+    low = f"{meta.get('topic', '')} {(meta.get('dalil') or {}).get('citation', '')} {yt_long.get('title', '')} {(yt_long.get('thumbnail') or {}).get('subheadline', '')}".lower()
+    if any(k in low for k in ("13:28", "94:5", "14:7", "2:153", "99:7", "17:1", "93:3", "73:6", "surah ar-ra'd", "dhikr")):
         return "quran_mental_peace"
     if any(k in low for k in ("friday", "jumu'ah", "jumuah", "niyyah", "smile", "fasting")):
         return "sunnah_paper_story"
     if any(k in low for k in ("needle", "ocean", "tawakkul", "hasbunallah", "2:286", "25:63")):
         return "hadith_cinematic_story"
-    if any(k in low for k in ("al-kahf", "kahf", "1/3", "stomach", "comparison", "13:11")):
+    if any(k in low for k in ("al-kahf", "kahf", "1/3", "stomach", "comparison", "13:11", "1968")):
         return "sunnah_particle_map"
-    if any(k in low for k in ("angry", "anger", "stuck", "paralyzed", "worry", "dua", "6369")):
+    if any(k in low for k in ("angry", "anger", "stuck", "paralyzed", "worry", "dua", "6369", "9:36", "21:87", "2594")):
         return "minute_wisdom_dua"
-    if any(k in low for k in ("fajr", "qailulah", "sleep", "isha", "istiqamah", "barakah")):
+    if any(k in low for k in ("fajr", "qailulah", "sleep", "isha", "istiqamah", "barakah", "rajab", "shaban", "routine", "6412")):
         return "prophetic_habits"
+    if any(k in low for k in ("wudu", "sujood", "14h", "14 hour", "16:69", "honey", "bukhari 52")):
+        return "islamic_science_qa_pov"
     return "secular_brain"
 
 
@@ -373,7 +442,7 @@ def _right_visual_html(theme: str, dalil: dict[str, Any], hook: dict[str, Any], 
         </div>"""
         return vis, pal
 
-    if theme == "islamic_science_qa_pov" and kit:
+    if theme == "islamic_science_qa_pov":
         pal = {
             "bg": "radial-gradient(circle at 74% 50%, #0E3A5C 0%, #091B30 46%, #040B16 100%)",
             "hi": "#38BDF8",
@@ -381,7 +450,7 @@ def _right_visual_html(theme: str, dalil: dict[str, Any], hook: dict[str, Any], 
             "badge_fg": "#040B16",
             "glow": "rgba(56, 189, 248, 0.44)",
         }
-        brain_uri = kit.get("brain_bloom_3d") or kit.get("sunburst_3d") or ""
+        brain_uri = (kit or {}).get("brain_bloom_3d") or (kit or {}).get("sunburst_3d") or ""
         vis = f"""
         <div class="right-stage">
           <svg class="t-svg-full" viewBox="0 0 640 720" xmlns="http://www.w3.org/2000/svg">
@@ -441,7 +510,7 @@ def _right_visual_html(theme: str, dalil: dict[str, Any], hook: dict[str, Any], 
 
 
 def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, Any]) -> tuple[str, str]:
-    """Build 1280x720 high-CTR curiosity YouTube thumbnail HTML document + resolved theme key."""
+    """Build Studio v22 1280x720 high-CTR YouTube thumbnail HTML with 2D Host Mascot & zero overlap."""
     font_css = _load_amiri_font_css()
     meta = blueprint.get("meta") if isinstance(blueprint.get("meta"), dict) else {}
     thumb_meta = (blueprint.get("youtube_long") or {}).get("thumbnail") or {}
@@ -458,39 +527,92 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
         story_acts=story_acts,
     )
     kit = _load_kit_data_uris() if theme == "sunnah_paper_story" else {}
-    right_html, pal = _right_visual_html(theme, dalil, hook, kit)
+    legacy_right_html, pal = _right_visual_html(theme, dalil, hook, kit)
 
-    # Studio v17.1: If this episode has freshly generated Cloudflare FLUX artwork (`fresh_art_paths.act1`),
-    # showcase THAT brand-new episode-specific illustration on the right hero stage instead of old static sprites!
+    topic_str = str(meta.get("topic") or "")
+    pose = _pick_thumbnail_host_pose(topic_str, theme, hook)
+    host_uri = _load_host_2d_data_uri(pose)
+
+    fresh_art_html = ""
     fresh_art = meta.get("fresh_art_paths") if isinstance(meta.get("fresh_art_paths"), dict) else {}
     raw_f1 = fresh_art.get("act1")
     if raw_f1:
         fp1 = Path(str(raw_f1))
         if fp1.exists() and fp1.stat().st_size > 4000:
-            import base64 as _b64
             mime1 = "image/jpeg" if fp1.suffix.lower() in (".jpg", ".jpeg") else "image/png"
-            f1_uri = f"data:{mime1};base64," + _b64.b64encode(fp1.read_bytes()).decode("ascii")
-            right_tag = _esc(hook.get("right_tag") or "WATCH NOW")
-            right_html = f"""
-            <div style="position:relative;width:540px;height:540px;display:flex;align-items:center;justify-content:center;">
-              <div style="position:absolute;inset:24px;border-radius:36px;background:radial-gradient(circle, {pal['hi']}55 0%, transparent 72%);filter:blur(22px);"></div>
-              <img src="{f1_uri}" alt="fresh_flux_thumb" style="position:relative;z-index:2;width:490px;height:490px;object-fit:cover;border-radius:34px;border:6px solid {pal['hi']};box-shadow:0 28px 64px rgba(0,0,0,0.68);">
-              <div style="position:absolute;bottom:14px;right:18px;z-index:4;padding:12px 24px;border-radius:14px;background:{pal['badge_bg']};color:{pal['badge_fg']};font-size:24px;font-weight:900;letter-spacing:1.8px;box-shadow:0 12px 28px rgba(0,0,0,0.55);border:2px solid rgba(255,255,255,0.28);">{right_tag}</div>
-            </div>"""
+            f1_uri = f"data:{mime1};base64," + base64.b64encode(fp1.read_bytes()).decode("ascii")
+            fresh_art_html = (
+                '<div class="bg-art-layer">'
+                f'<img class="bg-art-img" src="{f1_uri}" alt="fresh_flux_thumb">'
+                "</div>"
+            )
+
+    if host_uri:
+        ar_focal = _esc(_extract_focal_arabic_word(dalil.get("arabic", ""))) if has_real_dalil else ""
+        if ar_focal:
+            crest_html = (
+                f'<div class="v22-crest-ar" style="border-color:{pal["hi"]};box-shadow:0 0 34px {pal["glow"]}, 0 14px 32px rgba(0,0,0,0.68);">'
+                f'<div class="v22-ar-word" style="color:{pal["hi"]};">{ar_focal}</div>'
+                "</div>"
+            )
+        else:
+            crest_lbl = _esc((dalil.get("citation") if has_real_dalil else None) or hook.get("badge") or "BRAIN & SUNNAH")
+            crest_html = (
+                f'<div class="v22-crest-pill" style="background:{pal["badge_bg"]};color:{pal["badge_fg"]};">'
+                f"{crest_lbl}</div>"
+            )
+
+        fallback_sky_svg = ""
+        if not fresh_art_html:
+            fallback_sky_svg = f"""
+            <svg class="v22-backdrop-svg" viewBox="0 0 640 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="v22MoonG" cx="62%" cy="34%" r="52%">
+                  <stop offset="0%" stop-color="{pal['hi']}" stop-opacity="0.34"/><stop offset="100%" stop-color="{pal['hi']}" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="385" cy="255" r="245" fill="url(#v22MoonG)"/>
+              <path d="M0 575 Q170 538 350 562 T640 555 L640 720 L0 720 Z" fill="rgba(4,8,16,0.58)"/>
+              <rect x="245" y="472" width="230" height="92" fill="rgba(4,8,16,0.55)"/>
+              <path d="M292 472 C290 404 332 362 360 338 C388 362 430 404 428 472 Z" fill="rgba(4,8,16,0.55)"/>
+              <rect x="195" y="370" width="20" height="194" fill="rgba(4,8,16,0.55)"/>
+              <polygon points="195,370 205,322 215,370" fill="rgba(4,8,16,0.55)"/>
+            </svg>"""
+
+        right_html = f"""
+        <div class="right-stage">
+          {fallback_sky_svg}
+          <div class="host-rim-glow"></div>
+          <svg class="v22-orbit-svg" viewBox="0 0 640 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="330" cy="405" r="248" fill="none" stroke="{pal['hi']}" stroke-width="2.5" stroke-opacity="0.28" stroke-dasharray="14 12"/>
+            <circle cx="330" cy="405" r="192" fill="none" stroke="{pal['hi']}" stroke-width="1.5" stroke-opacity="0.18"/>
+          </svg>
+          {crest_html}
+          <img class="host-mascot" src="{host_uri}" alt="host_2d_mascot">
+          <svg class="t-arrow v22-arrow" viewBox="0 0 220 140" aria-hidden="true">
+            <path d="M12 108 Q96 36 184 44" fill="none" stroke="{pal['hi']}" stroke-width="14" stroke-linecap="round"/>
+            <polygon points="178,18 212,48 172,72" fill="{pal['hi']}"/>
+          </svg>
+        </div>"""
+    else:
+        right_html = legacy_right_html
 
     lines = hook["lines"]
     hi_idx = hook["hi_idx"]
     max_len = max((len(ln) for ln in lines), default=8)
     if max_len >= 11:
-        font_px = 82 if len(lines) >= 3 else 86
+        font_px = 72 if len(lines) >= 3 else 78
+    elif max_len >= 10:
+        font_px = 82 if len(lines) >= 3 else 90
     elif max_len >= 9:
-        font_px = 92 if len(lines) >= 3 else 100
+        font_px = 88 if len(lines) >= 3 else 96
     else:
-        font_px = 104 if len(lines) >= 3 else 116
+        font_px = 102 if len(lines) >= 3 else 114
     lines_html = "".join(
         f'<div class="hl-line{" hi" if i == hi_idx else ""}">{_esc(ln)}</div>'
         for i, ln in enumerate(lines)
     )
+    sub_stamp = _esc(str(hook.get("right_tag") or "WATCH NOW").replace("->", "→"))
 
     doc = f"""<!doctype html>
 <html>
@@ -509,22 +631,28 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
     background: {pal['bg']};
     display: flex; align-items: stretch;
   }}
-  /* Subtle cinema vignette so giant left hook text pops with 100% contrast even at 168px mobile feed! */
+  .bg-art-layer {{
+    position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  }}
+  .bg-art-img {{
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.44; filter: saturate(1.14) contrast(1.06);
+  }}
+  /* Smooth editorial scrim so left bold title stays 100% legible even at 168px mobile feed! */
   .thumb::before {{
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(90deg, rgba(4,7,14,0.82) 0%, rgba(4,7,14,0.56) 44%, rgba(4,7,14,0.04) 76%, rgba(4,7,14,0.14) 100%);
+    background: linear-gradient(90deg, rgba(4,7,14,0.92) 0%, rgba(4,7,14,0.74) 44%, rgba(4,7,14,0.16) 76%, rgba(4,7,14,0.28) 100%);
   }}
   .left-col {{
-    position: relative; z-index: 6; width: 655px;
-    padding: 58px 24px 58px 66px;
-    display: flex; flex-direction: column; justify-content: center; gap: 22px;
+    position: relative; z-index: 8; width: 635px;
+    padding: 48px 16px 48px 56px;
+    display: flex; flex-direction: column; justify-content: center; gap: 20px;
   }}
   .micro-badge {{
     display: inline-block; align-self: flex-start;
     padding: 10px 24px; border-radius: 10px;
     background: {pal['badge_bg']}; color: {pal['badge_fg']};
     font-family: 'Segoe UI', 'Arial Black', sans-serif;
-    font-size: 26px; font-weight: 900; letter-spacing: 2.6px; text-transform: uppercase;
+    font-size: 25px; font-weight: 900; letter-spacing: 2.4px; text-transform: uppercase;
     box-shadow: 0 10px 26px rgba(0,0,0,0.48);
   }}
   .hl-stack {{
@@ -536,17 +664,60 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
     letter-spacing: -1.5px; text-transform: uppercase;
     white-space: nowrap;
     color: #FFFFFF;
-    -webkit-text-stroke: 4px rgba(5, 8, 16, 0.85);
+    -webkit-text-stroke: 4px rgba(5, 8, 16, 0.88);
     paint-order: stroke fill;
-    text-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), 0 4px 0 rgba(0, 0, 0, 0.92);
+    text-shadow: 0 10px 28px rgba(0, 0, 0, 0.88), 0 4px 0 rgba(0, 0, 0, 0.94);
   }}
   .hl-line.hi {{
     color: {pal['hi']};
-    text-shadow: 0 0 36px {pal['glow']}, 0 10px 28px rgba(0, 0, 0, 0.90), 0 4px 0 rgba(0, 0, 0, 0.95);
+    text-shadow: 0 0 36px {pal['glow']}, 0 10px 28px rgba(0, 0, 0, 0.92), 0 4px 0 rgba(0, 0, 0, 0.96);
+  }}
+  .left-sub-chip {{
+    display: inline-block; align-self: flex-start; margin-top: 4px;
+    padding: 9px 20px; border-radius: 10px;
+    background: rgba(8, 14, 26, 0.88); color: {pal['hi']};
+    border: 2.5px solid {pal['hi']};
+    font-family: 'Segoe UI', 'Arial Black', sans-serif;
+    font-size: 22px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.52);
   }}
 
   .right-stage {{
     position: relative; z-index: 4; flex: 1; height: 720px;
+  }}
+  .v22-backdrop-svg {{
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
+  }}
+  .host-rim-glow {{
+    position: absolute; right: 54px; bottom: 18px; width: 470px; height: 470px; border-radius: 50%;
+    background: radial-gradient(circle, {pal['glow']} 0%, rgba(250,204,21,0.12) 48%, transparent 74%);
+    filter: blur(18px); z-index: 3; pointer-events: none;
+  }}
+  .v22-orbit-svg {{
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none;
+  }}
+  .v22-crest-ar {{
+    position: absolute; top: 28px; right: 32px; z-index: 8;
+    padding: 10px 28px; border-radius: 18px;
+    background: rgba(7, 11, 20, 0.90); border: 3px solid {pal['hi']};
+    display: flex; align-items: center; justify-content: center;
+  }}
+  .v22-ar-word {{
+    font-family: 'AmiriCalligraphy', 'Amiri', serif;
+    direction: rtl; unicode-bidi: embed;
+    font-size: 56px; font-weight: 700; line-height: 1.25;
+  }}
+  .v22-crest-pill {{
+    position: absolute; top: 32px; right: 32px; z-index: 8;
+    padding: 12px 24px; border-radius: 14px;
+    font-family: 'Segoe UI', 'Arial Black', sans-serif;
+    font-size: 24px; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.58);
+  }}
+  .host-mascot {{
+    position: absolute; right: 64px; bottom: -16px; height: 550px; width: auto;
+    z-index: 7; pointer-events: none;
+    filter: drop-shadow(-14px 8px 28px rgba(0,0,0,0.78)) drop-shadow(0 0 18px rgba(250,204,21,0.22));
   }}
   .t-svg-full {{
     position: absolute; inset: 0; width: 100%; height: 100%;
@@ -590,6 +761,9 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
     position: absolute; left: -32px; top: 182px; width: 215px; height: 135px; z-index: 9;
     filter: drop-shadow(0 8px 14px rgba(0,0,0,0.65));
   }}
+  .v22-arrow {{
+    left: 28px; top: 108px; width: 175px; height: 112px; z-index: 5;
+  }}
   .r-chip {{
     position: absolute; right: 34px; bottom: 28px; z-index: 9;
     padding: 10px 22px; border-radius: 10px;
@@ -602,9 +776,11 @@ def build_high_ctr_thumbnail_html(blueprint: dict[str, Any], config: dict[str, A
 </head>
 <body>
 <div class="thumb">
+  {fresh_art_html}
   <div class="left-col">
     <div class="micro-badge">{_esc(hook['badge'])}</div>
     <div class="hl-stack">{lines_html}</div>
+    <div class="left-sub-chip">{sub_stamp}</div>
   </div>
   {right_html}
 </div>
@@ -644,5 +820,5 @@ def render_high_ctr_youtube_thumbnail(
         page.screenshot(path=str(out_path), type="png")
         br.close()
 
-    print(f"[thumbnail] Rendered Studio v13 High-CTR Thumbnail (1280x720, theme={theme}) -> {out_path.name}", flush=True)
+    print(f"[thumbnail] Rendered Studio v22 Mascot High-CTR Thumbnail (1280x720, theme={theme}) -> {out_path.name}", flush=True)
     return out_path

@@ -1824,12 +1824,19 @@ def _assemble_bilingual_voice_and_timeline(
         _apply_caption_linger(captions, total_dur=wav_dur, arabic_window=None)
         return out_wav, scene_items, captions, None, wav_dur
 
-    # Bilingual choreography: Scene 1 (Hook) -> 0.50s breath -> Arabic Recitation (1.00x untouched!) -> 0.60s breath -> Scenes 2..N
-    pre_ar_pause = 0.50
-    post_ar_pause = 0.60
+    # Bilingual choreography: Scene 1 (Hook) -> breath -> Arabic Recitation (1.00x untouched!) -> breath -> Scenes 2..N
+    pre_ar_pause = 0.35 if is_short else 0.50
+    post_ar_pause = 0.42 if is_short else 0.60
+    cta_pulse_pause = 0.32 if is_short else pause_sec
+    tail_loop_pause = 0.12 if is_short else pause_sec
     ar_dur = probe_duration_sec(arabic_res.audio_path)
     en_speech_sum = sum(probe_duration_sec(Path(sr.audio_path)) for sr in scene_results)
-    en_pauses_sum = max(len(scene_results) - 1, 0) * pause_sec + pause_sec
+    if is_short and len(scene_results) >= 3:
+        n_tail_pauses = max(len(scene_results) - 2, 0)
+        # Middle scenes pause + penultimate pulse + tight 0.12s seamless loop tail
+        en_pauses_sum = max(n_tail_pauses - 2, 0) * pause_sec + cta_pulse_pause + tail_loop_pause
+    else:
+        en_pauses_sum = max(len(scene_results) - 1, 0) * pause_sec + pause_sec
     projected = en_speech_sum + en_pauses_sum + pre_ar_pause + ar_dur + post_ar_pause
 
     # Keep voice calm & natural: cap English tempo at 1.06x max so narration never sounds rushed or robotic.
@@ -1846,6 +1853,8 @@ def _assemble_bilingual_voice_and_timeline(
     sil_scene = _make_silence_wav(work_dir / "_sil_scene.wav", max(pause_sec, 0.15))
     sil_pre_ar = _make_silence_wav(work_dir / "_sil_pre_ar.wav", pre_ar_pause)
     sil_post_ar = _make_silence_wav(work_dir / "_sil_post_ar.wav", post_ar_pause)
+    sil_cta_pulse = _make_silence_wav(work_dir / "_sil_cta_pulse.wav", max(cta_pulse_pause, 0.15))
+    sil_tail = _make_silence_wav(work_dir / "_sil_tail.wav", max(tail_loop_pause, 0.10))
 
     concat_files: list[Path] = []
     scene_items: list[dict[str, Any]] = []
@@ -1936,8 +1945,17 @@ def _assemble_bilingual_voice_and_timeline(
             concat_files.append(sil_post_ar)
             cursor += post_ar_pause
         else:
-            concat_files.append(sil_scene)
-            cursor += max(pause_sec, 0.15)
+            is_last_scene = idx == (len(scene_results) - 1)
+            is_penult_scene = idx == (len(scene_results) - 2)
+            if is_short and is_last_scene:
+                concat_files.append(sil_tail)
+                cursor += max(tail_loop_pause, 0.10)
+            elif is_short and is_penult_scene:
+                concat_files.append(sil_cta_pulse)
+                cursor += max(cta_pulse_pause, 0.15)
+            else:
+                concat_files.append(sil_scene)
+                cursor += max(pause_sec, 0.15)
             scene_items.append({
                 "idx": idx, "start": round(scene_start, 3), "end": round(cursor, 3),
                 "badge": badge, "headline": headline, "callout": callout, "bullets": bullets, "narration": sr.text.strip(),

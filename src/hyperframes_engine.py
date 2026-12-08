@@ -320,25 +320,25 @@ def _compute_four_act_bounds(
                     if "subscribe" in win_ahead or "hit" in win_ahead:
                         tb = ws
                         break
+        # Studio v22: Tighter guards so crisp 4.5-5.5s Scene 5 CTAs snap cleanly without clumping
         if tb is not None:
-            cta_c_start = round(max(cta_split + 0.80, min(tb, total - 1.40)), 3)
+            cta_c_start = round(max(cta_split + 0.65, min(tb, total - 1.20)), 3)
 
-        # Snap Stage 4D (Comment A or B!) onto exact spoken "Comment" / final prompt
         td = None
         saw_subscribe = False
         for idx_t, (w_clean, ws, _) in enumerate(tokens):
-            if ws < (cta_c_start + 0.35):
+            if ws < (cta_c_start + 0.30):
                 continue
             if w_clean in ("subscribe", "subscribed"):
                 saw_subscribe = True
             if w_clean == "comment":
                 td = ws
                 break
-            if saw_subscribe and w_clean in ("so", "which") and ws >= (cta_c_start + 0.60):
+            if saw_subscribe and w_clean in ("so", "which") and ws >= (cta_c_start + 0.55):
                 td = ws
                 break
         if td is not None:
-            cta_d_start = round(max(cta_c_start + 0.80, min(td, total - 0.70)), 3)
+            cta_d_start = round(max(cta_c_start + 0.65, min(td, total - 0.60)), 3)
 
     return {
         "act1_start": 0.0,
@@ -1408,8 +1408,13 @@ def build_hyperframes_project(
       }}
     }});
 
-    // Act 1: Dramatic Dolly-In + Micro Camera Tilt
-    tl.fromTo("#act1 .act-inner", {{ opacity: 0, y: 28 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, A1S);
+    // Act 1: Shorts open on visible Frame-0 Pattern Interrupt (zero blank fade-in); Long keeps calm reveal
+    const IS_SHORT = {json.dumps(bool(is_short))};
+    if (IS_SHORT) {{
+      tl.fromTo("#act1 .act-inner", {{ opacity: 1, y: 10, scale: 1.06 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.28, ease: "power3.out" }}, A1S);
+    }} else {{
+      tl.fromTo("#act1 .act-inner", {{ opacity: 0, y: 28 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, A1S);
+    }}
     if (document.getElementById("act1ArtImg")) {{
       tl.fromTo("#act1ArtImg", {{ scale: 1.22, x: -36, y: 18, rotation: -1.3 }}, {{ scale: 1.07, x: 26, y: -14, rotation: 0.9, duration: Math.max(A1D - 0.05, 1.0), ease: "sine.inOut" }}, A1S);
     }}
@@ -1498,11 +1503,13 @@ def build_hyperframes_project(
       tl.set("#dnaStageC", {{ opacity: 1 }}, S_C);
       tl.fromTo("#dnaStageC .dna-ab-card", {{ scale: 0.72, rotation: 6 }}, {{ scale: 1.0, rotation: 2, duration: 0.35, ease: "back.out(1.8)" }}, S_C);
 
-      // 4D: Dual Cards A vs B + Deterministic Confetti Burst
+      // 4D: Dual Cards A vs B + Deterministic Confetti Burst + Seamless Loop Settle
       tl.set("#dnaStageC", {{ opacity: 0 }}, S_D);
       tl.set("#dnaStageD", {{ opacity: 1 }}, S_D);
-      tl.fromTo("#dnaStageD .dna-ab-card", {{ y: 36, scale: 0.80 }}, {{ y: 0, scale: 1.0, duration: 0.42, stagger: 0.10, ease: "back.out(1.7)" }}, S_D);
-      tl.fromTo("#dnaStageD .dna-conf", {{ y: 40, scale: 0.4, opacity: 0 }}, {{ y: -26, scale: 1.15, opacity: 1, duration: 0.55, stagger: 0.05, ease: "power2.out" }}, S_D);
+      tl.fromTo("#dnaStageD .dna-ab-card", {{ y: 36, scale: 0.80 }}, {{ y: 0, scale: 1.0, duration: 0.36, stagger: 0.08, ease: "back.out(1.7)" }}, S_D);
+      tl.fromTo("#dnaStageD .dna-conf", {{ y: 40, scale: 0.4, opacity: 0 }}, {{ y: -26, scale: 1.15, opacity: 1, duration: 0.48, stagger: 0.04, ease: "power2.out" }}, S_D);
+      const LOOP_T = Math.max(S_D + 0.45, TOT - 0.26);
+      tl.to("#dnaStageD .dna-comment-pill", {{ scale: 1.04, duration: 0.22, ease: "power2.inOut" }}, LOOP_T);
     }}
 
     // Active yellow word-box highlighting synced to WordBoundary timestamps (Studio v21)
@@ -1563,7 +1570,7 @@ def build_hyperframes_project(
 
       tl.set(ALL_HOST_IDS, {{ opacity: 0 }}, 0);
       tl.set("#hp_" + HOST_POSES[0].pose, {{ opacity: 1 }}, 0);
-      tl.fromTo("#hostSwapRig", {{ y: 44, scale: 0.88, opacity: 0 }}, {{ y: 0, scale: 1.0, opacity: 1, duration: 0.34, ease: "back.out(1.6)" }}, 0);
+      tl.fromTo("#hostSwapRig", {{ y: 16, scale: 0.94, opacity: 1 }}, {{ y: 0, scale: 1.0, opacity: 1, duration: 0.22, ease: "back.out(1.6)" }}, 0);
 
       for (let k = 1; k < HOST_POSES.length; k++) {{
         const prevPose = HOST_POSES[k - 1].pose;

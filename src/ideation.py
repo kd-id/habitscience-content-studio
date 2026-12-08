@@ -857,6 +857,205 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
     ],
 }
 
+# Studio v22 — High-Search 8-12m YouTube Long Deep-Dive & Listicle Blueprints
+# Every entry carries verified Arabic text (full harakat), exact authentic citation, and 12 tailored chapters.
+HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
+    {
+        "topic": "Rajab to Ramadan: The 60-Day Prophetic Habit Reset",
+        "season": "rajab",
+        "pillar": "prophetic_habits",
+        "pillar_label": "Prophetic Habits & Daily Sunnah",
+        "long_format": "60_day_reset_guide",
+        "angle": "Why gradual 60-day Sunnah habits begun in Rajab rewire calm focus long before Ramadan begins",
+        "hook": "Why wait until Ramadan arrives to protect your calm focus?",
+        "keywords": ["rajab to ramadan", "60 day reset", "prophetic habits", "ramadan prep", "sunnah routine"],
+        "dalil": PILLAR_TOPIC_BANKS["prophetic_habits"][5]["dalil"],
+        "chapter_outline": [
+            "00:00 Why Ramadan Burnout Starts in Rajab",
+            "00:50 The 60-Day Illusion of Overnight Change",
+            "01:40 Authentic Rajab Wisdom (Bukhari 3197)",
+            "02:35 How Sacred Months Slow a Rushing Mind",
+            "03:25 Habit #1: Protecting the First Hour After Fajr",
+            "04:20 Habit #2: Cutting Late-Night Screen Leaks",
+            "05:15 Habit #3: Linking Small Dhikr to Daily Transitions",
+            "06:10 Common Mistake: Setting Extreme Goals on Day 1",
+            "07:05 Weeks 1-4 Blueprint (Rajab Foundation)",
+            "08:00 Weeks 5-8 Blueprint (Sha'ban Momentum)",
+            "08:55 60-Second Calm Niyyah Pause Together",
+            "09:50 Your Day-1 Action Plan Before Sleep",
+        ],
+    },
+    {
+        "topic": "Rajab Spiritual Reset: 4 Sacred Months and 3 Healing Duas",
+        "season": "rajab",
+        "pillar": "minute_wisdom_dua",
+        "pillar_label": "Minute Wisdom & Healing Duas",
+        "long_format": "3_part_dua_deep_dive",
+        "angle": "How honoring the sacred months and practicing authentic Prophetic Duas quiets a heavy chest",
+        "hook": "Friend, Allah built four quiet seasons into the year so overwhelmed hearts can finally exhale.",
+        "keywords": ["rajab duas", "sacred months", "quran 9:36", "healing duas", "anxiety relief"],
+        "dalil": PILLAR_TOPIC_BANKS["minute_wisdom_dua"][5]["dalil"],
+        "chapter_outline": [
+            "00:00 Why Your Heart Craves a Quiet Season",
+            "00:50 Nonstop Noise vs. Sacred Stillness",
+            "01:40 Qur'an 9:36 — Do Not Wrong Yourselves",
+            "02:35 Subtle Meaning of the Four Sacred Months",
+            "03:25 Healing Dua #1: Refuge From Worry & Laziness",
+            "04:20 Healing Dua #2: Yunus's Whisper in Darkness",
+            "05:15 Healing Dua #3: Beneficial Knowledge Every Morning",
+            "06:10 Why Weak Viral Posts Distract From Real Peace",
+            "07:05 Turning Phone-Check Triggers Into Dua Triggers",
+            "08:00 Building a Gentle 5-Minute Evening Wind-Down",
+            "08:55 60-Second Guided Breath & Reflection",
+            "09:45 Closing Blessing for Your Rajab Month",
+        ],
+    },
+    {
+        "topic": "Fix Your Routine, Fix Your Life: Prophetic Sleep and Fajr Reset",
+        "pillar": "prophetic_habits",
+        "pillar_label": "Prophetic Habits & Daily Sunnah",
+        "long_format": "routine_blueprint_guide",
+        "angle": "How sleeping earlier after Isha and waking up calm for Fajr repairs mood, clarity, and daily Barakah",
+        "hook": "Want to know why your entire day feels rushed before 9 AM? Your morning actually broke at midnight.",
+        "keywords": ["fix your routine", "sleep after isha", "wake up for fajr", "sunnah sleep", "barakah"],
+        "dalil": PILLAR_TOPIC_BANKS["prophetic_habits"][3]["dalil"],
+        "chapter_outline": [
+            "00:00 Your Morning Broke Last Night at Midnight",
+            "00:50 The Fake Free-Time Trap After Isha",
+            "01:40 Qur'an 78:9-10 — Night as a Restful Covering",
+            "02:35 Why Fighting Your Body Clock Drains Calm",
+            "03:25 Step 1: The 30-Minute Isha Wind-Down Rule",
+            "04:20 Step 2: Charging Your Phone Across the Room",
+            "05:15 Step 3: Sunlight & Calm Water Right at Fajr",
+            "06:10 How Qailulah Saves Your Afternoon Energy",
+            "07:05 Common Mistake: Catching Up Only on Weekends",
+            "08:00 7-Day Sleep Shift Schedule (20 Min Earlier)",
+            "08:55 60-Second Evening Detachment Breathing",
+            "09:45 Start Tonight With One Simple Boundary",
+        ],
+    },
+    {
+        "topic": "Stop Overthinking at Night: 3 Verified Duas That Quiet Anxiety",
+        "pillar": "minute_wisdom_dua",
+        "pillar_label": "Minute Wisdom & Healing Duas",
+        "long_format": "3_duas_guide",
+        "angle": "Why naming worry, releasing outcomes, and reciting verified Prophetic Duas calms late-night racing thoughts",
+        "hook": "It's 1 AM, the room is silent, yet your mind keeps replaying tomorrow—let's quiet that loop calmly.",
+        "keywords": ["stop overthinking", "3 verified duas", "bukhari 6369", "night anxiety", "prophetic dua"],
+        "dalil": PILLAR_TOPIC_BANKS["minute_wisdom_dua"][0]["dalil"],
+        "chapter_outline": [
+            "00:00 Why Nighttime Makes Every Problem Feel Huge",
+            "00:50 Tired Brains Replay What They Can't Solve at 1 AM",
+            "01:40 Sahih al-Bukhari 6369 — Naming the 4 Mental Weights",
+            "02:35 Why Naming Worry Calms Stress Alarms",
+            "03:25 Dua #1: Letting Go of Worry & Grief Calmly",
+            "04:20 Dua #2: Hasbunallah — Surrendering Heavy Control",
+            "05:15 Dua #3: Seeking Peace Inside Remembrance (13:28)",
+            "06:10 Common Mistake: Arguing With Anxious Thoughts",
+            "07:05 The Bedside Paper Rule for Racing Minds",
+            "08:00 Slowing Your Exhale While Whispering Dua",
+            "08:55 60-Second Guided Calm Reset Together",
+            "09:45 Sleep Peaceful Knowing Allah Holds Tomorrow",
+        ],
+    },
+    {
+        "topic": "7 Sunnah Morning Habits That Rewire Anxiety and Brain Fog",
+        "pillar": "islamic_science_qa_pov",
+        "pillar_label": "Islamic Science Q&A (3D)",
+        "long_format": "7_habits_listicle",
+        "angle": "How seven gentle Prophetic morning habits protect calm attention before notifications hijack your brain",
+        "hook": "Most mornings hijack your peace in three seconds—here are seven quiet Sunnah habits that protect your mind.",
+        "keywords": ["7 sunnah morning habits", "morning sunnah", "brain fog", "anxiety reset", "fajr habits"],
+        "dalil": PILLAR_TOPIC_BANKS["islamic_science_qa_pov"][0]["dalil"],
+        "chapter_outline": [
+            "00:00 How the First 10 Minutes Decide Your Whole Mood",
+            "00:50 Why Checking Alerts Wakes Stress Before You Move",
+            "01:40 Sunan Abi Dawud 2606 — Barakah in Early Mornings",
+            "02:35 Habits 1 & 2: Gratitude Waking & Cool Wudu Reset",
+            "03:25 Habits 3 & 4: Dawn Stillness & Three-Word Morning Dua",
+            "04:20 Habit 5: Three Calm Sips of Water Before Coffee",
+            "05:15 Habits 6 & 7: Screen-Free Fajr & 1/3 Light Breakfast",
+            "06:10 Why Everyday Brain Science Loves This Order",
+            "07:05 Common Mistake: Trying All Seven Perfectly Day 1",
+            "08:00 Pick Just Two Habits for Your First 7 Days",
+            "08:55 60-Second Guided Morning Intention Pause",
+            "09:45 Share Your Morning Pick in the Comments",
+        ],
+    },
+    {
+        "topic": "How Letting Go Stops Overthinking: Deep Prophetic Tawakkul Guide",
+        "pillar": "hadith_cinematic_story",
+        "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+        "long_format": "sequel_tawakkul_guide",
+        "angle": "Doing your sincere best while entrusting unseen outcomes to Allah melts chronic perfectionism and exhaustion",
+        "hook": "Letting go isn't giving up—it is handing the outcomes you never controlled back to the One Who owns them.",
+        "keywords": ["letting go", "tawakkul", "stop overthinking", "quran 65:3", "prophetic peace"],
+        "dalil": PILLAR_TOPIC_BANKS["hadith_cinematic_story"][1]["dalil"],
+        "chapter_outline": [
+            "00:00 Why Controlling Everything Exhausts the Soul",
+            "00:50 Effort vs. Outcome: Where Stress Really Hides",
+            "01:40 Qur'an 65:3 — Whoever Relies on Allah, He Suffices",
+            "02:35 Subtle Contrast: Passive Wish vs. Prophetic Tawakkul",
+            "03:25 Why Uncertain Futures Drain Today's Clarity",
+            "04:20 Breaking the Catastrophizing Loop Gently",
+            "05:15 Practice #1: Drawing Your Two-Column Control Circle",
+            "06:10 Practice #2: Anchoring Big Steps With Sincere Niyyah",
+            "07:05 Common Mistake: Calling Worry 'Preparation'",
+            "08:00 Practicing Quiet Trust During Hard Weeks",
+            "08:55 60-Second Surrender & Slow Breath Pause",
+            "09:45 Walk Light Into Tomorrow With Tawakkul",
+        ],
+    },
+    {
+        "topic": "5 Prophetic Habits That Cure Burnout and Restore Deep Focus",
+        "pillar": "sunnah_particle_map",
+        "pillar_label": "Sunnah & Brain Science Map",
+        "long_format": "5_habits_burnout_guide",
+        "angle": "Giving your body, soul, and family balanced rights restores joy and ends chronic hustle guilt",
+        "hook": "Being busy all day yet feeling empty inside isn't dedication—it is a warning sign the Sunnah already solved.",
+        "keywords": ["5 prophetic habits", "cure burnout", "bukhari 1968", "deep focus", "work life balance"],
+        "dalil": PILLAR_TOPIC_BANKS["sunnah_particle_map"][6]["dalil"],
+        "chapter_outline": [
+            "00:00 Why Busyness Feels Heavy Even When You Achieve Lots",
+            "00:50 The Lie of Nonstop Hustle Culture",
+            "01:40 Sahih al-Bukhari 1968 — Every Right Has Its Turn",
+            "02:35 Habit #1: Five Built-In Daily Prayer Interrupts",
+            "03:25 Habit #2: Dropping Drama That Doesn't Concern You",
+            "04:20 Habit #3: Taking a 20-Minute Qailulah Midday Rest",
+            "05:15 Habits #4 & #5: Weekly Jumu'ah Unplug & Steady Small Steps",
+            "06:10 How Balanced Rhythms Heal Exhausted Focus",
+            "07:05 Common Mistake: Ignoring Tired Signals Until Breakdown",
+            "08:00 Rebuilding a Calm Weekly Rhythm in 7 Days",
+            "08:55 60-Second Shoulder-Drop Rest Reset",
+            "09:45 Protect What Matters Most This Week",
+        ],
+    },
+    {
+        "topic": "The Neuroscience of Dhikr: Why Remembering Allah Calms a Racing Mind",
+        "pillar": "quran_mental_peace",
+        "pillar_label": "Qur'an Wisdom & Mental Peace",
+        "long_format": "neuroscience_dhikr_deep_dive",
+        "angle": "How slow heartfelt Dhikr lengthens exhales, settles racing alarms, and anchors inner stillness",
+        "hook": "You can turn off every notification and still feel loud inside—let's explore what Dhikr actually changes.",
+        "keywords": ["neuroscience of dhikr", "quran 13:28", "racing mind", "mental peace", "calm heart"],
+        "dalil": PILLAR_TOPIC_BANKS["quran_mental_peace"][0]["dalil"],
+        "chapter_outline": [
+            "00:00 Why Silence Outside Still Feels Loud Inside",
+            "00:50 When Distraction Only Masks the Noise",
+            "01:40 Surah Ar-Ra'd 13:28 — In Remembrance Hearts Rest",
+            "02:35 Two Levels of Tatma'innu (Deep Rest vs. Surface Distraction)",
+            "03:25 How Slow Spoken Remembrance Lengthens Your Breath",
+            "04:20 Why Rhythmic Praise Quiets Worried Mental Loops",
+            "05:15 Turning Waiting Lines & Commutes Into Dhikr Windows",
+            "06:10 Common Mistake: Rushing Words Without Presence",
+            "07:05 Step 1: Pairing SubhanAllah With Slower Exhales",
+            "08:00 Step 2: Five Quiet Minutes Before Opening Your Feed",
+            "08:55 60-Second Guided Dhikr Stillness Practice",
+            "09:45 Carry Peaceful Remembrance Into Today",
+        ],
+    },
+]
+
 _ACADEMIC_JARGON_MARKERS: tuple[str, ...] = (
     "coupling",
     "correlates",
@@ -947,6 +1146,8 @@ class TopicIdea:
     pillar: str = "prophetic_habits"
     pillar_label: str = "Prophetic Habits & Daily Sunnah"
     dalil: dict[str, Any] | None = None
+    long_format: str = ""
+    chapter_outline: list[str] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -1238,6 +1439,7 @@ def select_topic(
     manual_angle: str | None = None,
     preferred_pillar: str | None = None,
     now_dt: datetime | None = None,
+    prefer_long_guide: bool = False,
 ) -> TopicIdea:
     now_iso = datetime.now(timezone.utc).isoformat()
     channel = config.get("channel", {})
@@ -1291,6 +1493,35 @@ def select_topic(
     used_slugs = {item.get("slug", "") for item in history}
     used_topics = [str(item.get("topic") or "") for item in history if item.get("topic")]
     insights = _load_analytics_insights(history_file)
+
+    # Studio v22: On scheduled YouTube Long days (Wed/Sun), pick high-search evergreen/seasonal 12-chapter guides first!
+    if prefer_long_guide and lang == "en" and not preferred_pillar:
+        active_seasons = get_active_islamic_seasons(now_dt)
+        unused_longs = [
+            item for item in HIGH_SEARCH_LONG_BLUEPRINTS
+            if not _is_near_duplicate_topic(item["topic"], used_topics, used_slugs)
+        ]
+        chosen_l = next((it for it in unused_longs if str(it.get("season") or "").lower() in active_seasons), None)
+        if chosen_l is None:
+            chosen_l = next((it for it in unused_longs if not it.get("season")), None)
+        if chosen_l is None and unused_longs:
+            chosen_l = unused_longs[0]
+        if chosen_l is not None:
+            l_pillar = str(chosen_l["pillar"])
+            return TopicIdea(
+                topic=str(chosen_l["topic"]),
+                angle=str(chosen_l["angle"]),
+                hook=str(chosen_l["hook"]),
+                source=f"high_search_long:{l_pillar}",
+                source_url="",
+                keywords=list(chosen_l.get("keywords") or ["sunnah", "quran", "habits"]),
+                discovered_at=now_iso,
+                pillar=l_pillar,
+                pillar_label=str(chosen_l.get("pillar_label") or "Prophetic Habits & Daily Sunnah"),
+                dalil=dict(chosen_l["dalil"]) if isinstance(chosen_l.get("dalil"), dict) else None,
+                long_format=str(chosen_l.get("long_format") or "deep_dive_guide"),
+                chapter_outline=list(chosen_l.get("chapter_outline") or []),
+            )
 
     # Closed-Loop Sequel Engine: skip when user explicitly locked a pillar (--visual-style)
     # or when running the verified Islamic nature_only channel (keep verified Dalil bank anchored!).
