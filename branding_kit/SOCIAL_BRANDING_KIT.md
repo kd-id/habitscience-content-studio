@@ -8,10 +8,10 @@ Panduan siap pakai agar seluruh identitas **YouTube**, **Instagram**, **Threads*
 
 | Platform | Foto Profil (1024x1024) | Cover / Banner |
 | :--- | :--- | :--- |
-| **YouTube** | `branding_kit/youtube_logo_1024x1024.png` | `branding_kit/youtube_banner_2560x1440.png` (+ `youtube_watermark_150x150.png`) |
-| **Instagram** | `branding_kit/habitsains_avatar_1024x1024.png` | *(pakai highlight icons/grid konsisten)* |
+| **YouTube** | `branding_kit/youtube_logo_1024x1024.png` *(maskot Host 2D; alternatif `habitsains_avatar_hook_1024x1024.png`)* | `branding_kit/youtube_banner_2560x1440.png` (+ `youtube_watermark_150x150.png`) |
+| **Instagram** | `branding_kit/habitsains_avatar_1024x1024.png` *(maskot Host 2D)* | *(pakai highlight icons/grid konsisten)* |
 | **Threads** | Otomatis ikut Instagram atau upload `habitsains_avatar_1024x1024.png` | — |
-| **Facebook Page** | `branding_kit/habitsains_avatar_1024x1024.png` | `branding_kit/facebook_cover_1640x624.png` (`1640x624`) |
+| **Facebook Page** | `branding_kit/habitsains_avatar_1024x1024.png` *(maskot Host 2D)* | `branding_kit/facebook_cover_1640x624.png` (`1640x624` + maskot Host 2D) |
 
 ---
 

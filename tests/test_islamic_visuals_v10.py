@@ -1246,6 +1246,42 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertTrue(len(rep) >= 6)
             self.assertIn("a", rep.lower())
 
+    def test_v219_gemini_fast_fallback_models_and_image_circuit_breaker(self) -> None:
+        import inspect
+        from unittest.mock import MagicMock, patch
+        from src import media_assets, scriptwriter
+
+        src_gen = inspect.getsource(scriptwriter._generate_with_gemini)
+        self.assertIn("HttpOptions(timeout=30000)", src_gen)
+        self.assertNotIn("gemini-3.0-flash", src_gen)
+        self.assertNotIn("gemini-2.5-flash", src_gen)
+        self.assertIn("gemini-3.5-flash-lite", src_gen)
+
+        cfg = load_config()
+        self.assertFalse(bool((cfg.get("ai") or {}).get("use_gemini_images")))
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = RuntimeError("429 RESOURCE_EXHAUSTED quota")
+        img_cfg = {"ai": {"use_cloudflare_flux": False, "use_gemini_images": True, "image_model": "gemini-3.1-flash-image"}}
+        with tempfile.TemporaryDirectory() as td:
+            out_img = Path(td) / "out.png"
+            media_assets._GEMINI_IMAGE_QUOTA_EXHAUSTED = False
+            try:
+                with patch.dict("os.environ", {"GEMINI_API_KEY": "dummy_test_key"}), patch(
+                    "google.genai.Client", return_value=mock_client
+                ):
+                    res1 = media_assets._try_gemini_image("calm twilight sky", "9:16", img_cfg, out_img)
+                    self.assertIsNone(res1)
+                    self.assertTrue(media_assets._GEMINI_IMAGE_QUOTA_EXHAUSTED)
+                    first_calls = mock_client.models.generate_content.call_count
+                    self.assertEqual(first_calls, 1)
+
+                    res2 = media_assets._try_gemini_image("calm twilight sky", "9:16", img_cfg, out_img)
+                    self.assertIsNone(res2)
+                    self.assertEqual(mock_client.models.generate_content.call_count, 1)
+            finally:
+                media_assets._GEMINI_IMAGE_QUOTA_EXHAUSTED = False
+
 
 if __name__ == "__main__":
     unittest.main()

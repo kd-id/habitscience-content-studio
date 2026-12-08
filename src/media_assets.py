@@ -494,13 +494,17 @@ def generate_episode_flux_art_pack(
     return generated
 
 
+_GEMINI_IMAGE_QUOTA_EXHAUSTED = False
+
+
 def _try_gemini_image(prompt: str, aspect_ratio: str, config: dict[str, Any], out_path: Path) -> Path | None:
+    global _GEMINI_IMAGE_QUOTA_EXHAUSTED
     # 1. Try FREE Cloudflare Workers AI FLUX first if configured
     cf_img = _try_cloudflare_flux_image(prompt, aspect_ratio, config, out_path)
     if cf_img is not None:
         return cf_img
 
-    if not config.get("ai", {}).get("use_gemini_images", False):
+    if _GEMINI_IMAGE_QUOTA_EXHAUSTED or not config.get("ai", {}).get("use_gemini_images", False):
         return None
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -513,7 +517,7 @@ def _try_gemini_image(prompt: str, aspect_ratio: str, config: dict[str, Any], ou
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=20000))
     primary_img_model = str(config.get("ai", {}).get("image_model", "gemini-3.1-flash-image")).strip()
 
     # 1. Try Gemini native conversational image models ("Nano Banana" / Flash Image)
@@ -521,13 +525,6 @@ def _try_gemini_image(prompt: str, aspect_ratio: str, config: dict[str, Any], ou
         m for m in [primary_img_model, "gemini-3.1-flash-image", "gemini-2.5-flash-image"]
         if m and "imagen" not in m.lower()
     ]))
-    try:
-        for m in client.models.list():
-            mname = (getattr(m, "name", "") or "").replace("models/", "")
-            if "gemini" in mname.lower() and "image" in mname.lower() and mname not in gemini_image_candidates:
-                gemini_image_candidates.append(mname)
-    except Exception:
-        pass
 
     for model_name in gemini_image_candidates:
         try:
@@ -551,7 +548,11 @@ def _try_gemini_image(prompt: str, aspect_ratio: str, config: dict[str, Any], ou
                     print(f"[media] Generated AI illustration via {model_name} -> {out_path.name}", flush=True)
                     return out_path
         except Exception as exc:
-            print(f"[media] Image model {model_name} failed ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
+            err_msg = str(exc)
+            print(f"[media] Image model {model_name} failed ({type(exc).__name__}): {err_msg[:140]}", flush=True)
+            if "429" in err_msg or "resource_exhausted" in err_msg.lower():
+                _GEMINI_IMAGE_QUOTA_EXHAUSTED = True
+                return None
             continue
 
     # 2. Fallback to dedicated Imagen models
@@ -578,7 +579,13 @@ def _try_gemini_image(prompt: str, aspect_ratio: str, config: dict[str, Any], ou
                 print(f"[media] Generated Imagen artwork via {model_name} -> {out_path.name}", flush=True)
                 return out_path
         except Exception as exc:
-            print(f"[media] Imagen model {model_name} failed ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
+            err_msg = str(exc)
+            print(f"[media] Imagen model {model_name} failed ({type(exc).__name__}): {err_msg[:140]}", flush=True)
+            if "429" in err_msg or "resource_exhausted" in err_msg.lower():
+                _GEMINI_IMAGE_QUOTA_EXHAUSTED = True
+                return None
+            if isinstance(exc, ValueError) or "only supported in gemini enterprise" in err_msg.lower():
+                break
             continue
 
     return None

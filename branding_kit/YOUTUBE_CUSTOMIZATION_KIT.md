@@ -6,11 +6,11 @@ Panduan identitas visual & profil channel **HabitSains** (Prophetic Habits, Auth
 
 ## 1. Branding Visual (`branding_kit/`)
 
-1. **Profile Picture (Logo)** — `branding_kit/youtube_logo_1024x1024.png` (`1024x1024` PNG)
-   - Ikon Rub el Hizb + hilal emas antik & filamen neural teal di atas obsidian midnight-emerald (`#0B181E`), berada di tengah lingkaran aman.
+1. **Profile Picture (Logo)** — `branding_kit/youtube_logo_1024x1024.png` (`1024x1024` PNG, karakter Host 2D resmi HabitSains)
+   - Menampilkan karakter pemandu 2D berkoko emerald & pin hilal emas di dalam lingkaran medallion midnight-emerald (`#0B181E`) dengan halo Rub el Hizb — serasi persis dengan karakter pada Shorts (`assets/host_2d/`). Opsional pose alternatif menunjuk/hook tersedia di `branding_kit/habitsains_avatar_hook_1024x1024.png`.
 2. **Banner Image** — `branding_kit/youtube_banner_2560x1440.png` & `.jpg` (`2560x1440`)
-   - Seluruh lockup **HABITSAINS — Ancient Sunnah. Modern Brain Science.** berada ketat di dalam **universal safe zone `1546x423`** (aman di HP, Tablet, Desktop, maupun TV). Banner `.jpg` juga otomatis di-upload via YouTube API.
-3. **Video Watermark** — `branding_kit/youtube_watermark_150x150.png` (`150x150` transparan melingkar)
+   - Menampilkan badge maskot Host 2D + lockup **HABITSAINS — Ancient Sunnah. Modern Brain Science.** ketat di dalam **universal safe zone `1546x423`** (aman di HP, Tablet, Desktop, maupun TV). Banner `.jpg` otomatis di-upload via YouTube API.
+3. **Video Watermark** — `branding_kit/youtube_watermark_150x150.png` (`150x150` transparan melingkar maskot Host 2D)
    - Upload di **YouTube Studio -> Customization -> Profile -> Video watermark** -> pilih **Entire video**.
 
 ---

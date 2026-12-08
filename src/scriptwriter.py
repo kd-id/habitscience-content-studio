@@ -426,10 +426,10 @@ def _generate_with_gemini(idea: TopicIdea, config: dict[str, Any]) -> tuple[dict
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30000))
     ai_cfg = config.get("ai", {})
     primary_model = str(ai_cfg.get("text_model", "gemini-3.8-flash")).strip()
-    candidate_models = list(dict.fromkeys([primary_model, "gemini-3.8-flash", "gemini-3.0-flash", "gemini-2.5-flash"]))
+    candidate_models = list(dict.fromkeys([primary_model, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash"]))
     prompt = _build_gemini_prompt(idea, config)
     temp = float(ai_cfg.get("temperature", 0.7))
 
@@ -459,15 +459,21 @@ def _generate_with_gemini(idea: TopicIdea, config: dict[str, Any]) -> tuple[dict
             print(f"[scriptwriter] Gemini model {model_name} failed ({type(exc).__name__}): {exc}", flush=True)
             continue
 
-    # Auto-discover latest available Gemini Flash model if hardcoded names ever deprecate
+    # Auto-discover up to 2 recent text Flash models (skipping image/tts/audio/exp/deprecated 2.5 models)
     try:
         discovered = []
         for m in client.models.list():
             mname = getattr(m, "name", "") or ""
             methods = getattr(m, "supported_actions", None) or getattr(m, "supported_generation_methods", None) or []
-            if "gemini" in mname.lower() and "flash" in mname.lower() and (not methods or any("generateContent" in str(a) for a in methods)):
+            low = mname.lower()
+            if (
+                "gemini" in low
+                and "flash" in low
+                and not any(x in low for x in ("image", "tts", "audio", "exp", "2.5", "2.0"))
+                and (not methods or any("generateContent" in str(a) for a in methods))
+            ):
                 discovered.append(mname.replace("models/", ""))
-        for model_name in reversed(discovered[-4:]):
+        for model_name in reversed(discovered[-2:]):
             if model_name in candidate_models:
                 continue
             try:

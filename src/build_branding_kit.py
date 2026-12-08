@@ -1,4 +1,4 @@
-"""Compose pixel-exact unified branding assets for HabitSains across YouTube, IG, Threads, and Facebook."""
+"""Compose pixel-exact unified branding assets for HabitSains featuring the 2D Host Mascot."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from PIL import Image, ImageDraw, ImageFont
 from src.config_loader import resolve_font_path
 
 
-BG_MIDNIGHT_EMERALD = (11, 24, 30)   # Matches #0B181E emblem backdrop seamlessly
-BG_RADIAL_TEAL = (18, 52, 62)        # Subtle deep emerald glow behind hero lockup
+BG_MIDNIGHT_EMERALD = (11, 24, 30)   # #0B181E
+BG_RADIAL_TEAL = (20, 62, 74)        # #143E4A subtle glow behind mascot & typography
 GOLD_ANTIQUE = (234, 179, 8)         # #EAB308
 GOLD_SOFT = (244, 201, 93)           # #F4C95D
 TEAL_CALM = (45, 212, 191)           # #2DD4BF
@@ -23,14 +23,6 @@ TEXT_MUTED = (203, 213, 225)         # #CBD5E1
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     fp = resolve_font_path("bahnschrift.ttf" if bold else "segoeui.ttf", bold=bold)
     return ImageFont.truetype(fp, size=size) if fp else ImageFont.load_default()
-
-
-def _load_square_emblem(logo_src: Path, size: int = 1024) -> Image.Image:
-    logo_img = Image.open(logo_src).convert("RGB")
-    side = min(logo_img.width, logo_img.height)
-    left = (logo_img.width - side) // 2
-    top = (logo_img.height - side) // 2
-    return logo_img.crop((left, top, left + side, top + side)).resize((size, size), Image.Resampling.LANCZOS)
 
 
 def _draw_rub_el_hizb(
@@ -50,9 +42,111 @@ def _draw_rub_el_hizb(
         draw.polygon(pts, outline=color, width=width)
 
 
+def _is_transparent_sprite(img: Image.Image) -> bool:
+    if img.mode not in ("RGBA", "LA"):
+        return False
+    rgba = img.convert("RGBA")
+    corners = [
+        rgba.getpixel((0, 0))[3],
+        rgba.getpixel((rgba.width - 1, 0))[3],
+        rgba.getpixel((0, rgba.height - 1))[3],
+        rgba.getpixel((rgba.width - 1, rgba.height - 1))[3],
+    ]
+    return sum(1 for a in corners if a < 200) >= 3
+
+
+def _build_mascot_avatar(mascot_png: Path, size: int = 1024) -> Image.Image:
+    """Render the 2D Host Mascot into a midnight-emerald Islamic+Brain-Science circular portrait medallion."""
+    sprite = Image.open(mascot_png).convert("RGBA")
+    bbox = sprite.getbbox()
+    if bbox:
+        sprite = sprite.crop(bbox)
+
+    # 1. Midnight-emerald radial gradient square backdrop
+    small_s = 256
+    grad_small = Image.new("RGB", (small_s, small_s), BG_MIDNIGHT_EMERALD)
+    px = grad_small.load()
+    c = small_s * 0.5
+    max_r = math.hypot(c, c)
+    for y in range(small_s):
+        for x in range(small_s):
+            d = math.hypot(x - c, y - (small_s * 0.48)) / (small_s * 0.52)
+            glow = max(0.0, 1.0 - min(1.0, d)) ** 1.7
+            vignette = max(0.78, 1.0 - 0.22 * (math.hypot(x - c, y - c) / max_r))
+            r = int((BG_MIDNIGHT_EMERALD[0] + (BG_RADIAL_TEAL[0] - BG_MIDNIGHT_EMERALD[0]) * glow) * vignette)
+            g = int((BG_MIDNIGHT_EMERALD[1] + (BG_RADIAL_TEAL[1] - BG_MIDNIGHT_EMERALD[1]) * glow) * vignette)
+            b = int((BG_MIDNIGHT_EMERALD[2] + (BG_RADIAL_TEAL[2] - BG_MIDNIGHT_EMERALD[2]) * glow) * vignette)
+            px[x, y] = (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)))
+
+    canvas = grad_small.resize((size, size), Image.Resampling.BICUBIC).convert("RGBA")
+
+    # 2. Delicate Rub el Hizb sacred geometry halo behind the 2D Host Mascot inside circle safe bounds
+    halo = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    hdraw = ImageDraw.Draw(halo, "RGBA")
+    cx, cy = size * 0.5, size * 0.5
+    ring_r = size * 0.435
+    hdraw.ellipse((cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r), fill=(13, 35, 44, 180))
+    _draw_rub_el_hizb(hdraw, cx, cy, ring_r * 0.90, (*GOLD_SOFT, 48), width=max(2, size // 260))
+    _draw_rub_el_hizb(hdraw, cx, cy, ring_r * 0.68, (*TEAL_CALM, 42), width=max(2, size // 320))
+    canvas = Image.alpha_composite(canvas, halo)
+
+    # 3. Scale & place mascot inside the circular medallion so head/smile/koko crescent shine even at 36px icons
+    med_d = int(ring_r * 2)
+    target_h = int(size * 0.77)
+    scale = target_h / max(1, sprite.height)
+    new_w = max(1, int(round(sprite.width * scale)))
+    new_h = max(1, int(round(sprite.height * scale)))
+    if new_w > int(size * 0.77):
+        scale = int(size * 0.77) / max(1, sprite.width)
+        new_w = max(1, int(round(sprite.width * scale)))
+        new_h = max(1, int(round(sprite.height * scale)))
+
+    resized = sprite.resize((new_w, new_h), Image.Resampling.LANCZOS)
+    mascot_layer = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    mx = (size - new_w) // 2
+    my = int(size * 0.145)
+    mascot_layer.paste(resized, (mx, my), resized)
+
+    # Clip cleanly inside the inner medallion circle so bottom edges look tailored & zero rectangular cut shows
+    clip_mask = Image.new("L", (size, size), 0)
+    cdraw = ImageDraw.Draw(clip_mask)
+    inner_r = ring_r - max(4, size // 128)
+    cdraw.ellipse((cx - inner_r, cy - inner_r, cx + inner_r, cy + inner_r), fill=255)
+    clipped_mascot = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    clipped_mascot.paste(mascot_layer, (0, 0), clip_mask)
+    canvas = Image.alpha_composite(canvas, clipped_mascot)
+
+    # 4. Crisp antique-gold & calm-teal circular rim inside universal crop margin
+    rim = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    rdraw = ImageDraw.Draw(rim, "RGBA")
+    rdraw.ellipse(
+        (cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r),
+        outline=(*GOLD_SOFT, 235),
+        width=max(3, size // 95),
+    )
+    in_ring = ring_r - max(6, size // 64)
+    rdraw.ellipse(
+        (cx - in_ring, cy - in_ring, cx + in_ring, cy + in_ring),
+        outline=(*TEAL_CALM, 155),
+        width=max(2, size // 180),
+    )
+    canvas = Image.alpha_composite(canvas, rim)
+    return canvas.convert("RGB")
+
+
+def _load_square_emblem(logo_src: Path, size: int = 1024) -> Image.Image:
+    logo_img = Image.open(logo_src)
+    if _is_transparent_sprite(logo_img):
+        return _build_mascot_avatar(logo_src, size=size)
+    rgb = logo_img.convert("RGB")
+    side = min(rgb.width, rgb.height)
+    left = (rgb.width - side) // 2
+    top = (rgb.height - side) // 2
+    return rgb.crop((left, top, left + side, top + side)).resize((size, size), Image.Resampling.LANCZOS)
+
+
 def _build_editorial_backdrop(width: int, height: int) -> Image.Image:
     """Create a deep midnight-emerald (#0B181E) backdrop with subtle Islamic & neural filigree wings."""
-    # Smooth radial vignette gradient matching emblem's #0B181E base
     small_w, small_h = 320, max(120, round(320 * height / width))
     grad_small = Image.new("RGB", (small_w, small_h), BG_MIDNIGHT_EMERALD)
     px = grad_small.load()
@@ -74,7 +168,6 @@ def _build_editorial_backdrop(width: int, height: int) -> Image.Image:
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay, "RGBA")
 
-    # Left and right sacred geometry & subtle neural constellation motifs strictly on outer wings
     wing_r = min(width, height) * 0.34
     left_cx, right_cx = width * 0.08, width * 0.92
     cy = height * 0.50
@@ -86,7 +179,6 @@ def _build_editorial_backdrop(width: int, height: int) -> Image.Image:
         _draw_rub_el_hizb(odraw, wcx, cy, wing_r * 0.92, (*GOLD_SOFT, 34), width=2)
         _draw_rub_el_hizb(odraw, wcx, cy, wing_r * 0.62, (*TEAL_CALM, 30), width=2)
 
-    # Neural starlight constellation filaments along outer wings
     left_nodes = [
         (width * 0.04, height * 0.26),
         (width * 0.11, height * 0.34),
@@ -106,7 +198,6 @@ def _build_editorial_backdrop(width: int, height: int) -> Image.Image:
             odraw.ellipse((nx - rr - 4, ny - rr - 4, nx + rr + 4, ny + rr + 4), fill=(*col, 24))
             odraw.ellipse((nx - rr, ny - rr, nx + rr, ny + rr), fill=(*col, 130))
 
-    # Subtle ambient golden horizon hairlines frame the central safe band without crowding edges
     line_y_top = int(height * 0.14)
     line_y_bot = int(height * 0.86)
     odraw.line([(int(width * 0.18), line_y_top), (int(width * 0.82), line_y_top)], fill=(*GOLD_SOFT, 26), width=1)
@@ -116,16 +207,19 @@ def _build_editorial_backdrop(width: int, height: int) -> Image.Image:
 
 
 def _prepare_circular_emblem_badge(logo_sq: Image.Image, size: int) -> Image.Image:
-    """Create a crisp circular badge of the HabitSains emblem with subtle gold-teal rim."""
-    base = logo_sq.resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
+    """Create a crisp circular badge of the HabitSains avatar/emblem."""
+    # Crop slightly closer into the medallion center (discarding outer square padding) so the circular badge stays bold!
+    inset = int(logo_sq.width * 0.06)
+    trimmed = logo_sq.crop((inset, inset, logo_sq.width - inset, logo_sq.height - inset))
+    base = trimmed.resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
     mask = Image.new("L", (size, size), 0)
     mdraw = ImageDraw.Draw(mask)
-    mdraw.ellipse((3, 3, size - 3, size - 3), fill=255)
+    mdraw.ellipse((2, 2, size - 2, size - 2), fill=255)
     badge = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     badge.paste(base, (0, 0), mask)
     bdraw = ImageDraw.Draw(badge, "RGBA")
-    bdraw.ellipse((3, 3, size - 3, size - 3), outline=(*GOLD_SOFT, 210), width=max(2, size // 70))
-    bdraw.ellipse((7, 7, size - 7, size - 7), outline=(*TEAL_CALM, 135), width=max(1, size // 120))
+    bdraw.ellipse((2, 2, size - 2, size - 2), outline=(*GOLD_SOFT, 230), width=max(2, size // 64))
+    bdraw.ellipse((6, 6, size - 6, size - 6), outline=(*TEAL_CALM, 145), width=max(1, size // 120))
     return badge
 
 
@@ -140,7 +234,7 @@ def _compose_brand_lockup(
     sub_sz: int,
     tag_sz: int,
 ) -> Image.Image:
-    """Center the circular emblem + HabitSains wordmark strictly inside `safe_w x safe_h`."""
+    """Center the circular mascot emblem + HabitSains wordmark strictly inside `safe_w x safe_h`."""
     cw, ch = canvas.size
     draw = ImageDraw.Draw(canvas, "RGBA")
 
@@ -183,7 +277,6 @@ def _compose_brand_lockup(
     pill_x1 = pill_x0 + pill_w
     pill_y1 = pill_y0 + pill_h
 
-    # Subtle translucent obsidian glass card framing inside safe zone
     scrim = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     sdraw = ImageDraw.Draw(scrim, "RGBA")
     sdraw.rounded_rectangle(
@@ -202,7 +295,6 @@ def _compose_brand_lockup(
     canvas.alpha_composite(badge, (content_x0, badge_y))
 
     tx = content_x0 + emblem_d + gap_x
-    # Draw each line using its exact visual ink top (`y - ty0`) so vertical spacing never collides
     y = (ch - block_h) // 2
     draw.text((tx - ex0, y - ey0), eyebrow, font=f_eyebrow, fill=(*TEAL_CALM, 255))
     y += eh + gap_y1
@@ -226,6 +318,7 @@ def build_kit(
     logo_src: Path,
     banner_bg_src: Path | str | None = None,
     out_dir: Path | None = None,
+    alt_hook_src: Path | None = None,
 ) -> None:
     if out_dir is None:
         raise ValueError("out_dir is required")
@@ -236,9 +329,12 @@ def build_kit(
     logo_sq.save(out_dir / "youtube_logo_1024x1024.png", format="PNG")
     logo_sq.save(out_dir / "habitsains_avatar_1024x1024.png", format="PNG")
 
+    if alt_hook_src and alt_hook_src.exists():
+        alt_sq = _load_square_emblem(alt_hook_src, 1024)
+        alt_sq.save(out_dir / "habitsains_avatar_hook_1024x1024.png", format="PNG")
+
     # 2. Video Subscribe Watermark (150x150 transparent circular PNG)
-    wm_size = 150
-    wm_out = _prepare_circular_emblem_badge(logo_sq, wm_size)
+    wm_out = _prepare_circular_emblem_badge(logo_sq, 150)
     wm_out.save(out_dir / "youtube_watermark_150x150.png", format="PNG")
 
     # 3. YouTube Channel Banner (2560x1440 PNG + <2MB JPG for API upload; strict 1546x423 safe zone)
@@ -264,9 +360,9 @@ def build_kit(
     yt_banner = _compose_brand_lockup(
         canvas=yt_canvas,
         logo_sq=logo_sq,
-        safe_w=1500,   # comfortably inside YouTube's 1546x423 universal safe box
+        safe_w=1500,
         safe_h=400,
-        emblem_d=250,
+        emblem_d=270,
         eyebrow_sz=26,
         title_sz=104,
         sub_sz=38,
@@ -282,14 +378,14 @@ def build_kit(
         logo_sq=logo_sq,
         safe_w=1220,
         safe_h=370,
-        emblem_d=220,
+        emblem_d=230,
         eyebrow_sz=21,
         title_sz=86,
         sub_sz=32,
         tag_sz=21,
     ).convert("RGB")
     fb_cover.save(out_dir / "facebook_cover_1640x624.png", format="PNG")
-    print("HabitSains Unified Branding Kit built cleanly in:", out_dir)
+    print("HabitSains 2D Host Mascot Branding Kit built cleanly in:", out_dir)
 
 
 if __name__ == "__main__":
@@ -300,4 +396,5 @@ if __name__ == "__main__":
     else:
         arg2 = "auto"
         arg3 = Path(sys.argv[2])
-    build_kit(arg1, arg2, arg3)
+    hook_cand = arg1.parent / "pose_hook.png"
+    build_kit(arg1, arg2, arg3, alt_hook_src=hook_cand if hook_cand.exists() and hook_cand != arg1 else None)

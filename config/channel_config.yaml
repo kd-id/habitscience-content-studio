@@ -43,7 +43,7 @@ ai:
   # 3) Gemini Image API (if billing enabled)
   use_cloudflare_flux: true
   cloudflare_image_model: "@cf/black-forest-labs/flux-1-schnell"
-  use_gemini_images: true
+  use_gemini_images: false
   image_model: "gemini-3.1-flash-image"
   temperature: 0.78
 
