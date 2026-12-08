@@ -810,9 +810,18 @@ def build_hyperframes_project(
       </div>
     </div>"""
 
-    title_txt = str((scenes[0].get("headline") if scenes else "") or dalil.get("topic") or "Prophetic Wisdom").strip()
+    raw_s0_head = str(scenes[0].get("headline") if scenes else "").strip()
+    kicker = str(story_acts.get("hook_kicker") or "PROPHETIC BRAIN RESET").strip()
+    if (
+        not raw_s0_head
+        or "..." in raw_s0_head
+        or raw_s0_head.lower() == kicker.lower()
+        or len(raw_s0_head) < 10
+    ):
+        title_txt = str(story_acts.get("frame0_headline") or raw_s0_head or dalil.get("topic") or "Prophetic Wisdom").strip()
+    else:
+        title_txt = raw_s0_head
     explainer_head = str((scenes[1].get("headline") if len(scenes) >= 2 else "") or story_acts.get("stat_badge") or "How It Works In Your Mind").strip()
-    kicker = str(story_acts.get("hook_kicker") or "PAUSE & REFLECT").strip()
     citation = str(dalil.get("citation") or "VERIFIED SUNNAH").strip()
     ar_text = str(dalil.get("arabic") or "").strip()
     tr_text = str(dalil.get("transliteration") or "").strip()
@@ -891,7 +900,7 @@ def build_hyperframes_project(
     # Responsive sizing tokens for 1080x1920 (9:16) vs 1920x1080 (16:9) inside 80% title-safe zone
     pad_x = (68 if has_host_2d else 96) if is_short else 160
     pad_top = (112 if has_host_2d else 148) if is_short else 86
-    title_sz = (54 if has_host_2d else 56) if is_short else 52
+    title_sz = (50 if has_host_2d else 54) if is_short else 52
     h2_sz = (42 if has_host_2d else 46) if is_short else 44
     ar_sz = (50 if has_host_2d else 54) if is_short else 50
     art_dim = 480 if is_short else 380

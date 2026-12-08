@@ -1324,11 +1324,29 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 chapter_outline=list(item.get("chapter_outline") or []),
             )
             bp = _build_english_fallback(idea, cfg)
-            ab = resolve_ab_reflection_choice({"topic": item["topic"], "angle": item["angle"], "pillar": pid, "dalil": item["dalil"]})
+            acts = resolve_story_acts(
+                {"topic": item["topic"], "angle": item["angle"], "pillar": pid, "dalil": item["dalil"], "story_acts": bp.get("story_acts")},
+                bp["shorts_reels_tiktok"]["scenes"],
+            )
+            ab = acts["ab_choice"]
             self.assertNotEqual(ab["option_a"], "CALM SUNNAH", f"Missing bespoke A/B CTA for {item['topic']}")
+            self.assertNotIn(acts["hook_kicker"], ("STOP & NOTICE THIS", "PROPHETIC BRAIN RESET"), f"Generic kicker for {item['topic']}")
+            self.assertTrue(acts.get("frame0_headline") and "..." not in acts["frame0_headline"])
+            self.assertNotEqual(acts["frame0_headline"].lower(), acts["hook_kicker"].lower(), f"Duplicate kicker/headline on {item['topic']}")
+
             sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid)
             tot_w = sum(len(s["narration"].split()) for s in sc)
-            self.assertLessEqual(tot_w, 52, f"{item['topic']} exceeded 52 words ({tot_w})")
+            self.assertLessEqual(tot_w, 62, f"{item['topic']} exceeded 62 words ({tot_w})")
+            s1_low = sc[0]["narration"].lower()
+            s1_words = len(sc[0]["narration"].split())
+            self.assertTrue(9 <= s1_words <= 16, f"Weak/bloated S1 ({s1_words}w) for {item['topic']}: {sc[0]['narration']}")
+            for bad_end in (" until.", " every single.", " in surah.", " any.", " to start.", " in the.", " and.", " the."):
+                self.assertFalse(s1_low.endswith(bad_end), f"Dangling S1 ending in {item['topic']}: {sc[0]['narration']}")
+            cit = str(item["dalil"].get("citation") or "")
+            if "4782" in cit:
+                self.assertIn("sit down", sc[1]["narration"].lower())
+            if "2380" in cit:
+                self.assertIn("breath", sc[1]["narration"].lower())
             self.assertIn("three, two, one", sc[3]["narration"].lower())
             self.assertNotIn("don't rush", sc[3]["narration"].lower())
             self.assertTrue(sc[4]["narration"].lower().startswith("pick a"))

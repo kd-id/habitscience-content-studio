@@ -53,7 +53,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Prophetic Dua Against Worry, Overthinking, and Feeling Stuck",
             "angle": "Why the Prophet paired worry and grief right beside helplessness and laziness—and how naming them frees your mind",
-            "hook": "Ever feel too heavy to start even one simple task? The Prophet taught a short Dua that names the exact four mental weights.",
+            "hook": "Why do worry and laziness freeze you at once—and what Dua breaks both?",
             "keywords": ["dua", "anxiety", "laziness", "overthinking", "prophetic wisdom"],
             "dalil": {
                 "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ",
@@ -68,7 +68,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why the Prophet Told Angry People to Sit Down Right Away (Body-Brain Reset)",
             "angle": "How shifting your physical posture instantly interrupts an anger surge before you say something you regret",
-            "hook": "Next time anger spikes inside your chest, don't argue—just sit down. Here is why that Prophetic command cools your brain fast.",
+            "hook": "When anger spikes inside your chest, why did the Prophet tell you to sit down?",
             "keywords": ["anger control", "sunnah", "brain science", "calm", "hadith"],
             "dalil": {
                 "arabic": "إِذَا غَضِبَ أَحَدُكُمْ وَهُوَ قَائِمٌ فَلْيَجْلِسْ",
@@ -83,7 +83,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Perfectionism Kills Good Habits—and the Sunnah of Choosing Ease",
             "angle": "How lowering friction and welcoming gentle progress keeps your heart and mind steady for life",
-            "hook": "Making your daily routine harsh and extreme isn't discipline—it is the fastest way to quit. Look at the Prophetic balance.",
+            "hook": "Why do harsh all-or-nothing routines quit early—and why does Prophetic ease beat them?",
             "keywords": ["ease", "perfectionism", "sunnah", "habits", "burnout"],
             "dalil": {
                 "arabic": "يَسِّرُوا وَلَا تُعَسِّرُوا وَبَشِّرُوا وَلَا تُنَفِّرُوا",
@@ -98,7 +98,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why the Prophet Drank Water in 3 Calm Sips (Mindful Hydration Science)",
             "angle": "How pausing to breathe three times while drinking calms your nervous system and resets rushing habits",
-            "hook": "Even the way you drink a glass of water can train your mind to slow down—here is the quiet three-sip Sunnah.",
+            "hook": "Could pausing for three calm sips of water actually slow down an anxious brain?",
             "keywords": ["drinking water", "sunnah", "mindfulness", "calm", "daily habit"],
             "dalil": {
                 "arabic": "كَانَ يَتَنَفَّسُ فِي الشَّرَابِ ثَلَاثًا وَيَقُولُ إِنَّهُ أَرْوَى وَأَبْرَأُ وَأَمْرَأُ",
@@ -113,7 +113,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why One Genuine Smile Is Charity—and Calms Two Nervous Systems at Once",
             "angle": "The neuroscience of warm facial cues and why the Prophet elevated a simple smile to daily charity",
-            "hook": "The easiest daily charity costs zero money, takes one second, and instantly lowers tension in both your brain and someone else's.",
+            "hook": "Did you know one sincere smile is charity that calms two nervous systems fast?",
             "keywords": ["smile", "charity", "sunnah", "kindness", "mental peace"],
             "dalil": {
                 "arabic": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
@@ -129,7 +129,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
             "topic": "Rajab Is Here: Why Allah Made 4 Sacred Months a Mental & Spiritual Pause",
             "season": "rajab",
             "angle": "How Allah marked four sacred months so busy hearts could slow down and heal",
-            "hook": "Hey friend, Rajab is almost here—ready for Allah's built-in quiet pause?",
+            "hook": "Why did Allah design Rajab as a sacred pause to heal exhausted, noisy hearts?",
             "keywords": ["rajab", "sacred months", "quran 9:36", "spiritual reset", "calm"],
             "dalil": {
                 "arabic": "مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ",
@@ -145,7 +145,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Dua Prophet Yunus Whispered in Total Darkness (Surah Al-Anbiya 21:87)",
             "angle": "How owning our mistakes before Allah turns deep helplessness into calm relief",
-            "hook": "Feel trapped with nowhere to turn? Remember the short Dua from the dark sea.",
+            "hook": "When you feel trapped in darkness, remember the Dua Prophet Yunus whispered below the sea.",
             "keywords": ["dua yunus", "la ilaha illa anta", "anxiety relief", "quran 21:87", "hope"],
             "dalil": {
                 "arabic": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
@@ -161,7 +161,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Gentleness (Rifq) Heals Faster Than Harsh Self-Criticism (Sahih Muslim 2594)",
             "angle": "Why kindness toward yourself and others builds lasting change faster than shame",
-            "hook": "Be honest—do you talk to yourself harsher than anyone else would?",
+            "hook": "Why does gentle compassion build lasting habits twice as fast as harsh self-criticism?",
             "keywords": ["rifq", "gentleness", "self compassion", "sahih muslim", "peace"],
             "dalil": {
                 "arabic": "إِنَّ الرِّفْقَ لَا يَكُونُ فِي شَيْءٍ إِلَّا زَانَهُ، وَلَا يُنْزَعُ مِنْ شَيْءٍ إِلَّا شَانَهُ",
@@ -178,7 +178,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Small Daily Habits Beat Big Bursts of Motivation (Sunnah of Istiqamah)",
             "angle": "How the Prophetic rule of small steady deeds aligns with how your brain actually builds lasting habits",
-            "hook": "Ever feel fired up on Monday—then completely burned out by Thursday? The Prophet taught a much wiser rhythm.",
+            "hook": "Why do huge bursts of motivation die by Thursday—while one tiny Sunnah lasts forever?",
             "keywords": ["sunnah", "istiqamah", "prophetic habits", "consistency", "brain science"],
             "dalil": {
                 "arabic": "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
@@ -193,7 +193,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Leaving What Doesn't Concern You: The Original Prophetic Focus Rule",
             "angle": "How protecting your attention from pointless drama and noise is a sign of mature faith and deep mental clarity",
-            "hook": "Half of your daily exhaustion comes from carrying arguments and news that were never yours to hold.",
+            "hook": "Half your daily exhaustion comes from carrying arguments and drama that were never yours.",
             "keywords": ["minimalism", "focus", "sunnah", "mental clarity", "peace"],
             "dalil": {
                 "arabic": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
@@ -208,7 +208,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Qailulah: Why a 20-Minute Prophetic Midday Rest Recharges Your Brain",
             "angle": "The forgotten Sunnah of brief midday rest and why modern sleep science calls it the ultimate afternoon reset",
-            "hook": "Hit a heavy wall every afternoon at 2 PM? Long before modern sleep labs, the Sunnah gave us the 20-minute Qailulah reset.",
+            "hook": "Crash at 2 PM every afternoon? The Sunnah solved that with 20-minute Qailulah rest.",
             "keywords": ["qailulah", "power nap", "sunnah", "afternoon focus", "rest"],
             "dalil": {
                 "arabic": "قِيلُوا فَإِنَّ الشَّيَاطِينَ لَا تَقِيلُ",
@@ -223,7 +223,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Sleeping Early After Isha Heals Your Mind Deeper Than Late Nights",
             "angle": "How honoring night as a peaceful covering restores emotional calm and sharp morning energy",
-            "hook": "Staying up scrolling after midnight feels like free time—until it quietly steals tomorrow's peace and clarity.",
+            "hook": "Does late scrolling feel like free time—when it quietly steals tomorrow's peace and focus?",
             "keywords": ["sleep", "isha", "night routine", "quran", "recovery"],
             "dalil": {
                 "arabic": "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا ۝ وَجَعَلْنَا اللَّيْلَ لِبَاسًا",
@@ -238,7 +238,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The 10-Second Morning Dua That Programs Your Brain for Meaningful Work",
             "angle": "How asking for beneficial knowledge, pure provision, and accepted deeds filters out daily noise",
-            "hook": "Most people start the day checking someone else's chaos. Imagine starting with three quiet words that align your entire day.",
+            "hook": "Why does asking Allah for three specific gifts every morning filter out daily chaos?",
             "keywords": ["morning dua", "prophetic habit", "focus", "intention", "sunnah"],
             "dalil": {
                 "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
@@ -254,7 +254,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
             "topic": "Welcome Rajab: How to Plant Calm Habits 60 Days Before Ramadan",
             "season": "rajab",
             "angle": "Why starting gentle daily habits in Rajab prepares your mind naturally for Ramadan",
-            "hook": "Want a calmer Ramadan? Start planting small peaceful habits right here in Rajab.",
+            "hook": "Why do people who start tiny habits in Rajab feel twice as calm in Ramadan?",
             "keywords": ["rajab", "pre ramadan", "sahih bukhari 3197", "prophetic habits", "consistency"],
             "dalil": {
                 "arabic": "السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ",
@@ -270,7 +270,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
             "topic": "Why the Prophet Cherished Sha'ban Between Rajab and Ramadan (Nasa'i 2357)",
             "season": "shaban",
             "angle": "How quiet steady practice while everyone else forgets turns hidden days into peaceful strength",
-            "hook": "Most people skip straight past Sha'ban—here's why the Prophet cherished it deeply.",
+            "hook": "Why did the Prophet love fasting in Sha'ban while almost everyone else overlooks it?",
             "keywords": ["shaban", "rajab ramadan", "sunan nasai 2357", "fasting", "sunnah"],
             "dalil": {
                 "arabic": "ذَٰلِكَ شَهْرٌ يَغْفُلُ النَّاسُ عَنْهُ بَيْنَ رَجَبٍ وَرَمَضَانَ",
@@ -285,7 +285,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Two Blessings Almost Everyone Wastes Without Noticing (Sahih Al-Bukhari 6412)",
             "angle": "Why health and spare quiet hours slip away until we guard them.",
-            "hook": "We chase wealth nonstop, yet two priceless gifts slip quietly past us.",
+            "hook": "We chase wealth nonstop—yet two priceless gifts silently slip away without anyone noticing.",
             "keywords": ["health", "free time", "time management", "sahih bukhari 6412", "sunnah"],
             "dalil": {
                 "arabic": "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ",
@@ -302,7 +302,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Friday (Jumu'ah) Is Designed as Your Weekly Spiritual and Mental Reset",
             "angle": "How stepping away from the grind for reflection, Salawat, and community refreshes your heart and focus",
-            "hook": "Every seven days, you are invited to pause the noise, wash away the week's heaviness, and renew your heart on the best day of the week.",
+            "hook": "Why did Allah design every Friday as a complete weekly reset for your heavy mind?",
             "keywords": ["friday", "jumuah", "sunnah", "weekly reset", "peace"],
             "dalil": {
                 "arabic": "خَيْرُ يَوْمٍ طَلَعَتْ عَلَيْهِ الشَّمْسُ يَوْمُ الْجُمُعَةِ",
@@ -316,7 +316,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Niyyah: The 3-Second Prophetic Pause That Breaks Autopilot Living",
             "angle": "How setting a pure intention before you work turns ordinary effort into focused worship and deep purpose",
-            "hook": "Do you ever finish a busy day and wonder where the hours went? A three-second pause called Niyyah changes everything.",
+            "hook": "Finish a busy day wondering where hours went? A three-second Niyyah changes everything.",
             "keywords": ["niyyah", "intention", "hadith", "focus", "purpose"],
             "dalil": {
                 "arabic": "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
@@ -330,7 +330,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why One Genuine Smile Is Charity—and Calms Two Nervous Systems at Once",
             "angle": "How the Sunnah of warmth and smiling eases hidden tension and lifts both your mood and others'",
-            "hook": "Charity doesn't always require money. A single sincere smile softens stress in your own brain and in the person across from you.",
+            "hook": "Charity needs zero money—one sincere smile calms stress in your brain and theirs.",
             "keywords": ["smiling", "sunnah", "charity", "kindness", "brain science"],
             "dalil": {
                 "arabic": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
@@ -344,7 +344,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Monday and Thursday Fasting: What Gentle Fasting Does to Your Mental Clarity",
             "angle": "How the Prophetic twice-weekly fasting rhythm steadies energy, trains self-control, and clears mental fog",
-            "hook": "Why do so many people feel sharper and calmer on fasting days? Look at the centuries-old Monday and Thursday Sunnah.",
+            "hook": "Why does gentle fasting on Mondays and Thursdays leave your brain sharper and calmer?",
             "keywords": ["monday thursday fasting", "sunnah fasting", "mental clarity", "self control", "science"],
             "dalil": {
                 "arabic": "تُعْرَضُ الْأَعْمَالُ يَوْمَ الِاثْنَيْنِ وَالْخَمِيسِ فَأُحِبُّ أَنْ يُعْرَضَ عَمَلِي وَأَنَا صَائِمٌ",
@@ -358,7 +358,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Leaving What Doesn't Concern You: The Original Prophetic Focus Rule",
             "angle": "How dropping internet drama and pointless distractions frees up hours of peaceful clarity",
-            "hook": "Most stress today comes from problems that don't even belong to your life. This short Hadith is the ultimate minimalist focus rule.",
+            "hook": "Half your stress comes from drama that isn't yours—discover this minimalist Prophetic rule.",
             "keywords": ["minimalism", "focus", "distraction", "hadith", "peace of mind"],
             "dalil": {
                 "arabic": "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
@@ -374,7 +374,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Your Mind Stays Restless Until It Remembers Allah (Surah Ar-Ra'd 13:28)",
             "angle": "How quiet rhythmic Dhikr settles racing thoughts and lowers your brain's nonstop stress loop",
-            "hook": "You can turn off every notification and still feel loud inside. Surah Ar-Ra'd points directly to what actually quiets the heart.",
+            "hook": "Even with every notification off, why does the mind stay loud until Dhikr arrives?",
             "keywords": ["surah ar rad", "dhikr", "mental peace", "quran", "calm mind"],
             "dalil": {
                 "arabic": "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
@@ -389,7 +389,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why the Qur'an Says Relief Comes WITH Hardship, Not Just After (94:5-6)",
             "angle": "A tiny word in Surah Ash-Sharh that shifts a panicked brain into calm, hopeful clarity",
-            "hook": "Read Surah Ash-Sharh slowly: it does not say ease comes only after hardship—it says ease is already WITH hardship.",
+            "hook": "Notice one tiny word in Surah Ash-Sharh: ease comes WITH hardship, not just after.",
             "keywords": ["surah ash sharh", "hardship", "ease", "hope", "quran peace"],
             "dalil": {
                 "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
@@ -404,7 +404,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Science of Shukr: How Gratitude Rewires a Stressed Brain (Surah Ibrahim 14:7)",
             "angle": "Why authentic gratitude interrupts worry loops and trains your attention to notice hidden blessings",
-            "hook": "Your brain is wired to hunt for what is missing—until one daily habit from Surah Ibrahim flips the entire switch.",
+            "hook": "Why does your brain hunt for what's missing—until Surah Ibrahim flips the Shukr switch?",
             "keywords": ["shukr", "gratitude", "surah ibrahim", "brain science", "happiness"],
             "dalil": {
                 "arabic": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ",
@@ -419,7 +419,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "How Five Brief Prayer Pauses Reset Daily Stress Before Burnout Hits (2:153)",
             "angle": "Why stepping away five times a day for Sabr and Salah interrupts stress hormones naturally",
-            "hook": "What if burnout happens because you never step off the treadmill all day? Look at the built-in rhythm of Salah and patience.",
+            "hook": "Why does burnout happen when you never pause—and how do five prayers interrupt it?",
             "keywords": ["sabr", "salah", "burnout", "stress reset", "quran"],
             "dalil": {
                 "arabic": "يَـٰٓأَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
@@ -434,7 +434,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Not a Single Tiny Good Step Is Ever Wasted (Surah Az-Zalzalah 99:7)",
             "angle": "How honoring even an atom's weight of daily effort builds unstoppable quiet confidence",
-            "hook": "Think one small good deed or five quiet minutes doesn't matter? The Qur'an promises not even an atom's weight is ever lost.",
+            "hook": "Think five quiet minutes don't count? The Qur'an promises not an atom's weight is lost.",
             "keywords": ["small deeds", "consistency", "quran", "habit science", "hope"],
             "dalil": {
                 "arabic": "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
@@ -449,8 +449,8 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Night Journey in Rajab: How Surah Al-Isra 17:1 Comforts a Heavy Heart",
             "season": "rajab",
-            "angle": "How Al-Isra comforted a grieving heart and brought the gift of five prayers",
-            "hook": "Right after deepest grief, Allah lifted His Prophet—remember Al-Isra this Rajab.",
+            "angle": "How Al-Isra comforted a grieving heart and brought five daily prayers",
+            "hook": "Right after the heaviest grief of his life, Allah gifted the Prophet the Night Journey.",
             "keywords": ["isra miraj", "rajab", "surah al isra", "hope", "salah"],
             "dalil": {
                 "arabic": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى",
@@ -466,7 +466,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "When You Feel Forgotten: The Gentle Comfort of Surah Ad-Duha 93:3",
             "angle": "How Surah Ad-Duha turns quiet loneliness into steady hope that relief is near",
-            "hook": "Ever feel quietly forgotten when doors keep closing? Listen gently to Surah Ad-Duha.",
+            "hook": "When doors close and loneliness hits, listen to Allah's gentle promise in Surah Ad-Duha.",
             "keywords": ["surah ad duha", "hope", "loneliness", "quran", "peace"],
             "dalil": {
                 "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
@@ -481,7 +481,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Late-Night Quiet (Tahajjud) Calms a Scattered Mind (Muzzammil 73:6)",
             "angle": "Rising calmly in night stillness anchors your scattered thoughts clearly",
-            "hook": "Why do ten quiet night minutes settle what busy days can't fix?",
+            "hook": "Why do ten quiet night minutes in Tahajjud settle thoughts busy days never fix?",
             "keywords": ["tahajjud", "night prayer", "surah muzzammil", "clarity", "quran"],
             "dalil": {
                 "arabic": "إِنَّ نَاشِئَةَ اللَّيْلِ هِيَ أَشَدُّ وَطْئًا وَأَقْوَمُ قِيلًا",
@@ -498,7 +498,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Reading Surah Al-Kahf Every Friday Guards Your Mind From 4 Modern Traps",
             "angle": "A weekly mental compass against the 4 timeless trials of faith, wealth, pride in knowledge, and power",
-            "hook": "Ever wonder why the Prophet encouraged Surah Al-Kahf every single Friday? Its four stories map the exact four traps of modern life.",
+            "hook": "Why read Surah Al-Kahf every Friday? Its four stories expose our exact modern traps.",
             "keywords": ["surah al kahf", "friday sunnah", "four trials", "wisdom", "mindset"],
             "dalil": {
                 "arabic": "مَنْ قَرَأَ سُورَةَ الْكَهْفِ فِي يَوْمِ الْجُمُعَةِ أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ",
@@ -513,7 +513,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Prophetic 1/3 Stomach Rule: Why Overeating Causes Instant Brain Fog",
             "angle": "How leaving one-third of your stomach for breath prevents post-lunch crashes and sharpens focus",
-            "hook": "Ever feel completely foggy right after a heavy meal? Fourteen hundred years ago, the Prophet gave us the exact 1/3 balance rule.",
+            "hook": "Feel foggy after lunch? Fourteen centuries ago, the Sunnah gave us the 1/3 stomach rule.",
             "keywords": ["one third rule", "sunnah eating", "brain fog", "focus", "hadith"],
             "dalil": {
                 "arabic": "ثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ",
@@ -528,7 +528,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Real Life Change Always Starts Inside Your Daily Habits (Ar-Ra'd 13:11)",
             "angle": "How the Qur'anic law of inner change matches modern habit psychology step for step",
-            "hook": "Waiting for circumstances to change first keeps you stuck for years. Surah Ar-Ra'd reveals where every real shift starts.",
+            "hook": "Waiting for circumstances to change keeps you stuck—Surah Ar-Ra'd reveals where real change begins.",
             "keywords": ["inner change", "habits", "self improvement", "quran", "mindset"],
             "dalil": {
                 "arabic": "إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ",
@@ -544,7 +544,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Speak Good or Stay Quiet: Why Guarding Your Words Sharpens Your Mind",
             "angle": "How stepping back from reactive chatter and gossip preserves emotional calm and deep focus",
-            "hook": "We talk and comment more than any generation in history—yet feel more drained than ever. Listen to this two-option Prophetic filter.",
+            "hook": "Why does talking nonstop drain your focus—and what two-option Prophetic filter protects peace?",
             "keywords": ["silence", "speak good", "focus", "sahih bukhari", "mindfulness"],
             "dalil": {
                 "arabic": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
@@ -559,7 +559,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Prophetic Cure for Social Media Comparison Fatigue (Sahih Muslim 2963)",
             "angle": "Why looking at those who have less instead of scrolling highlight reels restores contentment fast",
-            "hook": "Five minutes of scrolling someone else's highlight reel can make a good life feel small. The Prophet gave us the exact antidote.",
+            "hook": "Five minutes of scrolling can shrink your gratitude—unless you apply this Prophetic antidote.",
             "keywords": ["comparison", "contentment", "gratitude", "sahih muslim", "mental health"],
             "dalil": {
                 "arabic": "انْظُرُوا إِلَى مَنْ أَسْفَلَ مِنْكُمْ وَلَا تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ",
@@ -575,7 +575,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
             "topic": "The 3-Month Sacred Blueprint: Rajab, Sha'ban, and Ramadan Habit Science",
             "season": "rajab",
             "angle": "Why gradual 90-day spiritual preparation beats last-minute Ramadan burnout every time",
-            "hook": "Why wait until the first night of Ramadan to start building calm habits?",
+            "hook": "Why does last-minute Ramadan motivation crash fast—and how does Rajab quietly fix it?",
             "keywords": ["rajab", "shaban", "ramadan prep", "taqwa", "habit blueprint"],
             "dalil": {
                 "arabic": "وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ",
@@ -591,7 +591,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Your Body Has a Right Over You: The Sunnah Cure for Burnout (Bukhari 1968)",
             "angle": "How honoring rest, family, and worship in balance cures chronic hustle guilt",
-            "hook": "Think burning yourself out proves devotion? The Prophet lovingly corrected that exact mindset.",
+            "hook": "Think burning yourself out proves devotion? The Prophet gave your body sacred rights first.",
             "keywords": ["burnout cure", "balance", "body rights", "sahih bukhari 1968", "sunnah"],
             "dalil": {
                 "arabic": "إِنَّ لِرَبِّكَ عَلَيْكَ حَقًّا، وَلِنَفْسِكَ عَلَيْكَ حَقًّا، وَلِأَهْلِكَ عَلَيْكَ حَقًّا، فَأَعْطِ كُلَّ ذِي حَقٍّ حَقَّهُ",
@@ -606,7 +606,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The Believer's Two-Way Mindset: Shukr and Sabr in Every Season (Muslim 2999)",
             "angle": "How pairing gratitude in ease with patience in trials keeps your mind balanced anywhere",
-            "hook": "What if both good days and hard days could build your inner peace?",
+            "hook": "What if gratitude in ease and patience in hardship made your calm mind unbreakable?",
             "keywords": ["shukr", "sabr", "believer mindset", "sahih muslim 2999", "resilience"],
             "dalil": {
                 "arabic": "عَجَبًا لِأَمْرِ الْمُؤْمِنِ إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ",
@@ -623,7 +623,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "A Needle in the Ocean: Why We Should Never Make Small Duas (Hadith Qudsi)",
             "angle": "How the ocean metaphor in Sahih Muslim breaks scarcity thinking and expands hope and courage",
-            "hook": "Picture dipping a single sewing needle into the entire ocean. That is the Hadith Qudsi that changes how you think about asking Allah.",
+            "hook": "Imagine dipping one needle into the ocean—that's how bold Allah says your Dua can be.",
             "keywords": ["hadith qudsi", "big dua", "abundance", "sahih muslim", "mindset"],
             "dalil": {
                 "arabic": "مَا نَقَصَ ذَلِكَ مِمَّا عِنْدِي إِلَّا كَمَا يَنْقُصُ الْمِخْيَطُ إِذَا أُدْخِلَ الْبَحْرَ",
@@ -637,7 +637,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Tawakkul: Why Releasing Outcomes Frees Up Massive Mental Energy (65:3)",
             "angle": "How doing your honest best and trusting Allah with results stops overthinking dead in its tracks",
-            "hook": "Half of your mental exhaustion doesn't come from hard work—it comes from trying to control outcomes you don't own.",
+            "hook": "Half your exhaustion comes from trying to control outcomes only Allah holds anyway.",
             "keywords": ["tawakkul", "trust in allah", "overthinking", "peace", "quran"],
             "dalil": {
                 "arabic": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
@@ -652,7 +652,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "The 4-Word Qur'anic Anchor That Stops Spiraling Anxiety (Ali 'Imran 3:173)",
             "angle": "How repeating a grounded phrase of trust interrupts worst-case thoughts and steadies your breathing",
-            "hook": "When fear spirals fast, your mind doesn't need ten long arguments—it needs one unshakable anchor from Surah Ali 'Imran.",
+            "hook": "When fear spirals fast, one four-word Qur'anic anchor steadies a panicked brain instantly.",
             "keywords": ["hasbunallah", "anxiety relief", "quran", "calm mind", "trust"],
             "dalil": {
                 "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
@@ -667,7 +667,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "When Life Feels Too Heavy: The Promise of Surah Al-Baqarah 2:286",
             "angle": "How remembering you already carry the strength for today restores steady problem-solving calm",
-            "hook": "On the days you whisper 'I can't handle this anymore,' remember this exact reassurance from the closing of Surah Al-Baqarah.",
+            "hook": "On days you whisper I can't take more, remember Surah Al-Baqarah's promise of strength.",
             "keywords": ["al baqarah 286", "resilience", "mental strength", "quran", "calm"],
             "dalil": {
                 "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
@@ -682,7 +682,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Walking Gently and Skipping Petty Arguments Protects Your Peace (25:63)",
             "angle": "How choosing calm dignity over online and daily outrage preserves massive mental energy",
-            "hook": "Every petty argument you walk away from is energy you just saved for what truly matters. Surah Al-Furqan describes this poise.",
+            "hook": "Every petty argument you walk past is energy saved—hear Surah Al-Furqan's quiet rule.",
             "keywords": ["humility", "peace", "emotional control", "quran", "calm"],
             "dalil": {
                 "arabic": "وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا",
@@ -697,7 +697,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
             "topic": "Rajab Reflection: Leaving Self-Harm Behind to Protect Your Heart (9:36)",
             "season": "rajab",
             "angle": "Why avoiding silent harm and harsh habits in Rajab guards clarity and mercy",
-            "hook": "Friend, look closer at what Allah really meant in Surah At-Tawbah 9:36.",
+            "hook": "In Rajab, Allah warns us not to wrong ourselves—here is the hidden mental trap.",
             "keywords": ["rajab", "tawbah 9:36", "self protection", "mercy", "heart peace"],
             "dalil": {
                 "arabic": "فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ ۚ وَاعْلَمُوا أَنَّ اللَّهَ مَعَ الْمُتَّقِينَ",
@@ -712,7 +712,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Real Strength Isn't Loud: Self-Control When Anger Hits (Bukhari 6114)",
             "angle": "Why holding steady for five quiet seconds takes greater courage than reacting loudly",
-            "hook": "Ever notice how reacting in anger only leaves regret? Real strength looks much quieter.",
+            "hook": "Why is staying calm for five seconds when angered true strength over loud reactions?",
             "keywords": ["anger", "self control", "strength", "sahih bukhari 6114", "calm"],
             "dalil": {
                 "arabic": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
@@ -726,7 +726,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Secret Charity Heals Your Heart Quieter Than Public Praise (2:271)",
             "angle": "How giving quietly when nobody watches frees your mind from chasing likes or applause",
-            "hook": "Notice how tiring it feels chasing applause? One hidden kindness heals that fast.",
+            "hook": "Chasing applause leaves your heart tired—why does one secret charity heal much deeper?",
             "keywords": ["secret charity", "ikhlas", "sincerity", "quran 2:271", "peace"],
             "dalil": {
                 "arabic": "وَإِن تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَّكُمْ",
@@ -743,7 +743,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In?",
             "angle": "How catching early dawn light and quiet prayer aligns your natural biological clock before daily noise floods your mind",
-            "hook": "Wait—if you sleep longer, shouldn't you feel sharper? Here is why waking up early for Fajr actually upgrades your entire day's focus.",
+            "hook": "If sleeping longer feels better, why does waking up for Fajr make your brain sharper?",
             "keywords": ["fajr", "islamic science", "circadian rhythm", "brain focus", "sunnah"],
             "dalil": {
                 "arabic": "اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا",
@@ -757,7 +757,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "What Actually Happens to Your Brain During 14 Hours of Sunnah Fasting?",
             "angle": "Why fasting clears midday mental fog, boosts brain repair signals, and strengthens calm self-control",
-            "hook": "Think skipping breakfast makes your brain slow? Look at what science says happens inside your mind during a Sunnah fast.",
+            "hook": "Think fasting slows your brain down? Look what 14 hours of Sunnah fasting actually repairs.",
             "keywords": ["sunnah fasting", "islamic science", "brain clarity", "self control", "hadith"],
             "dalil": {
                 "arabic": "الصِّيَامُ جُنَّةٌ",
@@ -771,7 +771,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Does Prostration (Sujood) Instantly Lower Mental Stress?",
             "angle": "How placing your forehead gently on the ground calms your nervous system, slows your breath, and settles racing worry",
-            "hook": "Why does a single quiet Sujood lift a weight off your chest faster than an hour of scrolling? Let's look at the body-brain science.",
+            "hook": "Why does a quiet Sujood lift chest stress faster than an hour of scrolling?",
             "keywords": ["sujood", "prostration", "stress relief", "islamic science", "salah"],
             "dalil": {
                 "arabic": "أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ",
@@ -785,7 +785,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Does Washing With Cool Water (Wudu) Reset Anger and Brain Fog?",
             "angle": "How cool water on your face, wrists, and neck triggers your body's natural calm reflex in under 30 seconds",
-            "hook": "Ever notice how your whole head feels clearer right after Wudu? There is a built-in nervous-system switch behind that Sunnah.",
+            "hook": "Why does cool water in Wudu reset an angry, foggy brain in thirty seconds?",
             "keywords": ["wudu", "islamic science", "calm reflex", "anger reset", "sunnah"],
             "dalil": {
                 "arabic": "الطُّهُورُ شَطْرُ الْإِيمَانِ",
@@ -799,7 +799,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "How Does Rhythmic Dhikr Quiet an Overactive Anxious Brain?",
             "angle": "Why slow repeated remembrance slows breathing, interrupts worry spirals, and keeps the heart alive and steady",
-            "hook": "Can repeating a few quiet words of Dhikr actually calm a panicked brain? Here is what happens inside your mind in 60 seconds.",
+            "hook": "Can repeating a few slow words of Dhikr actually calm down an overactive panicked brain?",
             "keywords": ["dhikr", "islamic science", "anxiety calm", "sahih bukhari", "brain science"],
             "dalil": {
                 "arabic": "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ",
@@ -814,7 +814,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
             "topic": "Why Starting a 60-Day Habit Reset in Rajab Beats Last-Minute Willpower",
             "season": "rajab",
             "angle": "Why gradual 60-day practice from Rajab wires calm habits before Ramadan even begins",
-            "hook": "Ever wonder why last-minute Ramadan willpower crashes? Here is why starting in Rajab works.",
+            "hook": "Why does starting a gentle 60-day reset in Rajab crush last-minute Ramadan burnout?",
             "keywords": ["rajab", "60 day habit", "ramadan prep", "islamic science", "bukhari 6464"],
             "dalil": {
                 "arabic": "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
@@ -828,7 +828,7 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         {
             "topic": "Why Did the Prophet Say One Organ Decides the Health of Your Whole Body? (Bukhari 52)",
             "angle": "How calming your heart settles your stress chemistry, breathing rhythm, and daily focus",
-            "hook": "Wait—one small organ inside your chest shapes your whole day? Listen closely.",
+            "hook": "Wait—did the Prophet reveal one single organ inside your chest governs your whole body?",
             "keywords": ["heart health", "mudghah", "islamic science", "sahih bukhari 52", "calm"],
             "dalil": {
                 "arabic": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ",
@@ -841,8 +841,8 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
         },
         {
             "topic": "Why Does the Qur'an Call Pure Honey a Healing for Humanity? (Surah An-Nahl 16:69)",
-            "angle": "How raw honey gently supports gut balance, smooth calm energy, and restorative sleep",
-            "hook": "Why did the Qur'an highlight a spoon of honey fourteen centuries ago?",
+            "angle": "Raw honey supports gut calm, smooth energy, and restful sleep",
+            "hook": "Why did the Qur'an highlight a spoon of pure honey fourteen centuries before nutrition labs?",
             "keywords": ["honey healing", "sunnah nutrition", "islamic science", "quran 16:69", "health"],
             "dalil": {
                 "arabic": "يَخْرُجُ مِن بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِّلنَّاسِ",
@@ -867,7 +867,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Prophetic Habits & Daily Sunnah",
         "long_format": "60_day_reset_guide",
         "angle": "Why gradual 60-day Sunnah habits begun in Rajab rewire calm focus long before Ramadan begins",
-        "hook": "Why wait until Ramadan arrives to protect your calm focus?",
+            "hook": "Why does starting a 60-day Sunnah reset in Rajab eliminate first-week Ramadan exhaustion?",
         "keywords": ["rajab to ramadan", "60 day reset", "prophetic habits", "ramadan prep", "sunnah routine"],
         "dalil": PILLAR_TOPIC_BANKS["prophetic_habits"][5]["dalil"],
         "chapter_outline": [
@@ -892,7 +892,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Minute Wisdom & Healing Duas",
         "long_format": "3_part_dua_deep_dive",
         "angle": "How honoring the sacred months and practicing authentic Prophetic Duas quiets a heavy chest",
-        "hook": "Friend, Allah built four quiet seasons into the year so overwhelmed hearts can finally exhale.",
+        "hook": "Why did Allah place sacred months across the year—and which three Duas heal overwhelm?",
         "keywords": ["rajab duas", "sacred months", "quran 9:36", "healing duas", "anxiety relief"],
         "dalil": PILLAR_TOPIC_BANKS["minute_wisdom_dua"][5]["dalil"],
         "chapter_outline": [
@@ -916,7 +916,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Prophetic Habits & Daily Sunnah",
         "long_format": "routine_blueprint_guide",
         "angle": "How sleeping earlier after Isha and waking up calm for Fajr repairs mood, clarity, and daily Barakah",
-        "hook": "Want to know why your entire day feels rushed before 9 AM? Your morning actually broke at midnight.",
+        "hook": "Why does your entire day feel rushed before 9 AM? Your morning broke last night.",
         "keywords": ["fix your routine", "sleep after isha", "wake up for fajr", "sunnah sleep", "barakah"],
         "dalil": PILLAR_TOPIC_BANKS["prophetic_habits"][3]["dalil"],
         "chapter_outline": [
@@ -940,7 +940,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Minute Wisdom & Healing Duas",
         "long_format": "3_duas_guide",
         "angle": "Why naming worry, releasing outcomes, and reciting verified Prophetic Duas calms late-night racing thoughts",
-        "hook": "It's 1 AM, the room is silent, yet your mind keeps replaying tomorrow—let's quiet that loop calmly.",
+        "hook": "Lying awake at 1 AM replaying tomorrow? These three verified Duas quiet an anxious brain.",
         "keywords": ["stop overthinking", "3 verified duas", "bukhari 6369", "night anxiety", "prophetic dua"],
         "dalil": PILLAR_TOPIC_BANKS["minute_wisdom_dua"][0]["dalil"],
         "chapter_outline": [
@@ -964,7 +964,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Islamic Science Q&A (3D)",
         "long_format": "7_habits_listicle",
         "angle": "How seven gentle Prophetic morning habits protect calm attention before notifications hijack your brain",
-        "hook": "Most mornings hijack your peace in three seconds—here are seven quiet Sunnah habits that protect your mind.",
+        "hook": "Most mornings hijack your focus in three seconds—here are seven Sunnah habits that protect it.",
         "keywords": ["7 sunnah morning habits", "morning sunnah", "brain fog", "anxiety reset", "fajr habits"],
         "dalil": PILLAR_TOPIC_BANKS["islamic_science_qa_pov"][0]["dalil"],
         "chapter_outline": [
@@ -988,7 +988,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Reflective Hadith & Qur'an Metaphors",
         "long_format": "sequel_tawakkul_guide",
         "angle": "Doing your sincere best while entrusting unseen outcomes to Allah melts chronic perfectionism and exhaustion",
-        "hook": "Letting go isn't giving up—it is handing the outcomes you never controlled back to the One Who owns them.",
+        "hook": "Letting go isn't quitting—it's trusting Allah with outcomes you never actually controlled anyway.",
         "keywords": ["letting go", "tawakkul", "stop overthinking", "quran 65:3", "prophetic peace"],
         "dalil": PILLAR_TOPIC_BANKS["hadith_cinematic_story"][1]["dalil"],
         "chapter_outline": [
@@ -1012,7 +1012,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Sunnah & Brain Science Map",
         "long_format": "5_habits_burnout_guide",
         "angle": "Giving your body, soul, and family balanced rights restores joy and ends chronic hustle guilt",
-        "hook": "Being busy all day yet feeling empty inside isn't dedication—it is a warning sign the Sunnah already solved.",
+        "hook": "Busy all day yet empty inside? Five Prophetic habits restore balance without hustle guilt.",
         "keywords": ["5 prophetic habits", "cure burnout", "bukhari 1968", "deep focus", "work life balance"],
         "dalil": PILLAR_TOPIC_BANKS["sunnah_particle_map"][6]["dalil"],
         "chapter_outline": [
@@ -1036,7 +1036,7 @@ HIGH_SEARCH_LONG_BLUEPRINTS: list[dict[str, Any]] = [
         "pillar_label": "Qur'an Wisdom & Mental Peace",
         "long_format": "neuroscience_dhikr_deep_dive",
         "angle": "How slow heartfelt Dhikr lengthens exhales, settles racing alarms, and anchors inner stillness",
-        "hook": "You can turn off every notification and still feel loud inside—let's explore what Dhikr actually changes.",
+        "hook": "With every alert turned off, why do thoughts still race—until Dhikr calms the heart?",
         "keywords": ["neuroscience of dhikr", "quran 13:28", "racing mind", "mental peace", "calm heart"],
         "dalil": PILLAR_TOPIC_BANKS["quran_mental_peace"][0]["dalil"],
         "chapter_outline": [
