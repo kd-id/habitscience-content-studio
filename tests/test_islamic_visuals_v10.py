@@ -1334,9 +1334,12 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertTrue(acts.get("frame0_headline") and "..." not in acts["frame0_headline"])
             self.assertNotEqual(acts["frame0_headline"].lower(), acts["hook_kicker"].lower(), f"Duplicate kicker/headline on {item['topic']}")
 
-            sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid)
+            self.assertTrue(len((acts.get("scene2_story") or "").split()) >= 10, f"Missing scene2_story on {item['topic']}")
+            self.assertTrue(len((acts.get("scene3_action") or "").split()) >= 10, f"Missing scene3_action on {item['topic']}")
+
+            sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid, story_acts=acts)
             tot_w = sum(len(s["narration"].split()) for s in sc)
-            self.assertLessEqual(tot_w, 62, f"{item['topic']} exceeded 62 words ({tot_w})")
+            self.assertTrue(48 <= tot_w <= 65, f"{item['topic']} out of 48..65w range ({tot_w})")
             s1_low = sc[0]["narration"].lower()
             s1_words = len(sc[0]["narration"].split())
             self.assertTrue(9 <= s1_words <= 16, f"Weak/bloated S1 ({s1_words}w) for {item['topic']}: {sc[0]['narration']}")
@@ -1350,6 +1353,8 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertIn("three, two, one", sc[3]["narration"].lower())
             self.assertNotIn("don't rush", sc[3]["narration"].lower())
             self.assertTrue(sc[4]["narration"].lower().startswith("pick a"))
+            self.assertIn("subscribe", sc[4]["narration"].lower())
+            self.assertIn("comment a or b", sc[4]["narration"].lower())
             for s in sc:
                 self.assertNotIn("...", s["narration"])
 
@@ -1404,6 +1409,8 @@ class TestIslamicVisualsV10(unittest.TestCase):
             html_txt = idx_html.read_text(encoding="utf-8")
             self.assertIn('tl.fromTo("#act1 .act-inner", { opacity: 1', html_txt)
             self.assertIn('tl.fromTo("#hostSwapRig", { y: 16, scale: 0.94, opacity: 1 }', html_txt)
+            self.assertIn('id="subToastClip"', html_txt)
+            self.assertIn("SUBSCRIBE • DAILY SUNNAH", html_txt)
             qa = run_hyperframes_check(pdir, timeout_sec=60)
             self.assertTrue(qa.get("ok"), f"HyperFrames v22 QA failed: {qa}")
             self.assertEqual(qa.get("error_count"), 0)

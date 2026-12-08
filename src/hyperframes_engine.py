@@ -895,6 +895,20 @@ def build_hyperframes_project(
         else ""
     )
 
+    sub_start = 0.0
+    sub_dur = 0.0
+    sub_toast_html = ""
+    if is_short and bounds["act3_dur"] >= 3.0:
+        sub_start = round(bounds["act3_start"] + 1.15, 3)
+        sub_dur = round(min(2.85, max(bounds["act3_dur"] - 1.35, 1.2)), 3)
+        sub_toast_html = (
+            f'    <!-- STUDIO v22.2: NON-OVERLAPPING VISUAL SUBSCRIBE TOAST (ACT 3) -->\n'
+            f'    <div id="subToastClip" class="clip sub-toast-clip" data-start="{sub_start:.3f}" data-duration="{sub_dur:.3f}" data-track-index="6" data-layout-allow-overlap>\n'
+            f'      <div id="subToastInner" class="sub-toast-inner" data-layout-allow-overlap>'
+            f'<span class="sub-toast-dot"></span><span>SUBSCRIBE • DAILY SUNNAH</span></div>\n'
+            f'    </div>'
+        )
+
     gsap_tag = '<script src="assets/gsap.min.js"></script>' if (assets_dir / "gsap.min.js").exists() else '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>'
 
     # Responsive sizing tokens for 1080x1920 (9:16) vs 1920x1080 (16:9) inside 80% title-safe zone
@@ -1338,6 +1352,23 @@ def build_hyperframes_project(
       position: absolute; left: {422 if (is_short and has_host_2d) else pad_x}px; right: {48 if (is_short and has_host_2d) else pad_x}px; bottom: {cap_bottom}px;
       z-index: 8; display: flex; justify-content: {'flex-start' if (is_short and has_host_2d) else 'center'}; pointer-events: none;
     }}
+    /* Studio v22.2: Act 3 Non-Overlapping Visual Subscribe Toast */
+    .sub-toast-clip {{
+      position: absolute; left: {422 if (is_short and has_host_2d) else pad_x}px; right: {48 if (is_short and has_host_2d) else pad_x}px;
+      bottom: {416 if has_host_2d else 360}px;
+      z-index: 9; display: flex; justify-content: {'flex-start' if has_host_2d else 'center'}; pointer-events: none;
+    }}
+    .sub-toast-inner {{
+      display: inline-flex; align-items: center; gap: 14px;
+      padding: 14px 26px; border-radius: 999px;
+      background: #0F172A; border: 3px solid #FACC15; color: #FFFFFF;
+      font-size: 28px; font-weight: 900; letter-spacing: 1.4px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.62);
+    }}
+    .sub-toast-dot {{
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #EF4444; box-shadow: 0 0 12px rgba(239,68,68,0.85); flex-shrink: 0;
+    }}
   </style>
 </head>
 <body>
@@ -1387,6 +1418,8 @@ def build_hyperframes_project(
 {captions_html}
 
 {host_stage_html}
+
+{sub_toast_html}
 
     <!-- AUDIO TRACK -->
 {audio_tag}
@@ -1519,6 +1552,13 @@ def build_hyperframes_project(
       tl.fromTo("#dnaStageD .dna-conf", {{ y: 40, scale: 0.4, opacity: 0 }}, {{ y: -26, scale: 1.15, opacity: 1, duration: 0.48, stagger: 0.04, ease: "power2.out" }}, S_D);
       const LOOP_T = Math.max(S_D + 0.45, TOT - 0.26);
       tl.to("#dnaStageD .dna-comment-pill", {{ scale: 1.04, duration: 0.22, ease: "power2.inOut" }}, LOOP_T);
+    }}
+
+    if (document.getElementById("subToastInner")) {{
+      const SUB_S = {sub_start:.3f}, SUB_D = {sub_dur:.3f};
+      tl.fromTo("#subToastInner", {{ y: 22, scale: 0.88 }}, {{ y: 0, scale: 1.0, duration: 0.30, ease: "back.out(1.6)" }}, SUB_S);
+      tl.to("#subToastInner", {{ scale: 1.04, duration: 0.24, ease: "sine.inOut" }}, +(SUB_S + SUB_D * 0.48).toFixed(3));
+      tl.to("#subToastInner", {{ scale: 1.0, duration: 0.24, ease: "sine.inOut" }}, +(SUB_S + SUB_D * 0.65).toFixed(3));
     }}
 
     // Active yellow word-box highlighting synced to WordBoundary timestamps (Studio v21)

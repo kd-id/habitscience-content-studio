@@ -360,6 +360,8 @@ def resolve_story_acts(
     core_lesson = "One calm sincere step today changes everything."
     hook_kicker = "PROPHETIC BRAIN RESET"
     frame0_headline = "WHY THIS SUNNAH CALMS YOUR MIND FAST"
+    scene2_story = "The Prophet taught that tiny sincere steps carry quiet weight far beyond rushing."
+    scene3_action = "So start one calm five-minute Sunnah habit tonight and watch your mind soften."
 
     if any(k in low for k in ("needle", "ocean", "2577", "small dua")):
         hook_vis = "needle_ocean"
@@ -370,6 +372,8 @@ def resolve_story_acts(
         core_lesson = "Ask Allah boldly — His ocean never runs dry."
         hook_kicker = "HADITH QUDSI • MUSLIM 2577"
         frame0_headline = "STOP ASKING ALLAH TOO SMALL!"
+        scene2_story = "Imagine dipping one tiny sewing needle into the entire ocean beside Allah's endless mercy."
+        scene3_action = "Fear shrinks your prayers, so name your biggest dream boldly in dua tonight."
     elif any(k in low for k in ("wudu", "cool water", "223")):
         hook_vis = "anger_heat"
         exp_vis = "posture_cool_down"
@@ -379,6 +383,8 @@ def resolve_story_acts(
         core_lesson = "Wash with cool water in Wudu to instantly cool anger."
         hook_kicker = "ISLAMIC SCIENCE • MUSLIM 223"
         frame0_headline = "30-SEC WUDU RESETS ANGER & FOG"
+        scene2_story = "When anger flares, cool water isn't just ritual; it interrupts heat before regret speaks."
+        scene3_action = "Cool water triggers your dive reflex, slowing heart rate within thirty calm seconds."
     elif any(k in low for k in ("6114", "real strength", "self-control in anger")):
         hook_vis = "anger_heat"
         exp_vis = "posture_cool_down"
@@ -388,6 +394,8 @@ def resolve_story_acts(
         core_lesson = "Pause five seconds when heated — that is real strength."
         hook_kicker = "TRUE STRENGTH • BUKHARI 6114"
         frame0_headline = "REAL STRENGTH IS STAYING CALM"
+        scene2_story = "Back then, crowd strength meant wrestling, yet the Prophet pointed straight toward quiet restraint."
+        scene3_action = "Wait five slow seconds before answering today and reclaim full prefrontal focus immediately."
     elif any(k in low for k in ("angry", "anger", "4782", "sit down")):
         hook_vis = "anger_heat"
         exp_vis = "posture_cool_down"
@@ -397,6 +405,8 @@ def resolve_story_acts(
         core_lesson = "When anger rises — sit down before you speak."
         hook_kicker = "3-SEC ANGER RESET • ABU DAWUD 4782"
         frame0_headline = "ANGRY? SIT DOWN RIGHT NOW"
+        scene2_story = "The Prophet saw heat fueling harsh words, so he gently said sit down."
+        scene3_action = "When you sit down, blood pressure steadies and your racing stress loop cools fast."
     elif any(k in low for k in ("2028", "3 calm sips", "drank water", "hydration")):
         hook_vis = "heavy_wall"
         exp_vis = "posture_cool_down"
@@ -406,6 +416,8 @@ def resolve_story_acts(
         core_lesson = "Pause between sips of water to train mindful calm."
         hook_kicker = "SUNNAH HYDRATION • MUSLIM 2028"
         frame0_headline = "WHY THE PROPHET DRANK IN 3 SIPS"
+        scene2_story = "He never gulped water in a rush; he drank calmly in three gentle breaths."
+        scene3_action = "Three spaced sips pull your nervous system out of rush mode back into calm."
     elif any(k in low for k in ("bukhari 69", "choosing ease", "perfectionism", "extreme")):
         hook_vis = "heavy_wall"
         exp_vis = "before_after_cards"
@@ -415,6 +427,8 @@ def resolve_story_acts(
         core_lesson = "Make good habits light enough to keep for life."
         hook_kicker = "PROPHETIC EASE • BUKHARI 69"
         frame0_headline = "WHY HARSH HABITS ALWAYS FAIL"
+        scene2_story = "Make faith easy rather than crushing, because cheerful hearts keep walking far longer."
+        scene3_action = "Replace impossible perfection goals today with one kind five-minute step you can repeat."
     elif any(k in low for k in ("1/3", "one third", "stomach", "2380", "overeating")):
         hook_vis = "heavy_wall"
         exp_vis = "one_third_pie"
@@ -424,6 +438,8 @@ def resolve_story_acts(
         core_lesson = "Stop at 1/3 food so your mind stays sharp."
         hook_kicker = "SUNNAH 1/3 RULE • TIRMIDHI 2380"
         frame0_headline = "STOP EATING PAST 1/3 FULL!"
+        scene2_story = "Leaving a third for water and breath protects your energy from post-meal heaviness."
+        scene3_action = "Stop one notch before full today and feel sharp steady focus all afternoon."
     elif any(k in low for k in ("al-kahf", "kahf", "6470", "4 modern traps")):
         hook_vis = "racing_mind"
         exp_vis = "four_pillar_map"
@@ -433,6 +449,8 @@ def resolve_story_acts(
         core_lesson = "Read Al-Kahf every Friday to anchor your heart."
         hook_kicker = "SURAH AL-KAHF • FRIDAY LIGHT"
         frame0_headline = "4 MODERN TRAPS AL-KAHF EXPOSES"
+        scene2_story = "Al-Kahf walks us through four real tests: shaken faith, flashy wealth, pride, and power."
+        scene3_action = "Reading even ten calm verses every Friday resets your compass before noisy weeks pull."
     elif any(k in low for k in ("friday", "jumuah", "jumu'ah", "854")):
         hook_vis = "rushing_calendar"
         exp_vis = "focus_battery_charge"
@@ -442,6 +460,8 @@ def resolve_story_acts(
         core_lesson = "Pause the rush — honor Friday as your reset."
         hook_kicker = "JUMU'AH • SAHIH MUSLIM 854"
         frame0_headline = "WHY FRIDAY RESETS YOUR WHOLE WEEK"
+        scene2_story = "Instead of sprinting seven days straight, Friday was gifted as our weekly heart anchor."
+        scene3_action = "Step away from rush for twenty Jumu'ah minutes today and recharge deep mental clarity."
     elif any(k in low for k in ("60 days", "60-day", "rajab to ramadan", "3-month sacred", "3197", "2:197")):
         hook_vis = "rushing_calendar"
         exp_vis = "focus_battery_charge"
@@ -451,6 +471,8 @@ def resolve_story_acts(
         core_lesson = "Plant small calm habits in Rajab before Ramadan arrives."
         hook_kicker = "RAJAB TO RAMADAN • 60-DAY RESET"
         frame0_headline = "START IN RAJAB TO CRUSH BURNOUT"
+        scene2_story = "Scholars treated Rajab like planting seeds so your heart blooms naturally before Ramadan."
+        scene3_action = "Pick just one light five-minute Sunnah habit tonight before exhausting rush even begins."
     elif any(k in low for k in ("17:1", "night journey", "isra")):
         hook_vis = "racing_mind"
         exp_vis = "before_after_cards"
@@ -460,6 +482,8 @@ def resolve_story_acts(
         core_lesson = "In your darkest season, run straight toward Salah."
         hook_kicker = "RAJAB • SURAH AL-ISRA 17:1"
         frame0_headline = "HOW ALLAH LIFTED THE PROPHET'S GRIEF"
+        scene2_story = "After crushing grief and closed earthly doors, Allah carried His Messenger upward at night."
+        scene3_action = "Your deepest break often arrives right after endurance, so lean into your next Salah."
     elif any(k in low for k in ("9:36", "4 sacred months", "leaving self-harm", "rajab")):
         hook_vis = "rushing_calendar"
         exp_vis = "before_after_cards"
@@ -469,6 +493,8 @@ def resolve_story_acts(
         core_lesson = "Slow down in Rajab — drop one habit draining your soul."
         hook_kicker = "RAJAB • QUR'AN 9:36"
         frame0_headline = "WHY ALLAH MADE RAJAB A SACRED PAUSE"
+        scene2_story = "When the Qur'an warned against wronging yourself in Rajab, every hurried habit stood exposed."
+        scene3_action = "Cut one draining late-night habit this week and let genuine peace settle back inside."
     elif any(k in low for k in ("2357", "sha'ban", "shaban")):
         hook_vis = "rushing_calendar"
         exp_vis = "focus_battery_charge"
@@ -478,6 +504,8 @@ def resolve_story_acts(
         core_lesson = "Honor Sha'ban quietly while everyone else is distracted."
         hook_kicker = "SHA'BAN • SUNAN AN-NASA'I 2357"
         frame0_headline = "WHY THE PROPHET LOVED SHA'BAN MOST"
+        scene2_story = "People overlook Sha'ban between two great months, yet deeds quietly rise to Allah then."
+        scene3_action = "Build one quiet habit while nobody is watching so sincerity carries your whole Ramadan."
     elif any(k in low for k in ("7 sunnah morning", "morning habits")):
         hook_vis = "phone_chaos"
         exp_vis = "focus_battery_charge"
@@ -487,6 +515,8 @@ def resolve_story_acts(
         core_lesson = "Guard your first ten morning minutes before alerts hit."
         hook_kicker = "7 SUNNAH MORNINGS • ABU DAWUD 2606"
         frame0_headline = "7 MORNING HABITS THAT STOP ANXIETY"
+        scene2_story = "Before screens existed, dawn began with quiet gratitude, remembrance, and unhurried morning purpose."
+        scene3_action = "Keep your phone face-down for ten dawn minutes tomorrow and own your day calmly."
     elif any(k in low for k in ("925", "10-second morning", "beneficial knowledge")):
         hook_vis = "phone_chaos"
         exp_vis = "before_after_cards"
@@ -496,6 +526,8 @@ def resolve_story_acts(
         core_lesson = "Ask for beneficial knowledge, pure provision & accepted work."
         hook_kicker = "MORNING DUA • IBN MAJAH 925"
         frame0_headline = "3 GIFTS THE PROPHET ASKED EVERY DAWN"
+        scene2_story = "Every morning he asked for three anchors: helpful knowledge, clean provision, and accepted work."
+        scene3_action = "Speaking one clear morning prayer sharpens attention and blocks pointless worry before alerts hit."
     elif any(k in low for k in ("16:69", "pure honey", "honey")):
         hook_vis = "heavy_wall"
         exp_vis = "focus_battery_charge"
@@ -505,6 +537,8 @@ def resolve_story_acts(
         core_lesson = "Notice how Qur'anic healing begins in pure simple food."
         hook_kicker = "SUNNAH NUTRITION • QUR'AN 16:69"
         frame0_headline = "WHY QUR'AN CALLS PURE HONEY HEALING"
+        scene2_story = "The Qur'an specifically called pure honey a healing while artificial sugar wrecks steady energy."
+        scene3_action = "Swap one sugary snack for real whole nourishment today and calm afternoon brain fog."
     elif any(k in low for k in ("qailulah", "midday", "4431", "20-minute prophetic midday")):
         hook_vis = "heavy_wall"
         exp_vis = "focus_battery_charge"
@@ -514,6 +548,8 @@ def resolve_story_acts(
         core_lesson = "Take a 20-minute midday rest instead of forcing."
         hook_kicker = "SUNNAH QAILULAH • SAHIH AL-JAMI 4431"
         frame0_headline = "BEAT THE 2 PM CRASH WITH 20M REST"
+        scene2_story = "He honored a brief midday Qailulah rest so worship and clear thinking stayed bright."
+        scene3_action = "Close your eyes for twenty quiet afternoon minutes instead of forcing another sour coffee."
     elif any(k in low for k in ("fix your routine", "sleep", "isha", "78:9", "bedtime", "6324")):
         hook_vis = "phone_chaos"
         exp_vis = "brain_wave_calm"
@@ -523,6 +559,8 @@ def resolve_story_acts(
         core_lesson = "Close your screen early & surrender the day."
         hook_kicker = "NIGHT SUNNAH • QUR'AN 78:9-10"
         frame0_headline = "SLEEPING AFTER ISHA HEALS YOUR MIND"
+        scene2_story = "Sleep is called a mercy cloak in the Qur'an, meant to soften tired nerves."
+        scene3_action = "Screen lights at midnight trick your brain awake, so power down early after Isha."
     elif any(k in low for k in ("waking up early", "2606", "early morning", "barakah", "fajr")):
         hook_vis = "phone_chaos"
         exp_vis = "focus_battery_charge"
@@ -532,6 +570,8 @@ def resolve_story_acts(
         core_lesson = "Guard 20 quiet phone-free minutes after Fajr."
         hook_kicker = "FAJR SCIENCE • ABU DAWUD 2606"
         frame0_headline = "WHY WAKING FOR FAJR SHARPENS YOUR BRAIN"
+        scene2_story = "Barakah flows over the earliest dawn hours long before noise crowds your attention."
+        scene3_action = "One quiet hour after Fajr beats three fragmented afternoon hours for calm deep focus."
     elif any(k in low for k in ("14 hours", "1894", "during 14 hours")):
         hook_vis = "rushing_calendar"
         exp_vis = "focus_battery_charge"
@@ -541,6 +581,8 @@ def resolve_story_acts(
         core_lesson = "Fast gently to clear fog and rebuild sharp focus."
         hook_kicker = "ISLAMIC SCIENCE • BUKHARI 1894"
         frame0_headline = "WHAT 14H FASTING REPAIRS IN YOUR BRAIN"
+        scene2_story = "Giving your body a gentle break from constant food frees surprising inward spiritual space."
+        scene3_action = "By hour twelve of fasting, your brain shifts fuel and wipes out sticky fog."
     elif any(k in low for k in ("fasting", "747", "monday")):
         hook_vis = "rushing_calendar"
         exp_vis = "focus_battery_charge"
@@ -550,6 +592,8 @@ def resolve_story_acts(
         core_lesson = "Try gentle Monday-Thursday fasting to steady energy."
         hook_kicker = "MON & THU SUNNAH • TIRMIDHI 747"
         frame0_headline = "WHY MONDAY FASTING CLEARS BRAIN FOG"
+        scene2_story = "The Prophet loved fasting Mondays and Thursdays so steady self-control stayed fresh all week."
+        scene3_action = "Try one light Sunnah fast this week and watch afternoon focus clarify almost effortlessly."
     elif any(k in low for k in ("sujood", "prostration", "482")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -559,6 +603,8 @@ def resolve_story_acts(
         core_lesson = "Slow down in Sujood — let your mind exhale fully."
         hook_kicker = "ISLAMIC SCIENCE • MUSLIM 482"
         frame0_headline = "WHY SUJOOD LOWERS STRESS INSTANTLY"
+        scene2_story = "A believer stands closest to Allah not while rushing, but resting forehead on earth."
+        scene3_action = "Stay three extra slow breaths inside your next Sujood and feel racing stress melt."
     elif any(k in low for k in ("99:7", "zalzalah", "atom's weight")):
         hook_vis = "heavy_wall"
         exp_vis = "before_after_cards"
@@ -568,6 +614,8 @@ def resolve_story_acts(
         core_lesson = "Never dismiss five quiet minutes — Allah sees every atom."
         hook_kicker = "EVERY STEP COUNTS • QUR'AN 99:7"
         frame0_headline = "NOT EVEN AN ATOM OF GOOD IS LOST"
+        scene2_story = "You might overlook one quiet kindness, yet Allah records even an atom's weight forever."
+        scene3_action = "Give just two honest minutes to good today instead of waiting for free hours."
     elif any(k in low for k in ("3 verified duas",)):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -577,6 +625,8 @@ def resolve_story_acts(
         core_lesson = "Whisper these 3 verified Duas when night anxiety hits."
         hook_kicker = "NIGHT RELIEF • 3 VERIFIED DUAS"
         frame0_headline = "3 VERIFIED DUAS TO STOP OVERTHINKING"
+        scene2_story = "When late-night thoughts won't quiet down, the Prophet gave real words that release worry."
+        scene3_action = "Whisper one short Prophetic dua slowly tonight to turn vague dread into calm trust."
     elif any(k in low for k in ("worry", "overthinking", "6369", "laziness", "stuck")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -586,6 +636,8 @@ def resolve_story_acts(
         core_lesson = "Name the worry in Dua, then take 1 tiny step."
         hook_kicker = "PROPHETIC DUA • BUKHARI 6369"
         frame0_headline = "THE DUA THAT BREAKS OVERTHINKING"
+        scene2_story = "He sought refuge from worry, grief, and weakness together because anxious minds freeze action."
+        scene3_action = "Name what worries you in dua first, then move just one finger toward work."
     elif any(k in low for k in ("21:87", "yunus")):
         hook_vis = "racing_mind"
         exp_vis = "before_after_cards"
@@ -595,6 +647,8 @@ def resolve_story_acts(
         core_lesson = "Own your weakness before Allah — relief finds you there."
         hook_kicker = "DUA OF YUNUS • QUR'AN 21:87"
         frame0_headline = "THE DUA WHISPERED IN TOTAL DARKNESS"
+        scene2_story = "Trapped inside three layers of darkness, Yunus didn't bargain; he owned his weakness honestly."
+        scene3_action = "Stop pretending you're fine tonight and whisper La ilaha illa Anta with open honesty."
     elif any(k in low for k in ("2594", "rifq", "gentleness")):
         hook_vis = "heavy_wall"
         exp_vis = "before_after_cards"
@@ -604,6 +658,8 @@ def resolve_story_acts(
         core_lesson = "Speak to yourself with gentleness — harshness only breaks."
         hook_kicker = "GENTLENESS (RIFQ) • MUSLIM 2594"
         frame0_headline = "WHY GENTLENESS HEALS FASTER THAN GUILT"
+        scene2_story = "Whenever gentleness enters a hard day, it softens tension that harshness only locks tighter."
+        scene3_action = "Shame triggers fight-or-flight shutdown, while kind correction keeps your learning brain open for change."
     elif any(k in low for k in ("6412", "two blessings", "free time")):
         hook_vis = "phone_chaos"
         exp_vis = "before_after_cards"
@@ -613,6 +669,8 @@ def resolve_story_acts(
         core_lesson = "Guard your health and quiet spare minutes before both pass."
         hook_kicker = "TIME & HEALTH • BUKHARI 6412"
         frame0_headline = "2 PRICELESS GIFTS ALMOST ALL WASTE"
+        scene2_story = "Most people only realize the value of quiet hours and health after losing both."
+        scene3_action = "Claim fifteen screen-free minutes today for something real before tonight steals them silently."
     elif any(k in low for k in ("93:3", "ad-duha", "forgotten")):
         hook_vis = "racing_mind"
         exp_vis = "before_after_cards"
@@ -622,6 +680,8 @@ def resolve_story_acts(
         core_lesson = "Silent seasons aren't rejection — your Lord is still near."
         hook_kicker = "SURAH AD-DUHA • QUR'AN 93:3"
         frame0_headline = "WHEN YOU FEEL QUIETLY FORGOTTEN"
+        scene2_story = "When revelation paused and silence felt scary, Surah Ad-Duha reminded him Allah stayed near."
+        scene3_action = "Quiet seasons aren't abandonment; breathe steadily and walk one loyal step through the mist."
     elif any(k in low for k in ("73:6", "tahajjud", "late-night quiet")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -631,6 +691,8 @@ def resolve_story_acts(
         core_lesson = "Rise for ten quiet night minutes to steady a scattered soul."
         hook_kicker = "TAHAJJUD CALM • QUR'AN 73:6"
         frame0_headline = "WHY NIGHT QUIET STEADIES YOUR MIND"
+        scene2_story = "Standing quietly in deep night lowers outside noise so words finally match your heart."
+        scene3_action = "Even five quiet night minutes rewire emotional overwhelm better than another hour of scrolling."
     elif any(k in low for k in ("1968", "body has a right", "cure burnout", "hustle burnout")):
         hook_vis = "heavy_wall"
         exp_vis = "focus_battery_charge"
@@ -640,6 +702,8 @@ def resolve_story_acts(
         core_lesson = "Honor your body's right to rest — balance pleases Allah."
         hook_kicker = "SACRED BALANCE • BUKHARI 1968"
         frame0_headline = "5 PROPHETIC HABITS CURE BURNOUT"
+        scene2_story = "Even great devotion stops thriving when you starve rest, family warmth, and quiet sleep."
+        scene3_action = "Honor one real pause today because sacred balance keeps your heart strong for years."
     elif any(k in low for k in ("2999", "two-way mindset", "shukr and sabr")):
         hook_vis = "racing_mind"
         exp_vis = "before_after_cards"
@@ -649,6 +713,8 @@ def resolve_story_acts(
         core_lesson = "Everything turns good when answered with Shukr or Sabr."
         hook_kicker = "MUSLIM 2999 • SHUKR & SABR"
         frame0_headline = "HOW BOTH EASE & TRIALS HEAL YOU"
+        scene2_story = "Nothing leaves a believer stranded when gladness turns to gratitude and pain turns to patience."
+        scene3_action = "Greet good news with Alhamdulillah and sudden delays with calm Sabr to stay unshakeable."
     elif any(k in low for k in ("2:271", "secret charity")):
         hook_vis = "comparison_scroll"
         exp_vis = "before_after_cards"
@@ -658,6 +724,8 @@ def resolve_story_acts(
         core_lesson = "Give quietly when nobody watches — your heart grows free."
         hook_kicker = "SECRET CHARITY • QUR'AN 2:271"
         frame0_headline = "WHY HIDDEN KINDNESS HEALS DEEPER"
+        scene2_story = "Giving quietly while nobody applauds strips away ego and reveals who you truly serve."
+        scene3_action = "Do one hidden kindness this week and feel deep unshakeable peace replace validation hunger."
     elif any(k in low for k in ("bukhari 52", "one organ", "mudghah")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -667,6 +735,8 @@ def resolve_story_acts(
         core_lesson = "Cleanse your heart first and your entire life steadies."
         hook_kicker = "ISLAMIC SCIENCE • BUKHARI 52"
         frame0_headline = "1 ORGAN SHAPES YOUR WHOLE BODY"
+        scene2_story = "Chasing surface fixes fails when the inner heart carries hidden bitterness, rush, or envy."
+        scene3_action = "Protect what feeds your heart today because inner stillness quietly aligns your whole body."
     elif any(k in low for k in ("94:5", "with hardship", "ease", "sharh")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -676,6 +746,8 @@ def resolve_story_acts(
         core_lesson = "Look closely — ease is planted inside the trial."
         hook_kicker = "SURAH ASH-SHARH • QUR'AN 94:5-6"
         frame0_headline = "EASE COMES WITH HARDSHIP, NOT AFTER"
+        scene2_story = "Notice the Qur'an wrote with hardship comes ease, meaning relief grows inside the storm."
+        scene3_action = "Look for one small mercy sitting inside today's mess and watch panic loosen fast."
     elif any(k in low for k in ("shukr", "gratitude", "14:7", "ibrahim")):
         hook_vis = "comparison_scroll"
         exp_vis = "brain_wave_calm"
@@ -685,6 +757,8 @@ def resolve_story_acts(
         core_lesson = "Name 3 quiet blessings tonight & say Alhamdulillah."
         hook_kicker = "SHUKR SCIENCE • QUR'AN 14:7"
         frame0_headline = "HOW GRATITUDE REWIRES A STRESSED BRAIN"
+        scene2_story = "Gratitude doesn't ignore problems; it trains your eyes to spot steady blessings still working."
+        scene3_action = "Name three quiet gifts before sleep tonight to literally rewire stress into deep contentment."
     elif any(k in low for k in ("13:11", "inner change")):
         hook_vis = "rushing_calendar"
         exp_vis = "before_after_cards"
@@ -694,6 +768,8 @@ def resolve_story_acts(
         core_lesson = "Start changing small inner habits and watch Allah shift outcomes."
         hook_kicker = "INNER CHANGE • QUR'AN 13:11"
         frame0_headline = "STOP WAITING — CHANGE STARTS INSIDE"
+        scene2_story = "Outside doors rarely shift permanently while our inner habits stay chained to yesterday's autopilot."
+        scene3_action = "Shift one private daily habit first and watch outer circumstances open around your steadiness."
     elif any(k in low for k in ("13:28", "dhikr", "restless", "6407")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -703,6 +779,8 @@ def resolve_story_acts(
         core_lesson = "Pause for 60 seconds of quiet Dhikr today."
         hook_kicker = "DHIKR SCIENCE • QUR'AN 13:28"
         frame0_headline = "WHY YOUR MIND STAYS LOUD UNTIL DHIKR"
+        scene2_story = "An anxious mind keeps sprinting until steady remembrance gives your heart an anchor again."
+        scene3_action = "Slow your breathing with thirty calm SubhanAllah phrases right now and feel racing noise drop."
     elif any(k in low for k in ("comparison", "2963", "social media")):
         hook_vis = "comparison_scroll"
         exp_vis = "before_after_cards"
@@ -712,6 +790,8 @@ def resolve_story_acts(
         core_lesson = "Look at what you have — stop measuring online."
         hook_kicker = "ENVY CURE • SAHIH MUSLIM 2963"
         frame0_headline = "HOW SCROLLING STEALS YOUR JOY"
+        scene2_story = "Measuring upward breeds silent resentment, while looking with gratitude restores joy right where you stand."
+        scene3_action = "Mute two comparison accounts today and notice real peace return to your ordinary evening."
     elif any(k in low for k in ("istiqamah", "6464", "small daily", "99:7", "atom")):
         hook_vis = "heavy_wall"
         exp_vis = "focus_battery_charge"
@@ -721,6 +801,8 @@ def resolve_story_acts(
         core_lesson = "Keep 1 tiny good habit alive every single day."
         hook_kicker = "ISTIQAMAH • BUKHARI 6464"
         frame0_headline = "WHY 1 TINY HABIT BEATS BIG GOALS"
+        scene2_story = "Huge weekend promises crash by Thursday, while small steady acts quietly shape a lifetime."
+        scene3_action = "Shrink your goal to two calm minutes today so you never break your chain."
     elif any(k in low for k in ("niyyah", "bukhari 1", "intention")):
         hook_vis = "phone_chaos"
         exp_vis = "before_after_cards"
@@ -730,6 +812,8 @@ def resolve_story_acts(
         core_lesson = "Pause 3 seconds to renew your Niyyah before starting."
         hook_kicker = "NIYYAH • SAHIH AL-BUKHARI #1"
         frame0_headline = "THE 3-SECOND PAUSE BREAKS AUTOPILOT"
+        scene2_story = "Two identical hours carry totally different weight depending purely on who you intend first."
+        scene3_action = "Pause three quiet seconds before opening work today and gift that effort to Allah."
     elif any(k in low for k in ("smile", "1956", "charity")):
         hook_vis = "racing_mind"
         exp_vis = "brain_wave_calm"
@@ -739,6 +823,8 @@ def resolve_story_acts(
         core_lesson = "Offer one genuine warm smile today as charity."
         hook_kicker = "DAILY CHARITY • TIRMIDHI 1956"
         frame0_headline = "1 SMILE CALMS 2 BRAINS AT ONCE"
+        scene2_story = "Charity doesn't start with money; the Prophet counted one warm genuine smile among gifts."
+        scene3_action = "One sincere smile calms tense mirror neurons in both your brain and someone else's."
     elif any(k in low for k in ("tawakkul", "65:3", "hasbunallah", "3:173", "2:286", "overburdened", "letting go")):
         hook_vis = "racing_mind"
         exp_vis = "before_after_cards"
@@ -748,6 +834,8 @@ def resolve_story_acts(
         core_lesson = "Give your honest effort — trust Allah with results."
         hook_kicker = "TAWAKKUL • SURAH AT-TALAQ & ALI 'IMRAN"
         frame0_headline = "LETTING GO MELTS MENTAL EXHAUSTION"
+        scene2_story = "Trusting Allah doesn't mean sitting passive; it means releasing outcome panic after honest effort."
+        scene3_action = "Do today's clean piece of work, hand tomorrow back to Allah, and breathe easy."
     elif any(k in low for k in ("2:153", "sabr", "salah", "5 brief")):
         hook_vis = "rushing_calendar"
         exp_vis = "brain_wave_calm"
@@ -757,6 +845,8 @@ def resolve_story_acts(
         core_lesson = "Treat every Salah as a sacred pause for your mind."
         hook_kicker = "SABR & SALAH • QUR'AN 2:153"
         frame0_headline = "5 PRAYER PAUSES STOP DAILY BURNOUT"
+        scene2_story = "Allah placed five daily prayer stops inside a busy day so exhaustion never compounds."
+        scene3_action = "Walk slowly into your next Salah like a built-in sanctuary breaking work tension fast."
     elif any(k in low for k in ("tongue", "speak good", "6018", "silent", "concern you", "2317", "25:63")):
         hook_vis = "phone_chaos"
         exp_vis = "before_after_cards"
@@ -766,6 +856,8 @@ def resolve_story_acts(
         core_lesson = "Speak good or keep silent — guard your peace."
         hook_kicker = "PEACE RULE • GUARD WORDS & FOCUS"
         frame0_headline = "WHY SAYING LESS PROTECTS YOUR FOCUS"
+        scene2_story = "Every petty argument drains focus you could invest in building real peace at home."
+        scene3_action = "Let one unnecessary debate pass unanswered today and guard calm energy for what matters."
 
     # Allow explicit override from topic_meta / dalil ONLY if genuinely custom (never stale/truncated!)
     custom_acts = meta.get("story_acts") if isinstance(meta.get("story_acts"), dict) else {}
@@ -794,6 +886,8 @@ def resolve_story_acts(
         "after_label": str(custom_acts.get("after_label") or after_lbl),
         "stat_badge": str(custom_acts.get("stat_badge") or stat_badge),
         "core_lesson": str(custom_acts.get("core_lesson") or core_lesson),
+        "scene2_story": str(custom_acts.get("scene2_story") or scene2_story),
+        "scene3_action": str(custom_acts.get("scene3_action") or scene3_action),
         "act1_prop": str(custom_acts.get("act1_prop") or topic_props["act1_prop"]),
         "act3_prop": str(custom_acts.get("act3_prop") or topic_props["act3_prop"]),
         "act4_prop": str(custom_acts.get("act4_prop") or topic_props["act4_prop"]),
