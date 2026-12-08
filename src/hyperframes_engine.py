@@ -43,6 +43,11 @@ from src.islamic_visual_engine import (
     _resolve_dalil_payload,
 )
 from src.media_assets import generate_episode_flux_art_pack
+from src.motion_graphics_svg import (
+    build_act3_motion_graphic_gsap,
+    build_act3_motion_graphic_svg,
+    resolve_motion_graphic_kind,
+)
 from src.sfx_engine import mix_nature_voice_soundscape
 from src.voiceover import TrackAudioBundle, probe_duration_sec
 
@@ -469,6 +474,7 @@ def _build_act3_markup(
     after_lbl: str,
     stat_badge: str,
     citation: str,
+    mg_html: str = "",
 ) -> str:
     b_txt = before_lbl.replace("->", "→")
     a_txt = after_lbl.replace("->", "→")
@@ -479,6 +485,7 @@ def _build_act3_markup(
       <div class="act-inner act3-p1">
         <div class="act3-eyebrow">MIND &amp; SUNNAH • {_esc(citation)}</div>
         <h2 class="act3-heading">{_esc(headline)}</h2>
+        {mg_html}
         <div class="p1-cards-row">
           <div class="p1-step-card s-card-1"><div class="p1-card-top c-warn">01 • NOTICE</div><div class="p1-card-body">{_esc(b_txt)}</div></div>
           <div class="p1-step-card s-card-2"><div class="p1-card-top c-mid">02 • SHIFT</div><div class="p1-card-body">{_esc(a_txt)}</div></div>
@@ -491,6 +498,7 @@ def _build_act3_markup(
       <div class="act-inner act3-p2">
         <div class="act3-eyebrow">SUNNAH HABIT PATH • {_esc(citation)}</div>
         <h2 class="act3-heading">{_esc(headline)}</h2>
+        {mg_html}
         <div class="p2-timeline">
           <div id="p2Spine" class="p2-spine"></div>
           <div class="p2-step s-card-1"><div class="p2-num n1">1</div><div class="p2-txt"><div class="p2-lbl l1">THE TRAP</div><div class="p2-val">{_esc(b_txt)}</div></div></div>
@@ -505,11 +513,7 @@ def _build_act3_markup(
         <div class="act3-eyebrow">✦ SPIRITUAL &amp; NEURAL SHIFT ✦</div>
         <h2 class="act3-heading">{_esc(headline)}</h2>
         <div class="p4-wave-box">
-          <div class="p4-hairline"></div>
-          <svg class="p4-wave-svg" viewBox="0 0 760 120" aria-hidden="true">
-            <path id="p4GoldWave" d="M 10 60 Q 105 10, 200 60 T 390 60 T 580 60 T 750 60" fill="none" stroke="#F4C95D" stroke-width="4" stroke-linecap="round"/>
-            <path d="M 10 60 Q 105 102, 200 60 T 390 60 T 580 60 T 750 60" fill="none" stroke="rgba(244,201,93,0.34)" stroke-width="2.5"/>
-          </svg>
+          {mg_html}
           <div class="p4-after-serif">{_esc(a_txt)}</div>
           <div class="p4-stat-sub">{_esc(s_txt)}</div>
           <div class="p4-hairline"></div>
@@ -522,12 +526,7 @@ def _build_act3_markup(
         <div class="p5-hud-tag">[ {_esc(s_txt)} ]</div>
         <h2 class="act3-heading">{_esc(headline)}</h2>
         <div class="p5-eeg-box">
-          <svg class="p5-eeg-svg" viewBox="0 0 760 180" aria-hidden="true">
-            <line x1="0" y1="90" x2="760" y2="90" stroke="rgba(56,189,248,0.22)" stroke-width="1.5"/>
-            <line x1="380" y1="12" x2="380" y2="168" stroke="rgba(56,189,248,0.22)" stroke-width="1.5" stroke-dasharray="6 6"/>
-            <path id="p5StressPath" d="M 16 90 L 44 26 L 72 152 L 100 32 L 128 148 L 156 28 L 184 150 L 212 36 L 240 144 L 268 42 L 296 138 L 324 52 L 352 124 L 380 90" fill="none" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path id="p5CalmPath" d="M 380 90 Q 430 58, 480 90 T 580 90 T 680 90 T 744 90" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round"/>
-          </svg>
+          {mg_html}
           <div class="p5-eeg-legend">
             <span class="leg-warn">▲ STRESS: {_esc(b_txt)}</span>
             <span class="leg-good">▼ CALM: {_esc(a_txt)}</span>
@@ -540,6 +539,7 @@ def _build_act3_markup(
       <div class="act-inner act3-p7">
         <div class="p7-qa-badge">THE SCIENCE ANSWER • {_esc(citation)}</div>
         <h2 class="act3-heading">{_esc(headline)}</h2>
+        {mg_html}
         <div class="p7-lab-grid">
           <div class="p7-lab-card p7-lab-myth s-card-1">
             <div class="p7-lab-hdr">BEFORE / COMMON MYTH</div>
@@ -558,6 +558,7 @@ def _build_act3_markup(
       <div class="act-inner act3-p6">
         <div class="act3-eyebrow">THE MIND SHIFT • {_esc(citation)}</div>
         <h2 class="act3-heading">{_esc(headline)}</h2>
+        {mg_html}
         <div class="p6-split-wrap">
           <div id="p6BeforeStrip" class="p6-strip p6-before">
             <div class="p6-strip-tag">BEFORE • AUTOPILOT STATE</div>
@@ -821,13 +822,37 @@ def build_hyperframes_project(
         title_txt = str(story_acts.get("frame0_headline") or raw_s0_head or dalil.get("topic") or "Prophetic Wisdom").strip()
     else:
         title_txt = raw_s0_head
-    explainer_head = str((scenes[1].get("headline") if len(scenes) >= 2 else "") or story_acts.get("stat_badge") or "How It Works In Your Mind").strip()
     citation = str(dalil.get("citation") or "VERIFIED SUNNAH").strip()
+    raw_s2_head = str(scenes[2].get("headline") if len(scenes) >= 3 else "").strip()
+    generic_act3 = {"why your mind calms fast", "step 3", "brain science", "mind science", ""}
+    cit_low = citation.lower()
+    if (
+        not raw_s2_head
+        or raw_s2_head.lower() in generic_act3
+        or (cit_low and cit_low in raw_s2_head.lower())
+        or "..." in raw_s2_head
+    ):
+        explainer_head = str(story_acts.get("stat_badge") or "HOW SUNNAH CALMS YOUR MIND").replace("->", "→").strip()
+    else:
+        explainer_head = raw_s2_head.replace("->", "→")
+
     ar_text = str(dalil.get("arabic") or "").strip()
     tr_text = str(dalil.get("transliteration") or "").strip()
     en_tr = str(dalil.get("translation") or "").strip()
     core_lesson = str(story_acts.get("core_lesson") or "Keep one calm Prophetic habit alive today.").strip()
     ab_choice = story_acts.get("ab_choice") if isinstance(story_acts.get("ab_choice"), dict) else {}
+
+    mg_kind = resolve_motion_graphic_kind(story_acts, dalil)
+    mg_html = build_act3_motion_graphic_svg(
+        kind=mg_kind,
+        before_lbl=str(story_acts.get("before_label") or "NOISY AUTOPILOT"),
+        after_lbl=str(story_acts.get("after_label") or "CALM SUNNAH RHYTHM"),
+        stat_badge=str(story_acts.get("stat_badge") or "CALM CLARITY UNLOCKED"),
+        accent=th["accent"],
+        accent2=th["accent2"],
+        is_short=is_short,
+    )
+    mg_gsap_js = build_act3_motion_graphic_gsap(mg_kind)
 
     act1_html = _build_act1_markup(mode, title_txt, kicker, citation, has_art, is_short)
     act3_html = _build_act3_markup(
@@ -837,6 +862,7 @@ def build_hyperframes_project(
         after_lbl=str(story_acts.get("after_label") or "CALM SUNNAH RHYTHM"),
         stat_badge=str(story_acts.get("stat_badge") or "CALM CLARITY UNLOCKED"),
         citation=citation,
+        mg_html=mg_html,
     )
     act4_html = _build_act4_markup(
         is_short=is_short,
@@ -1005,7 +1031,7 @@ def build_hyperframes_project(
       position: relative; z-index: 3;
       width: 100%; height: 100%;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: {30 if is_short else 20}px; text-align: center;
+      gap: {20 if is_short else 14}px; text-align: center;
     }}
     .fullbleed-layout {{
       justify-content: flex-start;
@@ -1133,6 +1159,20 @@ def build_hyperframes_project(
     }}
     .art-img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
 
+    /* Studio v23: Core-Concept SVG + GSAP + CSS 3D Depth Stage */
+    .mg-stage {{
+      width: 100%; max-width: {min(width - pad_x * 2, 840)}px;
+      perspective: 960px; display: flex; justify-content: center;
+    }}
+    .mg-card-3d {{
+      width: 100%; transform-style: preserve-3d;
+      border-radius: 26px; box-shadow: 0 22px 50px rgba(0,0,0,0.56);
+      overflow: hidden;
+    }}
+    .mg-svg {{
+      width: 100%; height: {260 if is_short else 205}px; display: block;
+    }}
+
     /* P1: Botanical Dome Archway + 3 Cream Parchment Cards */
     .p1-kicker {{
       padding: 10px 30px; border-radius: 999px; background: #B85A3A; color: #FAF6EB;
@@ -1156,7 +1196,7 @@ def build_hyperframes_project(
     .p1-step-card {{
       flex: 1; background: #FAF6EB; color: #18392B; border-radius: 26px;
       overflow: hidden; box-shadow: 0 20px 44px rgba(0,0,0,0.38);
-      display: flex; flex-direction: column; min-height: {300 if is_short else 250}px;
+      display: flex; flex-direction: column; min-height: {195 if is_short else 165}px;
     }}
     .p1-card-top {{
       padding: 16px 12px; color: #FAF6EB; font-size: 28px; font-weight: 900; letter-spacing: 1.2px;
@@ -1185,7 +1225,7 @@ def build_hyperframes_project(
     }}
     .p2-timeline {{
       position: relative; width: 100%; max-width: 820px; padding-left: 72px;
-      display: flex; flex-direction: column; gap: 34px; text-align: left;
+      display: flex; flex-direction: column; gap: {20 if is_short else 16}px; text-align: left;
     }}
     .p2-spine {{
       position: absolute; left: 32px; top: 24px; bottom: 24px; width: 5px;
@@ -1264,7 +1304,7 @@ def build_hyperframes_project(
     .p6-bracket.br {{ bottom: 14px; right: 14px; border-left: none; border-top: none; }}
     .p6-sub-kicker {{ font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: #FDE68A; }}
     .p6-split-wrap {{ width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 14px; text-align: left; }}
-    .p6-strip {{ padding: 30px 36px; border-radius: 18px; box-shadow: 0 18px 38px rgba(0,0,0,0.44); }}
+    .p6-strip {{ padding: {20 if is_short else 18}px {28 if is_short else 26}px; border-radius: 18px; box-shadow: 0 18px 38px rgba(0,0,0,0.44); }}
     .p6-before {{ background: linear-gradient(90deg, rgba(127,29,29,0.92), rgba(30,20,24,0.94)); border-left: 8px solid #FCA5A5; }}
     .p6-after {{ background: linear-gradient(90deg, rgba(6,78,59,0.92), rgba(15,23,42,0.94)); border-left: 8px solid #6EE7B7; }}
     .p6-strip-tag {{ font-family: Consolas, monospace; font-size: 20px; font-weight: 900; letter-spacing: 2px; margin-bottom: 10px; opacity: 0.9; }}
@@ -1288,7 +1328,7 @@ def build_hyperframes_project(
       display: flex; gap: 22px; width: 100%; max-width: 880px; justify-content: center;
     }}
     .p7-lab-card {{
-      flex: 1; padding: 28px 24px; border-radius: 26px; text-align: left;
+      flex: 1; padding: {20 if is_short else 18}px 20px; border-radius: 26px; text-align: left;
       box-shadow: 0 20px 44px rgba(0,0,0,0.48); display: flex; flex-direction: column; gap: 14px;
     }}
     .p7-lab-myth {{ background: rgba(127, 29, 29, 0.86); border: 3px solid #FCA5A5; }}
@@ -1496,14 +1536,7 @@ def build_hyperframes_project(
       tl.fromTo("#p6BeforeStrip", {{ opacity: 0, x: -48 }}, {{ opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }}, A3S + 0.12);
       tl.fromTo("#p6AfterStrip", {{ opacity: 0, x: 48 }}, {{ opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }}, A3S + 0.42);
     }}
-    if (document.getElementById("p5StressPath")) {{
-      const sPath = document.getElementById("p5StressPath");
-      const cPath = document.getElementById("p5CalmPath");
-      const sLen = sPath.getTotalLength ? sPath.getTotalLength() : 900;
-      const cLen = cPath.getTotalLength ? cPath.getTotalLength() : 600;
-      tl.fromTo(sPath, {{ strokeDasharray: sLen, strokeDashoffset: sLen }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, A3S + 0.15);
-      tl.fromTo(cPath, {{ strokeDasharray: cLen, strokeDashoffset: cLen }}, {{ strokeDashoffset: 0, duration: 0.85, ease: "power2.out" }}, A3S + 0.85);
-    }}
+    {mg_gsap_js}
 
     // Act 4 Core Lesson payoff (Long) or Studio v21 4-Stage Gamified A/B DNA (Shorts)
     if (document.getElementById("climaxCard")) {{

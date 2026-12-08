@@ -1426,6 +1426,100 @@ class TestIslamicVisualsV10(unittest.TestCase):
             render_high_ctr_youtube_thumbnail(long_bp, cfg, out_png)
             self.assertTrue(out_png.exists() and out_png.stat().st_size > 20000)
 
+    def test_v23_core_concept_motion_graphics_all_archetypes_and_zero_duplicate_act3_heading(self) -> None:
+        import tempfile
+        from src import islamic_visual_engine as ive
+        from src.hyperframes_engine import (
+            HYPERFRAMES_SUPPORTED_MODES,
+            build_hyperframes_project,
+            run_hyperframes_check,
+        )
+        from src.ideation import HIGH_SEARCH_LONG_BLUEPRINTS, PILLAR_TOPIC_BANKS
+        from src.islamic_story_acts import resolve_story_acts
+        from src.motion_graphics_svg import VALID_MOTION_GRAPHIC_KINDS, resolve_motion_graphic_kind
+
+        all_items: list[tuple[str, dict]] = []
+        for pid, items in PILLAR_TOPIC_BANKS.items():
+            for it in items:
+                all_items.append((pid, it))
+        for bp in HIGH_SEARCH_LONG_BLUEPRINTS:
+            all_items.append((str(bp.get("pillar") or "prophetic_habits"), bp))
+
+        seen_kinds: set[str] = set()
+        for pid, item in all_items:
+            dalil_meta = dict(item["dalil"])
+            dalil_meta["topic"] = item["topic"]
+            acts = resolve_story_acts({"topic": item["topic"], "angle": item["angle"], "pillar": pid, "dalil": item["dalil"]}, [])
+            kind = resolve_motion_graphic_kind(acts, dalil_meta)
+            self.assertIn(kind, VALID_MOTION_GRAPHIC_KINDS, f"Invalid mg_kind for {item['topic']}: {kind}")
+            seen_kinds.add(kind)
+
+            low_t = item["topic"].lower()
+            cit = str(item["dalil"].get("citation") or "")
+            if "rajab" in low_t or "sha'ban" in low_t:
+                self.assertEqual(kind, "rajab_seed_arc")
+            elif "2577" in cit or "needle" in low_t:
+                self.assertEqual(kind, "needle_ocean")
+            elif "2380" in cit or "1/3" in low_t:
+                self.assertEqual(kind, "one_third_pie")
+            elif "4782" in cit or "sit down" in low_t:
+                self.assertEqual(kind, "posture_cool_down")
+            elif "al-kahf" in low_t:
+                self.assertEqual(kind, "four_pillar_map")
+
+        self.assertEqual(seen_kinds, set(VALID_MOTION_GRAPHIC_KINDS), f"Unreached archetypes: {set(VALID_MOTION_GRAPHIC_KINDS) - seen_kinds}")
+
+        # Build HyperFrames projects across all 6 Shorts modes + 1 Long (1920x1080) & validate 0 QA errors + non-duplicate Act 3 heading
+        sample_specs = [
+            (HYPERFRAMES_SUPPORTED_MODES[0], PILLAR_TOPIC_BANKS["minute_wisdom_dua"][0], 1080, 1920),  # posture_cool_down / dua
+            (HYPERFRAMES_SUPPORTED_MODES[1], HIGH_SEARCH_LONG_BLUEPRINTS[0], 1080, 1920),             # rajab_seed_arc
+            (HYPERFRAMES_SUPPORTED_MODES[2], PILLAR_TOPIC_BANKS["quran_mental_peace"][0], 1080, 1920), # brain_wave_calm
+            (HYPERFRAMES_SUPPORTED_MODES[3], PILLAR_TOPIC_BANKS["sunnah_particle_map"][0], 1080, 1920),# four_pillar_map / 1/3
+            (HYPERFRAMES_SUPPORTED_MODES[4], PILLAR_TOPIC_BANKS["hadith_cinematic_story"][0], 1080, 1920), # needle_ocean
+            (HYPERFRAMES_SUPPORTED_MODES[5], PILLAR_TOPIC_BANKS["islamic_science_qa_pov"][0], 1080, 1920), # qa_3d
+            (HYPERFRAMES_SUPPORTED_MODES[1], HIGH_SEARCH_LONG_BLUEPRINTS[0], 1920, 1080),             # Long 16:9 check
+        ]
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            for idx_s, (mode, item, w, h) in enumerate(sample_specs):
+                pdir = Path(td) / f"v23_{idx_s}_{mode}_{w}x{h}"
+                meta = {"topic": item["topic"], "angle": item["angle"], "pillar": item.get("pillar", "prophetic_habits"), "dalil": item["dalil"]}
+                acts = resolve_story_acts(meta, [])
+                dalil_p = ive._resolve_dalil_payload(meta, [])
+                cit = str(dalil_p.get("citation") or "VERIFIED SUNNAH").strip()
+                scenes = [
+                    {"idx": 0, "start": 0.0, "end": 2.8, "headline": acts["frame0_headline"]},
+                    {"idx": 1, "start": 2.8, "end": 7.4, "headline": cit},
+                    {"idx": 2, "start": 7.4, "end": 14.0, "headline": "Why Your Mind Calms Fast"},
+                    {"idx": 3, "start": 14.0, "end": 16.2, "headline": "THREE, TWO, ONE"},
+                    {"idx": 4, "start": 16.2, "end": 22.0, "headline": "PICK A OR B"},
+                ]
+                caps = [
+                    {"start": 0.05, "end": 2.4, "words": [{"w": "Pause", "s": 0.05, "e": 0.6}, {"w": "now.", "s": 0.65, "e": 1.2}]},
+                    {"start": 7.5, "end": 13.5, "words": [{"w": "Calm", "s": 7.5, "e": 8.3}, {"w": "shift.", "s": 8.4, "e": 9.2}]},
+                ]
+                idx_html = build_hyperframes_project(
+                    project_dir=pdir,
+                    mode=mode,
+                    width=w,
+                    height=h,
+                    total_dur=22.0,
+                    dalil=dalil_p,
+                    story_acts=acts,
+                    arabic_window={"start": 2.8, "end": 7.4},
+                    scenes=scenes,
+                    captions=caps,
+                )
+                html_txt = idx_html.read_text(encoding="utf-8")
+                self.assertIn('id="mgStage"', html_txt)
+                self.assertIn('id="mgCard3d"', html_txt)
+                self.assertIn('data-mg-kind="', html_txt)
+                expected_h2 = str(acts["stat_badge"]).replace("->", "→")
+                self.assertIn(f'<h2 class="act3-heading">{expected_h2}</h2>', html_txt)
+                self.assertNotIn(f'<h2 class="act3-heading">{cit}</h2>', html_txt)
+                qa = run_hyperframes_check(pdir, timeout_sec=60)
+                self.assertTrue(qa.get("ok"), f"HyperFrames v23 QA failed for {mode} {w}x{h}: {qa}")
+                self.assertEqual(qa.get("error_count"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
