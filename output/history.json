@@ -1429,5 +1429,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-08_034749_why-hardship-never-comes-alone-surah/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-08_142332_the-3-month-sacred-blueprint-rajab-s",
+    "slug": "the-3-month-sacred-blueprint-rajab-shaban-and-ra",
+    "topic": "The 3-Month Sacred Blueprint: Rajab, Sha'ban, and Ramadan Habit Science",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-08 14:27:49 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "open_book_3d",
+      "dome_medallion_3d",
+      "ocean_needle_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "b_cxQ7TxK-g",
+      "Instagram Reels": "18015386211007940",
+      "Instagram Carousel": "18117906982871069",
+      "X & Threads": "threads:18119369024611032",
+      "Facebook Page Reels": "2338008613711255"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-08_142332_the-3-month-sacred-blueprint-rajab-s/PUBLISH_REPORT.md"
   }
 ]
