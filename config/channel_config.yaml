@@ -4,7 +4,7 @@ channel:
   niche: "Prophetic Habits, Authentic Sunnah, Qur'an Wisdom & Modern Brain Science"
   target_audience: "Global Muslim & mindful audiences seeking inner peace, Prophetic daily habits, authentic Qur'an/Hadith wisdom, and calm focus backed by everyday science"
   language: "en"
-  tone: "warm, deeply calm, reverent, reflective everyday English (grade 6-7 clarity), zero academic jargon, authentic verified Qur'an & Sahih Hadith wisdom bridged naturally to everyday mind & habit science"
+  tone: "warm, friendly, calm, welcoming friend-over-tea conversational English (grade 6-7 clarity, natural contractions like you're/don't/let's, gentle breathing pauses, zero academic jargon), sharing authentic verified Qur'an & Sahih Hadith wisdom bridged naturally to everyday mind & habit science"
   cta_youtube: "Subscribe to HabitSains for daily Prophetic habits, Qur'an peace, and calm focus science. Share this reminder with someone who needs peace today."
   cta_social: "Save this Sunnah reminder for your week and share it with someone who needs calm today."
 
@@ -65,12 +65,13 @@ voiceover:
     meaningful lines, and leave viewers feeling calm and inspired—never loud, never
     rushed, never monotone. Read ONLY the spoken transcript below naturally:
   loudnorm: true
-  # Edge TTS fallback (verified warm calm narrators, zero rushed hype)
-  voice_long: "en-US-BrianNeural"
-  voice_shorts: "en-US-ChristopherNeural"
-  rate_long: "-6%"
-  rate_shorts: "-10%"
-  pitch: "+0Hz"
+  warm_eq: true
+  # Edge TTS primary conversational voices (verified warm friendly + exact WordBoundary sync)
+  voice_long: "en-US-BrianMultilingualNeural"
+  voice_shorts: "en-US-AndrewNeural"
+  rate_long: "-10%"
+  rate_shorts: "-14%"
+  pitch: "-1Hz"
   # Authentic Arabic Voiceover & Real Qur'an Qari Tilawah (100% Free!)
   arabic_recitation: true
   quran_reciter: "Alafasy_128kbps"

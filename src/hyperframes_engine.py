@@ -1673,6 +1673,7 @@ def render_hyperframes_video_for_pipeline(
         work_dir=work_dir,
         is_short=is_short,
         safe_cap=safe_cap,
+        warm_eq=bool(config.get("voiceover", {}).get("warm_eq", True)),
     )
 
     try:

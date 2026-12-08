@@ -125,6 +125,54 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "visual_theme": "nature_transform",
             },
         },
+        {
+            "topic": "Rajab Is Here: Why Allah Made 4 Sacred Months a Mental & Spiritual Pause",
+            "season": "rajab",
+            "angle": "How Allah marked four sacred months so busy hearts could slow down and heal",
+            "hook": "Hey friend, Rajab is almost here—ready for Allah's built-in quiet pause?",
+            "keywords": ["rajab", "sacred months", "quran 9:36", "spiritual reset", "calm"],
+            "dalil": {
+                "arabic": "مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ",
+                "transliteration": "Minha arba'atun hurum, dhalikad-dinul-qayyim, fala tazlimu fihinna anfusakum",
+                "translation": "Four of them are sacred. That is the right religion, so do not wrong yourselves during them.",
+                "citation": "QUR'AN 9:36",
+                "surah_or_book_ar": "سورة التوبة",
+                "badge_num": "9:36",
+                "is_excerpt": True,
+                "visual_theme": "nature_transform",
+            },
+        },
+        {
+            "topic": "The Dua Prophet Yunus Whispered in Total Darkness (Surah Al-Anbiya 21:87)",
+            "angle": "How owning our mistakes before Allah turns deep helplessness into calm relief",
+            "hook": "Feel trapped with nowhere to turn? Remember the short Dua from the dark sea.",
+            "keywords": ["dua yunus", "la ilaha illa anta", "anxiety relief", "quran 21:87", "hope"],
+            "dalil": {
+                "arabic": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+                "transliteration": "La ilaha illa Anta subhanaka inni kuntu minaz-zalimin",
+                "translation": "There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",
+                "citation": "QUR'AN 21:87",
+                "surah_or_book_ar": "سورة الأنبياء",
+                "badge_num": "21:87",
+                "is_excerpt": True,
+                "visual_theme": "nature_transform",
+            },
+        },
+        {
+            "topic": "Why Gentleness (Rifq) Heals Faster Than Harsh Self-Criticism (Sahih Muslim 2594)",
+            "angle": "Why kindness toward yourself and others builds lasting change faster than shame",
+            "hook": "Be honest—do you talk to yourself harsher than anyone else would?",
+            "keywords": ["rifq", "gentleness", "self compassion", "sahih muslim", "peace"],
+            "dalil": {
+                "arabic": "إِنَّ الرِّفْقَ لَا يَكُونُ فِي شَيْءٍ إِلَّا زَانَهُ، وَلَا يُنْزَعُ مِنْ شَيْءٍ إِلَّا شَانَهُ",
+                "transliteration": "Innar-rifqa la yakunu fi shay'in illa zanah, wa la yunza'u min shay'in illa shanah",
+                "translation": "Gentleness is not placed in anything except that it adorns it, nor removed except that it flaws it.",
+                "citation": "SAHIH MUSLIM 2594",
+                "surah_or_book_ar": "صحيح مسلم",
+                "badge_num": "2594",
+                "visual_theme": "nature_transform",
+            },
+        },
     ],
     "prophetic_habits": [
         {
@@ -199,6 +247,53 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "citation": "SUNAN IBN MAJAH 925",
                 "surah_or_book_ar": "سنن ابن ماجه",
                 "badge_num": "925",
+                "visual_theme": "prayer_sky",
+            },
+        },
+        {
+            "topic": "Welcome Rajab: How to Plant Calm Habits 60 Days Before Ramadan",
+            "season": "rajab",
+            "angle": "Why starting gentle daily habits in Rajab prepares your mind naturally for Ramadan",
+            "hook": "Want a calmer Ramadan? Start planting small peaceful habits right here in Rajab.",
+            "keywords": ["rajab", "pre ramadan", "sahih bukhari 3197", "prophetic habits", "consistency"],
+            "dalil": {
+                "arabic": "السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ",
+                "transliteration": "As-sanatu ithna 'ashara shahra, minha arba'atun hurum, wa Rajabu Mudaralladhi bayna Jumada wa Sha'ban",
+                "translation": "Twelve months form the year, four of them sacred, with Rajab standing between Jumada and Sha'ban.",
+                "citation": "SAHIH AL-BUKHARI 3197",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "3197",
+                "visual_theme": "prayer_sky",
+            },
+        },
+        {
+            "topic": "Why the Prophet Cherished Sha'ban Between Rajab and Ramadan (Nasa'i 2357)",
+            "season": "shaban",
+            "angle": "How quiet steady practice while everyone else forgets turns hidden days into peaceful strength",
+            "hook": "Most people skip straight past Sha'ban—here's why the Prophet cherished it deeply.",
+            "keywords": ["shaban", "rajab ramadan", "sunan nasai 2357", "fasting", "sunnah"],
+            "dalil": {
+                "arabic": "ذَٰلِكَ شَهْرٌ يَغْفُلُ النَّاسُ عَنْهُ بَيْنَ رَجَبٍ وَرَمَضَانَ",
+                "transliteration": "Dhalika shahrun yaghfulun-nasu 'anhu bayna Rajaba wa Ramadan",
+                "translation": "That is a month people overlook between Rajab and Ramadan, when deeds are raised to the Lord.",
+                "citation": "SUNAN AN-NASA'I 2357",
+                "surah_or_book_ar": "سنن النسائي",
+                "badge_num": "2357",
+                "visual_theme": "prayer_sky",
+            },
+        },
+        {
+            "topic": "Two Blessings Almost Everyone Wastes Without Noticing (Sahih Al-Bukhari 6412)",
+            "angle": "Why health and spare quiet hours slip away until we guard them.",
+            "hook": "We chase wealth nonstop, yet two priceless gifts slip quietly past us.",
+            "keywords": ["health", "free time", "time management", "sahih bukhari 6412", "sunnah"],
+            "dalil": {
+                "arabic": "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ",
+                "transliteration": "Ni'matani maghbunun fihima kathirun minan-nas, as-sihhatu wal-faragh",
+                "translation": "Two blessings often deceive people into losing out: good health and free time.",
+                "citation": "SAHIH AL-BUKHARI 6412",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "6412",
                 "visual_theme": "prayer_sky",
             },
         },
@@ -351,6 +446,53 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "visual_theme": "gold_obsidian",
             },
         },
+        {
+            "topic": "The Night Journey in Rajab: How Surah Al-Isra 17:1 Comforts a Heavy Heart",
+            "season": "rajab",
+            "angle": "How Al-Isra comforted a grieving heart and brought the gift of five prayers",
+            "hook": "Right after deepest grief, Allah lifted His Prophet—remember Al-Isra this Rajab.",
+            "keywords": ["isra miraj", "rajab", "surah al isra", "hope", "salah"],
+            "dalil": {
+                "arabic": "سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى",
+                "transliteration": "Subhanalladhi asra bi-'abdihi laylan minal-Masjidil-Harami ilal-Masjidil-Aqsa",
+                "translation": "Exalted is He who took His servant by night from Al-Masjid Al-Haram to Al-Masjid Al-Aqsa.",
+                "citation": "QUR'AN 17:1",
+                "surah_or_book_ar": "سورة الإسراء",
+                "badge_num": "17:1",
+                "is_excerpt": True,
+                "visual_theme": "gold_obsidian",
+            },
+        },
+        {
+            "topic": "When You Feel Forgotten: The Gentle Comfort of Surah Ad-Duha 93:3",
+            "angle": "How Surah Ad-Duha turns quiet loneliness into steady hope that relief is near",
+            "hook": "Ever feel quietly forgotten when doors keep closing? Listen gently to Surah Ad-Duha.",
+            "keywords": ["surah ad duha", "hope", "loneliness", "quran", "peace"],
+            "dalil": {
+                "arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+                "transliteration": "Ma wadda'aka Rabbuka wa ma qala",
+                "translation": "Your Lord has not forsaken you, nor has He grown displeased.",
+                "citation": "QUR'AN 93:3",
+                "surah_or_book_ar": "سورة الضحى",
+                "badge_num": "93:3",
+                "visual_theme": "gold_obsidian",
+            },
+        },
+        {
+            "topic": "Why Late-Night Quiet (Tahajjud) Calms a Scattered Mind (Muzzammil 73:6)",
+            "angle": "Rising calmly in night stillness anchors your scattered thoughts clearly",
+            "hook": "Why do ten quiet night minutes settle what busy days can't fix?",
+            "keywords": ["tahajjud", "night prayer", "surah muzzammil", "clarity", "quran"],
+            "dalil": {
+                "arabic": "إِنَّ نَاشِئَةَ اللَّيْلِ هِيَ أَشَدُّ وَطْئًا وَأَقْوَمُ قِيلًا",
+                "transliteration": "Inna nashi'atal-layli hiya ashaddu wat'an wa aqwamu qila",
+                "translation": "The hours of night touch the heart deeper and steady your words.",
+                "citation": "QUR'AN 73:6",
+                "surah_or_book_ar": "سورة المزمل",
+                "badge_num": "73:6",
+                "visual_theme": "gold_obsidian",
+            },
+        },
     ],
     "sunnah_particle_map": [
         {
@@ -429,6 +571,53 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "particle_shapes": ["crescent_stars", "balance_scale", "sunrise_horizon", "summary_constellation"],
             },
         },
+        {
+            "topic": "The 3-Month Sacred Blueprint: Rajab, Sha'ban, and Ramadan Habit Science",
+            "season": "rajab",
+            "angle": "Why gradual 90-day spiritual preparation beats last-minute Ramadan burnout every time",
+            "hook": "Why wait until the first night of Ramadan to start building calm habits?",
+            "keywords": ["rajab", "shaban", "ramadan prep", "taqwa", "habit blueprint"],
+            "dalil": {
+                "arabic": "وَتَزَوَّدُوا فَإِنَّ خَيْرَ الزَّادِ التَّقْوَىٰ",
+                "transliteration": "Wa tazawwadu fa-inna khayraz-zadit-taqwa",
+                "translation": "And take provisions for the journey, for indeed the best provision is mindful Taqwa.",
+                "citation": "QUR'AN 2:197",
+                "surah_or_book_ar": "سورة البقرة",
+                "badge_num": "2:197",
+                "is_excerpt": True,
+                "particle_shapes": ["crescent_stars", "balance_scale", "sunrise_horizon", "summary_constellation"],
+            },
+        },
+        {
+            "topic": "Your Body Has a Right Over You: The Sunnah Cure for Burnout (Bukhari 1968)",
+            "angle": "How honoring rest, family, and worship in balance cures chronic hustle guilt",
+            "hook": "Think burning yourself out proves devotion? The Prophet lovingly corrected that exact mindset.",
+            "keywords": ["burnout cure", "balance", "body rights", "sahih bukhari 1968", "sunnah"],
+            "dalil": {
+                "arabic": "إِنَّ لِرَبِّكَ عَلَيْكَ حَقًّا، وَلِنَفْسِكَ عَلَيْكَ حَقًّا، وَلِأَهْلِكَ عَلَيْكَ حَقًّا، فَأَعْطِ كُلَّ ذِي حَقٍّ حَقَّهُ",
+                "transliteration": "Inna li-Rabbika 'alayka haqqa, wa li-nafsika 'alayka haqqa, wa li-ahlika 'alayka haqqa, fa-a'ti kulla dhi haqqin haqqah",
+                "translation": "Surely your Lord has a right over you, your soul has a right, and your family has a right—give each its due.",
+                "citation": "SAHIH AL-BUKHARI 1968",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "1968",
+                "particle_shapes": ["crescent_stars", "balance_scale", "brain_light", "summary_constellation"],
+            },
+        },
+        {
+            "topic": "The Believer's Two-Way Mindset: Shukr and Sabr in Every Season (Muslim 2999)",
+            "angle": "How pairing gratitude in ease with patience in trials keeps your mind balanced anywhere",
+            "hook": "What if both good days and hard days could build your inner peace?",
+            "keywords": ["shukr", "sabr", "believer mindset", "sahih muslim 2999", "resilience"],
+            "dalil": {
+                "arabic": "عَجَبًا لِأَمْرِ الْمُؤْمِنِ إِنَّ أَمْرَهُ كُلَّهُ خَيْرٌ، إِنْ أَصَابَتْهُ سَرَّاءُ شَكَرَ وَإِنْ أَصَابَتْهُ ضَرَّاءُ صَبَرَ",
+                "transliteration": "Ajaban li-amril-mu'min, inna amrahu kullahu khayr; in asabathu sarra'u shakara wa in asabathu darra'u sabar",
+                "translation": "Wondrous is the believer's affair: all of it is good, through gratitude in ease and patience in hardship.",
+                "citation": "SAHIH MUSLIM 2999",
+                "surah_or_book_ar": "صحيح مسلم",
+                "badge_num": "2999",
+                "particle_shapes": ["crescent_stars", "balance_scale", "sunrise_horizon", "summary_constellation"],
+            },
+        },
     ],
     "hadith_cinematic_story": [
         {
@@ -504,6 +693,51 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "badge_num": "25:63",
             },
         },
+        {
+            "topic": "Rajab Reflection: Leaving Self-Harm Behind to Protect Your Heart (9:36)",
+            "season": "rajab",
+            "angle": "Why avoiding silent harm and harsh habits in Rajab guards clarity and mercy",
+            "hook": "Friend, look closer at what Allah really meant in Surah At-Tawbah 9:36.",
+            "keywords": ["rajab", "tawbah 9:36", "self protection", "mercy", "heart peace"],
+            "dalil": {
+                "arabic": "فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ ۚ وَاعْلَمُوا أَنَّ اللَّهَ مَعَ الْمُتَّقِينَ",
+                "transliteration": "Fala tazlimu fihinna anfusakum, wa'lamu annallaha ma'al-muttaqin",
+                "translation": "So do not wrong yourselves within these sacred months, and know Allah stands with the mindful.",
+                "citation": "QUR'AN 9:36",
+                "surah_or_book_ar": "سورة التوبة",
+                "badge_num": "9:36",
+                "is_excerpt": True,
+            },
+        },
+        {
+            "topic": "Real Strength Isn't Loud: Self-Control When Anger Hits (Bukhari 6114)",
+            "angle": "Why holding steady for five quiet seconds takes greater courage than reacting loudly",
+            "hook": "Ever notice how reacting in anger only leaves regret? Real strength looks much quieter.",
+            "keywords": ["anger", "self control", "strength", "sahih bukhari 6114", "calm"],
+            "dalil": {
+                "arabic": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+                "transliteration": "Laysash-shadidu bis-sura'ah, innamash-shadidulladhi yamliku nafsahu 'indal-ghadab",
+                "translation": "True strength is not winning fights, but controlling yourself when anger hits.",
+                "citation": "SAHIH AL-BUKHARI 6114",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "6114",
+            },
+        },
+        {
+            "topic": "Why Secret Charity Heals Your Heart Quieter Than Public Praise (2:271)",
+            "angle": "How giving quietly when nobody watches frees your mind from chasing likes or applause",
+            "hook": "Notice how tiring it feels chasing applause? One hidden kindness heals that fast.",
+            "keywords": ["secret charity", "ikhlas", "sincerity", "quran 2:271", "peace"],
+            "dalil": {
+                "arabic": "وَإِن تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَّكُمْ",
+                "transliteration": "Wa in tukhfuha wa tu'tuhal-fuqara'a fahuwa khayrun lakum",
+                "translation": "And if you conceal your charity and give it quietly to those in need, that is far better for you.",
+                "citation": "QUR'AN 2:271",
+                "surah_or_book_ar": "سورة البقرة",
+                "badge_num": "2:271",
+                "is_excerpt": True,
+            },
+        },
     ],
     "islamic_science_qa_pov": [
         {
@@ -574,6 +808,50 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "citation": "SAHIH AL-BUKHARI 6407",
                 "surah_or_book_ar": "صحيح البخاري",
                 "badge_num": "6407",
+            },
+        },
+        {
+            "topic": "Why Starting a 60-Day Habit Reset in Rajab Beats Last-Minute Willpower",
+            "season": "rajab",
+            "angle": "Why gradual 60-day practice from Rajab wires calm habits before Ramadan even begins",
+            "hook": "Ever wonder why last-minute Ramadan willpower crashes? Here is why starting in Rajab works.",
+            "keywords": ["rajab", "60 day habit", "ramadan prep", "islamic science", "bukhari 6464"],
+            "dalil": {
+                "arabic": "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
+                "transliteration": "Ahabbul a'mali ilallahi adwamuha wa in qall",
+                "translation": "The most beloved deeds to Allah are the most consistent, even if they are small.",
+                "citation": "SAHIH AL-BUKHARI 6464",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "6464",
+            },
+        },
+        {
+            "topic": "Why Did the Prophet Say One Organ Decides the Health of Your Whole Body? (Bukhari 52)",
+            "angle": "How calming your heart settles your stress chemistry, breathing rhythm, and daily focus",
+            "hook": "Wait—one small organ inside your chest shapes your whole day? Listen closely.",
+            "keywords": ["heart health", "mudghah", "islamic science", "sahih bukhari 52", "calm"],
+            "dalil": {
+                "arabic": "أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ",
+                "transliteration": "Ala wa inna fil-jasadi mudghatan idha salahat salahal-jasadu kulluh, ala wa hiyal-qalb",
+                "translation": "Inside the body is a piece of flesh—when it heals, your whole body heals: it's the heart.",
+                "citation": "SAHIH AL-BUKHARI 52",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "52",
+            },
+        },
+        {
+            "topic": "Why Does the Qur'an Call Pure Honey a Healing for Humanity? (Surah An-Nahl 16:69)",
+            "angle": "How raw honey gently supports gut balance, smooth calm energy, and restorative sleep",
+            "hook": "Why did the Qur'an highlight a spoon of honey fourteen centuries ago?",
+            "keywords": ["honey healing", "sunnah nutrition", "islamic science", "quran 16:69", "health"],
+            "dalil": {
+                "arabic": "يَخْرُجُ مِن بُطُونِهَا شَرَابٌ مُّخْتَلِفٌ أَلْوَانُهُ فِيهِ شِفَاءٌ لِّلنَّاسِ",
+                "transliteration": "Yakhruju min butuniha sharabun mukhtalifun alwanuhu fihi shifa'un lin-nas",
+                "translation": "From their bellies emerges a drink of varying colors in which there is genuine healing for people.",
+                "citation": "QUR'AN 16:69",
+                "surah_or_book_ar": "سورة النحل",
+                "badge_num": "16:69",
+                "is_excerpt": True,
             },
         },
     ],
@@ -866,23 +1144,76 @@ def _rank_topic_with_gemini(
         return None
 
 
+def gregorian_to_hijri(year: int, month: int, day: int) -> tuple[int, int, int]:
+    """Convert civil Gregorian date (Y, M, D) to tabular Hijri (year, month, day) with zero dependencies."""
+    jd = (
+        (1461 * (year + 4800 + (month - 14) // 12)) // 4
+        + (367 * (month - 2 - 12 * ((month - 14) // 12))) // 12
+        - (3 * ((year + 4900 + (month - 14) // 12) // 100)) // 4
+        + day
+        - 32075
+    )
+    l = jd - 1948440 + 10632
+    n = (l - 1) // 10631
+    l = l - 10631 * n + 354
+    j = ((10985 - l) // 5316) * ((50 * l) // 17719) + (l // 5670) * ((43 * l) // 15238)
+    l = l - ((30 - j) // 15) * ((17719 * j) // 50) - (j // 16) * ((15238 * j) // 43) + 29
+    hm = (24 * l) // 709
+    hd = l - (709 * hm) // 24
+    hy = 30 * n + j - 30
+    return hy, hm, hd
+
+
+def get_active_islamic_seasons(now_dt: datetime | None = None) -> set[str]:
+    """Return active Islamic calendar seasons (starting ~8 days ahead of each sacred month)."""
+    dt = now_dt or datetime.now(timezone.utc)
+    _, hm, hd = gregorian_to_hijri(dt.year, dt.month, dt.day)
+    active: set[str] = set()
+    if (hm == 6 and hd >= 22) or hm == 7:
+        active.add("rajab")
+    if (hm == 7 and hd >= 24) or hm == 8:
+        active.add("shaban")
+    if (hm == 8 and hd >= 22) or hm == 9:
+        active.add("ramadan")
+    if (hm == 11 and hd >= 24) or (hm == 12 and hd <= 13):
+        active.add("dhul_hijjah")
+    if (hm == 12 and hd >= 25) or (hm == 1 and hd <= 15):
+        active.add("muharram")
+    return active
+
+
 def _pick_from_pillar_bank(
     pillar: dict[str, str],
     used_slugs: set[str],
     now_iso: str,
     used_topics: list[str] | None = None,
+    now_dt: datetime | None = None,
 ) -> TopicIdea:
     pillar_id = pillar.get("id", "prophetic_habits")
     pillar_label = pillar.get("label", "Prophetic Habits & Daily Sunnah")
     bank = PILLAR_TOPIC_BANKS.get(pillar_id) or PILLAR_TOPIC_BANKS["prophetic_habits"]
     prev_topics = used_topics or []
-    chosen = next((item for item in bank if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)), None)
+    active_seasons = get_active_islamic_seasons(now_dt)
+
+    unused_in_bank = [item for item in bank if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)]
+    chosen = next((item for item in unused_in_bank if str(item.get("season") or "").lower() in active_seasons), None)
     if chosen is None:
-        # Try any unused topic across other banks before wrapping around
-        for alt_bank in PILLAR_TOPIC_BANKS.values():
-            chosen = next((item for item in alt_bank if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)), None)
-            if chosen is not None:
-                break
+        chosen = next((item for item in unused_in_bank if not item.get("season")), None)
+    if chosen is None and unused_in_bank:
+        chosen = unused_in_bank[0]
+    if chosen is None:
+        # Try any active-season or evergreen unused topic across other banks before wrapping around
+        all_other_unused = [
+            item
+            for alt_bank in PILLAR_TOPIC_BANKS.values()
+            for item in alt_bank
+            if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)
+        ]
+        chosen = next((item for item in all_other_unused if str(item.get("season") or "").lower() in active_seasons), None)
+        if chosen is None:
+            chosen = next((item for item in all_other_unused if not item.get("season")), None)
+        if chosen is None and all_other_unused:
+            chosen = all_other_unused[0]
     if chosen is None:
         chosen = bank[len(used_slugs) % len(bank)]
 
@@ -906,6 +1237,7 @@ def select_topic(
     manual_topic: str | None = None,
     manual_angle: str | None = None,
     preferred_pillar: str | None = None,
+    now_dt: datetime | None = None,
 ) -> TopicIdea:
     now_iso = datetime.now(timezone.utc).isoformat()
     channel = config.get("channel", {})
@@ -992,7 +1324,7 @@ def select_topic(
         bank = PILLAR_TOPIC_BANKS[pillar_id]
         has_fresh_verified = any(not _is_near_duplicate_topic(item["topic"], used_topics, used_slugs) for item in bank)
         if has_fresh_verified:
-            return _pick_from_pillar_bank(pillar, used_slugs, now_iso, used_topics=used_topics)
+            return _pick_from_pillar_bank(pillar, used_slugs, now_iso, used_topics=used_topics, now_dt=now_dt)
 
     candidates = discover_trending_candidates(config)
     fresh = [c for c in candidates if not _is_near_duplicate_topic(c["title"], used_topics, used_slugs)]
@@ -1012,7 +1344,7 @@ def select_topic(
     # For English HabitSains: NEVER dump raw academic Google News titles straight into a video!
     # Always select a crisp, zero-jargon, everyday topic from the active rotating pillar bank.
     if lang == "en":
-        return _pick_from_pillar_bank(pillar, used_slugs, now_iso, used_topics=used_topics)
+        return _pick_from_pillar_bank(pillar, used_slugs, now_iso, used_topics=used_topics, now_dt=now_dt)
 
     if pool:
         top = pool[0]

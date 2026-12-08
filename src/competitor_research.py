@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from src.config_loader import get_project_paths, load_config, slugify
-from src.ideation import PILLAR_TOPIC_BANKS, load_history
+from src.ideation import PILLAR_TOPIC_BANKS, get_active_islamic_seasons, load_history
 from src.media_assets import resolve_pregenerated_episode_art
 
 WIB = timezone(timedelta(hours=7))
@@ -156,16 +156,29 @@ def build_weekly_draft_queue(
     ids = [str(p.get("id")) for p in rot if isinstance(p, dict) and p.get("id")]
     start_idx = (ids.index(last_pillar) + 1) % len(ids) if (last_pillar in ids and ids) else 0
 
+    active_seasons = get_active_islamic_seasons()
     queues: dict[str, list[dict[str, Any]]] = {}
     for pid in ids:
         bank = PILLAR_TOPIC_BANKS.get(pid) or []
         unused = [item for item in bank if str(item.get("topic") or "").strip().lower() not in published]
         if unused:
-            queues[pid] = unused
+            queues[pid] = sorted(
+                unused,
+                key=lambda item: (
+                    0
+                    if str(item.get("season") or "").lower() in active_seasons
+                    else (1 if not item.get("season") else 2)
+                ),
+            )
         else:
             queues[pid] = sorted(
                 list(bank),
-                key=lambda item: last_seen.get(str(item.get("topic") or "").strip().lower(), -1),
+                key=lambda item: (
+                    0
+                    if str(item.get("season") or "").lower() in active_seasons
+                    else 1,
+                    last_seen.get(str(item.get("topic") or "").strip().lower(), -1),
+                ),
             )
 
     drafts: list[dict[str, Any]] = []

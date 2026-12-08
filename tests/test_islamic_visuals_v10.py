@@ -39,7 +39,7 @@ class TestIslamicVisualsV10(unittest.TestCase):
         total = 0
         seen_citations: set[str] = set()
         for pillar_id, bank in PILLAR_TOPIC_BANKS.items():
-            self.assertEqual(len(bank), 5, f"Pillar {pillar_id} should have 5 curated verified topics")
+            self.assertGreaterEqual(len(bank), 5, f"Pillar {pillar_id} should have >= 5 curated verified topics")
             for item in bank:
                 total += 1
                 dalil = item.get("dalil")
@@ -52,8 +52,8 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 cit = dalil.get("citation", "")
                 self.assertTrue(len(cit) >= 8, f"Expected verified citation in {item['topic']}")
                 seen_citations.add(cit)
-        self.assertEqual(total, 35)
-        self.assertGreaterEqual(len(seen_citations), 32)
+        self.assertGreaterEqual(total, 53)
+        self.assertGreaterEqual(len(seen_citations), 46)
 
     def test_amiri_calligraphy_fonts_bundled_and_embeddable(self) -> None:
         css = _load_amiri_font_css()
@@ -843,8 +843,8 @@ class TestIslamicVisualsV10(unittest.TestCase):
         cfg = load_config()
         vo_cfg = cfg["voiceover"]
         self.assertEqual(vo_cfg["provider"], "edge_tts")
-        self.assertEqual(vo_cfg["rate_shorts"], "-10%")
-        self.assertEqual(vo_cfg["rate_long"], "-6%")
+        self.assertLessEqual(int(str(vo_cfg["rate_shorts"]).rstrip("%")), -10)
+        self.assertLessEqual(int(str(vo_cfg["rate_long"]).rstrip("%")), -6)
         shorts_cfg = cfg["video"]["shorts"]
         self.assertGreaterEqual(int(shorts_cfg["max_duration_sec"]), 50)
         self.assertGreaterEqual(float(shorts_cfg["padding_after_audio_sec"]), 0.45)
@@ -1031,6 +1031,73 @@ class TestIslamicVisualsV10(unittest.TestCase):
             qa = run_hyperframes_check(pdir, timeout_sec=60)
             self.assertTrue(qa.get("ok"), f"HyperFrames QA failed: {qa}")
             self.assertEqual(qa.get("error_count"), 0)
+
+    def test_v217_friendly_human_voice_eq_and_rajab_seasonal_topics(self) -> None:
+        import inspect
+        from datetime import datetime, timezone
+        from src import islamic_visual_engine as ive
+        from src import voiceover
+        from src.ideation import TopicIdea, get_active_islamic_seasons, gregorian_to_hijri
+        from src.islamic_story_acts import resolve_ab_reflection_choice
+        from src.scriptwriter import _build_english_fallback, _tighten_shorts_narration
+
+        cfg = load_config()
+        vo_cfg = cfg["voiceover"]
+        self.assertIn(vo_cfg["voice_shorts"], ("en-US-AndrewNeural", "en-US-BrianMultilingualNeural"))
+        self.assertIn(vo_cfg["voice_long"], ("en-US-AndrewNeural", "en-US-BrianMultilingualNeural"))
+        self.assertEqual(vo_cfg["pitch"], "-1Hz")
+        self.assertTrue(vo_cfg.get("warm_eq"))
+
+        src_concat = inspect.getsource(voiceover._concat_audio_with_pauses)
+        src_asm = inspect.getsource(ive._assemble_bilingual_voice_and_timeline)
+        self.assertIn("WARM_FRIENDLY_VOICE_EQ", src_concat)
+        self.assertIn("WARM_FRIENDLY_VOICE_EQ", src_asm)
+
+        # Verify civil Hijri calendar conversion & seasonal routing (Rajab 1448H starts ~Dec 10, 2026)
+        self.assertEqual(gregorian_to_hijri(2026, 12, 8), (1448, 6, 29))
+        self.assertIn("rajab", get_active_islamic_seasons(datetime(2026, 12, 8, tzinfo=timezone.utc)))
+        self.assertIn("rajab", get_active_islamic_seasons(datetime(2026, 12, 15, tzinfo=timezone.utc)))
+        self.assertIn("shaban", get_active_islamic_seasons(datetime(2027, 1, 15, tzinfo=timezone.utc)))
+        self.assertIn("ramadan", get_active_islamic_seasons(datetime(2027, 2, 12, tzinfo=timezone.utc)))
+
+        # Verify every active pillar selects its Rajab topic in early Dec 2026 when unused,
+        # and does not select off-season Sha'ban before late Rajab!
+        active_pillars = (
+            "minute_wisdom_dua",
+            "prophetic_habits",
+            "quran_mental_peace",
+            "sunnah_particle_map",
+            "hadith_cinematic_story",
+            "islamic_science_qa_pov",
+        )
+        with tempfile.TemporaryDirectory() as td:
+            hist = Path(td) / "history.json"
+            hist.write_text("[]", encoding="utf-8")
+            dec8 = datetime(2026, 12, 8, tzinfo=timezone.utc)
+            for pid in active_pillars:
+                picked = select_topic(cfg, hist, preferred_pillar=pid, now_dt=dec8)
+                self.assertIn("rajab", picked.topic.lower(), f"Expected Rajab seasonal topic for {pid}, got {picked.topic}")
+
+            # Once all Rajab topics in prophetic_habits are used, Dec 8 must pick evergreen healthy topic (not off-season Sha'ban!)
+            rajab_hist = [{"topic": it["topic"], "pillar": "prophetic_habits"} for it in PILLAR_TOPIC_BANKS["prophetic_habits"] if it.get("season") == "rajab"]
+            hist.write_text(json.dumps(rajab_hist), encoding="utf-8")
+            next_p2 = select_topic(cfg, hist, preferred_pillar="prophetic_habits", now_dt=dec8)
+            self.assertNotIn("sha'ban", next_p2.topic.lower())
+
+        # All 53 topics build cleanly (<=65 words, 0 '...') and have specific non-generic A/B CTA choices
+        for pid in active_pillars:
+            for item in PILLAR_TOPIC_BANKS[pid]:
+                idea = TopicIdea(
+                    topic=item["topic"], angle=item["angle"], hook=item["hook"],
+                    source="test", pillar=pid, pillar_label=pid, dalil=item["dalil"],
+                )
+                bp = _build_english_fallback(idea, cfg)
+                ab = resolve_ab_reflection_choice({"topic": item["topic"], "angle": item["angle"], "pillar": pid, "dalil": item["dalil"]})
+                self.assertNotEqual(ab["option_a"], "CALM SUNNAH", f"Expected bespoke A/B CTA for {item['topic']}")
+                sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid)
+                self.assertLessEqual(sum(len(s["narration"].split()) for s in sc), 65, f"{item['topic']} > 65 words")
+                for s in sc:
+                    self.assertNotIn("...", s["narration"])
 
 
 if __name__ == "__main__":

@@ -171,6 +171,7 @@ ISLAMIC ACCURACY, ADAB & PLAIN-ENGLISH RULES (NON-NEGOTIABLE):
 1. ZERO FABRICATION: NEVER guess or invent Qur'an verse numbers or Hadith numbers. Anchor strictly to the Verified Citation above.
 2. ADAB & RESPECT: Speak of Allah and Prophet Muhammad (peace be upon him) with sincere reverence and calm warmth. In EVERY `visual_prompt`, strictly forbid depicting Prophets, sacred figures, or human faces—use luminous mosque silhouettes, twilight skies, water reflections, starlight, Islamic geometry, rain, meadows, or glowing symbolic light instead.
 3. PLAIN EVERYDAY ENGLISH (GRADE 6-7 CLARITY): Warm, soulful, short spoken sentences—ZERO textbook jargon! STRICTLY FORBIDDEN words anywhere in titles or narration: "prefrontal cortex", "amygdala", "coupling", "neural correlates", "cognitive load", "memory consolidation", "executive function", "ultradian", "melatonin", "cortical", "bandwidth".
+4. WARM FRIENDLY HUMAN CONVERSATION: Write every spoken narration line like a kind, relaxed, encouraging friend sharing peaceful wisdom over tea—never a stiff textbook or shouting hype anchor. Use gentle everyday contractions ("you're", "don't", "it's", "here's", "let's") and clean punctuation pauses where a person naturally breathes.
 
 Return ONLY valid JSON with this exact schema:
 {{
@@ -505,9 +506,9 @@ _DANGLING_TAIL_WORDS: frozenset[str] = frozenset({
     "after", "inside", "outside", "without", "within", "through", "about",
     "say", "says", "said", "calls", "called", "change", "changes", "sharpens",
     "steadies", "interrupts", "remembers", "creates", "frees", "restores",
-    "brings", "aligns", "proclaimed", "hidden", "deep", "focused", "steady",
-    "morning", "afternoon", "entire", "one", "own", "alone",
-    "exact", "mature", "daily", "quiet", "mental", "emotional", "lasting",
+    "brings", "aligns", "proclaimed", "hidden", "morning", "afternoon",
+    "entire", "one", "own", "alone",
+    "exact", "mature", "daily", "mental", "emotional", "lasting",
     "beneficial", "pure", "accepted", "natural", "physical", "massive",
     "pointless", "nervous", "simple", "warm", "bright", "strong", "real",
 })
@@ -590,11 +591,13 @@ def _readable_ab_text(val: str) -> str:
     txt = re.sub(r"\bi\b", "I", txt)
     for proper, disp in (
         ("allah", "Allah"), ("quran", "Qur'an"), ("qur'an", "Qur'an"), ("sunnah", "Sunnah"),
+        ("rajab", "Rajab"), ("shaban", "Sha'ban"), ("sha'ban", "Sha'ban"), ("ramadan", "Ramadan"),
+        ("yunus", "Yunus"), ("ad-duha", "Ad-Duha"), ("shukr", "Shukr"), ("sabr", "Sabr"),
         ("fajr", "Fajr"), ("sujood", "Sujood"), ("wudu", "Wudu"), ("dhikr", "Dhikr"),
         ("dua", "Dua"), ("salah", "Salah"), ("qailulah", "Qailulah"), ("friday", "Friday"),
         ("monday", "Monday"), ("hasbunallah", "Hasbunallah"), ("alhamdulillah", "Alhamdulillah"),
-        ("ameen", "Ameen"), ("islam", "Islam"), ("mon", "Mon"), ("thurs", "Thurs"),
-        ("niyyah", "Niyyah"),
+        ("ameen", "Ameen"), ("islam", "Islam"), ("mon", "Mon"), ("thurs", "Thurs"), ("thu", "Thu"),
+        ("niyyah", "Niyyah"), ("his", "His"),
     ):
         txt = re.sub(rf"\b{re.escape(proper)}\b", disp, txt, flags=re.IGNORECASE)
     return txt

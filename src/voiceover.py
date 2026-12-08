@@ -13,6 +13,15 @@ from typing import Any
 import edge_tts
 
 
+WARM_FRIENDLY_VOICE_EQ = (
+    "highpass=f=75,"
+    "equalizer=f=180:width_type=o:width=1.4:g=2.2,"
+    "equalizer=f=3200:width_type=o:width=1.6:g=-1.2,"
+    "equalizer=f=7500:width_type=o:width=1.2:g=-2.0,"
+    "acompressor=threshold=-20dB:ratio=2.2:attack=15:release=140:makeup=1.5"
+)
+
+
 @dataclass
 class SceneAudioResult:
     scene_no: int
@@ -408,13 +417,21 @@ def _build_srt_entries(
     return entries
 
 
-def _concat_audio_with_pauses(scene_mp3s: list[Path], out_master: Path, pause_sec: float, loudnorm: bool = True) -> None:
-    af_filter = "loudnorm=I=-16:TP=-1.5:LRA=11" if loudnorm else None
+def _concat_audio_with_pauses(
+    scene_mp3s: list[Path],
+    out_master: Path,
+    pause_sec: float,
+    loudnorm: bool = True,
+    warm_eq: bool = True,
+) -> None:
+    af_parts: list[str] = []
+    if warm_eq:
+        af_parts.append(WARM_FRIENDLY_VOICE_EQ)
+    if loudnorm:
+        af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11")
 
     if len(scene_mp3s) == 1:
-        filters = [f"apad=pad_dur={pause_sec:.2f}"]
-        if af_filter:
-            filters.append(af_filter)
+        filters = [f"apad=pad_dur={pause_sec:.2f}"] + af_parts
         cmd = [
             "ffmpeg",
             "-y",
@@ -472,8 +489,8 @@ def _concat_audio_with_pauses(scene_mp3s: list[Path], out_master: Path, pause_se
         "-i",
         str(concat_list),
     ]
-    if af_filter:
-        cmd.extend(["-af", af_filter])
+    if af_parts:
+        cmd.extend(["-af", ",".join(af_parts)])
     cmd.extend(["-c:a", "libmp3lame", "-b:a", "192k", str(out_master)])
 
     subprocess.run(cmd, capture_output=True, check=True)
@@ -491,10 +508,11 @@ async def _generate_track_async(
     vid_cfg = config.get("video", {}).get("shorts" if is_short else "youtube_long", {})
     desired_provider = str(vo_cfg.get("provider", "edge_tts")).lower().strip()
     loudnorm = bool(vo_cfg.get("loudnorm", True))
+    warm_eq = bool(vo_cfg.get("warm_eq", True))
 
-    edge_voice = vo_cfg.get("voice_shorts" if is_short else "voice_long", "en-US-BrianNeural")
-    edge_rate = vo_cfg.get("rate_shorts" if is_short else "rate_long", "-10%" if is_short else "-6%")
-    edge_pitch = vo_cfg.get("pitch", "+0Hz")
+    edge_voice = vo_cfg.get("voice_shorts" if is_short else "voice_long", "en-US-AndrewNeural" if is_short else "en-US-BrianMultilingualNeural")
+    edge_rate = vo_cfg.get("rate_shorts" if is_short else "rate_long", "-14%" if is_short else "-10%")
+    edge_pitch = vo_cfg.get("pitch", "-1Hz")
     pause_sec = float(vid_cfg.get("padding_after_audio_sec", 0.50 if is_short else 0.65))
     words_per_chunk = 4 if is_short else 6
 
@@ -526,10 +544,11 @@ async def _generate_track_async(
         nonlocal edge_voice
         fallback_voices = list(dict.fromkeys([
             edge_voice,
+            "en-US-AndrewNeural",
+            "en-US-BrianMultilingualNeural",
             "en-US-BrianNeural",
-            "en-US-ChristopherNeural",
-            "en-US-GuyNeural",
             "en-US-AvaNeural",
+            "en-US-ChristopherNeural",
         ]))
         timings_out: list[dict[str, Any]] = []
         edge_ok = False
@@ -622,7 +641,7 @@ async def _generate_track_async(
         )
 
     master_mp3 = out_dir / "voiceover.mp3"
-    _concat_audio_with_pauses(scene_files, master_mp3, pause_sec=pause_sec, loudnorm=loudnorm)
+    _concat_audio_with_pauses(scene_files, master_mp3, pause_sec=pause_sec, loudnorm=loudnorm, warm_eq=warm_eq)
     total_dur = probe_duration_sec(master_mp3)
 
     srt_entries = _build_srt_entries(scene_results, pause_sec=pause_sec, words_per_chunk=words_per_chunk)

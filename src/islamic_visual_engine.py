@@ -43,7 +43,7 @@ from src.islamic_visual_templates_extra import (
 )
 from src.paper_craft_motion import build_paper_craft_25d_html
 from src.sfx_engine import mix_nature_voice_soundscape
-from src.voiceover import TrackAudioBundle, probe_duration_sec
+from src.voiceover import TrackAudioBundle, WARM_FRIENDLY_VOICE_EQ, probe_duration_sec
 
 ISLAMIC_VISUAL_MODES: tuple[str, ...] = (
     "islamic_nature_transform",
@@ -1800,6 +1800,7 @@ def _assemble_bilingual_voice_and_timeline(
     work_dir: Path,
     is_short: bool,
     safe_cap: float,
+    warm_eq: bool = True,
 ) -> tuple[Path, list[dict[str, Any]], list[dict[str, Any]], dict[str, Any] | None, float]:
     """Assemble bilingual English + Authentic Arabic (1.00x untouched!) voiceover WAV + exact synced timeline."""
     scene_results = audio_bundle.scene_results or []
@@ -1811,6 +1812,8 @@ def _assemble_bilingual_voice_and_timeline(
         tempo = min(max(raw_dur / safe_cap, 1.01), 1.06) if (is_short and raw_dur > safe_cap) else 1.0
         out_wav = work_dir / "master_en_voice.wav"
         af = [f"atempo={tempo:.4f}"] if tempo > 1.01 else []
+        if warm_eq:
+            af.append(WARM_FRIENDLY_VOICE_EQ)
         af.append("aformat=sample_rates=48000:channel_layouts=stereo")
         subprocess.run(
             ["ffmpeg", "-y", "-i", str(master_audio), "-af", ",".join(af), "-c:a", "pcm_s16le", str(out_wav)],
@@ -1855,6 +1858,8 @@ def _assemble_bilingual_voice_and_timeline(
     for idx, sr in enumerate(scene_results):
         en_wav = work_dir / f"_en_sc_{idx:02d}.wav"
         af_parts = [f"atempo={en_tempo:.4f}"] if en_tempo > 1.01 else []
+        if warm_eq:
+            af_parts.append(WARM_FRIENDLY_VOICE_EQ)
         af_parts.append("loudnorm=I=-16:TP=-1.5:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo")
         subprocess.run(
             ["ffmpeg", "-y", "-i", str(sr.audio_path), "-af", ",".join(af_parts), "-c:a", "pcm_s16le", str(en_wav)],
@@ -1995,6 +2000,7 @@ def render_islamic_visual_video_for_pipeline(
         work_dir=work_dir,
         is_short=is_short,
         safe_cap=safe_cap,
+        warm_eq=bool(config.get("voiceover", {}).get("warm_eq", True)),
     )
 
     # Keep exported subtitles.srt 100% synced with the final bilingual audio timeline (including Arabic recitation!)
