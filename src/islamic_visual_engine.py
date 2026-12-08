@@ -117,6 +117,90 @@ def _extract_audio_rms_envelope(audio_path: Path, fps: int, duration_sec: float)
     return smooth
 
 
+def _group_timed_words_into_captions(
+    words_timed: list[dict[str, Any]],
+    is_short: bool,
+) -> list[dict[str, Any]]:
+    """Group word timestamps into readable phrase chunks without rapid flicker or 1-word orphans."""
+    if not words_timed:
+        return []
+    max_words_line = 5 if is_short else 6
+    max_chars_line = 30 if is_short else 44
+    captions_out: list[dict[str, Any]] = []
+    chunk_buf: list[dict[str, Any]] = []
+
+    def _flush() -> None:
+        nonlocal chunk_buf
+        if not chunk_buf:
+            return
+        st = round(float(chunk_buf[0]["s"]), 3)
+        en = round(max(float(chunk_buf[-1]["e"]), st + 0.30), 3)
+        captions_out.append({"start": st, "end": en, "words": list(chunk_buf)})
+        chunk_buf = []
+
+    for idx_w, wt in enumerate(words_timed):
+        w_txt = str(wt.get("w", "")).strip()
+        if not w_txt:
+            continue
+        is_last = idx_w == (len(words_timed) - 1)
+        if chunk_buf:
+            cur_chars = len(" ".join(str(x.get("w", "")).strip() for x in chunk_buf))
+            next_words = len(chunk_buf) + 1
+            next_chars = cur_chars + 1 + len(w_txt)
+            allow_last_glue = is_last and next_words <= (max_words_line + 1) and next_chars <= (max_chars_line + 8)
+            if not allow_last_glue and (next_words > max_words_line or next_chars > max_chars_line):
+                _flush()
+
+        chunk_buf.append(wt)
+        nxt_gap = (
+            float(words_timed[idx_w + 1]["s"]) - float(wt["e"])
+            if idx_w + 1 < len(words_timed)
+            else 0.0
+        )
+        ends_clause = w_txt.endswith((".", "!", "?", "—", ";")) or (len(chunk_buf) >= 2 and w_txt.endswith(","))
+        only_one_left = (idx_w + 2) == len(words_timed)
+        if only_one_left and not ends_clause and nxt_gap <= 0.38:
+            last_txt = str(words_timed[-1].get("w", "")).strip()
+            tot_chars = len(" ".join(str(x.get("w", "")).strip() for x in chunk_buf)) + 1 + len(last_txt)
+            if len(chunk_buf) + 1 <= max_words_line and tot_chars <= (max_chars_line + 8):
+                continue
+        if len(chunk_buf) >= max_words_line or ends_clause or nxt_gap > 0.38:
+            _flush()
+
+    _flush()
+    return captions_out
+
+
+def _apply_caption_linger(
+    captions: list[dict[str, Any]],
+    total_dur: float,
+    arabic_window: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Extend caption hold gently (+0.32s, min 0.65s) while guaranteeing zero overlap & clean Act 2 handoff."""
+    if not captions:
+        return captions
+    captions.sort(key=lambda c: float(c.get("start", 0.0)))
+    ar_s = float((arabic_window or {}).get("start", 0.0) or 0.0)
+    ar_e = float((arabic_window or {}).get("end", 0.0) or 0.0)
+    has_ar = ar_e > ar_s > 0.0
+
+    for i, cap in enumerate(captions):
+        st = float(cap.get("start", 0.0))
+        en = float(cap.get("end", st + 0.30))
+        desired_end = max(en + 0.32, st + 0.65)
+        cap_limit = max(st + 0.25, float(total_dur) - 0.05)
+        if i + 1 < len(captions):
+            nxt_st = float(captions[i + 1].get("start", st + 1.0))
+            gap_guard = 0.05 if (nxt_st - st) > 0.32 else 0.02
+            cap_limit = min(cap_limit, nxt_st - gap_guard)
+        if has_ar and st < ar_s:
+            ar_guard = 0.08 if (ar_s - st) > 0.35 else 0.02
+            cap_limit = min(cap_limit, ar_s - ar_guard)
+        final_end = max(min(desired_end, cap_limit), min(en, cap_limit))
+        cap["end"] = round(max(final_end, st + 0.18), 3)
+    return captions
+
+
 def _build_scene_and_caption_timeline(
     scenes_meta: list[dict[str, Any]],
     audio_bundle: TrackAudioBundle,
@@ -150,7 +234,6 @@ def _build_scene_and_caption_timeline(
             "narration": sr.text.strip(),
         })
 
-        # Build crisp word-timed caption chunks (4-6 words per chunk) for smooth synchronized display
         word_events = [t for t in (sr.word_timings or []) if t.get("type") == "WordBoundary" and t.get("text")]
         if word_events:
             words_timed = [
@@ -175,28 +258,12 @@ def _build_scene_and_caption_timeline(
             else:
                 words_timed = []
 
-        # Group timed words into readable 5-7 word lines
-        chunk_buf: list[dict[str, Any]] = []
-        for wt in words_timed:
-            chunk_buf.append(wt)
-            ends_clause = wt["w"].endswith((".", "!", "?", "—", ";")) or (len(chunk_buf) >= 4 and wt["w"].endswith(","))
-            if len(chunk_buf) >= 6 or ends_clause:
-                captions.append({
-                    "start": chunk_buf[0]["s"],
-                    "end": max(chunk_buf[-1]["e"], chunk_buf[0]["s"] + 0.35),
-                    "words": chunk_buf,
-                })
-                chunk_buf = []
-        if chunk_buf:
-            captions.append({
-                "start": chunk_buf[0]["s"],
-                "end": max(chunk_buf[-1]["e"], chunk_buf[0]["s"] + 0.35),
-                "words": chunk_buf,
-            })
-
+        captions.extend(_group_timed_words_into_captions(words_timed, is_short=False))
         cursor += seg_dur
 
-    return scene_items, captions, round(max(cursor, 2.0), 3)
+    tot_dur = round(max(cursor, 2.0), 3)
+    _apply_caption_linger(captions, total_dur=tot_dur, arabic_window=None)
+    return scene_items, captions, tot_dur
 
 
 def _resolve_dalil_payload(topic_meta: dict[str, Any] | None, scenes_meta: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1741,7 +1808,7 @@ def _assemble_bilingual_voice_and_timeline(
     if arabic_res is None or not all_parts_exist:
         master_audio = Path(audio_bundle.master_audio_path)
         raw_dur = probe_duration_sec(master_audio)
-        tempo = min(max(raw_dur / safe_cap, 1.02), 1.28) if (is_short and raw_dur > safe_cap) else 1.0
+        tempo = min(max(raw_dur / safe_cap, 1.01), 1.06) if (is_short and raw_dur > safe_cap) else 1.0
         out_wav = work_dir / "master_en_voice.wav"
         af = [f"atempo={tempo:.4f}"] if tempo > 1.01 else []
         af.append("aformat=sample_rates=48000:channel_layouts=stereo")
@@ -1750,21 +1817,23 @@ def _assemble_bilingual_voice_and_timeline(
             capture_output=True, check=True,
         )
         scene_items, captions, _ = _build_scene_and_caption_timeline(scenes_meta, audio_bundle, pause_sec, tempo=tempo)
-        return out_wav, scene_items, captions, None, probe_duration_sec(out_wav)
+        wav_dur = probe_duration_sec(out_wav)
+        _apply_caption_linger(captions, total_dur=wav_dur, arabic_window=None)
+        return out_wav, scene_items, captions, None, wav_dur
 
-    # Bilingual choreography: Scene 1 (Hook) -> 0.35s breath -> Arabic Recitation (1.00x untouched!) -> 0.45s breath -> Scenes 2..N
-    pre_ar_pause = 0.35
-    post_ar_pause = 0.45
+    # Bilingual choreography: Scene 1 (Hook) -> 0.50s breath -> Arabic Recitation (1.00x untouched!) -> 0.60s breath -> Scenes 2..N
+    pre_ar_pause = 0.50
+    post_ar_pause = 0.60
     ar_dur = probe_duration_sec(arabic_res.audio_path)
     en_speech_sum = sum(probe_duration_sec(Path(sr.audio_path)) for sr in scene_results)
     en_pauses_sum = max(len(scene_results) - 1, 0) * pause_sec + pause_sec
     projected = en_speech_sum + en_pauses_sum + pre_ar_pause + ar_dur + post_ar_pause
 
-    # If Short exceeds safe_cap, ONLY gently pace English narration (NEVER speed up Qur'an/Arabic recitation!)
+    # Keep voice calm & natural: cap English tempo at 1.06x max so narration never sounds rushed or robotic.
     en_tempo = 1.0
     if is_short and projected > safe_cap:
-        budget_en = max(safe_cap - (pre_ar_pause + ar_dur + post_ar_pause + en_pauses_sum) - 0.35, en_speech_sum * 0.70)
-        en_tempo = min(max(en_speech_sum / max(budget_en, 1.0), 1.02), 1.32)
+        budget_en = max(safe_cap - (pre_ar_pause + ar_dur + post_ar_pause + en_pauses_sum) - 0.35, en_speech_sum * 0.85)
+        en_tempo = min(max(en_speech_sum / max(budget_en, 1.0), 1.01), 1.06)
         print(
             f"[v10-bilingual] Keeping Arabic VO pure 1.00x ({ar_dur:.1f}s) & pacing English {en_tempo:.2f}x "
             f"to fit cleanly inside {safe_cap:.1f}s Shorts cap...",
@@ -1825,21 +1894,7 @@ def _assemble_bilingual_voice_and_timeline(
                 words_timed.append({"w": w, "s": round(wc, 3), "e": round(wc + wd, 3)})
                 wc += wd
 
-        max_words_line = 4 if is_short else 5
-        chunk_buf: list[dict[str, Any]] = []
-        for idx_w, wt in enumerate(words_timed):
-            chunk_buf.append(wt)
-            nxt_gap = (
-                float(words_timed[idx_w + 1]["s"]) - float(wt["e"])
-                if idx_w + 1 < len(words_timed)
-                else 0.0
-            )
-            ends_clause = wt["w"].endswith((".", "!", "?", "—", ";")) or (len(chunk_buf) >= 3 and wt["w"].endswith(","))
-            if len(chunk_buf) >= max_words_line or ends_clause or nxt_gap > 0.35:
-                captions.append({"start": chunk_buf[0]["s"], "end": max(chunk_buf[-1]["e"], chunk_buf[0]["s"] + 0.30), "words": chunk_buf})
-                chunk_buf = []
-        if chunk_buf:
-            captions.append({"start": chunk_buf[0]["s"], "end": max(chunk_buf[-1]["e"], chunk_buf[0]["s"] + 0.30), "words": chunk_buf})
+        captions.extend(_group_timed_words_into_captions(words_timed, is_short=is_short))
 
         cursor += s_dur
 
@@ -1890,7 +1945,9 @@ def _assemble_bilingual_voice_and_timeline(
         ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt), "-c:a", "pcm_s16le", str(master_wav)],
         capture_output=True, text=True, check=True,
     )
-    return master_wav, scene_items, captions, arabic_window, probe_duration_sec(master_wav)
+    master_dur = probe_duration_sec(master_wav)
+    _apply_caption_linger(captions, total_dur=master_dur, arabic_window=arabic_window)
+    return master_wav, scene_items, captions, arabic_window, master_dur
 
 
 def render_islamic_visual_video_for_pipeline(

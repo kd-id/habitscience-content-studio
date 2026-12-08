@@ -833,6 +833,205 @@ class TestIslamicVisualsV10(unittest.TestCase):
         ):
             self.assertIn(expected, poses_seq, f"Missing pose {expected} in {cues}")
 
+    def test_v216_calm_vo_config_sanitizer_and_tight_shorts_script(self) -> None:
+        import inspect
+        from types import SimpleNamespace
+        from src import voiceover
+        from src.ideation import TopicIdea
+        from src.scriptwriter import _build_english_fallback, _tighten_shorts_narration
+
+        cfg = load_config()
+        vo_cfg = cfg["voiceover"]
+        self.assertEqual(vo_cfg["provider"], "edge_tts")
+        self.assertEqual(vo_cfg["rate_shorts"], "-10%")
+        self.assertEqual(vo_cfg["rate_long"], "-6%")
+        shorts_cfg = cfg["video"]["shorts"]
+        self.assertGreaterEqual(int(shorts_cfg["max_duration_sec"]), 50)
+        self.assertGreaterEqual(float(shorts_cfg["padding_after_audio_sec"]), 0.45)
+
+        # Gemini TTS must NEVER prepend prose style_prompt into spoken `contents`
+        src_gem = inspect.getsource(voiceover._synthesize_scene_gemini_tts)
+        self.assertNotIn("f\"{style_prompt", src_gem)
+
+        captured_contents: list[str] = []
+        fake_wav = b"RIFF$\x00\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00\x80>\x00\x00\x00}\x00\x00\x02\x00\x10\x00data\x00\x00\x00\x00"
+
+        class _FakeModels:
+            def generate_content(self, model, contents, config):
+                captured_contents.append(str(contents))
+                part = SimpleNamespace(inline_data=SimpleNamespace(data=fake_wav, mime_type="audio/mp3"))
+                return SimpleNamespace(candidates=[SimpleNamespace(content=SimpleNamespace(parts=[part]))])
+
+        fake_client = SimpleNamespace(models=_FakeModels())
+        with tempfile.TemporaryDirectory() as td:
+            out_mp3 = Path(td) / "sc1.mp3"
+            with patch("google.genai.Client", return_value=fake_client), \
+                 patch("src.voiceover._write_audio_bytes_to_mp3", side_effect=lambda raw_bytes, mime_type, out_mp3: out_mp3.write_bytes(b"ID3" + b"\x00" * 1024)), \
+                 patch("src.voiceover.probe_duration_sec", return_value=4.5):
+                ok, _ = voiceover._synthesize_scene_gemini_tts(
+                    text="Ever feel quiet peace?",
+                    style_prompt="Speak warmly and calmly never rushed",
+                    voice_name="Puck",
+                    tts_models=["gemini-3.8-flash-tts"],
+                    out_mp3=out_mp3,
+                )
+        self.assertTrue(ok)
+        self.assertEqual(captured_contents[0], "Ever feel quiet peace?")
+
+        # Verify all 6 active pillars produce crisp, complete 5-beat scripts (<=65 words, 0 '...')
+        active_pillars = (
+            "minute_wisdom_dua",
+            "prophetic_habits",
+            "quran_mental_peace",
+            "sunnah_particle_map",
+            "hadith_cinematic_story",
+            "islamic_science_qa_pov",
+        )
+        for pid in active_pillars:
+            for item in PILLAR_TOPIC_BANKS[pid]:
+                idea = TopicIdea(
+                    topic=item["topic"],
+                    angle=item["angle"],
+                    hook=item["hook"],
+                    source="test",
+                    pillar=pid,
+                    pillar_label=pid,
+                    keywords=item.get("keywords") or [],
+                    dalil=item.get("dalil"),
+                )
+                bp = _build_english_fallback(idea, cfg)
+                scenes = bp["shorts_reels_tiktok"]["scenes"]
+                self.assertEqual(len(scenes), 5, f"Expected 5 scenes for {pid}")
+                tot_words = sum(len(sc["narration"].split()) for sc in scenes)
+                self.assertLessEqual(tot_words, 65, f"{pid} '{item['topic']}' exceeded 65 words: {tot_words}")
+                for sc in scenes:
+                    self.assertNotIn("...", sc["narration"], f"Broken ellipsis in {pid}: {sc['narration']}")
+                self.assertNotIn("reminds us:", scenes[1]["narration"].lower())
+                self.assertIn("three, two, one", scenes[3]["narration"].lower())
+                self.assertTrue(scenes[4]["narration"].lower().startswith("pick a"))
+
+        # Verify _tighten_shorts_narration cleans verbose Gemini/citation-prefix drafts
+        bloated = [
+            {"scene_no": 1, "narration": "First sentence is here! Second extra filler sentence goes on."},
+            {"scene_no": 2, "narration": "SAHIH AL-BUKHARI 6464 reminds us: Tiny steady deeds please Allah most."},
+            {"scene_no": 3, "narration": "Calm consistent habits calm stress signals quickly."},
+            {"scene_no": 4, "narration": "So think really carefully right now about this big question in your life today"},
+            {"scene_no": 5, "narration": "Which one will you pick right now? Pick A, tiny step, tap Like. Pick B, big reset, subscribe."},
+        ]
+        cleaned = _tighten_shorts_narration(
+            bloated,
+            {"question": "WHICH WINS?", "option_a": "TINY STEP", "option_b": "QUIET FOCUS"},
+            pillar_id="prophetic_habits",
+        )
+        self.assertNotIn("reminds us:", cleaned[1]["narration"].lower())
+        self.assertIn("three, two, one", cleaned[3]["narration"].lower())
+        self.assertTrue(cleaned[4]["narration"].lower().startswith("pick a"))
+
+    def test_v216_tempo_cap_subtitle_linger_and_word_synced_act4(self) -> None:
+        import inspect
+        from src import islamic_visual_engine as ive
+        from src.host_animator import resolve_host_pose_timeline
+        from src.hyperframes_engine import (
+            _compute_four_act_bounds,
+            build_hyperframes_project,
+            run_hyperframes_check,
+        )
+        from src.islamic_story_acts import resolve_story_acts
+
+        src_asm = inspect.getsource(ive._assemble_bilingual_voice_and_timeline)
+        self.assertIn("1.06", src_asm)
+        self.assertNotIn("1.32", src_asm)
+        self.assertNotIn("1.28", src_asm)
+
+        raw_caps = [
+            {"start": 0.20, "end": 0.90, "words": [{"w": "Ever", "s": 0.20, "e": 0.45}, {"w": "quit?", "s": 0.48, "e": 0.90}]},
+            {"start": 2.10, "end": 2.40, "words": [{"w": "Pause.", "s": 2.10, "e": 2.40}]},
+            {"start": 8.60, "end": 9.40, "words": [{"w": "Calm", "s": 8.60, "e": 8.95}, {"w": "steps", "s": 8.98, "e": 9.40}]},
+        ]
+        ar_win = {"start": 3.00, "end": 8.20}
+        lingered = ive._apply_caption_linger(raw_caps, total_dur=15.0, arabic_window=ar_win)
+        self.assertAlmostEqual(lingered[0]["end"], 1.22, places=2)
+        self.assertLess(lingered[0]["end"], lingered[1]["start"])
+        self.assertGreaterEqual(lingered[1]["end"], 2.72)
+        self.assertLess(lingered[1]["end"], ar_win["start"])
+
+        scenes = [
+            {"idx": 0, "start": 0.0, "end": 3.0, "headline": "STOP QUITTING"},
+            {"idx": 1, "start": 3.0, "end": 8.2, "headline": "SAHIH AL-BUKHARI 69"},
+            {"idx": 2, "start": 8.2, "end": 16.0, "headline": "GENTLE STEPS"},
+            {"idx": 3, "start": 16.0, "end": 20.0, "headline": "DON'T RUSH..."},
+            {"idx": 4, "start": 20.0, "end": 27.2, "headline": "PICK A OR B"},
+        ]
+        act4_caps = lingered + [
+            {
+                "start": 16.1,
+                "end": 19.3,
+                "words": [
+                    {"w": "What", "s": 16.1, "e": 16.4},
+                    {"w": "stops?", "s": 16.4, "e": 16.8},
+                    {"w": "Don't", "s": 16.9, "e": 17.1},
+                    {"w": "rush.", "s": 17.1, "e": 17.35},
+                    {"w": "Three,", "s": 17.40, "e": 17.95},
+                    {"w": "two,", "s": 18.10, "e": 18.65},
+                    {"w": "one.", "s": 18.80, "e": 19.30},
+                ],
+            },
+            {
+                "start": 20.1,
+                "end": 26.8,
+                "words": [
+                    {"w": "Pick", "s": 20.1, "e": 20.4},
+                    {"w": "A,", "s": 20.4, "e": 20.7},
+                    {"w": "strict", "s": 20.8, "e": 21.2},
+                    {"w": "rules,", "s": 21.2, "e": 21.6},
+                    {"w": "tap", "s": 21.7, "e": 22.0},
+                    {"w": "Like.", "s": 22.0, "e": 22.5},
+                    {"w": "Pick", "s": 22.90, "e": 23.2},
+                    {"w": "B,", "s": 23.2, "e": 23.6},
+                    {"w": "quit", "s": 23.6, "e": 23.9},
+                    {"w": "early,", "s": 23.9, "e": 24.2},
+                    {"w": "subscribe!", "s": 24.2, "e": 24.8},
+                    {"w": "Comment", "s": 25.10, "e": 25.6},
+                    {"w": "A", "s": 25.6, "e": 25.9},
+                    {"w": "or", "s": 25.9, "e": 26.2},
+                    {"w": "B!", "s": 26.2, "e": 26.8},
+                ],
+            },
+        ]
+        bounds = _compute_four_act_bounds(27.2, ar_win, scenes, is_short=True, captions=act4_caps)
+        self.assertAlmostEqual(bounds["cnt3_t"], 17.40, places=2)
+        self.assertAlmostEqual(bounds["cnt2_t"], 18.10, places=2)
+        self.assertAlmostEqual(bounds["cnt1_t"], 18.80, places=2)
+        self.assertAlmostEqual(bounds["cta_c_start"], 22.90, places=2)
+        self.assertAlmostEqual(bounds["cta_d_start"], 25.10, places=2)
+
+        cues = resolve_host_pose_timeline(scenes, act4_caps, {}, bounds, arabic_window=ar_win, is_short=True)
+        cue_map = {c["pose"]: c["t"] for c in cues}
+        self.assertAlmostEqual(cue_map["pose_subscribe_b"], 22.90, places=2)
+        self.assertAlmostEqual(cue_map["pose_choose_ab"], 25.10, places=2)
+
+        item = PILLAR_TOPIC_BANKS["minute_wisdom_dua"][0]
+        meta = {"topic": item["topic"], "angle": item["angle"], "pillar": "minute_wisdom_dua", "dalil": item["dalil"]}
+        acts = resolve_story_acts(meta, scenes)
+        dalil_p = ive._resolve_dalil_payload(meta, scenes)
+        with tempfile.TemporaryDirectory() as td:
+            pdir = Path(td) / "hf_v216_qa"
+            build_hyperframes_project(
+                project_dir=pdir,
+                mode="islamic_nature_transform",
+                width=1080,
+                height=1920,
+                total_dur=27.2,
+                dalil=dalil_p,
+                story_acts=acts,
+                arabic_window=ar_win,
+                scenes=scenes,
+                captions=act4_caps,
+            )
+            qa = run_hyperframes_check(pdir, timeout_sec=60)
+            self.assertTrue(qa.get("ok"), f"HyperFrames QA failed: {qa}")
+            self.assertEqual(qa.get("error_count"), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

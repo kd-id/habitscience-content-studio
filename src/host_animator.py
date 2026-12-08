@@ -294,10 +294,12 @@ def resolve_host_pose_timeline(
     if is_short:
         cta_split = float(bounds.get("cta_split") or (act4_start + max(total - act4_start, 2.0) * 0.30))
         rem_cta = max(total - cta_split, 1.8)
+        cta_c_start = float(bounds.get("cta_c_start") or (cta_split + rem_cta * 0.34))
+        cta_d_start = float(bounds.get("cta_d_start") or (cta_split + rem_cta * 0.68))
         _push(act4_start, "pose_countdown", "act4_countdown_321")
         _push(cta_split, "pose_like_a", "act4_pick_a_like")
-        _push(cta_split + rem_cta * 0.34, "pose_subscribe_b", "act4_pick_b_subscribe")
-        _push(cta_split + rem_cta * 0.68, "pose_choose_ab", "act4_choose_a_or_b")
+        _push(cta_c_start, "pose_subscribe_b", "act4_pick_b_subscribe")
+        _push(cta_d_start, "pose_choose_ab", "act4_choose_a_or_b")
     else:
         _push(act4_start, "pose_aha", "long_lesson_climax")
 

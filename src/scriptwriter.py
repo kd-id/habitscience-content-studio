@@ -21,7 +21,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Gentle, deeply comforting emotional reset—starts with heaviness, worry, or anger, then washes it clean into serene hope.\n"
             "- Visual context: Hexagonal dark ember earth & flames extinguishing with steam -> falling blue teardrop into meadow pool -> sunlit wildflowers & fruit/blossom trees + 1/7..7/7 dots + Amiri Arabic calligraphy.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words.\n"
-            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 STOP-THE-SCROLL HOOK -> 02 DUA MEANING -> 03 COOLING MIND SCIENCE -> 04 3-2-1 REFLECTION PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+            "- Rhythm: 32-40s Shorts (45-58 English words total, 5 crisp beats: 01 HOOK (8-12w) -> 02 DUA HEART (8-12w, never read citation numbers) -> 03 MIND SCIENCE (10-14w) -> 04 3-2-1 PAUSE (6-9w) -> 05 GAMIFIED A/B CTA starting straight with 'Pick A...' (12-15w))."
         ),
         "long_sections": "THE HEAT / REAL-LIFE MOMENT / VERIFIED PROPHETIC DUA / SUBTLE MEANING / EVERYDAY MIND SCIENCE PT 1 / EVERYDAY MIND SCIENCE PT 2 / COMMON MISTAKE #1 / COMMON MISTAKE #2 / DAILY SHIFT 1 / DAILY SHIFT 2 / 7-DAY RESET / GUIDED 60S PAUSE / CLOSING",
         "short_badge_example": "01 • CALM THE STORM",
@@ -34,7 +34,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Warm, reassuring, practical step-by-step Prophetic habit coaching.\n"
             "- Visual context: Shifting 5-prayer sky (Fajr -> Dhuhr -> Asr -> Maghrib -> Isha) with mosque & palm silhouette reflected in calm water, showing the verified Amiri Arabic calligraphy card + glowing step dots.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words so it fits cleanly above the Arabic calligraphy card.\n"
-            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 VISCERAL HABIT HOOK -> 02 VERIFIED SUNNAH -> 03 BRAIN SCIENCE -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+            "- Rhythm: 32-40s Shorts (45-58 English words total, 5 crisp beats: 01 HABIT HOOK (8-12w) -> 02 SUNNAH HEART (8-12w, never read citation numbers) -> 03 BRAIN SCIENCE (10-14w) -> 04 3-2-1 PAUSE (6-9w) -> 05 GAMIFIED A/B CTA starting straight with 'Pick A...' (12-15w))."
         ),
         "long_sections": "REFLECT / THE MODERN STRUGGLE / THE VERIFIED SUNNAH / EVERYDAY BRAIN SCIENCE PT 1 / WHY WILLPOWER FAILS / BRAIN SCIENCE PT 2 / STEP 1 / STEP 2 / STEP 3 / COMMON MISTAKE / 7-DAY CHALLENGE / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • REFLECT",
@@ -47,7 +47,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Friendly, bright, crisp visual explainer—feels like a warm storybook lesson anyone from teen to adult enjoys sharing.\n"
             "- Visual context: Pastel sky-blue 3D layered paper-cutout diorama with curling wall calendar, open 3D paper book, layered emerald paper hills, Islamic arch medallion.\n"
             "- Headline rule: Keep every `visual_headline` bold and <= 4 words (renders as crisp cutout display text at top).\n"
-            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 CURIOSITY HOOK -> 02 SUNNAH LESSON -> 03 BRAIN BENEFIT -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+            "- Rhythm: 32-40s Shorts (45-58 English words total, 5 crisp beats: 01 CURIOSITY HOOK (8-12w) -> 02 SUNNAH LESSON (8-12w) -> 03 BRAIN BENEFIT (10-14w) -> 04 3-2-1 PAUSE (6-9w) -> 05 GAMIFIED A/B CTA starting straight with 'Pick A...' (12-15w))."
         ),
         "long_sections": "OPENING STORY / EVERYDAY QUESTION / VERIFIED HADITH / WHY IT MATTERS / BRAIN SCIENCE PT 1 / BRAIN SCIENCE PT 2 / COMMON MISTAKE / PRACTICAL STEP 1 / PRACTICAL STEP 2 / PRACTICAL STEP 3 / WEEKLY RHYTHM / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • STORY",
@@ -60,7 +60,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Deeply serene, intimate, unhurried late-night reflection—every sentence feels like a calm breath of peace.\n"
             "- Visual context: Pitch-black obsidian canvas with a glowing 24k gold voice-reactive radial sunburst visualizer and word-by-word gold Arabic & English karaoke. Real uncut Syaikh Mishary Alafasy Qur'an tilawah plays automatically right after Scene 1!\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words because it displays inside a sleek bottom gold insight pill.\n"
-            "- Rhythm: 32-42s Shorts (55-75 English words total so uncut real Qari tilawah + English lands cleanly ~34-42s, 5 beats: 01 QUIET PAIN HOOK -> 02 DEEP MEANING -> 03 CALM SCIENCE -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA)."
+            "- Rhythm: 42-49s Shorts (38-50 English words total so uncut real Qari tilawah + calm 1.00x English lands ~42-49s, 5 crisp beats: 01 QUIET PAIN HOOK (8-11w) -> 02 AYAH HEART (7-10w, never read Surah numbers) -> 03 CALM SCIENCE (9-12w) -> 04 3-2-1 PAUSE (6-8w) -> 05 GAMIFIED A/B CTA starting with 'Pick A...' (12-14w))."
         ),
         "long_sections": "QUIET PAIN / THE MODERN NOISE / THE AYAH / SUBTLE LINGUISTIC MEANING / CALM MIND SCIENCE PT 1 / HIDDEN NOISE / CALM MIND SCIENCE PT 2 / DAILY ANCHOR 1 / DAILY ANCHOR 2 / LIVING THE VERSE / 7-NIGHT EXPERIMENT / GUIDED BREATH / CLOSING PEACE",
         "short_badge_example": "01 • QUIET PAIN",
@@ -73,7 +73,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Structured, illuminating wisdom mapping—breaks timeless Prophetic frameworks into crystal-clear mental landmarks.\n"
             "- Visual context: Mood-shifting cosmic canvas where luminous particles morph across symbolic shapes (crescent, cave arch, 1/3 balance rings, brain waves).\n"
             "- Headline rule: Keep every `visual_headline` punchy and <= 5 words (renders in bold uppercase at the top).\n"
-            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 FRAMEWORK HOOK -> 02 VERIFIED HADITH -> 03 THE SCIENCE -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+            "- Rhythm: 32-40s Shorts (45-58 English words total, 5 crisp beats: 01 FRAMEWORK HOOK (8-12w) -> 02 WISDOM HEART (8-12w, never read citation numbers) -> 03 THE SCIENCE (10-14w) -> 04 3-2-1 PAUSE (6-9w) -> 05 GAMIFIED A/B CTA starting straight with 'Pick A...' (12-15w))."
         ),
         "long_sections": "THE FRAMEWORK / WHY THIS TRAP WINS / THE VERIFIED SOURCE / BRAIN SCIENCE PT 1 / THE MODERN TRAP / BRAIN SCIENCE PT 2 / KEY INSIGHT 1 / KEY INSIGHT 2 / DAILY SHIFT 1 / DAILY SHIFT 2 / 7-DAY AUDIT / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • FRAMEWORK",
@@ -86,7 +86,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Deeply reflective, cinematic storytelling—short poetic spoken lines that paint vivid visual metaphors (needle in the ocean, endless plain, quiet surrender at sunset).\n"
             "- Visual context: Full-bleed atmospheric scenes shifting beat-by-beat with crisp active highlighted storytelling subtitles.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words.\n"
-            "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 VIVID IMAGE HOOK -> 02 MEANING -> 03 MIND SHIFT -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+            "- Rhythm: 32-40s Shorts (45-58 English words total, 5 crisp beats: 01 VIVID IMAGE HOOK (8-12w) -> 02 WISDOM HEART (8-12w, never read citation numbers) -> 03 MIND SHIFT (10-14w) -> 04 3-2-1 PAUSE (6-9w) -> 05 GAMIFIED A/B CTA starting straight with 'Pick A...' (12-15w))."
         ),
         "long_sections": "THE METAPHOR / REAL-LIFE STORY / AUTHENTIC SOURCE / SEEING CLEARLY / MINDSET SCIENCE PT 1 / LETTING GO / MINDSET SCIENCE PT 2 / QUIET COURAGE 1 / QUIET COURAGE 2 / DAILY REFLECTION / 7-DAY SHIFT / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • METAPHOR",
@@ -139,7 +139,7 @@ def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
                     "- Tone: Curious, crisp, awe-inspiring 3D educational science Q&A — immediately answers what happens in the brain/body when practicing Sunnah.\n"
                     "- Visual context: Clean tactile 3D isometric miniature clay diorama scenes in cobalt blue, soft mint, and warm oak studio lighting.\n"
                     "- Headline rule: Keep every `visual_headline` bold and <= 5 words.\n"
-                    "- Rhythm: 30-38s Shorts (65-85 English words, 5 beats: 01 CURIOSITY QUESTION HOOK -> 02 VERIFIED HADITH/AYAH -> 03 3D BODY-BRAIN EXPLAINER -> 04 3-2-1 PAUSE -> 05 GAMIFIED A/B CTA: Pick A tap Like / Pick B Subscribe / Comment A or B!)."
+                    "- Rhythm: 32-40s Shorts (45-58 English words total, 5 crisp beats: 01 CURIOSITY QUESTION (8-12w) -> 02 WISDOM HEART (8-12w, never read citation numbers) -> 03 3D BODY-BRAIN EXPLAINER (10-14w) -> 04 3-2-1 PAUSE (6-9w) -> 05 GAMIFIED A/B CTA starting straight with 'Pick A...' (12-15w))."
                 ),
                 "long_sections": "THE SCIENCE QUESTION / EVERYDAY MYTH / VERIFIED ISLAMIC SOURCE / BRAIN & BODY SCIENCE PT 1 / BRAIN & BODY SCIENCE PT 2 / COMMON MISTAKE / PRACTICAL PROTOCOL 1 / PRACTICAL PROTOCOL 2 / 7-DAY CHALLENGE / GUIDED REFLECTION / CLOSING",
                 "short_badge_example": "01 • 3D SCIENCE Q&A",
@@ -209,7 +209,7 @@ Return ONLY valid JSON with this exact schema:
         "scene_no": 1,
         "badge": "{prof['short_badge_example']}",
         "visual_headline": "Crisp short vertical headline (max 4 words)",
-        "narration": "Tight, high-retention 1-2 short sentences (10-16 words per beat).",
+        "narration": "Tight, calm, complete 1 short sentence (8-14 words max, zero filler).",
         "visual_prompt": "Serene vertical 9:16 luminous Islamic sky/geometry/nature visual (strictly NO prophets, NO faces, NO text)"
       }}
     ]
@@ -280,14 +280,14 @@ Return ONLY valid JSON with this exact schema:
   }}
 }}
 
-Strict Studio v21 beat & retention counts:
+Strict Studio v21.6 beat & calm pacing counts:
 - youtube_long.scenes MUST have 12 to 14 distinct rich chapters (~95-115 spoken words per scene, totaling ~1,200 words = 8-10 minutes!). Cover: Real-life Story Hook -> Modern Pain Loop -> Verified Reference -> Subtle Meaning -> Mind Science Pt 1 -> Why Willpower Fails -> Mind Science Pt 2 -> Common Mistake -> Practical Step 1 -> Step 2 -> 7-Day Challenge -> Guided 60s Breath Reflection -> Closing CTA.
-- shorts_reels_tiktok.scenes MUST have EXACTLY 5 crisp high-retention beats totaling 65-85 spoken English words (~30-38s total runtime, strictly under 45s!):
-  * Scene 1 (0-3s Hook): Stop-the-scroll visceral question or struggle (<= 12 words).
-  * Scene 2 (Reflection): 1 short sentence bridging into the Arabic Dalil meaning (<= 14 words).
-  * Scene 3 (Mind Science): Why your brain/body responds immediately in plain English (<= 18 words).
-  * Scene 4 (3-2-1 Pause): Reflective A/B dilemma (`"Don't rush. Three, two, one..."`, <= 14 words).
-  * Scene 5 (Gamified CTA): `"Pick A, [Option A], tap Like. Pick B, [Option B], hit Subscribe. Comment A or B!"` (<= 20 words).
+- shorts_reels_tiktok.scenes MUST have EXACTLY 5 crisp calm beats totaling 45-58 spoken English words (~32-42s total runtime including Arabic recitation & calm pauses; quran_mental_peace uses 38-50 English words so uncut Qari stays ~42-49s at 1.00x!):
+  * Scene 1 (Hook): 1 short complete sentence stopping the scroll cleanly (8-12 words max).
+  * Scene 2 (Heart of Dalil): 1 warm plain-English sentence sharing the core meaning (8-12 words max; NEVER read citation numbers aloud—the Arabic Dalil card already displays citation & full translation).
+  * Scene 3 (Everyday Mind Science): 1 crystal-clear sentence in plain English (10-14 words max).
+  * Scene 4 (3-2-1 Pause): 6-9 words total (`"[2-4 word question]? Don't rush. Three, two, one."`).
+  * Scene 5 (Gamified CTA): 12-15 words starting DIRECTLY with `"Pick A..."` (NO lead-in question before `"Pick A"`!): `"Pick A, [Option A], tap Like. Pick B, [Option B], hit Subscribe. Comment A or B!"`
 - carousel_social.slides MUST have exactly 5 slides (Cover, Verified Source/Citation, Everyday Mind Science, Gentle Daily Step, Save/Share CTA).
 """
 
@@ -488,6 +488,225 @@ def _truncate_words(text: str, max_len: int) -> str:
         return clean
     clipped = clean[: max_len - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
     return (clipped or clean[: max_len - 3]) + "..."
+
+
+_DANGLING_TAIL_WORDS: frozenset[str] = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "because", "been", "being",
+    "but", "by", "can", "could", "did", "do", "does", "for", "from", "had",
+    "has", "have", "her", "his", "if", "in", "into", "is", "it", "its", "made",
+    "never", "not", "of", "on", "onto", "or", "our", "so", "than", "that",
+    "the", "their", "these", "this", "those", "to", "was", "we", "were",
+    "which", "while", "who", "whom", "whose", "will", "with", "would", "yet",
+    "you", "your",
+    "actually", "also", "always", "every", "each", "even", "just", "most",
+    "more", "only", "really", "very", "quietly", "slowly", "gently", "instantly",
+    "completely", "steals", "builds", "calms", "leaving", "carrying", "making",
+    "seeking", "shining", "trying", "beyond", "between", "against", "before",
+    "after", "inside", "outside", "without", "within", "through", "about",
+    "say", "says", "said", "calls", "called", "change", "changes", "sharpens",
+    "steadies", "interrupts", "remembers", "creates", "frees", "restores",
+    "brings", "aligns", "proclaimed", "hidden", "deep", "focused", "steady",
+    "morning", "afternoon", "entire", "one", "own", "alone",
+    "exact", "mature", "daily", "quiet", "mental", "emotional", "lasting",
+    "beneficial", "pure", "accepted", "natural", "physical", "massive",
+    "pointless", "nervous", "simple", "warm", "bright", "strong", "real",
+})
+_QUESTION_STARTERS: tuple[str, ...] = (
+    "why ", "what ", "how ", "when ", "where ", "who ", "which ", "ever ",
+    "do ", "does ", "did ", "have ", "has ", "can ", "could ", "would ", "will ",
+    "is ", "are ", "was ", "were ", "should ",
+)
+_ISLAMIC_PILLARS_ALL: frozenset[str] = frozenset(ISLAMIC_FORMAT_PROFILES.keys()) | {"islamic_science_qa_pov"}
+
+
+def _clean_complete_sentence(text: str, max_words: int = 12) -> str:
+    """Return a natural, grammatically complete sentence within `max_words` — zero ellipses cutoffs."""
+    raw = re.sub(r"\.{2,}|…", ".", str(text or ""))
+    clean = " ".join(raw.split()).strip()
+    if not clean:
+        return "Take a quiet breath today."
+
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
+    cand = sents[0] if sents else clean
+    if len(sents) >= 2:
+        w0 = len(cand.split())
+        w1 = len(sents[1].split())
+        if w0 <= 5 and (w0 + w1) <= max_words:
+            cand = f"{cand} {sents[1]}"
+        elif w0 > max_words and 8 <= w1 <= max_words:
+            cand = sents[1]
+
+    orig_is_q = cand.rstrip().endswith("?")
+
+    def _finish(phrase: str, force_period: bool = False) -> str:
+        out = " ".join(phrase.split()).strip()
+        if not force_period and out.endswith((".", "!", "?")):
+            return out
+        out = out.rstrip(" .,!?;:-—–")
+        if not out:
+            return "Take a quiet breath today."
+        return out + ("?" if (orig_is_q and not force_period and out.lower().startswith(_QUESTION_STARTERS)) else ".")
+
+    words = cand.split()
+    if len(words) <= max_words:
+        return _finish(cand)
+
+    # Prefer clause breaks at strong punctuation or subordinating conjunctions with `, `
+    for pat in (
+        r"\s*[—–;:]+\s*",
+        r",\s+(?:and|so|while|because|until|for)\s+",
+        r",\s+",
+        r"\s+(?:because|instead of)\s+",
+    ):
+        matches = list(re.finditer(pat, cand, flags=re.IGNORECASE))
+        for m in reversed(matches):
+            tail_preview = cand[m.end() :]
+            if pat == r",\s+":
+                if re.match(r"^[a-zA-Z0-9'-]+,\s+(?:and|or)\b", tail_preview) or re.match(r"^(?:and|or)\b", tail_preview, flags=re.IGNORECASE):
+                    continue
+            prefix = cand[: m.start()].strip().rstrip(" ,;:-—–")
+            pw = prefix.split()
+            if 5 <= len(pw) <= max_words:
+                last_bare = re.sub(r"[^a-zA-Z0-9']", "", pw[-1]).lower()
+                if last_bare not in _DANGLING_TAIL_WORDS:
+                    return _finish(prefix, force_period=(not prefix.endswith("?")))
+
+    trimmed = words[:max_words]
+    while len(trimmed) > 5:
+        tail = re.sub(r"[^a-zA-Z0-9']", "", trimmed[-1]).lower()
+        if tail in _DANGLING_TAIL_WORDS or tail == "":
+            trimmed.pop()
+        else:
+            break
+    return _finish(" ".join(trimmed), force_period=True)
+
+
+def _readable_ab_text(val: str) -> str:
+    txt = " ".join(str(val or "").split()).strip()
+    if not txt:
+        return ""
+    if txt.isupper():
+        txt = txt.lower()
+    txt = re.sub(r"\bi\b", "I", txt)
+    for proper, disp in (
+        ("allah", "Allah"), ("quran", "Qur'an"), ("qur'an", "Qur'an"), ("sunnah", "Sunnah"),
+        ("fajr", "Fajr"), ("sujood", "Sujood"), ("wudu", "Wudu"), ("dhikr", "Dhikr"),
+        ("dua", "Dua"), ("salah", "Salah"), ("qailulah", "Qailulah"), ("friday", "Friday"),
+        ("monday", "Monday"), ("hasbunallah", "Hasbunallah"), ("alhamdulillah", "Alhamdulillah"),
+        ("ameen", "Ameen"), ("islam", "Islam"), ("mon", "Mon"), ("thurs", "Thurs"),
+        ("niyyah", "Niyyah"),
+    ):
+        txt = re.sub(rf"\b{re.escape(proper)}\b", disp, txt, flags=re.IGNORECASE)
+    return txt
+
+
+def _clean_dalil_scene2_text(translation: str) -> str:
+    """Keep authentic Dalil quotes complete and reverent inside <=14 words (zero mid-verse chops)."""
+    clean = " ".join(re.sub(r"\.{2,}|…", ".", str(translation or "")).split()).strip()
+    if not clean:
+        return "Simple sincere Prophetic habits anchor your heart in calm."
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
+    if sents and 6 <= len(sents[0].split()) <= 15:
+        return _clean_complete_sentence(sents[0], 15)
+    words = clean.split()
+    if len(words) <= 8:
+        return _clean_complete_sentence(f"Timeless wisdom says: {clean}", 13)
+    if len(words) <= 15:
+        return _clean_complete_sentence(clean, 15)
+    if "; " in clean:
+        head = clean.split("; ", 1)[0].strip()
+        if ": " in head:
+            head_after = head.split(": ", 1)[1].strip()
+            if 6 <= len(head_after.split()) <= 14:
+                return head_after[0].upper() + head_after[1:] + ("" if head_after.endswith((".", "!", "?")) else ".")
+        if 6 <= len(head.split()) <= 14:
+            return head[0].upper() + head[1:] + ("" if head.endswith((".", "!", "?")) else ".")
+    for sep in (" — ", ": "):
+        if sep in clean:
+            parts = [p.strip().rstrip(" ,;:-—–") for p in clean.split(sep) if p.strip()]
+            for p in reversed(parts):
+                pw = p.split()
+                if 6 <= len(pw) <= 14:
+                    p_cap = p[0].upper() + p[1:]
+                    return p_cap if p_cap.endswith((".", "!", "?")) else f"{p_cap}."
+    for m in reversed(list(re.finditer(r",\s+", clean))):
+        prefix = clean[: m.start()].strip()
+        tail_p = clean[m.end() :]
+        if re.match(r"^(?:and|or)\b", tail_p, flags=re.IGNORECASE):
+            continue
+        if 8 <= len(prefix.split()) <= 12:
+            tail = re.sub(r"[^a-zA-Z0-9']", "", prefix.split()[-1]).lower()
+            if tail not in _DANGLING_TAIL_WORDS:
+                return prefix if prefix.endswith((".", "!", "?")) else f"{prefix}."
+    return "Let this Prophetic guidance anchor your heart in calm focus today."
+
+
+def _clean_angle_scene3_text(angle: str) -> str:
+    """Turn an editorial `angle` into one crisp, complete plain-English spoken sentence (<=14w)."""
+    clean = " ".join(str(angle or "").split()).strip()
+    if not clean:
+        return "Quiet steady steps calm stress signals and restore focus."
+    for sep in ("—and ", "—"):
+        if sep in clean:
+            head = clean.split(sep, 1)[0].strip().rstrip(" ,;:-—–")
+            if 7 <= len(head.split()) <= 13:
+                clean = head
+                break
+    words = clean.split()
+    if len(words) <= 12 and clean.lower().startswith(("how ", "why ")):
+        clean = f"This shows {clean[0].lower() + clean[1:]}"
+    return _clean_complete_sentence(clean, 14)
+
+
+def _tighten_shorts_narration(
+    scenes: list[dict[str, Any]],
+    ab_choice: dict[str, str],
+    dalil: dict[str, Any] | None = None,
+    pillar_id: str = "",
+) -> list[dict[str, Any]]:
+    """Enforce Studio v21.6 calm 45-64w Shorts cadence across all 5 beats without trailing '...' cutoffs."""
+    if not isinstance(scenes, list) or len(scenes) < 5:
+        return scenes
+    if pillar_id and pillar_id not in _ISLAMIC_PILLARS_ALL:
+        return scenes
+
+    s3_cap = 13 if pillar_id == "quran_mental_peace" else 15
+    q_raw = _readable_ab_text(ab_choice.get("question") or "Which choice feels right?")
+    q_clean = (q_raw[0].upper() + q_raw[1:]).rstrip(".!?") + "?"
+    opt_a = _readable_ab_text(ab_choice.get("option_a") or "the calm habit").rstrip(".!?")
+    opt_b = _readable_ab_text(ab_choice.get("option_b") or "quiet focus").rstrip(".!?")
+
+    out: list[dict[str, Any]] = []
+    for idx, sc in enumerate(scenes):
+        if not isinstance(sc, dict):
+            out.append(sc)
+            continue
+        item = dict(sc)
+        nar = " ".join(str(item.get("narration") or "").split()).strip()
+        if idx == 0:
+            item["narration"] = _clean_complete_sentence(nar, 13)
+        elif idx == 1:
+            nar_s2 = re.sub(r"^[A-Za-z0-9\s\'\-:().]+reminds us:\s*", "", nar, flags=re.IGNORECASE).strip()
+            nar_s2 = re.sub(r"^(?:this prophetic guidance gently|prophetic wisdom)\s+(?:reminds us|teaches):\s*", "", nar_s2, flags=re.IGNORECASE).strip()
+            if not nar_s2:
+                nar_s2 = str((dalil or {}).get("translation") or nar or "Simple sincere habits calm your heart.")
+            item["narration"] = _clean_complete_sentence(nar_s2, 15)
+        elif idx == 2:
+            item["narration"] = _clean_complete_sentence(nar, s3_cap)
+        elif idx == 3:
+            words4 = nar.split()
+            if len(words4) > 10 or "three" not in nar.lower() or "..." in nar:
+                item["narration"] = f"{q_clean} Don't rush. Three, two, one."
+            else:
+                item["narration"] = nar
+        elif idx == 4:
+            words5 = nar.split()
+            if not nar.lower().lstrip().startswith("pick a") or len(words5) > 18 or "..." in nar:
+                item["narration"] = f"Pick A, {opt_a}, tap Like. Pick B, {opt_b}, hit Subscribe. Comment A or B!"
+            else:
+                item["narration"] = nar
+        out.append(item)
+    return out
 
 
 REQUIRED_POV_BEATS: tuple[str, ...] = (
@@ -1490,35 +1709,35 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                         "scene_no": 1,
                         "badge": "01 • HOOK",
                         "visual_headline": _truncate_words(topic, 28),
-                        "narration": _truncate_words(f"{idea.hook}", 90),
+                        "narration": _clean_complete_sentence(idea.hook, 13),
                         "visual_prompt": "Vertical serene twilight sky and crescent over calm water, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 2,
                         "badge": "02 • WISDOM",
                         "visual_headline": citation,
-                        "narration": _truncate_words(f"{citation} reminds us: {translation}", 110),
+                        "narration": _clean_dalil_scene2_text(translation),
                         "visual_prompt": "Vertical luminous antique gold starlight on dark obsidian backdrop, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 3,
                         "badge": "03 • BRAIN SCIENCE",
                         "visual_headline": "Why Your Mind Calms Fast",
-                        "narration": f"{idea.angle}. One steady pause calms stress signals and brings real clarity back.",
+                        "narration": _clean_angle_scene3_text(idea.angle),
                         "visual_prompt": "Vertical golden particles flowing into peaceful concentric ripples, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 4,
                         "badge": "04 • YOUR TURN",
                         "visual_headline": ab["countdown_text"],
-                        "narration": f"{ab['question'].capitalize()} Do not rush. Three, two, one.",
+                        "narration": f"{(_readable_ab_text(ab['question'])[:1].upper() + _readable_ab_text(ab['question'])[1:])} Don't rush. Three, two, one.",
                         "visual_prompt": "Vertical glowing stopwatch ring above tranquil water, strictly NO faces, NO text",
                     },
                     {
                         "scene_no": 5,
                         "badge": "05 • PICK A OR B",
                         "visual_headline": f"A OR B? • {ab['option_a']}",
-                        "narration": f"Pick A, {ab['option_a'].lower()}, tap Like. Pick B, {ab['option_b'].lower()}, hit Subscribe. Comment A or B!",
+                        "narration": f"Pick A, {_readable_ab_text(ab['option_a'])}, tap Like. Pick B, {_readable_ab_text(ab['option_b'])}, hit Subscribe. Comment A or B!",
                         "visual_prompt": "Vertical starry night sky reflecting softly in tranquil pool, strictly NO faces, NO text",
                     },
                 ],
@@ -2105,6 +2324,32 @@ def generate_content_blueprint(
         mode = "structured_local_template"
 
     active_pillar = getattr(idea, "pillar", "")
+    if (
+        config.get("channel", {}).get("language", "en") == "en"
+        and active_pillar in _ISLAMIC_PILLARS_ALL
+        and isinstance(blueprint.get("shorts_reels_tiktok"), dict)
+    ):
+        from src.islamic_story_acts import resolve_ab_reflection_choice
+
+        shorts_blk = blueprint["shorts_reels_tiktok"]
+        dalil_d = dict(idea.dalil) if isinstance(getattr(idea, "dalil", None), dict) else None
+        ab_resolved = resolve_ab_reflection_choice(
+            {
+                "topic": idea.topic,
+                "angle": idea.angle,
+                "pillar": active_pillar,
+                "dalil": dalil_d,
+                "story_acts": blueprint.get("story_acts"),
+            },
+            shorts_blk.get("scenes"),
+        )
+        shorts_blk["scenes"] = _tighten_shorts_narration(
+            shorts_blk.get("scenes") or [],
+            ab_resolved,
+            dalil=dalil_d,
+            pillar_id=active_pillar,
+        )
+
     if (
         config.get("channel", {}).get("language", "en") == "en"
         and active_pillar not in ISLAMIC_FORMAT_PROFILES

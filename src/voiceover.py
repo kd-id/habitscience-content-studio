@@ -148,7 +148,9 @@ def _synthesize_scene_gemini_tts(
     from google import genai
     from google.genai import types
 
-    prompt_content = f"{style_prompt.strip()}\n\n{text.strip()}" if style_prompt.strip() else text.strip()
+    # Send ONLY the spoken script in `contents` so TTS models never read style instructions aloud.
+    prompt_content = text.strip()
+    max_sane_dur = max(len(prompt_content.split()) * 1.15 + 4.5, 10.0)
 
     for api_ver in ("v1beta", None):
         client = genai.Client(api_key=api_key, http_options={"api_version": api_ver}) if api_ver else genai.Client(api_key=api_key)
@@ -182,6 +184,15 @@ def _synthesize_scene_gemini_tts(
                                 out_mp3=out_mp3,
                             )
                             if out_mp3.exists() and out_mp3.stat().st_size > 512:
+                                probed = probe_duration_sec(out_mp3)
+                                if probed > max_sane_dur:
+                                    print(
+                                        f"[voiceover] Rejecting bloated Gemini TTS output from {model_name}: "
+                                        f"{probed:.1f}s > {max_sane_dur:.1f}s max",
+                                        flush=True,
+                                    )
+                                    out_mp3.unlink(missing_ok=True)
+                                    break
                                 return True, model_name
             except Exception as exc:
                 print(
@@ -478,14 +489,14 @@ async def _generate_track_async(
 ) -> TrackAudioBundle:
     vo_cfg = config.get("voiceover", {})
     vid_cfg = config.get("video", {}).get("shorts" if is_short else "youtube_long", {})
-    desired_provider = str(vo_cfg.get("provider", "gemini_tts")).lower().strip()
+    desired_provider = str(vo_cfg.get("provider", "edge_tts")).lower().strip()
     loudnorm = bool(vo_cfg.get("loudnorm", True))
 
     edge_voice = vo_cfg.get("voice_shorts" if is_short else "voice_long", "en-US-BrianNeural")
-    edge_rate = vo_cfg.get("rate_shorts" if is_short else "rate_long", "+0%")
+    edge_rate = vo_cfg.get("rate_shorts" if is_short else "rate_long", "-10%" if is_short else "-6%")
     edge_pitch = vo_cfg.get("pitch", "+0Hz")
-    pause_sec = float(vid_cfg.get("padding_after_audio_sec", 0.30 if is_short else 0.45))
-    words_per_chunk = 3 if is_short else 5
+    pause_sec = float(vid_cfg.get("padding_after_audio_sec", 0.50 if is_short else 0.65))
+    words_per_chunk = 4 if is_short else 6
 
     gemini_voice = vo_cfg.get("gemini_voice_shorts" if is_short else "gemini_voice_long", "Charon")
     gemini_style = vo_cfg.get("style_prompt_shorts" if is_short else "style_prompt_long", "")
@@ -511,6 +522,36 @@ async def _generate_track_async(
     used_engine_label = f"edge_tts:{edge_voice}"
     active_gemini_model: str | None = None
 
+    async def _synthesize_edge_scene(narration_text: str, part_mp3: Path, scene_no: int) -> tuple[list[dict[str, Any]], float]:
+        nonlocal edge_voice
+        fallback_voices = list(dict.fromkeys([
+            edge_voice,
+            "en-US-BrianNeural",
+            "en-US-ChristopherNeural",
+            "en-US-GuyNeural",
+            "en-US-AvaNeural",
+        ]))
+        timings_out: list[dict[str, Any]] = []
+        edge_ok = False
+        for cand_voice in fallback_voices:
+            try:
+                timings_out = await _synthesize_single_scene_edge(narration_text, cand_voice, edge_rate, edge_pitch, part_mp3)
+                if part_mp3.exists() and part_mp3.stat().st_size >= 1024:
+                    edge_ok = True
+                    if cand_voice != edge_voice:
+                        print(f"[voiceover] Switched Edge TTS voice from {edge_voice} -> {cand_voice}", flush=True)
+                        edge_voice = cand_voice
+                    break
+                raise RuntimeError("Empty TTS output")
+            except Exception as exc:
+                print(f"[voiceover] Edge TTS {cand_voice} failed ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
+                part_mp3.unlink(missing_ok=True)
+        if not edge_ok:
+            print(f"[voiceover] WARNING: All Edge TTS voices failed on scene {scene_no}; falling back to silence.", flush=True)
+            est_dur = max(len(narration_text.split()) / 2.2, 3.0)
+            _create_fallback_silent_audio(part_mp3, duration_sec=est_dur)
+        return timings_out, probe_duration_sec(part_mp3)
+
     for idx, scene in enumerate(scenes, start=1):
         narration = str(scene.get("narration") or "").strip() or f"Part {idx}."
         part_mp3 = audio_parts_dir / f"scene_{idx:02d}.mp3"
@@ -533,39 +574,41 @@ async def _generate_track_async(
                 if idx == 1:
                     print(f"[voiceover] Gemini TTS active ({used_model}, voice={gemini_voice})", flush=True)
             else:
-                # If scene 1 failed across all Gemini TTS models, disable further pointless retries in this track
-                if idx == 1:
+                if active_gemini_model is not None and idx > 1:
+                    print(
+                        f"[voiceover] WARNING: Gemini TTS failed mid-track on scene {idx}; "
+                        "re-synthesizing all prior scenes with Edge TTS for single-voice consistency.",
+                        flush=True,
+                    )
+                    active_gemini_model = None
+                    use_gemini = False
+                    rebuilt_results: list[SceneAudioResult] = []
+                    rebuilt_files: list[Path] = []
+                    for prev_sr in scene_results:
+                        prev_mp3 = Path(prev_sr.audio_path)
+                        prev_timings, prev_dur = await _synthesize_edge_scene(prev_sr.text, prev_mp3, prev_sr.scene_no)
+                        rebuilt_files.append(prev_mp3)
+                        rebuilt_results.append(
+                            SceneAudioResult(
+                                scene_no=prev_sr.scene_no,
+                                audio_path=str(prev_mp3),
+                                duration_sec=round(prev_dur, 3),
+                                text=prev_sr.text,
+                                word_timings=prev_timings,
+                                engine="edge_tts",
+                            )
+                        )
+                    scene_results = rebuilt_results
+                    scene_files = rebuilt_files
+                elif idx == 1:
                     print("[voiceover] Gemini TTS unavailable; falling back to Edge TTS.", flush=True)
                     use_gemini = False
 
         if engine_used == "edge_tts":
-            fallback_voices = list(dict.fromkeys([
-                edge_voice,
-                "en-US-BrianNeural",
-                "en-US-ChristopherNeural",
-                "en-US-GuyNeural",
-                "en-US-AvaNeural",
-            ]))
-            edge_ok = False
-            for cand_voice in fallback_voices:
-                try:
-                    timings = await _synthesize_single_scene_edge(narration, cand_voice, edge_rate, edge_pitch, part_mp3)
-                    if part_mp3.exists() and part_mp3.stat().st_size >= 1024:
-                        edge_ok = True
-                        if cand_voice != edge_voice:
-                            print(f"[voiceover] Switched Edge TTS voice from {edge_voice} -> {cand_voice}", flush=True)
-                            edge_voice = cand_voice
-                        break
-                    raise RuntimeError("Empty TTS output")
-                except Exception as exc:
-                    print(f"[voiceover] Edge TTS {cand_voice} failed ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
-                    part_mp3.unlink(missing_ok=True)
-            if not edge_ok:
-                print(f"[voiceover] WARNING: All Edge TTS voices failed on scene {idx}; falling back to silence.", flush=True)
-                est_dur = max(len(narration.split()) / 2.4, 3.0)
-                _create_fallback_silent_audio(part_mp3, duration_sec=est_dur)
+            timings, dur = await _synthesize_edge_scene(narration, part_mp3, idx)
+        else:
+            dur = probe_duration_sec(part_mp3)
 
-        dur = probe_duration_sec(part_mp3)
         scene_files.append(part_mp3)
         scene_results.append(
             SceneAudioResult(

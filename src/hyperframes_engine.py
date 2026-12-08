@@ -24,6 +24,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -233,6 +234,7 @@ def _compute_four_act_bounds(
     arabic_window: dict[str, Any] | None,
     scenes: list[dict[str, Any]],
     is_short: bool = False,
+    captions: list[dict[str, Any]] | None = None,
 ) -> dict[str, float]:
     total = max(float(total_dur), 6.0)
     ar = arabic_window or {}
@@ -262,6 +264,82 @@ def _compute_four_act_bounds(
         if climax_start + 1.2 <= last_s <= total - 2.4:
             cta_split = round(last_s, 3)
 
+    c_span = max(cta_split - climax_start, 1.2)
+    cnt3_t = round(climax_start, 3)
+    cnt2_t = round(climax_start + c_span * 0.33, 3)
+    cnt1_t = round(climax_start + c_span * 0.66, 3)
+    rem_cta = max(total - cta_split, 1.8)
+    cta_c_start = round(cta_split + rem_cta * 0.34, 3)
+    cta_d_start = round(cta_split + rem_cta * 0.68, 3)
+
+    if is_short and captions:
+        tokens: list[tuple[str, float, float]] = []
+        for cap in captions:
+            cap_st = float(cap.get("start", 0.0) or 0.0)
+            cap_en = float(cap.get("end", cap_st + 0.4) or (cap_st + 0.4))
+            raw_w = [w for w in (cap.get("words") or []) if str(w.get("w", "")).strip()]
+            slot_d = max(cap_en - cap_st, 0.2) / max(len(raw_w), 1)
+            for wi, w_obj in enumerate(raw_w):
+                w_clean = re.sub(r"[^a-z0-9]", "", str(w_obj.get("w", "")).lower())
+                ws = float(w_obj.get("s", cap_st + wi * slot_d))
+                we = float(w_obj.get("e", ws + slot_d))
+                if w_clean:
+                    tokens.append((w_clean, ws, we))
+
+        # Snap 3 -> 2 -> 1 countdown flips onto exact spoken number timestamps
+        t3 = t2 = t1 = None
+        for w_clean, ws, _ in tokens:
+            if not ((climax_start - 0.15) <= ws <= (cta_split - 0.05)):
+                continue
+            if t3 is None and w_clean in ("three", "3"):
+                t3 = ws
+            elif t3 is not None and t2 is None and w_clean in ("two", "2") and ws > t3:
+                t2 = ws
+            elif t2 is not None and t1 is None and w_clean in ("one", "1") and ws > t2:
+                t1 = ws
+                break
+        if t3 is not None and t2 is not None and t1 is not None and (t3 < t2 < t1):
+            cnt3_t = round(max(climax_start, min(t3, cta_split - 0.55)), 3)
+            cnt2_t = round(max(cnt3_t + 0.18, min(t2, cta_split - 0.35)), 3)
+            cnt1_t = round(max(cnt2_t + 0.18, min(t1, cta_split - 0.15)), 3)
+
+        # Snap Stage 4C (Pick B? Subscribe!) onto exact spoken "Pick B" / "B ... subscribe"
+        tb = None
+        for idx_t, (w_clean, ws, _) in enumerate(tokens):
+            if ws < (cta_split - 0.15):
+                continue
+            if w_clean == "pick" and (idx_t + 1) < len(tokens) and tokens[idx_t + 1][0] == "b":
+                tb = ws
+                break
+        if tb is None:
+            for idx_t, (w_clean, ws, _) in enumerate(tokens):
+                if ws < (cta_split + 0.50):
+                    continue
+                if w_clean == "b":
+                    win_ahead = [tokens[j][0] for j in range(idx_t + 1, min(idx_t + 6, len(tokens)))]
+                    if "subscribe" in win_ahead or "hit" in win_ahead:
+                        tb = ws
+                        break
+        if tb is not None:
+            cta_c_start = round(max(cta_split + 0.80, min(tb, total - 1.40)), 3)
+
+        # Snap Stage 4D (Comment A or B!) onto exact spoken "Comment" / final prompt
+        td = None
+        saw_subscribe = False
+        for idx_t, (w_clean, ws, _) in enumerate(tokens):
+            if ws < (cta_c_start + 0.35):
+                continue
+            if w_clean in ("subscribe", "subscribed"):
+                saw_subscribe = True
+            if w_clean == "comment":
+                td = ws
+                break
+            if saw_subscribe and w_clean in ("so", "which") and ws >= (cta_c_start + 0.60):
+                td = ws
+                break
+        if td is not None:
+            cta_d_start = round(max(cta_c_start + 0.80, min(td, total - 0.70)), 3)
+
     return {
         "act1_start": 0.0,
         "act1_dur": max(round(ar_start, 3), 0.5),
@@ -272,6 +350,11 @@ def _compute_four_act_bounds(
         "act4_start": round(climax_start, 3),
         "act4_dur": act4_dur,
         "cta_split": cta_split,
+        "cnt3_t": cnt3_t,
+        "cnt2_t": cnt2_t,
+        "cnt1_t": cnt1_t,
+        "cta_c_start": cta_c_start,
+        "cta_d_start": cta_d_start,
         "total": round(total, 3),
     }
 
@@ -684,7 +767,7 @@ def build_hyperframes_project(
         has_host_2d = True
 
     th = _theme_tokens(mode)
-    bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes, is_short=is_short)
+    bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes, is_short=is_short, captions=captions)
 
     host_poses = (
         resolve_host_pose_timeline(
@@ -777,7 +860,15 @@ def build_hyperframes_project(
                 ws = float(w_obj.get("s", st + w_idx * slot_d))
                 we = float(w_obj.get("e", ws + slot_d))
                 ws = max(st, min(ws, st + dur - 0.08))
-                we = max(ws + 0.08, min(we, st + dur))
+                max_end = st + dur
+                if w_idx + 1 < n_w:
+                    nxt_ws = max(ws + 0.08, float(raw_words[w_idx + 1].get("s", we)))
+                    if 0.0 <= (nxt_ws - we) <= 0.24:
+                        we = nxt_ws
+                    max_end = min(max_end, nxt_ws)
+                else:
+                    we = max(we, ws + 0.20)
+                we = max(ws + 0.08, min(we, max_end))
                 word_hl_events.append((wid, round(ws, 3), round(we, 3)))
             inner_html = "".join(w_spans)
         else:
@@ -1373,29 +1464,29 @@ def build_hyperframes_project(
     }}
     if (document.getElementById("dnaCtaStage")) {{
       const CTA_SPLIT = {bounds['cta_split']:.3f};
-      const REM_CTA = Math.max(A4S + A4D - CTA_SPLIT, 1.8);
       const S_A = A4S;
       const S_B = CTA_SPLIT;
-      const S_C = CTA_SPLIT + REM_CTA * 0.34;
-      const S_D = CTA_SPLIT + REM_CTA * 0.68;
-      const C_SPAN = Math.max(S_B - S_A, 1.2);
-      const C1 = S_A + C_SPAN * 0.33;
-      const C2 = S_A + C_SPAN * 0.66;
+      const REM_CTA = Math.max(A4S + A4D - CTA_SPLIT, 1.8);
+      const S_C = Math.max(S_B + 0.60, Math.min({bounds['cta_c_start']:.3f}, A4S + A4D - 1.20));
+      const S_D = Math.max(S_C + 0.60, Math.min({bounds['cta_d_start']:.3f}, A4S + A4D - 0.55));
+      const CNT3_T = Math.max(S_A, Math.min({bounds['cnt3_t']:.3f}, S_B - 0.50));
+      const CNT2_T = Math.max(CNT3_T + 0.15, Math.min({bounds['cnt2_t']:.3f}, S_B - 0.30));
+      const CNT1_T = Math.max(CNT2_T + 0.15, Math.min({bounds['cnt1_t']:.3f}, S_B - 0.12));
 
       tl.set(["#dnaStageA", "#dnaStageB", "#dnaStageC", "#dnaStageD"], {{ opacity: 0 }}, 0);
       tl.set(["#dnaCnt3", "#dnaCnt2", "#dnaCnt1"], {{ opacity: 0 }}, 0);
 
-      // 4A: Countdown 3-2-1 ("DON'T RUSH!")
+      // 4A: Countdown 3-2-1 ("DON'T RUSH!") synced to spoken "Three, two, one"
       tl.set("#dnaStageA", {{ opacity: 1 }}, S_A);
       tl.fromTo("#dnaStageA", {{ y: 22 }}, {{ y: 0, duration: 0.35, ease: "back.out(1.4)" }}, S_A);
-      tl.set("#dnaCnt3", {{ opacity: 1 }}, S_A);
-      tl.fromTo("#dnaCnt3", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, S_A);
-      tl.set("#dnaCnt3", {{ opacity: 0 }}, C1);
-      tl.set("#dnaCnt2", {{ opacity: 1 }}, C1);
-      tl.fromTo("#dnaCnt2", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, C1);
-      tl.set("#dnaCnt2", {{ opacity: 0 }}, C2);
-      tl.set("#dnaCnt1", {{ opacity: 1 }}, C2);
-      tl.fromTo("#dnaCnt1", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, C2);
+      tl.set("#dnaCnt3", {{ opacity: 1 }}, CNT3_T);
+      tl.fromTo("#dnaCnt3", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, CNT3_T);
+      tl.set("#dnaCnt3", {{ opacity: 0 }}, CNT2_T);
+      tl.set("#dnaCnt2", {{ opacity: 1 }}, CNT2_T);
+      tl.fromTo("#dnaCnt2", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, CNT2_T);
+      tl.set("#dnaCnt2", {{ opacity: 0 }}, CNT1_T);
+      tl.set("#dnaCnt1", {{ opacity: 1 }}, CNT1_T);
+      tl.fromTo("#dnaCnt1", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, CNT1_T);
 
       // 4B: Option A = Tap Like
       tl.set("#dnaStageA", {{ opacity: 0 }}, S_B);
@@ -1619,8 +1710,8 @@ def render_hyperframes_video_for_pipeline(
         tempo=1.0,
     )
     final_dur = probe_duration_sec(mixed_m4a)
-    if is_short and final_dur > safe_cap:
-        final_dur = safe_cap
+    if is_short and final_dur > 58.2:
+        final_dur = 58.2
 
     # 3. Resolve Priority-0 Nano Banana artwork (act1 + act3) or Cloudflare FLUX fallback
     story_acts = resolve_story_acts(topic_meta=topic_meta, scenes_meta=scenes_meta)
