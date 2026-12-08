@@ -1463,5 +1463,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-08_142332_the-3-month-sacred-blueprint-rajab-s/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-08_211803_rajab-reflection-leaving-self-harm-b",
+    "slug": "rajab-reflection-leaving-self-harm-behind-to-pro",
+    "topic": "Rajab Reflection: Leaving Self-Harm Behind to Protect Your Heart (9:36)",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-08 21:22:02 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "compass_arch_3d",
+      "calendar_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "bghsD06viTY",
+      "Instagram Reels": "18168419890446589",
+      "X & Threads": "threads:18126608212947766",
+      "Facebook Page Reels": "1473935341622620"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-08_211803_rajab-reflection-leaving-self-harm-b/PUBLISH_REPORT.md"
   }
 ]
