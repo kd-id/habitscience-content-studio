@@ -1496,5 +1496,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-08_211803_rajab-reflection-leaving-self-harm-b/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-09_021839_why-did-the-prophet-say-one-organ-de",
+    "slug": "why-did-the-prophet-say-one-organ-decides-the-he",
+    "topic": "Why Did the Prophet Say One Organ Decides the Health of Your Whole Body? (Bukhari 52)",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-09 02:22:07 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "hourglass_focus_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "sZgVyzwYcfw",
+      "Instagram Reels": "18021676823968119",
+      "X & Threads": "threads:18137318134683694",
+      "Facebook Page Reels": "3439512783013918"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-09_021839_why-did-the-prophet-say-one-organ-de/PUBLISH_REPORT.md"
   }
 ]
