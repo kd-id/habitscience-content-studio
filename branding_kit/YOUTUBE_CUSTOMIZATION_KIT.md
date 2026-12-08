@@ -1,73 +1,55 @@
-# HabitScience Lab — YouTube Channel Customization Kit
+# HabitSains — YouTube Channel Customization Kit
 
-Panduan siap salin-tempel ke **YouTube Studio -> Customization** dan **Settings -> Channel**.
-
----
-
-## 1. Branding Visual (Menu: *Customization -> Profile*)
-
-Upload 3 file siap pakai yang sudah saya siapkan di folder `branding_kit/`:
-
-1. **Picture (Logo Channel)** — `branding_kit/youtube_logo_1024x1024.png`
-   - Resolusi `1024x1024` PNG, elemen ikon otak-jam pasir berada aman di tengah lingkaran crop YouTube.
-2. **Banner Image** — `branding_kit/youtube_banner_2560x1440.png`
-   - Resolusi persis rekomendasi YouTube `2560x1440` PNG.
-   - Seluruh teks **`HABITSCIENCE LAB`** dan tagline *"Rewire Your Focus. Backed by Neuroscience."* ditempatkan ketat di dalam **safe area `1546x423`** sehingga tidak pernah terpotong di HP, Desktop, maupun TV!
-3. **Video Watermark** — `branding_kit/youtube_watermark_150x150.png`
-   - Resolusi `150x150` PNG transparan -> pilih **Display time: Entire video**.
+Panduan identitas visual & profil channel **HabitSains** (Prophetic Habits, Authentic Sunnah, Qur'an Wisdom & Modern Brain Science).
 
 ---
 
-## 2. Profil & Bio Channel (Menu: *Customization -> Profile*)
+## 1. Branding Visual (`branding_kit/`)
 
-- **Name**: `HabitScience Lab`
-- **Handle**: `@habitsciencelab` *(alternatif jika terpakai: `@habitsciencelab.hq` atau `@thehabitsciencelab`)*
-- **Description** *(copy-paste langsung)*:
+1. **Profile Picture (Logo)** — `branding_kit/youtube_logo_1024x1024.png` (`1024x1024` PNG)
+   - Ikon Rub el Hizb + hilal emas antik & filamen neural teal di atas obsidian midnight-emerald (`#0B181E`), berada di tengah lingkaran aman.
+2. **Banner Image** — `branding_kit/youtube_banner_2560x1440.png` & `.jpg` (`2560x1440`)
+   - Seluruh lockup **HABITSAINS — Ancient Sunnah. Modern Brain Science.** berada ketat di dalam **universal safe zone `1546x423`** (aman di HP, Tablet, Desktop, maupun TV). Banner `.jpg` juga otomatis di-upload via YouTube API.
+3. **Video Watermark** — `branding_kit/youtube_watermark_150x150.png` (`150x150` transparan melingkar)
+   - Upload di **YouTube Studio -> Customization -> Profile -> Video watermark** -> pilih **Entire video**.
+
+---
+
+## 2. Profil & Bio Channel (`YouTube Studio -> Customization`)
+
+- **Name**: `HabitSains`
+- **Handle**: `@habitsains`
+- **Description** *(aktif otomatis via API)*:
 
 ```text
-Rewire your focus. Backed by neuroscience.
+Ancient Sunnah. Modern Brain Science.
 
-HabitScience Lab turns peer-reviewed neuroscience and behavioral psychology into calm, visual, 3-step protocols you can test in real life—no hype, no toxic hustle culture.
+HabitSains shares authentic Prophetic habits, verified Qur'an & Sahih Hadith reflections, and simple everyday brain science to help calm anxious thoughts, deepen focus, and build steady daily peace.
 
-Every episode breaks down:
-1. The Brain Mechanism — what is actually happening inside your nervous system
-2. The Hidden Trap — why ordinary productivity advice fails biologically
-3. The 7-Day Lab Protocol — simple, repeatable habits to reclaim deep focus
+Every episode connects:
+1. Verified Guidance — 100% authentic Qur'an verses & Sahih Hadith
+2. Brain & Habit Clarity — why our nervous system responds so deeply
+3. Gentle Daily Practice — tiny realistic steps you can start today
 
-New science-backed focus & habit breakdowns every week.
-Subscribe and join the 7-Day Focus Reset experiment.
+Daily Shorts • Deep-Dive Episodes Wednesday & Sunday
+Subscribe and walk this calm Prophetic rhythm together.
 ```
-
-- **Contact Info (Business inquiries email)**: Masukkan email khusus bisnis/sponsor Anda.
-- **Links**:
-  - Link 1 *(nanti setelah Lead Magnet siap)*: `Free 7-Day Focus Reset Protocol`
-  - Link 2: `Instagram (@habitsciencelab)`
-  - Link 3: `TikTok (@habitsciencelab)`
-  - Link 4: `X / LinkedIn`
 
 ---
 
-## 3. Channel Keywords & Upload Defaults (Menu: *Settings*)
+## 3. Channel Keywords & Upload Defaults (`YouTube Studio -> Settings`)
 
-### Settings -> Channel -> Basic info
-- **Country of residence**: `United States` *(atau `Indonesia` — tidak membatasi audiens global, tapi konten berbahasa Inggris + judul/tags EN otomatis menarget audiens global)*
-- **Keywords** *(copy-paste)*:
-```text
-neuroscience of focus, habit science, deep work, dopamine reset, attention residue, behavioral psychology, cognitive performance, stop procrastination, brain habits, study focus, productivity science, habitscience lab
-```
-
-### Settings -> Channel -> Feature eligibility *(WAJIB 1x)*
-- **Intermediate features** -> klik **Verify phone number** -> ini membuka fitur **Custom Thumbnails** otomatis dari pipeline GitHub Actions + upload video > 15 menit!
-
-### Settings -> Upload defaults
-- **Category**: `Education`
-- **Video language**: `English (United States)`
-- **Visibility**: `Private` *(aman untuk review 2 menit sebelum Publish)*
+- **Country / Region**: `United States` *(menjangkau audiens Muslim & mindful global berbahasa Inggris)*
+- **Default Video & Audio Language**: `English (en)` *(otomatis diset oleh pipeline pada setiap upload)*
+- **Channel Keywords**:
+  `"prophetic habits" "islamic reminders" "quran wisdom" "sahih hadith" "mental peace in islam" "habit science" "sunnah lifestyle" "calming anxiety quran" "neuroscience of prayer" "habitsains" "mindful muslim" "rajab preparation"`
 
 ---
 
-## 4. Rekomendasi 4 Playlist Awal (Menu: *Content -> Playlists*)
-1. `Focus & Deep Work Protocols`
-2. `Dopamine & Brain Chemistry`
-3. `Habit Formation Science`
-4. `60-Second Brain Shorts`
+## 4. Struktur 5 Playlist Resmi
+
+1. `Prophetic Habits & Brain Science (Shorts)`
+2. `Sunnah Deep Dives (Full Episodes)`
+3. `Qur'an Wisdom & Mental Peace`
+4. `Authentic Hadith Stories & Reflections`
+5. `Rajab & Ramadan 60-Day Reset (1448 H)`

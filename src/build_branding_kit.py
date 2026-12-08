@@ -1,7 +1,8 @@
-"""Compose pixel-exact YouTube Channel Customization assets for HabitScience Lab."""
+"""Compose pixel-exact unified branding assets for HabitSains across YouTube, IG, Threads, and Facebook."""
 
 from __future__ import annotations
 
+import math
 import sys
 from pathlib import Path
 
@@ -10,84 +11,293 @@ from PIL import Image, ImageDraw, ImageFont
 from src.config_loader import resolve_font_path
 
 
+BG_MIDNIGHT_EMERALD = (11, 24, 30)   # Matches #0B181E emblem backdrop seamlessly
+BG_RADIAL_TEAL = (18, 52, 62)        # Subtle deep emerald glow behind hero lockup
+GOLD_ANTIQUE = (234, 179, 8)         # #EAB308
+GOLD_SOFT = (244, 201, 93)           # #F4C95D
+TEAL_CALM = (45, 212, 191)           # #2DD4BF
+TEXT_LIGHT = (248, 250, 252)         # #F8FAFC
+TEXT_MUTED = (203, 213, 225)         # #CBD5E1
+
+
 def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     fp = resolve_font_path("bahnschrift.ttf" if bold else "segoeui.ttf", bold=bold)
     return ImageFont.truetype(fp, size=size) if fp else ImageFont.load_default()
 
 
-def build_kit(logo_src: Path, banner_bg_src: Path, out_dir: Path) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    # 1. Profile Picture / Logo (1024x1024 PNG)
+def _load_square_emblem(logo_src: Path, size: int = 1024) -> Image.Image:
     logo_img = Image.open(logo_src).convert("RGB")
     side = min(logo_img.width, logo_img.height)
     left = (logo_img.width - side) // 2
     top = (logo_img.height - side) // 2
-    logo_sq = logo_img.crop((left, top, left + side, top + side)).resize((1024, 1024), Image.Resampling.LANCZOS)
+    return logo_img.crop((left, top, left + side, top + side)).resize((size, size), Image.Resampling.LANCZOS)
+
+
+def _draw_rub_el_hizb(
+    draw: ImageDraw.ImageDraw,
+    cx: float,
+    cy: float,
+    radius: float,
+    color: tuple[int, int, int, int],
+    width: int = 2,
+) -> None:
+    """Draw a delicate symmetric 8-point Islamic geometric star outline."""
+    for angle_offset in (0.0, 45.0):
+        pts = []
+        for k in range(4):
+            ang = math.radians(angle_offset + 45.0 + k * 90.0)
+            pts.append((cx + radius * math.cos(ang), cy + radius * math.sin(ang)))
+        draw.polygon(pts, outline=color, width=width)
+
+
+def _build_editorial_backdrop(width: int, height: int) -> Image.Image:
+    """Create a deep midnight-emerald (#0B181E) backdrop with subtle Islamic & neural filigree wings."""
+    # Smooth radial vignette gradient matching emblem's #0B181E base
+    small_w, small_h = 320, max(120, round(320 * height / width))
+    grad_small = Image.new("RGB", (small_w, small_h), BG_MIDNIGHT_EMERALD)
+    px = grad_small.load()
+    cx_s, cy_s = small_w * 0.5, small_h * 0.5
+    max_r = math.hypot(cx_s, cy_s)
+    for y in range(small_h):
+        dy = (y - cy_s) / (small_h * 0.55)
+        for x in range(small_w):
+            dx = (x - cx_s) / (small_w * 0.65)
+            d = math.hypot(dx, dy)
+            glow = max(0.0, 1.0 - d) ** 1.8
+            vignette = max(0.76, 1.0 - 0.24 * (math.hypot(x - cx_s, y - cy_s) / max_r))
+            r = int((BG_MIDNIGHT_EMERALD[0] + (BG_RADIAL_TEAL[0] - BG_MIDNIGHT_EMERALD[0]) * glow * 0.85) * vignette)
+            g = int((BG_MIDNIGHT_EMERALD[1] + (BG_RADIAL_TEAL[1] - BG_MIDNIGHT_EMERALD[1]) * glow * 0.90) * vignette)
+            b = int((BG_MIDNIGHT_EMERALD[2] + (BG_RADIAL_TEAL[2] - BG_MIDNIGHT_EMERALD[2]) * glow * 0.90) * vignette)
+            px[x, y] = (max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)))
+
+    canvas = grad_small.resize((width, height), Image.Resampling.BICUBIC).convert("RGBA")
+    overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(overlay, "RGBA")
+
+    # Left and right sacred geometry & subtle neural constellation motifs strictly on outer wings
+    wing_r = min(width, height) * 0.34
+    left_cx, right_cx = width * 0.08, width * 0.92
+    cy = height * 0.50
+
+    for wcx in (left_cx, right_cx):
+        for mult, alpha in ((1.05, 22), (0.78, 30), (0.50, 24)):
+            rad = wing_r * mult
+            odraw.ellipse((wcx - rad, cy - rad, wcx + rad, cy + rad), outline=(*GOLD_ANTIQUE, alpha), width=2)
+        _draw_rub_el_hizb(odraw, wcx, cy, wing_r * 0.92, (*GOLD_SOFT, 34), width=2)
+        _draw_rub_el_hizb(odraw, wcx, cy, wing_r * 0.62, (*TEAL_CALM, 30), width=2)
+
+    # Neural starlight constellation filaments along outer wings
+    left_nodes = [
+        (width * 0.04, height * 0.26),
+        (width * 0.11, height * 0.34),
+        (width * 0.17, height * 0.45),
+        (width * 0.13, height * 0.60),
+        (width * 0.05, height * 0.72),
+        (width * 0.19, height * 0.70),
+    ]
+    right_nodes = [(width - x, y) for (x, y) in left_nodes]
+    for nodes in (left_nodes, right_nodes):
+        edges = ((0, 1), (1, 2), (2, 3), (3, 4), (2, 5), (3, 5))
+        for i, j in edges:
+            odraw.line([nodes[i], nodes[j]], fill=(*TEAL_CALM, 42), width=2)
+        for idx, (nx, ny) in enumerate(nodes):
+            col = GOLD_SOFT if idx % 2 == 1 else TEAL_CALM
+            rr = 7 if idx % 2 == 0 else 5
+            odraw.ellipse((nx - rr - 4, ny - rr - 4, nx + rr + 4, ny + rr + 4), fill=(*col, 24))
+            odraw.ellipse((nx - rr, ny - rr, nx + rr, ny + rr), fill=(*col, 130))
+
+    # Subtle ambient golden horizon hairlines frame the central safe band without crowding edges
+    line_y_top = int(height * 0.14)
+    line_y_bot = int(height * 0.86)
+    odraw.line([(int(width * 0.18), line_y_top), (int(width * 0.82), line_y_top)], fill=(*GOLD_SOFT, 26), width=1)
+    odraw.line([(int(width * 0.18), line_y_bot), (int(width * 0.82), line_y_bot)], fill=(*GOLD_SOFT, 26), width=1)
+
+    return Image.alpha_composite(canvas, overlay)
+
+
+def _prepare_circular_emblem_badge(logo_sq: Image.Image, size: int) -> Image.Image:
+    """Create a crisp circular badge of the HabitSains emblem with subtle gold-teal rim."""
+    base = logo_sq.resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (size, size), 0)
+    mdraw = ImageDraw.Draw(mask)
+    mdraw.ellipse((3, 3, size - 3, size - 3), fill=255)
+    badge = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    badge.paste(base, (0, 0), mask)
+    bdraw = ImageDraw.Draw(badge, "RGBA")
+    bdraw.ellipse((3, 3, size - 3, size - 3), outline=(*GOLD_SOFT, 210), width=max(2, size // 70))
+    bdraw.ellipse((7, 7, size - 7, size - 7), outline=(*TEAL_CALM, 135), width=max(1, size // 120))
+    return badge
+
+
+def _compose_brand_lockup(
+    canvas: Image.Image,
+    logo_sq: Image.Image,
+    safe_w: int,
+    safe_h: int,
+    emblem_d: int,
+    eyebrow_sz: int,
+    title_sz: int,
+    sub_sz: int,
+    tag_sz: int,
+) -> Image.Image:
+    """Center the circular emblem + HabitSains wordmark strictly inside `safe_w x safe_h`."""
+    cw, ch = canvas.size
+    draw = ImageDraw.Draw(canvas, "RGBA")
+
+    f_eyebrow = _font(eyebrow_sz, bold=True)
+    f_title = _font(title_sz, bold=True)
+    f_sub = _font(sub_sz, bold=False)
+    f_tag = _font(tag_sz, bold=True)
+
+    eyebrow = "PROPHETIC HABITS  •  QUR'AN WISDOM  •  BRAIN SCIENCE"
+    title = "HABITSAINS"
+    sub = "Ancient Sunnah. Modern Brain Science."
+    tag = "@HabitSains   •   DAILY SHORTS  •  DEEP DIVES WED & SUN"
+
+    def _measure(txt: str, font: ImageFont.FreeTypeFont | ImageFont.ImageFont) -> tuple[int, int, int, int]:
+        bb = draw.textbbox((0, 0), txt, font=font)
+        return bb[2] - bb[0], bb[3] - bb[1], bb[0], bb[1]
+
+    ew, eh, ex0, ey0 = _measure(eyebrow, f_eyebrow)
+    tw, th, tx0, ty0 = _measure(title, f_title)
+    sw, sh, sx0, sy0 = _measure(sub, f_sub)
+    gw, gh, gx0, gy0 = _measure(tag, f_tag)
+    max_text_w = max(ew, tw, sw, gw)
+
+    gap_x = max(32, emblem_d // 5)
+    lockup_w = emblem_d + gap_x + max_text_w
+    pad_x = max(28, emblem_d // 5)
+    pad_y = max(26, safe_h // 11)
+
+    gap_y1 = max(14, eyebrow_sz // 2)
+    gap_y2 = max(16, title_sz // 5)
+    gap_y3 = max(18, sub_sz // 2)
+    gap_y4 = max(16, tag_sz // 2)
+    div_h = max(5, title_sz // 20)
+    block_h = eh + gap_y1 + th + gap_y2 + div_h + gap_y3 + sh + gap_y4 + gh
+
+    pill_w = min(safe_w - 16, lockup_w + pad_x * 2)
+    pill_h = min(safe_h - 12, max(emblem_d, block_h) + pad_y * 2)
+    pill_x0 = (cw - pill_w) // 2
+    pill_y0 = (ch - pill_h) // 2
+    pill_x1 = pill_x0 + pill_w
+    pill_y1 = pill_y0 + pill_h
+
+    # Subtle translucent obsidian glass card framing inside safe zone
+    scrim = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(scrim, "RGBA")
+    sdraw.rounded_rectangle(
+        (pill_x0, pill_y0, pill_x1, pill_y1),
+        radius=max(24, pill_h // 10),
+        fill=(8, 17, 22, 196),
+        outline=(*GOLD_SOFT, 78),
+        width=2,
+    )
+    canvas = Image.alpha_composite(canvas, scrim)
+    draw = ImageDraw.Draw(canvas, "RGBA")
+
+    content_x0 = (cw - lockup_w) // 2
+    badge = _prepare_circular_emblem_badge(logo_sq, emblem_d)
+    badge_y = (ch - emblem_d) // 2
+    canvas.alpha_composite(badge, (content_x0, badge_y))
+
+    tx = content_x0 + emblem_d + gap_x
+    # Draw each line using its exact visual ink top (`y - ty0`) so vertical spacing never collides
+    y = (ch - block_h) // 2
+    draw.text((tx - ex0, y - ey0), eyebrow, font=f_eyebrow, fill=(*TEAL_CALM, 255))
+    y += eh + gap_y1
+
+    draw.text((tx - tx0 + 3, y - ty0 + 3), title, font=f_title, fill=(0, 0, 0, 215))
+    draw.text((tx - tx0, y - ty0), title, font=f_title, fill=(*TEXT_LIGHT, 255))
+    y += th + gap_y2
+
+    div_w = min(260, max(140, tw // 3))
+    draw.rounded_rectangle((tx, y, tx + div_w, y + div_h), radius=max(2, div_h // 2), fill=(*GOLD_ANTIQUE, 255))
+    y += div_h + gap_y3
+
+    draw.text((tx - sx0, y - sy0), sub, font=f_sub, fill=(*TEXT_MUTED, 255))
+    y += sh + gap_y4
+
+    draw.text((tx - gx0, y - gy0), tag, font=f_tag, fill=(*GOLD_SOFT, 240))
+    return canvas
+
+
+def build_kit(
+    logo_src: Path,
+    banner_bg_src: Path | str | None = None,
+    out_dir: Path | None = None,
+) -> None:
+    if out_dir is None:
+        raise ValueError("out_dir is required")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Profile Picture / Logo (1024x1024 PNG) for YouTube, Instagram, Threads, and Facebook
+    logo_sq = _load_square_emblem(logo_src, 1024)
     logo_sq.save(out_dir / "youtube_logo_1024x1024.png", format="PNG")
+    logo_sq.save(out_dir / "habitsains_avatar_1024x1024.png", format="PNG")
 
     # 2. Video Subscribe Watermark (150x150 transparent circular PNG)
     wm_size = 150
-    wm_base = logo_sq.resize((wm_size, wm_size), Image.Resampling.LANCZOS).convert("RGBA")
-    mask = Image.new("L", (wm_size, wm_size), 0)
-    mdraw = ImageDraw.Draw(mask)
-    mdraw.ellipse((4, 4, wm_size - 4, wm_size - 4), fill=225)
-    wm_out = Image.new("RGBA", (wm_size, wm_size), (0, 0, 0, 0))
-    wm_out.paste(wm_base, (0, 0), mask)
-    wdraw = ImageDraw.Draw(wm_out, "RGBA")
-    wdraw.ellipse((4, 4, wm_size - 4, wm_size - 4), outline=(45, 212, 191, 220), width=3)
+    wm_out = _prepare_circular_emblem_badge(logo_sq, wm_size)
     wm_out.save(out_dir / "youtube_watermark_150x150.png", format="PNG")
 
-    # 3. YouTube Channel Banner (2560x1440 PNG, typography locked inside 1546x423 safe zone)
-    bw, bh = 2560, 1440
-    bg = Image.open(banner_bg_src).convert("RGB")
-    src_r = bg.width / bg.height
-    dst_r = bw / bh
-    if src_r > dst_r:
-        nw = int(bg.height * dst_r)
-        bg = bg.crop(((bg.width - nw) // 2, 0, (bg.width + nw) // 2, bg.height))
+    # 3. YouTube Channel Banner (2560x1440 PNG + <2MB JPG for API upload; strict 1546x423 safe zone)
+    use_external_bg = (
+        banner_bg_src is not None
+        and str(banner_bg_src).strip().lower() not in ("", "auto", "none")
+        and Path(banner_bg_src).exists()
+    )
+    if use_external_bg:
+        bg = Image.open(Path(banner_bg_src)).convert("RGB")
+        bw, bh = 2560, 1440
+        src_r, dst_r = bg.width / bg.height, bw / bh
+        if src_r > dst_r:
+            nw = int(bg.height * dst_r)
+            bg = bg.crop(((bg.width - nw) // 2, 0, (bg.width + nw) // 2, bg.height))
+        else:
+            nh = int(bg.width / dst_r)
+            bg = bg.crop((0, (bg.height - nh) // 2, bg.width, (bg.height + nh) // 2))
+        yt_canvas = bg.resize((bw, bh), Image.Resampling.LANCZOS).convert("RGBA")
     else:
-        nh = int(bg.width / dst_r)
-        bg = bg.crop((0, (bg.height - nh) // 2, bg.width, (bg.height + nh) // 2))
-    banner = bg.resize((bw, bh), Image.Resampling.LANCZOS).convert("RGBA")
+        yt_canvas = _build_editorial_backdrop(2560, 1440)
 
-    # Subtle radial darkening behind central safe area so white typography pops cleanly
-    scrim = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
-    sdraw = ImageDraw.Draw(scrim)
-    sdraw.rounded_rectangle((560, 520, 2000, 920), radius=48, fill=(17, 19, 23, 170))
-    banner = Image.alpha_composite(banner, scrim)
-    draw = ImageDraw.Draw(banner, "RGBA")
+    yt_banner = _compose_brand_lockup(
+        canvas=yt_canvas,
+        logo_sq=logo_sq,
+        safe_w=1500,   # comfortably inside YouTube's 1546x423 universal safe box
+        safe_h=400,
+        emblem_d=250,
+        eyebrow_sz=26,
+        title_sz=104,
+        sub_sz=38,
+        tag_sz=25,
+    ).convert("RGB")
+    yt_banner.save(out_dir / "youtube_banner_2560x1440.png", format="PNG")
+    yt_banner.save(out_dir / "youtube_banner_2560x1440.jpg", format="JPEG", quality=92, optimize=True)
 
-    # Safe zone center = (1280, 720), box = x:[507..2053], y:[508..931]
-    f_eyebrow = _font(32, bold=True)
-    f_title = _font(118, bold=True)
-    f_sub = _font(44, bold=False)
-    f_tag = _font(30, bold=True)
-
-    eyebrow = "NEUROSCIENCE  •  FOCUS  •  HABITS"
-    eb = draw.textbbox((0, 0), eyebrow, font=f_eyebrow)
-    draw.text(((bw - (eb[2] - eb[0])) // 2, 548), eyebrow, font=f_eyebrow, fill=(45, 212, 191, 255))
-
-    title = "HABITSAINS"
-    tb = draw.textbbox((0, 0), title, font=f_title)
-    tx = (bw - (tb[2] - tb[0])) // 2
-    draw.text((tx + 4, 608), title, font=f_title, fill=(0, 0, 0, 195))
-    draw.text((tx, 604), title, font=f_title, fill=(245, 242, 235, 255))
-
-    # Subtle amber highlighter bar centered under title
-    draw.rounded_rectangle((bw // 2 - 140, 742, bw // 2 + 140, 750), radius=4, fill=(245, 158, 11, 255))
-
-    sub = "Rewire Your Focus. Backed by Neuroscience."
-    sb = draw.textbbox((0, 0), sub, font=f_sub)
-    draw.text(((bw - (sb[2] - sb[0])) // 2, 774), sub, font=f_sub, fill=(184, 181, 173, 255))
-
-    tag = "@HabitSains   •   NEW PROTOCOLS EVERY WEEK"
-    gb = draw.textbbox((0, 0), tag, font=f_tag)
-    draw.text(((bw - (gb[2] - gb[0])) // 2, 850), tag, font=f_tag, fill=(245, 242, 235, 190))
-
-    banner.convert("RGB").save(out_dir / "youtube_banner_2560x1440.png", format="PNG")
-    print("YouTube Branding Kit built cleanly in:", out_dir)
+    # 4. Facebook Page Cover (1640x624 PNG = 2x 820x312 desktop + safe mobile crop)
+    fb_canvas = _build_editorial_backdrop(1640, 624)
+    fb_cover = _compose_brand_lockup(
+        canvas=fb_canvas,
+        logo_sq=logo_sq,
+        safe_w=1220,
+        safe_h=370,
+        emblem_d=220,
+        eyebrow_sz=21,
+        title_sz=86,
+        sub_sz=32,
+        tag_sz=21,
+    ).convert("RGB")
+    fb_cover.save(out_dir / "facebook_cover_1640x624.png", format="PNG")
+    print("HabitSains Unified Branding Kit built cleanly in:", out_dir)
 
 
 if __name__ == "__main__":
-    build_kit(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    arg1 = Path(sys.argv[1])
+    if len(sys.argv) >= 4:
+        arg2: Path | str | None = sys.argv[2]
+        arg3 = Path(sys.argv[3])
+    else:
+        arg2 = "auto"
+        arg3 = Path(sys.argv[2])
+    build_kit(arg1, arg2, arg3)

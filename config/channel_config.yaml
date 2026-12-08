@@ -143,6 +143,7 @@ platforms:
   instagram_carousel:
     enabled: true
     slide_count: 5
+    min_gap_hours: 18
     adapter: "direct"
   tiktok:
     enabled: true
@@ -156,6 +157,12 @@ platforms:
   facebook:
     enabled: true
     adapter: "direct"
+  youtube_playlists:
+    shorts: "PLdJtYes4Gpd4"
+    longs: "PLa1XpxcqnuhU"
+    quran: "PLXT1de3CEXYM"
+    hadith: "PLAL-izLRMSQE"
+    rajab_ramadan: "PLVuRbjvS_0Xg"
 
 publishing:
   default_mode: "scheduled"

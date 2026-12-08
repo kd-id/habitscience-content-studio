@@ -1099,6 +1099,153 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 for s in sc:
                     self.assertNotIn("...", s["narration"])
 
+    def test_v218_clean_titles_fb_scheduler_ig_throttle_yt_lang_and_bot_timeout(self) -> None:
+        from datetime import datetime, timedelta, timezone
+        from unittest.mock import MagicMock, patch
+        from src import comment_bot
+        from src.publisher import _format_shorts_title, _upload_youtube_video
+        from src.scheduler_state import (
+            allocate_facebook_schedule_ts,
+            load_schedule_state,
+            save_schedule_state,
+            should_publish_instagram_carousel,
+        )
+        from src.scriptwriter import _clean_complete_title
+
+        # 1. Complete clean titles (zero '...' ellipses, clean clause cut & #Shorts word-safe framing)
+        t1 = _clean_complete_title(
+            "Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In? (Fajr Circadian Clock)",
+            max_len=74,
+        )
+        self.assertEqual(t1, "Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In?")
+        self.assertNotIn("...", t1)
+
+        t2 = _clean_complete_title("Why Small Daily Habits Beat Big Bursts of Motivation in Life", max_len=42)
+        self.assertNotIn("...", t2)
+        self.assertFalse(t2.endswith((" of", " the", " and", " in")))
+
+        sh_t = _format_shorts_title("Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In Really Early...")
+        self.assertTrue(sh_t.endswith(" #Shorts"))
+        self.assertLessEqual(len(sh_t), 100)
+        self.assertNotIn("...", sh_t)
+
+        # 2. Facebook Prime Time anti-collision scheduler advances slots cleanly
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            sf = Path(td) / "schedule_state.json"
+            now = datetime(2026, 12, 8, 9, 0, 0, tzinfo=timezone.utc)
+            ts1, st1 = allocate_facebook_schedule_ts(sf, config={"publishing": {"schedule": {"us_prime_hours_utc": [12, 16, 21]}}}, now_utc=now)
+            save_schedule_state(sf, st1)
+            ts2, st2 = allocate_facebook_schedule_ts(sf, config={"publishing": {"schedule": {"us_prime_hours_utc": [12, 16, 21]}}}, now_utc=now)
+            self.assertNotEqual(ts1, ts2)
+            self.assertEqual(ts1, int(datetime(2026, 12, 8, 12, 0, 0, tzinfo=timezone.utc).timestamp()))
+            self.assertEqual(ts2, int(datetime(2026, 12, 8, 16, 0, 0, tzinfo=timezone.utc).timestamp()))
+
+            # 3. Instagram Carousel 18h anti-spam throttle
+            save_schedule_state(sf, {"last_ig_carousel_at": (now - timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+            ok_recent, reason_recent = should_publish_instagram_carousel(sf, config={"platforms": {"instagram_carousel": {"min_gap_hours": 18}}}, now_utc=now)
+            self.assertFalse(ok_recent)
+            self.assertIn("18", reason_recent)
+
+            save_schedule_state(sf, {"last_ig_carousel_at": (now - timedelta(hours=20)).strftime("%Y-%m-%dT%H:%M:%SZ")})
+            ok_ready, _ = should_publish_instagram_carousel(sf, config={"platforms": {"instagram_carousel": {"min_gap_hours": 18}}}, now_utc=now)
+            self.assertTrue(ok_ready)
+
+            # 3b. Integrated publish_all_platforms enforces SKIPPED_RHYTHM within 18h and persists FB slot
+            from src.publisher import publish_all_platforms
+
+            out_dir = Path(td) / "output"
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "schedule_state.json").write_text(
+                json.dumps({"last_ig_carousel_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}),
+                encoding="utf-8",
+            )
+            run_dir = Path(td) / "run_1"
+            run_dir.mkdir(parents=True, exist_ok=True)
+            short_mp4 = run_dir / "short.mp4"
+            short_mp4.write_bytes(b"\x00" * 64)
+            s1 = run_dir / "s1.png"
+            s2 = run_dir / "s2.png"
+            s1.write_bytes(b"PNG")
+            s2.write_bytes(b"PNG")
+            bp_stub = {
+                "meta": {"topic": "Test Topic", "channel_name": "HabitSains", "pillar": "prophetic_habits"},
+                "youtube_long": {"title": "Long Title", "description": "", "tags": []},
+                "shorts_reels_tiktok": {"title": "Short Title", "caption_ig_reels": "Cap", "caption_tiktok": "Tik", "caption_yt_shorts": "YT", "hashtags": ["#Sunnah"]},
+                "carousel_social": {"caption_instagram": "IG Cap", "caption_linkedin": "LI Cap", "thread_x": ["1/1"], "post_threads": "Th", "post_facebook": "FB Cap", "hashtags": ["#Sunnah"]},
+            }
+            assets_stub = {
+                "youtube_long": {},
+                "shorts_reels_tiktok": {"video_path": str(short_mp4)},
+                "carousel_social": {"slide_paths": [str(s1), str(s2)]},
+            }
+            cfg_stub = {
+                "channel": {"language": "en"},
+                "platforms": {
+                    "youtube_long": {"enabled": False},
+                    "youtube_shorts": {"enabled": False},
+                    "instagram_reels": {"enabled": False},
+                    "tiktok": {"enabled": False},
+                    "linkedin": {"enabled": False},
+                    "x_threads": {"enabled": False},
+                    "instagram_carousel": {"enabled": True, "min_gap_hours": 18, "adapter": "direct"},
+                    "facebook": {"enabled": True, "adapter": "direct"},
+                },
+                "publishing": {"save_payload_snapshots": True, "auto_reupload_delays_sec": [], "schedule": {"us_prime_hours_utc": [12, 16, 21]}},
+            }
+            with patch(
+                "src.publisher.publish_facebook_reel_direct",
+                return_value={"handled": True, "status": "SCHEDULED", "external_id": "fb1", "url": "https://fb.com/reel/fb1", "notes": "ok"},
+            ) as mock_fb:
+                pub_sum = publish_all_platforms(bp_stub, assets_stub, run_dir, cfg_stub, Path(td), publish_mode="scheduled", include_long=False)
+            by_plat = {r["platform"]: r for r in pub_sum["results"]}
+            self.assertEqual(by_plat["Instagram Carousel"]["status"], "SKIPPED_RHYTHM")
+            self.assertEqual(by_plat["Facebook Page Reels"]["status"], "SCHEDULED")
+            self.assertTrue(mock_fb.call_args.kwargs.get("scheduled_publish_ts"))
+            saved_st = load_schedule_state(out_dir / "schedule_state.json")
+            self.assertTrue(saved_st.get("last_facebook_publish_at"))
+
+            # 4. YouTube upload snippet enforces defaultLanguage + defaultAudioLanguage and zero '...'
+            vid = Path(td) / "sample.mp4"
+            vid.write_bytes(b"\x00" * 64)
+            captured_bodies: list[dict] = []
+            mock_req = MagicMock()
+            mock_req.next_chunk.return_value = (None, {"id": "yt_test_123"})
+            mock_yt = MagicMock()
+
+            def _fake_insert(**kwargs):
+                captured_bodies.append(kwargs["body"])
+                mb = kwargs.get("media_body")
+                if getattr(mb, "_fd", None):
+                    mb._fd.close()
+                return mock_req
+
+            mock_yt.videos.return_value.insert.side_effect = _fake_insert
+            _upload_youtube_video(
+                service=mock_yt,
+                video_path=vid,
+                title="Calm Mind Title...",
+                description="Line 1",
+                tags=["sunnah", "habitsains"],
+                category_id="27",
+                privacy_status="private",
+                made_for_kids=False,
+                default_language="en",
+            )
+            self.assertEqual(len(captured_bodies), 1)
+            sn = captured_bodies[0]["snippet"]
+            self.assertEqual(sn["defaultLanguage"], "en")
+            self.assertEqual(sn["defaultAudioLanguage"], "en")
+            self.assertNotIn("...", sn["title"])
+
+        # 5. Comment bot timeout-safe fallback returns fast natural reply on Gemini error
+        cfg = load_config()
+        with patch.dict("os.environ", {"GEMINI_API_KEY": "dummy_test_key"}), patch(
+            "google.genai.Client", side_effect=TimeoutError("simulated 503 timeout")
+        ):
+            rep = comment_bot.generate_human_reply("I pick A bro!", "Fajr habit", "YouTube", cfg, vote="A")
+            self.assertTrue(len(rep) >= 6)
+            self.assertIn("a", rep.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

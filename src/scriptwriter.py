@@ -262,7 +262,7 @@ Return ONLY valid JSON with this exact schema:
     "caption_instagram": "Warm reflective Instagram carousel caption with verified citation + save/share CTA + hashtags",
     "caption_linkedin": "Thoughtful LinkedIn reflection connecting timeless Prophetic wisdom with everyday focus science + gentle question",
     "thread_x": ["1/5 Reflective hook + 🧵", "2/5 Authentic wisdom & citation", "3/5 Everyday mind science", "4/5 One gentle daily habit", "5/5 Save/share CTA"],
-    "post_threads": "Short warm reflective Threads post with verified wisdom",
+    "post_threads": "Short warm reflective Threads post (<460 chars) with crisp line breaks, verified wisdom, and a gentle question inviting replies",
     "post_facebook": "Engaging warm Facebook Page post with verified citation & question",
     "hashtags": ["#IslamicReminders", "#Sunnah", "#QuranWisdom", "#HabitSains", "#PeaceOfMind"]
   }},
@@ -489,6 +489,43 @@ def _truncate_words(text: str, max_len: int) -> str:
         return clean
     clipped = clean[: max_len - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
     return (clipped or clean[: max_len - 3]) + "..."
+
+
+def _clean_complete_title(text: str, max_len: int = 78) -> str:
+    """Trim a video title at natural clause/word boundaries WITHOUT trailing '...' ellipses."""
+    clean = " ".join(re.sub(r"\.{2,}|…", "", str(text or "")).split()).strip(" ,;:-—–")
+    if not clean:
+        return "HabitSains Prophetic Focus"
+    if len(clean) <= max_len:
+        return clean
+
+    for sep in (" (", " — ", " - ", ": "):
+        if sep in clean:
+            head = clean.split(sep, 1)[0].strip(" ,;:-—–")
+            if 18 <= len(head) <= max_len:
+                if head.endswith(("?", "!")) or sep in (" (", " — "):
+                    return head
+                words_h = head.split()
+                while len(words_h) > 3:
+                    last_bare = re.sub(r"[^a-zA-Z0-9']", "", words_h[-1]).lower()
+                    if last_bare in _DANGLING_TAIL_WORDS:
+                        words_h.pop()
+                    else:
+                        break
+                return " ".join(words_h).rstrip(" ,;:-—–")
+
+    prefix = clean[: max_len + 1].rsplit(" ", 1)[0].strip(" ,;:-—–")
+    if not prefix or len(prefix) > max_len:
+        prefix = clean[:max_len].strip(" ,;:-—–")
+    words_p = prefix.split()
+    while len(words_p) > 3:
+        last_bare = re.sub(r"[^a-zA-Z0-9']", "", words_p[-1]).lower()
+        if last_bare in _DANGLING_TAIL_WORDS:
+            words_p.pop()
+        else:
+            break
+    result = " ".join(words_p).rstrip(" ,;:-—–")
+    return result or clean[:max_len].strip()
 
 
 _DANGLING_TAIL_WORDS: frozenset[str] = frozenset({
@@ -1546,8 +1583,8 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
     topic = idea.topic
     cta_yt = channel.get("cta_youtube", "Subscribe to HabitSains for daily Prophetic habits, Qur'an peace, and calm focus science.")
     cta_soc = channel.get("cta_social", "Save this Sunnah reminder for your week and share it with someone who needs calm today.")
-    short_title = _truncate_words(topic, 58)
-    short_sub = _truncate_words(topic, 48)
+    short_title = _clean_complete_title(topic, 58)
+    short_sub = _clean_complete_title(topic, 48)
     dalil = getattr(idea, "dalil", None) if isinstance(getattr(idea, "dalil", None), dict) else None
     keywords = idea.keywords or ["sunnah", "quran", "prophetic habits", "mental peace", "brain science"]
     hashtags_list = [f"#{slugify(k, 22).replace('-', '')}" for k in keywords[:4] if slugify(k, 22)]
@@ -1567,11 +1604,11 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
         )
         return {
             "youtube_long": {
-                "title": _truncate_words(topic, 60),
+                "title": _clean_complete_title(topic, 78),
                 "alt_titles": [
-                    _truncate_words(f"{short_title} ({citation})", 60),
-                    _truncate_words(f"How Sunnah Calms Your Mind: {short_sub}", 60),
-                    _truncate_words(f"{short_title} — Prophetic Brain Science", 60),
+                    _clean_complete_title(f"{short_title} ({citation})", 78),
+                    _clean_complete_title(f"How Sunnah Calms Your Mind: {short_sub}", 78),
+                    _clean_complete_title(f"{short_title} — Prophetic Brain Science", 78),
                 ],
                 "description": (
                     f"{idea.hook}\n\n"
@@ -1701,8 +1738,8 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                 ],
             },
             "shorts_reels_tiktok": {
-                "title": _truncate_words(topic, 46),
-                "hook_text": _truncate_words(topic, 34).upper(),
+                "title": _clean_complete_title(topic, 74),
+                "hook_text": _clean_complete_title(topic, 38).upper(),
                 "caption_yt_shorts": f"{idea.hook}\nReference: {citation}\n{cta_soc} {' '.join(hashtags_list[:4])} #Shorts",
                 "caption_tiktok": f"{idea.hook}\nSource: {citation} — {cta_soc} {' '.join(hashtags_list[:5])}",
                 "caption_ig_reels": f"{idea.hook}\n\n\"{translation}\"\n— {citation}\n\n{cta_soc}\n\n{' '.join(hashtags_list[:5])}",
@@ -1806,7 +1843,10 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                     "4/5 Start small today: one quiet minute, sincere intention, gentle daily consistency.",
                     f"5/5 {cta_soc}",
                 ],
-                "post_threads": f"{idea.hook}\n\n\"{translation}\" ({citation})\n\nSmall calm habits practiced sincerely change far more than frantic rushing.",
+                "post_threads": (
+                    f"{idea.hook}\n\n\"{translation[:220]}\" ({citation})\n\n"
+                    f"Which feels closer to your week: {ab['option_a']} or {ab['option_b']}? Let's talk below."
+                )[:480].strip(),
                 "post_facebook": f"{idea.hook}\n\n\"{translation}\"\n— {citation}\n\n{idea.angle}.\n\n{cta_soc}\n{' '.join(hashtags_list)}",
                 "hashtags": hashtags_list,
             },
@@ -2029,8 +2069,8 @@ def _build_structured_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[
     cta_yt = channel.get("cta_youtube", "Subscribe untuk strategi automasi konten lainnya!")
     cta_soc = channel.get("cta_social", "Simpan postingan ini dan bagikan ke tim kreator kamu.")
     niche = channel.get("niche", "AI & Produktivitas")
-    short_title = _truncate_words(topic, 58)
-    short_sub = _truncate_words(topic, 48)
+    short_title = _clean_complete_title(topic, 58)
+    short_sub = _clean_complete_title(topic, 48)
     keywords = idea.keywords or ["automasi", "ai", "konten", "youtube", "sosmed"]
     hashtags_list = [f"#{slugify(k, 22).replace('-', '')}" for k in keywords[:5] if slugify(k, 22)]
     if "#YouTube" not in hashtags_list:
@@ -2368,6 +2408,15 @@ def generate_content_blueprint(
             config=config,
             pillar=active_pillar,
         )
+
+    if isinstance(blueprint.get("youtube_long"), dict):
+        yt_l = blueprint["youtube_long"]
+        yt_l["title"] = _clean_complete_title(str(yt_l.get("title") or idea.topic), 85)
+        if isinstance(yt_l.get("alt_titles"), list):
+            yt_l["alt_titles"] = [_clean_complete_title(str(t), 85) for t in yt_l["alt_titles"] if str(t).strip()]
+    if isinstance(blueprint.get("shorts_reels_tiktok"), dict):
+        sh_b = blueprint["shorts_reels_tiktok"]
+        sh_b["title"] = _clean_complete_title(str(sh_b.get("title") or idea.topic), 74)
 
     blueprint["meta"] = {
         "topic": idea.topic,

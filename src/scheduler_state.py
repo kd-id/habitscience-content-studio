@@ -205,3 +205,65 @@ def compute_facebook_prime_schedule_ts(
             if min_dt <= cand <= max_dt:
                 return int(cand.timestamp())
     return int(min_dt.timestamp())
+
+
+def allocate_facebook_schedule_ts(
+    state_file: Path,
+    config: dict[str, Any] | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[int, dict[str, Any]]:
+    """Allocate the next unused Facebook Page Reel US Prime Time slot without same-second collisions."""
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    sched_cfg = (config or {}).get("publishing", {}).get("schedule", {})
+    prime_hours_raw = sched_cfg.get("us_prime_hours_utc") or US_PRIME_HOURS_UTC
+    sorted_hours = sorted({int(h) for h in prime_hours_raw})
+    state = load_schedule_state(state_file)
+    last_fb_dt = _parse_iso_utc(str(state.get("last_facebook_publish_at", "")))
+    min_dt = now + timedelta(minutes=20)
+    max_dt = now + timedelta(days=28)
+
+    chosen: datetime | None = None
+    for day_off in range(0, 28):
+        d = (now + timedelta(days=day_off)).date()
+        for hr in sorted_hours:
+            cand = datetime(d.year, d.month, d.day, hr, 0, 0, tzinfo=timezone.utc)
+            if cand < min_dt or cand > max_dt:
+                continue
+            if last_fb_dt is not None and cand <= last_fb_dt:
+                continue
+            chosen = cand
+            break
+        if chosen is not None:
+            break
+
+    if chosen is None:
+        anchor = (last_fb_dt + timedelta(hours=3)) if last_fb_dt else min_dt
+        chosen = min(max(min_dt, anchor), max_dt)
+
+    state["last_facebook_publish_at"] = chosen.strftime("%Y-%m-%dT%H:%M:%SZ")
+    state["updated_at_utc"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return int(chosen.timestamp()), state
+
+
+def should_publish_instagram_carousel(
+    state_file: Path,
+    config: dict[str, Any] | None = None,
+    now_utc: datetime | None = None,
+) -> tuple[bool, str]:
+    """Throttle Instagram Carousel publishing (default >= 18h gap) so Carousels never spam right after Reels."""
+    ig_cfg = (config or {}).get("platforms", {}).get("instagram_carousel", {})
+    min_gap_h = float(ig_cfg.get("min_gap_hours", 18))
+    if min_gap_h <= 0:
+        return True, "no_carousel_throttle"
+
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    state = load_schedule_state(state_file)
+    last_ig_dt = _parse_iso_utc(str(state.get("last_ig_carousel_at", "")))
+    if last_ig_dt is not None:
+        elapsed_h = (now - last_ig_dt).total_seconds() / 3600.0
+        if 0 <= elapsed_h < min_gap_h:
+            return (
+                False,
+                f"Jeda IG Carousel minimum {min_gap_h:g} jam (baru {elapsed_h:.1f} jam sejak carousel terakhir) — hindari spam Reel + Carousel bersamaan.",
+            )
+    return True, "ready"

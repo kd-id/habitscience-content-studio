@@ -1,55 +1,41 @@
-# HabitScience Lab — Brand, Anti-Reused IP & Product Monetization Blueprint
+# HabitSains — Brand, Authentic Islamic & Brain Science Blueprint
 
 ## 1. Identitas Brand Global
-- **Nama Brand**: **HabitScience Lab** *(alternatif handle jika terpakai: `HabitSains`, `NeuroHabit Lab`, `HabitScience Co`)*
-- **Handle**: `@habitsciencelab`
-- **Tagline**: *"Rewire Your Focus. Backed by Neuroscience."*
-- **Target Pasar**: Global (English — US, UK, Canada, Australia, Europe, Singapore) untuk RPM AdSense tinggi (estimasi \$8–\$18 per 1.000 views pada niche Education/Self-Improvement/Productivity) + monetisasi produk dalam USD.
-- **Visual Identity (Calm Editorial Neuroscience)**:
-  - Deep Midnight Ocean: `#09151C`
-  - Slate-Teal Card: `#11232E`
-  - Neuro-Teal Primary: `#14B8A6`
-  - Clear Focus Sky: `#38BDF8`
-  - Warm Dopamine Amber Accent: `#F59E0B`
-- **Voice Signature**:
-  - YouTube Long (16:9): `en-US-BrianNeural` (tenang, jernih, berwibawa seperti dokumenter sains)
-  - Shorts / Reels / TikTok (9:16): `en-US-AvaNeural` (tajam, modern, retensi tinggi)
+- **Nama Brand**: **HabitSains**
+- **Handle Utama**: `@HabitSains` (`https://youtube.com/@habitsains`)
+- **Tagline**: *"Ancient Sunnah. Modern Brain Science."*
+- **Target Pasar**: Global Muslim & mindful English-speaking audiences seeking inner peace, Prophetic daily habits, authentic Qur'an & Sahih Hadith wisdom, and calm focus backed by everyday science.
+- **Visual Identity (Midnight Emerald, Antique Gold & Calm Teal)**:
+  - Deep Midnight Emerald Obsidian: `#0B181E`
+  - Ambient Slate-Teal Glow: `#12343E`
+  - Antique Gold Primary: `#EAB308` / `#F4C95D`
+  - Calm Neural Teal Accent: `#2DD4BF`
+  - Sky Accent: `#38BDF8`
+- **Voice Signature (Studio v21.7 Friendly Humanized + Warm EQ)**:
+  - YouTube Long (16:9): `en-US-BrianMultilingualNeural` (`-10%`, `-1Hz`, `WARM_FRIENDLY_VOICE_EQ`)
+  - Shorts / Reels / TikTok (9:16): `en-US-AndrewNeural` (`-14%`, `-1Hz`, `WARM_FRIENDLY_VOICE_EQ`)
+  - Tilawah & Hadis Arab: Syaikh Mishary Rashid Alafasy (potongan ayat asli 1.00x) & `ar-SA-HamedNeural` (murni tanpa EQ/speedup)
 
 ---
 
-## 2. Signature IP (Senjata Anti-"Reused Content" YouTube)
-
-Setiap episode **WAJIB** mengikuti struktur intelektual asli milik **HabitScience Lab** sehingga YouTube mengenali channel ini sebagai kreator edukasi original—bukan ringkasan AI massal:
-
-1. **The HabitScience 3-Part Protocol**:
-   - **Part 1 — The Brain Mechanism**: Jelaskan mekanisme neurosains/psikologi nyata (dengan sitasi konsep/peneliti asli seperti *Attention Residue* — Sophie Leroy, *Task Switching* — Gloria Mark, *Implementation Intentions* — Peter Gollwitzer, *Ultradian Rhythms*, dll.).
-   - **Part 2 — The Hidden Trap**: Kenapa nasihat produktivitas biasa sering gagal secara biologis.
-   - **Part 3 — The 7-Day Lab Protocol**: 3 langkah eksperimen konkret yang bisa langsung dicoba penonton minggu ini.
-2. **Visual Original Per Episode**: Gunakan ilustrasi editorial gelap unik (`image-generator` / Imagen) di thumbnail dan scene utama agar tidak pernah monoton.
-3. **Human QC 2 Menit di Mode `draft`**: Review fakta ilmiah, hook 5 detik pertama, dan thumbnail sebelum klik Publish.
+## 2. Guardrail Keotentikan Dalil & Adab Visual
+1. **100% Dalil Sahih & Terverifikasi**: Hanya Al-Qur'an (teks Uthmani berharakat lengkap & terjemah jelas) serta Hadis Sahih (Sahih al-Bukhari, Sahih Muslim, Sunan / Tirmidzi shahih). Zero riwayat palsu atau daif.
+2. **Adab Visual Ketat**: Nol penggambaran Nabi/Rasul maupun figur suci; artwork episodik 100% bebas wajah manusia dan bebas teks AI acak; overlay Host 2D (`assets/host_2d/`) hanya digunakan sebagai pemandu modern pada Shorts.
+3. **100% Audio Alam Bebas Alat Musik**: Hanya soundscape alam (`dawn_breeze`, `gentle_rain`, `calm_water`), tanpa instrumen musik.
 
 ---
 
-## 3. Roadmap Produk & Monetisasi (USD Global Market)
-
-| Fase | Timeline | Produk / Sumber Revenue | Estimasi Harga / Model | Platform |
-| :--- | :--- | :--- | :--- | :--- |
-| **Fase 1: Audience & Trust** | Bulan 1–2 | Free Lead Magnet (*7-Day Focus Reset Protocol PDF*) + Affiliate buku neurosains, lampu meja, timer fisik, aplikasi fokus | Lead capture email + komisi affiliate 5%–30% | Kit (ConvertKit) / Beehiiv + Amazon Associates |
-| **Fase 2: Digital Products** | Bulan 2–4 | **HabitScience Focus OS** (Notion Dashboard + Printable Daily Deep Work Sheets + Dopamine Audit Workbook) | \$19 – \$39 (one-time) | Gumroad / LemonSqueezy |
-| **Fase 3: Physical + Sponsors** | Bulan 5–8 | **The HabitScience 90-Day Journal** (buku cetak) + Sponsor B2B (kursi ergonomis, aplikasi tidur/fokus, suplemen, audio) | \$24.99/buku + \$1,500–\$5,000/video sponsor | Amazon KDP + Brand Deals |
-| **Fase 4: Software / SaaS** | Bulan 9+ | **HabitScience App** (Web/Mobile: 90-Min Ultradian Timer, Distraction Log, Science Protocol Library, Streak Analytics) | \$7–\$12 / bulan (recurring SaaS) | Web App / iOS / Android |
-
----
-
-## 4. 10 Ide Episode Evergreen Awal (High-CTR Global)
-
-1. **Ep 01 (Diproduksi hari ini)**: *Why 15 Minutes of Scrolling Destroys Your Focus for Hours (And the 3-Step Brain Reset)*
-2. **Ep 02**: *The 23-Minute Rule: What Multitasking Actually Does to Your Prefrontal Cortex*
-3. **Ep 03**: *Why Your Morning Routine Is Secretly Draining Your Dopamine Before 9 AM*
-4. **Ep 04**: *The 90-Minute Ultradian Cycle: How Top Performers Work Less and Produce More*
-5. **Ep 05**: *Procrastination Isn't Laziness—It's an Emotional Regulation Bug (How to Fix It)*
-6. **Ep 06**: *Why "21 Days to Build a Habit" Is a Myth (What the Real UCL Study Found)*
-7. **Ep 07**: *The Neuroscience of Boring Tasks: How to Train Your Brain to Crave Deep Work*
-8. **Ep 08**: *Sleep Debt vs. Caffeine: The Hidden Cognitive Tax Destroying Your Decisions*
-9. **Ep 09**: *Implementation Intentions: The 1-Sentence Psychological Trick That Doubles Follow-Through*
-10. **Ep 10**: *Digital Minimalism for Overstimulated Brains: A Science-Backed 7-Day Reset*
+## 3. Arsitektur 6 Pilar Aktif & Ritme Multi-Platform
+- **6 Pilar Rotasi Otomatis** (`config/channel_config.yaml`):
+  1. `minute_wisdom_dua` (`islamic_nature_transform`)
+  2. `prophetic_habits` (`islamic_luminous_sky`)
+  3. `quran_mental_peace` (`islamic_gold_visualizer`)
+  4. `sunnah_particle_map` (`islamic_particle_map`)
+  5. `hadith_cinematic_story` (`islamic_cinematic_metaphor`)
+  6. `islamic_science_qa_pov` (`islamic_science_qa_3d`)
+- **Ritme Terjadwal (US/Global Prime Time UTC)**:
+  - **YouTube Shorts**: 3 slot/hari (`12:00`, `16:00`, `21:00 UTC`) dengan komentar jembatan otomatis ke episode Long aktif.
+  - **YouTube Long**: 2x/minggu (**Rabu & Minggu pukul `15:00 UTC`**) agar antrean tetap sehat & view terkonsentrasi.
+  - **Facebook Page Reels**: terjadwal otomatis di slot Prime Time berbeda (`allocate_facebook_schedule_ts`, nol tabrakan detik yang sama).
+  - **Instagram Reels & Carousel**: Reels terbit tiap slot Prime Time; Carousel dibatasi minimum jarak **18 jam** (`min_gap_hours: 18`) agar tidak membanjiri feed berbarengan dengan Reels topik identik.
+  - **Threads**: kutipan reflektif pendek + pertanyaan interaktif yang memicu balasan diskusi.

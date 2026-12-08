@@ -13,10 +13,12 @@ from typing import Any
 import requests
 
 from src.scheduler_state import (
+    allocate_facebook_schedule_ts,
     allocate_youtube_schedule_slots,
     compute_facebook_prime_schedule_ts,
     load_schedule_state,
     save_schedule_state,
+    should_publish_instagram_carousel,
 )
 from src.social_publishers import (
     publish_facebook_reel_direct,
@@ -116,6 +118,67 @@ def _sanitize_youtube_text(text: str, max_len: int) -> str:
     return cleaned.strip()[:max_len]
 
 
+def _clean_youtube_title(title: str, max_len: int = 100) -> str:
+    """Clean YouTube title without ugly '...' ellipses or mid-word truncation."""
+    raw = re.sub(r"\.{2,}|…", "", _sanitize_youtube_text(title, max_len + 20)).strip(" ,;:-—–")
+    if not raw:
+        return "HabitSains Video"
+    if len(raw) <= max_len:
+        return raw
+    clipped = raw[: max_len + 1].rsplit(" ", 1)[0].strip(" ,;:-—–")
+    return clipped if clipped and len(clipped) <= max_len else raw[:max_len].strip(" ,;:-—–")
+
+
+def _format_shorts_title(title: str) -> str:
+    """Append '#Shorts' with clean word-boundary trimming (never slicing mid-word)."""
+    base = re.sub(r"\s*#shorts\b", "", str(title or ""), flags=re.IGNORECASE).strip()
+    clean_base = _clean_youtube_title(base, 88)
+    return f"{clean_base} #Shorts"
+
+
+def _resolve_youtube_playlist_ids_for_upload(
+    config: dict[str, Any],
+    blueprint: dict[str, Any],
+    is_short: bool,
+) -> list[str]:
+    """Return configured YouTube Playlist IDs matching this episode's format, pillar, and season."""
+    pl_map = (config.get("platforms", {}) or {}).get("youtube_playlists") or {}
+    if not isinstance(pl_map, dict) or not pl_map:
+        return []
+    ids: list[str] = []
+    main_key = "shorts" if is_short else "longs"
+    if str(pl_map.get(main_key) or "").strip():
+        ids.append(str(pl_map[main_key]).strip())
+    meta = blueprint.get("meta") or {}
+    pillar = str(meta.get("pillar") or "").strip()
+    topic_low = str(meta.get("topic") or "").lower()
+    if pillar == "quran_mental_peace" and str(pl_map.get("quran") or "").strip():
+        ids.append(str(pl_map["quran"]).strip())
+    if pillar in ("minute_wisdom_dua", "hadith_cinematic_story") and str(pl_map.get("hadith") or "").strip():
+        ids.append(str(pl_map["hadith"]).strip())
+    if any(k in topic_low for k in ("rajab", "sha'ban", "shaban", "ramadan", "sacred months")) and str(pl_map.get("rajab_ramadan") or "").strip():
+        ids.append(str(pl_map["rajab_ramadan"]).strip())
+    return list(dict.fromkeys(ids))
+
+
+def _add_video_to_youtube_playlists(service: Any, video_id: str, playlist_ids: list[str]) -> None:
+    if not service or not video_id or not playlist_ids:
+        return
+    for pid in playlist_ids:
+        try:
+            service.playlistItems().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "playlistId": pid,
+                        "resourceId": {"kind": "youtube#video", "videoId": video_id},
+                    }
+                },
+            ).execute()
+        except Exception as exc:
+            print(f"[playlist] Auto-add ke playlist {pid} dilewati ({video_id}): {exc}", flush=True)
+
+
 def _upload_youtube_video(
     service: Any,
     video_path: Path,
@@ -127,6 +190,7 @@ def _upload_youtube_video(
     made_for_kids: bool,
     thumbnail_path: Path | None = None,
     publish_at: str | None = None,
+    default_language: str = "en",
 ) -> dict[str, Any]:
     from googleapiclient.http import MediaFileUpload
 
@@ -137,7 +201,7 @@ def _upload_youtube_video(
     if publish_at:
         status_obj["publishAt"] = publish_at
 
-    clean_title = _sanitize_youtube_text(title, 100) or "HabitSains Video"
+    clean_title = _clean_youtube_title(title, 100) or "HabitSains Video"
     clean_desc = _sanitize_youtube_text(description, 5000)
     clean_tags: list[str] = []
     seen_tags: set[str] = set()
@@ -153,13 +217,19 @@ def _upload_youtube_video(
         clean_tags.append(t_val)
         tags_char_budget += add_len
 
+    snippet_obj: dict[str, Any] = {
+        "title": clean_title,
+        "description": clean_desc,
+        "tags": clean_tags,
+        "categoryId": str(category_id),
+    }
+    clean_lang = str(default_language or "").strip()
+    if clean_lang:
+        snippet_obj["defaultLanguage"] = clean_lang
+        snippet_obj["defaultAudioLanguage"] = clean_lang
+
     body = {
-        "snippet": {
-            "title": clean_title,
-            "description": clean_desc,
-            "tags": clean_tags,
-            "categoryId": str(category_id),
-        },
+        "snippet": snippet_obj,
         "status": status_obj,
     }
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", resumable=True)
@@ -319,15 +389,17 @@ def publish_all_platforms(
     pending_sched_state: dict[str, Any] | None = None
     yt_any_scheduled = False
     fb_sched_ts: int | None = None
+    fb_pending_iso: str | None = None
     uploaded_long_id = ""
     uploaded_long_title = str(yt_long_meta.get("title", blueprint["meta"]["topic"]) or "")
+    yt_default_lang = str(config.get("channel", {}).get("language", "en") or "en")
 
     if mode == "scheduled":
         yt_long_publish_at, yt_shorts_publish_at, pending_sched_state = allocate_youtube_schedule_slots(
             schedule_state_file, config=config, include_long=include_long
         )
-        prime_hrs = tuple(config.get("publishing", {}).get("schedule", {}).get("us_prime_hours_utc", [14, 17, 21]))
-        fb_sched_ts = compute_facebook_prime_schedule_ts(prime_hours_utc=prime_hrs)
+        fb_sched_ts, fb_pending_state = allocate_facebook_schedule_ts(schedule_state_file, config=config)
+        fb_pending_iso = str(fb_pending_state.get("last_facebook_publish_at") or "") or None
 
     if mode in ("draft", "scheduled", "publish") and (
         (include_long and platforms_cfg.get("youtube_long", {}).get("enabled", True))
@@ -382,8 +454,14 @@ def publish_all_platforms(
                     made_for_kids=bool(yt_cfg.get("made_for_kids", False)),
                     thumbnail_path=thumb_path,
                     publish_at=yt_long_publish_at,
+                    default_language=yt_default_lang,
                 )
                 uploaded_long_id = up["video_id"]
+                _add_video_to_youtube_playlists(
+                    youtube_service,
+                    uploaded_long_id,
+                    _resolve_youtube_playlist_ids_for_upload(config, blueprint, is_short=False),
+                )
                 if mode == "scheduled" and yt_long_publish_at:
                     yt_any_scheduled = True
                 res_st = "SCHEDULED" if (mode == "scheduled" and yt_long_publish_at) else ("PUBLISHED" if mode == "publish" else "DRAFTED")
@@ -446,9 +524,7 @@ def publish_all_platforms(
         sh_cfg = platforms_cfg["youtube_shorts"]
         short_video = Path(assets["shorts_reels_tiktok"]["video_path"]) if assets.get("shorts_reels_tiktok", {}).get("video_path") else None
         privacy = sh_cfg.get("publish_privacy", "public") if mode == "publish" else sh_cfg.get("draft_privacy", "private")
-        short_title = shorts_meta.get("title", blueprint["meta"]["topic"])
-        if "#Shorts" not in short_title:
-            short_title = f"{short_title[:88]} #Shorts"
+        short_title = _format_shorts_title(shorts_meta.get("title", blueprint["meta"]["topic"]))
         bridge_long_id, bridge_long_title = _resolve_bridge_long_target()
         shorts_desc = str(shorts_meta.get("caption_yt_shorts", "") or "")
         if bridge_long_id and f"youtu.be/{bridge_long_id}" not in shorts_desc:
@@ -478,6 +554,12 @@ def publish_all_platforms(
                     privacy_status=privacy,
                     made_for_kids=bool(sh_cfg.get("made_for_kids", False)),
                     publish_at=yt_shorts_publish_at,
+                    default_language=yt_default_lang,
+                )
+                _add_video_to_youtube_playlists(
+                    youtube_service,
+                    up["video_id"],
+                    _resolve_youtube_playlist_ids_for_upload(config, blueprint, is_short=True),
                 )
                 if mode == "scheduled" and yt_shorts_publish_at:
                     yt_any_scheduled = True
@@ -627,6 +709,18 @@ def publish_all_platforms(
             fallback_targets.append(item)
             continue
 
+        if key == "instagram_carousel" and mode in ("scheduled", "publish"):
+            ig_ok, ig_reason = should_publish_instagram_carousel(schedule_state_file, config=config)
+            if not ig_ok:
+                direct_results[key] = {
+                    "handled": True,
+                    "status": "SKIPPED_RHYTHM",
+                    "external_id": "",
+                    "url": "",
+                    "notes": ig_reason,
+                }
+                continue
+
         d_res = _call_direct_social(key, caption)
 
         if d_res.get("handled"):
@@ -634,6 +728,22 @@ def publish_all_platforms(
         else:
             direct_results[key] = d_res
             fallback_targets.append(item)
+
+    # Persist anti-collision schedule state for Facebook Reels & IG Carousel throttling
+    if mode != "dry-run":
+        sched_dirty = False
+        cur_sched = load_schedule_state(schedule_state_file)
+        fb_dr = direct_results.get("facebook") or {}
+        if fb_pending_iso and fb_dr.get("status") in ("SCHEDULED", "PUBLISHED"):
+            cur_sched["last_facebook_publish_at"] = fb_pending_iso
+            sched_dirty = True
+        igc_dr = direct_results.get("instagram_carousel") or {}
+        if igc_dr.get("status") == "PUBLISHED":
+            cur_sched["last_ig_carousel_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            sched_dirty = True
+        if sched_dirty:
+            cur_sched["updated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            save_schedule_state(schedule_state_file, cur_sched)
 
     # Dispatch optional webhook ONLY for platforms not already handled by Direct API
     webhook_ok = False
@@ -779,6 +889,16 @@ def publish_all_platforms(
                         rec["notes"] = f"{d_retry.get('notes', '')} (auto-reupload #{r_idx} sukses, ronde {r_idx}/{max_rounds})"
                         entry.update({"recovered": True, "final_status": rec["status"], "url": rec["url"], "notes": rec["notes"]})
                         reupload_recovered.append(dict(rec))
+                        if s_key == "facebook" and fb_pending_iso and rec["status"] in ("SCHEDULED", "PUBLISHED"):
+                            _s = load_schedule_state(schedule_state_file)
+                            _s["last_facebook_publish_at"] = fb_pending_iso
+                            _s["updated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                            save_schedule_state(schedule_state_file, _s)
+                        elif s_key == "instagram_carousel" and rec["status"] == "PUBLISHED":
+                            _s = load_schedule_state(schedule_state_file)
+                            _s["last_ig_carousel_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                            _s["updated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                            save_schedule_state(schedule_state_file, _s)
                         print(f"[publisher] Auto-reupload #{r_idx} SUKSES untuk {plat}!", flush=True)
                     else:
                         raw_err = str(d_retry.get("notes") or rec.get("notes") or "Upload gagal")
@@ -803,6 +923,13 @@ def publish_all_platforms(
                                 made_for_kids=bool(yt_cfg.get("made_for_kids", False)),
                                 thumbnail_path=t_p,
                                 publish_at=yt_long_publish_at,
+                                default_language=yt_default_lang,
+                            )
+                            uploaded_long_id = up["video_id"]
+                            _add_video_to_youtube_playlists(
+                                youtube_service,
+                                uploaded_long_id,
+                                _resolve_youtube_playlist_ids_for_upload(config, blueprint, is_short=False),
                             )
                             if mode == "scheduled" and yt_long_publish_at and not yt_any_scheduled and pending_sched_state is not None:
                                 yt_any_scheduled = True
@@ -833,6 +960,12 @@ def publish_all_platforms(
                                 privacy_status=priv,
                                 made_for_kids=bool(sh_cfg.get("made_for_kids", False)),
                                 publish_at=yt_shorts_publish_at,
+                                default_language=yt_default_lang,
+                            )
+                            _add_video_to_youtube_playlists(
+                                youtube_service,
+                                up["video_id"],
+                                _resolve_youtube_playlist_ids_for_upload(config, blueprint, is_short=True),
                             )
                             if mode == "scheduled" and yt_shorts_publish_at and not yt_any_scheduled and pending_sched_state is not None:
                                 yt_any_scheduled = True

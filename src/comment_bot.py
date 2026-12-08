@@ -22,6 +22,7 @@ import json
 import os
 import random
 import re
+import socket
 import sys
 import time
 from datetime import datetime, timezone
@@ -203,8 +204,9 @@ def generate_human_reply(
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=api_key)
-        model = config.get("ai", {}).get("text_model", "gemini-3.8-flash")
+        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=15000))
+        primary_model = str(config.get("ai", {}).get("text_model", "gemini-3.8-flash") or "gemini-3.8-flash").strip()
+        candidate_models = list(dict.fromkeys([primary_model, "gemini-3.5-flash-lite"]))
         vote_hint = f"The commenter voted for Option {vote} on our interactive A/B decision video." if vote else "Normal viewer comment."
 
         prompt = f"""You are the real human creator behind @HabitSains replying to a viewer comment from your phone on {platform}.
@@ -230,14 +232,18 @@ STRICT STYLE RULES (CRITICAL — DO NOT SOUND LIKE AI!):
 
 Output ONLY the raw reply text, nothing else."""
 
-        resp = client.models.generate_content(
-            model=model,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.92, max_output_tokens=80),
-        )
-        raw = _sanitize_human_reply(resp.text or "")
-        if len(raw) >= 4:
-            return raw
+        for mdl in candidate_models:
+            try:
+                resp = client.models.generate_content(
+                    model=mdl,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(temperature=0.92, max_output_tokens=80),
+                )
+                raw = _sanitize_human_reply(resp.text or "")
+                if len(raw) >= 4:
+                    return raw
+            except Exception:
+                continue
     except Exception:
         pass
     return _fallback_human_reply(comment_text, vote)
@@ -731,6 +737,7 @@ def process_pending_shorts_long_bridges(
 
 
 def run_comment_bot(dry_run: bool = False, max_per_platform: int = 6) -> dict[str, Any]:
+    socket.setdefaulttimeout(25)
     paths = get_project_paths()
     load_dotenv(paths.root / ".env", override=False)
     config = load_config(project_root=paths.root)
