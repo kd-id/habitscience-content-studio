@@ -253,6 +253,20 @@ def resolve_ab_reflection_choice(
 
     # Check specific topics BEFORE broad keywords (e.g., 14h fasting before midday!)
     rules: list[tuple[tuple[str, ...], str, str, str]] = [
+        (("2565", "forgiving others", "sha'ban heart check"), "LIGHTEN YOUR HEART?", "FORGIVE TONIGHT", "DROP OLD HURTS"),
+        (("1970", "fasted more in sha'ban", "more in sha'ban"), "PREPARE IN SHA'BAN?", "FAST MON & THU", "START LIGHT HABIT"),
+        (("3513", "laylatul qadr", "melts deep guilt"), "ON SACRED NIGHTS?", "ASK AL-'AFUWW", "LET GUILT GO"),
+        (("1923", "suhoor", "pre-dawn fuel"), "BEFORE DAWN FAST?", "WATER + DATES", "WAKE 15M EARLY"),
+        (("2:185", "guidance and inner clarity", "revelation of guidance"), "RAMADAN ANCHOR?", "READ 1 PAGE", "PAUSE & REFLECT"),
+        (("2:183", "taqwa and self-control", "prescribed for taqwa"), "WHY FASTING HELPS?", "TRAIN SELF-CONTROL", "GUARD IMPULSES"),
+        (("1904", "shield of ramadan", "guarding calm"), "WHEN PROVOKED?", "I AM FASTING", "KEEP MY CALM"),
+        (("1901", "30 days of ramadan", "ramadan fasting and reflection"), "30-DAY RESET?", "FAITH + REFLECTION", "NIGHT RENEWAL"),
+        (("1164", "6 days of shawwal", "six shawwal days"), "AFTER RAMADAN?", "6 SHAWWAL DAYS", "KEEP 1 HABIT"),
+        (("15:99", "after ramadan ends", "steady in shawwal"), "KEEP WORSHIP STEADY?", "TINY DAILY STEP", "UNTIL THE END"),
+        (("969", "10 days of dhul hijjah", "days of dhul hijjah"), "THESE 10 DAYS?", "DAILY DHIKR", "KINDNESS & PRAYER"),
+        (("1162", "day of arafah", "arafah"), "ON DAY OF ARAFAH?", "FAST + DUA", "RESET THIS YEAR"),
+        (("2004", "ashura", "deliverance and gratitude"), "THIS ASHURA?", "THANKFUL FASTING", "REMEMBER MERCY"),
+        (("1163", "in muharram", "best voluntary fast"), "START HIJRI YEAR?", "MUHARRAM FAST", "FRESH HABIT"),
         (("14 hours", "1894", "sunnah fasting"), "TRY 14H FASTING?", "MON & THURS", "START 1 DAY"),
         (("sujood", "prostration", "482"), "HOLD LONG SUJOOD?", "TONIGHT I WILL", "PAUSE LONGER"),
         (("wudu", "cool water", "223"), "NEXT STRESS SPIKE?", "COOL WUDU", "3 CALM BREATHS"),
@@ -374,6 +388,160 @@ def resolve_story_acts(
         frame0_headline = "STOP ASKING ALLAH TOO SMALL!"
         scene2_story = "Imagine dipping one tiny sewing needle into the entire ocean beside Allah's endless mercy."
         scene3_action = "Fear shrinks your prayers, so name your biggest dream boldly in dua tonight."
+    elif any(k in low for k in ("2565", "forgiving others", "sha'ban heart check")):
+        hook_vis = "heavy_wall"
+        exp_vis = "before_after_cards"
+        before_lbl = "QUIET GRUDGES BLOCK MERCY"
+        after_lbl = "OPEN HEART RELEASED"
+        stat_badge = "MERCY FLOWS WHEN YOU FORGIVE"
+        core_lesson = "Release silent grudges tonight so mercy reaches your heart freely."
+        hook_kicker = "SHA'BAN MERCY • MUSLIM 2565"
+        frame0_headline = "1 SILENT GRUDGE BLOCKS FORGIVENESS"
+        scene2_story = "Holding quiet anger hurts your own chest while keeping heaven's Monday mercy waiting."
+        scene3_action = "Forgive one small past offense tonight to free both your heart and mind."
+    elif any(k in low for k in ("1970", "fasted more in sha'ban", "more in sha'ban")):
+        hook_vis = "rushing_calendar"
+        exp_vis = "focus_battery_charge"
+        before_lbl = "LAST-MINUTE SPIRITUAL CRASH"
+        after_lbl = "STEADY SHA'BAN MOMENTUM"
+        stat_badge = "GENTLE PRACTICE LASTS LONGER"
+        core_lesson = "Warm up gently in Sha'ban so Ramadan feels natural, not draining."
+        hook_kicker = "SHA'BAN PREP • BUKHARI 1970"
+        frame0_headline = "WHY SHA'BAN TRAINS YOUR SOUL EARLY"
+        scene2_story = "He built gentle Sha'ban momentum steadily so arriving in Ramadan felt totally natural."
+        scene3_action = "Warm up with two easy fasting days now before heavy schedules hit later."
+    elif any(k in low for k in ("3513", "laylatul qadr", "melts deep guilt")):
+        hook_vis = "racing_mind"
+        exp_vis = "before_after_cards"
+        before_lbl = "SHAME & HEAVY SELF-DOUBT"
+        after_lbl = "TOTAL PARDON BY AL-'AFUWW"
+        stat_badge = "GUILT WIPED COMPLETELY CLEAN"
+        core_lesson = "Ask Allah as Al-'Afuww to erase every trace of past guilt."
+        hook_kicker = "LAYLATUL QADR • TIRMIDHI 3513"
+        frame0_headline = "THE 1 DUA FOR LAYLATUL QADR"
+        scene2_story = "Al-'Afuww doesn't only hide mistakes; He lovingly erases them without lingering shame."
+        scene3_action = "Whisper this brief Prophetic pardon dua slowly tonight when heavy guilt wakes you."
+    elif any(k in low for k in ("1923", "suhoor", "pre-dawn fuel")):
+        hook_vis = "heavy_wall"
+        exp_vis = "focus_battery_charge"
+        before_lbl = "SKIPPING DAWN -> NOON CRASH"
+        after_lbl = "BLESSED PRE-DAWN SUHOOR"
+        stat_badge = "STEADY FOCUS & ENDURANCE"
+        core_lesson = "Never skip Suhoor—even one glass of water carries real blessing."
+        hook_kicker = "SUHOOR SUNNAH • BUKHARI 1923"
+        frame0_headline = "NEVER SKIP PRE-DAWN SUHOOR!"
+        scene2_story = "Waking early for even water brings calm readiness and quiet spiritual strength."
+        scene3_action = "Set out dates and water tonight so pre-dawn energy feels gentle tomorrow morning."
+    elif any(k in low for k in ("2:185", "guidance and inner clarity", "revelation of guidance")):
+        hook_vis = "racing_mind"
+        exp_vis = "brain_wave_calm"
+        before_lbl = "BUSY HUNGER WITHOUT MEANING"
+        after_lbl = "DAILY QUR'AN INNER COMPASS"
+        stat_badge = "CLARITY GUIDES EVERY CHOICE"
+        core_lesson = "Keep Ramadan anchored around quiet time inside Allah's Book."
+        hook_kicker = "RAMADAN QUR'AN • QUR'AN 2:185"
+        frame0_headline = "WHY RAMADAN CENTERS ON QUR'AN"
+        scene2_story = "Ramadan's true gift is clear light guiding choices long past sunset."
+        scene3_action = "Read just half one calm page slowly today instead of rushing."
+    elif any(k in low for k in ("2:183", "taqwa and self-control", "prescribed for taqwa")):
+        hook_vis = "racing_mind"
+        exp_vis = "brain_wave_calm"
+        before_lbl = "DRIVEN BY IMPULSE & URGE"
+        after_lbl = "MINDFUL TAQWA & PAUSE"
+        stat_badge = "PREFRONTAL SELF-CONTROL BUILT"
+        core_lesson = "Skipping permissible food proves you can pause harmful impulses easily."
+        hook_kicker = "TAQWA SCIENCE • QUR'AN 2:183"
+        frame0_headline = "THE REAL GOAL BEHIND FASTING"
+        scene2_story = "Leaving allowed food teaches your willpower how effortlessly to say no to harm."
+        scene3_action = "Use midday hunger pangs today as calm proof you control your own impulses."
+    elif any(k in low for k in ("1904", "shield of ramadan", "guarding calm")):
+        hook_vis = "anger_heat"
+        exp_vis = "posture_cool_down"
+        before_lbl = "HUNGER SNAPPING AT PEOPLE"
+        after_lbl = "FASTING AS CALM SHIELD"
+        stat_badge = "SILENCE PROTECTS YOUR REWARD"
+        core_lesson = "Let fasting act as a quiet shield guarding your words and temper."
+        hook_kicker = "THE SHIELD • BUKHARI 1904"
+        frame0_headline = "FASTING PROTECTS YOUR TEMPER FIRST"
+        scene2_story = "True fasting guards your tongue first, answering sharp words with steady dignity."
+        scene3_action = "Remember Allah softly during frustrating afternoon moments before impatience steals your peace."
+    elif any(k in low for k in ("1901", "30 days of ramadan", "ramadan fasting and reflection")):
+        hook_vis = "rushing_calendar"
+        exp_vis = "focus_battery_charge"
+        before_lbl = "DOING ROUTINE ON AUTOPILOT"
+        after_lbl = "FAITH + DEEP SELF-AUDIT"
+        stat_badge = "30 DAYS REWIRE YOUR HABITS"
+        core_lesson = "Pair fasting with honest evening reflection to renew thirty-day neural paths."
+        hook_kicker = "ISLAMIC SCIENCE • BUKHARI 1901"
+        frame0_headline = "WHAT 30 DAYS REWIRE INSIDE YOU"
+        scene2_story = "Reward belongs to fasting fueled by sincere awareness, never empty mechanical hunger."
+        scene3_action = "Pause five quiet evening minutes tonight to notice how steady your focus feels."
+    elif any(k in low for k in ("1164", "6 days of shawwal", "six shawwal days")):
+        hook_vis = "rushing_calendar"
+        exp_vis = "focus_battery_charge"
+        before_lbl = "POST-RAMADAN SPIRITUAL DROP"
+        after_lbl = "6 SHAWWAL DAYS = FULL YEAR"
+        stat_badge = "MOMENTUM SEALED FOR LIFE"
+        core_lesson = "Follow Ramadan with six gentle Shawwal days to keep calm alive."
+        hook_kicker = "SHAWWAL SUNNAH • MUSLIM 1164"
+        frame0_headline = "KEEP RAMADAN PEACE ALL YEAR"
+        scene2_story = "Tapering gradually through six gentle Shawwal days seals an entire year of steady good."
+        scene3_action = "Pick one easy Monday fast inside Shawwal this week so momentum stays effortless."
+    elif any(k in low for k in ("15:99", "after ramadan ends", "steady in shawwal")):
+        hook_vis = "heavy_wall"
+        exp_vis = "brain_wave_calm"
+        before_lbl = "SEASON-ONLY WORSHIP BURSTS"
+        after_lbl = "LIFELONG STEADY CONNECTION"
+        stat_badge = "CALM LASTS BEYOND RAMADAN"
+        core_lesson = "Worship continues smoothly after Eid through small steady daily moments."
+        hook_kicker = "LIFELONG PEACE • QUR'AN 15:99"
+        frame0_headline = "DON'T QUIT WORSHIP AFTER EID"
+        scene2_story = "Real devotion belongs to every ordinary day long after Ramadan lights."
+        scene3_action = "Keep two quiet daily prayer minutes alive all month with ease."
+    elif any(k in low for k in ("969", "10 days of dhul hijjah", "days of dhul hijjah")):
+        hook_vis = "rushing_calendar"
+        exp_vis = "focus_battery_charge"
+        before_lbl = "LETTING BEST DAYS PASS BY"
+        after_lbl = "10 SACRED DAYS MAXIMIZED"
+        stat_badge = "HIGHEST REWARD PER STEP"
+        core_lesson = "Make ordinary kindness deliberate during the ten best days of Dhul Hijjah."
+        hook_kicker = "10 BEST DAYS • BUKHARI 969"
+        frame0_headline = "THE 10 GREATEST DAYS THIS YEAR"
+        scene2_story = "Even small acts inside these ten blessed mornings weigh heavier than rare leaps."
+        scene3_action = "Turn everyday driving and errands into silent Takbir and patient kindness all week."
+    elif any(k in low for k in ("1162", "day of arafah", "arafah")):
+        hook_vis = "heavy_wall"
+        exp_vis = "before_after_cards"
+        before_lbl = "CARRYING YESTERDAY'S WEIGHT"
+        after_lbl = "2 YEARS MERCY RESET"
+        stat_badge = "DEEP RENEWAL IN ONE DAY"
+        core_lesson = "Honor Arafah with sincere fasting and quiet open-hearted dua."
+        hook_kicker = "ARAFAH RESET • MUSLIM 1162"
+        frame0_headline = "TWO YEARS RESET IN 1 DAY"
+        scene2_story = "One sincere fast on Arafah brings hopeful mercy bridging past stumbles and tomorrow."
+        scene3_action = "Spend afternoon stillness writing heartfelt prayers you deeply long to see answered."
+    elif any(k in low for k in ("2004", "ashura", "deliverance and gratitude")):
+        hook_vis = "racing_mind"
+        exp_vis = "before_after_cards"
+        before_lbl = "FORGETTING PAST DELIVERANCE"
+        after_lbl = "GRATITUDE & RESILIENT FAITH"
+        stat_badge = "RESCUE ALWAYS ARRIVES"
+        core_lesson = "Fast Ashura in grateful confidence that Allah delivers those who stand true."
+        hook_kicker = "ASHURA DAY • BUKHARI 2004"
+        frame0_headline = "WHY FASTING MARKS REAL VICTORY"
+        scene2_story = "Gratitude over parted seas turned remembrance into humble, joyful Prophet-led fasting."
+        scene3_action = "Let Ashura remind your heavy heart that locked doors open when Allah wills."
+    elif any(k in low for k in ("1163", "in muharram", "best voluntary fast")):
+        hook_vis = "rushing_calendar"
+        exp_vis = "focus_battery_charge"
+        before_lbl = "EMPTY NEW-YEAR HYPE"
+        after_lbl = "MUHARRAM VOLUNTARY FOCUS"
+        stat_badge = "BEST START FOR CLARITY"
+        core_lesson = "Open the Hijri year with calm voluntary fasting and steady self-discipline."
+        hook_kicker = "MUHARRAM • SAHIH MUSLIM 1163"
+        frame0_headline = "WHY MUHARRAM TOPS NEW YEAR"
+        scene2_story = "Allah named Muharram His sacred starter, calling voluntary fasting there truly unmatched."
+        scene3_action = "Anchor your first month intentionally with one peaceful voluntary fasting day this week."
     elif any(k in low for k in ("wudu", "cool water", "223")):
         hook_vis = "anger_heat"
         exp_vis = "posture_cool_down"

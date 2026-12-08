@@ -58,7 +58,7 @@ def resolve_motion_graphic_kind(
 
     if any(
         k in haystack
-        for k in ("rajab", "sha'ban", "shaban", "60-day", "60 day", "ramadan", "sacred month", "3197", "9:36", "2357")
+        for k in ("rajab", "sha'ban", "shaban", "60-day", "60 day", "3-month sacred", "3197", "9:36", "2357")
     ):
         return "rajab_seed_arc"
 

@@ -173,6 +173,54 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "visual_theme": "nature_transform",
             },
         },
+        {
+            "topic": "Sha'ban Heart Check: Forgiving Others Before Ramadan Arrives",
+            "angle": "Why letting go of silent grudges frees emotional weight and prepares your heart for mercy",
+            "hook": "Why can holding one quiet grudge silently block your heart's forgiveness before Ramadan begins?",
+            "season": "shaban",
+            "keywords": ["forgiveness", "shaban", "grudge", "sahih muslim 2565", "heart peace"],
+            "dalil": {
+                "arabic": "تُفْتَحُ أَبْوَابُ الْجَنَّةِ يَوْمَ الِاثْنَيْنِ وَيَوْمَ الْخَمِيسِ فَيُغْفَرُ لِكُلِّ عَبْدٍ إِلَّا رَجُلًا بَيْنَهُ وَبَيْنَ أَخِيهِ شَحْنَاءُ",
+                "transliteration": "Tuftahu abwabul-jannati yawmal-ithnayni wa yawmal-khamisi fa-yughfaru li-kulli 'abdin illa rajulan baynahu wa bayna akhihi shahna'",
+                "translation": "The gates of Paradise open every Monday and Thursday, and Allah forgives every servant except one holding a grudge against his brother.",
+                "citation": "SAHIH MUSLIM 2565",
+                "surah_or_book_ar": "صحيح مسلم",
+                "badge_num": "2565",
+                "visual_theme": "nature_transform",
+            },
+        },
+        {
+            "topic": "The One Prophetic Dua for Laylatul Qadr That Melts Deep Guilt",
+            "angle": "Why asking Allah as Al-'Afuww lifts shame spirals more gently than self-punishment",
+            "hook": "Out of endless prayers, why did the Prophet choose three gentle words for Laylatul Qadr?",
+            "season": "ramadan",
+            "keywords": ["laylatul qadr", "ramadan dua", "forgiveness", "tirmidhi 3513", "peace"],
+            "dalil": {
+                "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+                "transliteration": "Allahumma innaka 'Afuwwun tuhibbul-'afwa fa'fu 'anni",
+                "translation": "O Allah, You are Pardoning and You love to pardon, so pardon me.",
+                "citation": "JAMI' AT-TIRMIDHI 3513 (SAHIH)",
+                "surah_or_book_ar": "جامع الترمذي",
+                "badge_num": "3513",
+                "visual_theme": "nature_transform",
+            },
+        },
+        {
+            "topic": "The Greatest 10 Days of Dhul Hijjah: Turning Ordinary Days Into Sacred Focus",
+            "angle": "How elevating tiny consistent daily acts in Dhul Hijjah transforms ordinary routines into deep joy",
+            "hook": "Why do tiny ordinary acts inside the ten days of Dhul Hijjah outweigh epic efforts?",
+            "season": "dhul_hijjah",
+            "keywords": ["dhul hijjah", "ten days", "bukhari 969", "sacred focus", "sunnah"],
+            "dalil": {
+                "arabic": "مَا الْعَمَلُ فِي أَيَّامِ الْعَشْرِ أَفْضَلَ مِنَ الْعَمَلِ فِي هَذِهِ",
+                "transliteration": "Mal-'amalu fi ayyamil-'ashri afdala minal-'amali fi hadhihi",
+                "translation": "No good deeds done on other days are superior to those done in these ten days.",
+                "citation": "SAHIH AL-BUKHARI 969",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "969",
+                "visual_theme": "nature_transform",
+            },
+        },
     ],
     "prophetic_habits": [
         {
@@ -294,6 +342,54 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "citation": "SAHIH AL-BUKHARI 6412",
                 "surah_or_book_ar": "صحيح البخاري",
                 "badge_num": "6412",
+                "visual_theme": "prayer_sky",
+            },
+        },
+        {
+            "topic": "The Barakah of Suhoor: Why Pre-Dawn Fuel Changes Your Whole Ramadan Fast",
+            "angle": "How waking early for pre-dawn nourishment protects mood, focus, and endurance all day",
+            "hook": "Why did the Prophet urge pre-dawn Suhoor even for one quiet sip of water?",
+            "season": "ramadan",
+            "keywords": ["suhoor", "ramadan habit", "pre dawn", "bukhari 1923", "barakah"],
+            "dalil": {
+                "arabic": "تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً",
+                "transliteration": "Tasahharu fa-inna fis-sahuri barakah",
+                "translation": "Take the pre-dawn Suhoor meal, for surely there is blessing in Suhoor.",
+                "citation": "SAHIH AL-BUKHARI 1923",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "1923",
+                "visual_theme": "prayer_sky",
+            },
+        },
+        {
+            "topic": "The 6 Days of Shawwal: How One Small Habit Keeps Ramadan Alive All Year",
+            "angle": "Why tapering gently in Shawwal prevents post-Ramadan spiritual burnout and keeps steady rhythm",
+            "hook": "Why do most people lose Ramadan calm fast—and how do six Shawwal days keep it?",
+            "season": "shawwal",
+            "keywords": ["shawwal", "six days", "post ramadan", "sahih muslim 1164", "consistency"],
+            "dalil": {
+                "arabic": "مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ",
+                "transliteration": "Man sama Ramadana thumma atba'ahu sittan min Shawwalin kana ka-siyamid-dahr",
+                "translation": "Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if they fasted the whole year.",
+                "citation": "SAHIH MUSLIM 1164",
+                "surah_or_book_ar": "صحيح مسلم",
+                "badge_num": "1164",
+                "visual_theme": "prayer_sky",
+            },
+        },
+        {
+            "topic": "Fasting the Day of Arafah: Two Years of Spiritual Reset in One Day",
+            "angle": "How one intentional day of stillness on 9th Dhul Hijjah wipes slate clean and renews resolve",
+            "hook": "How can one sincere fasting day on Arafah wipe clean yesterday and guard tomorrow?",
+            "season": "dhul_hijjah",
+            "keywords": ["arafah", "dhul hijjah", "fasting", "sahih muslim 1162", "renewal"],
+            "dalil": {
+                "arabic": "صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ وَالسَّنَةَ الَّتِي بَعْدَهُ",
+                "transliteration": "Siyamu yawmi 'Arafata ahtasibu 'alallahi an yukaffiras-sanatal-lati qablahu was-sanatal-lati ba'dah",
+                "translation": "Fasting the Day of Arafah, I hope from Allah that it expiates the sins of the year before it and the year after it.",
+                "citation": "SAHIH MUSLIM 1162",
+                "surah_or_book_ar": "صحيح مسلم",
+                "badge_num": "1162",
                 "visual_theme": "prayer_sky",
             },
         },
@@ -493,6 +589,39 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "visual_theme": "gold_obsidian",
             },
         },
+        {
+            "topic": "Ramadan: Why the Qur'an Was Sent as Guidance and Inner Clarity",
+            "angle": "Reconnecting Ramadan from empty schedule pressure back to daily clarity with the Qur'an",
+            "hook": "Why did Allah anchor the entire month of Ramadan around the revelation of guidance?",
+            "season": "ramadan",
+            "keywords": ["ramadan quran", "guidance", "clarity", "quran 2:185", "reflection"],
+            "dalil": {
+                "arabic": "شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ هُدًى لِلنَّاسِ",
+                "transliteration": "Shahru Ramadanal-ladhi unzila fihil-Qur'anu hudan lin-nas",
+                "translation": "The month of Ramadan is that in which was revealed the Qur'an, a clear guidance for all people.",
+                "citation": "QUR'AN 2:185",
+                "surah_or_book_ar": "سورة البقرة",
+                "badge_num": "2:185",
+                "visual_theme": "gold_obsidian",
+                "is_excerpt": True,
+            },
+        },
+        {
+            "topic": "After Ramadan Ends: How to Keep Your Heart Steady in Shawwal",
+            "angle": "Why faithful consistency outlasts seasonal emotional highs across every quiet week",
+            "hook": "Why does worship feel empty after Ramadan ends—and what short verse keeps you steady?",
+            "season": "shawwal",
+            "keywords": ["shawwal", "istiqamah", "post ramadan", "quran 15:99", "worship"],
+            "dalil": {
+                "arabic": "وَاعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ الْيَقِينُ",
+                "transliteration": "Wa'bud rabbaka hatta ya'tiyakal-yaqin",
+                "translation": "And worship your Lord steadfastly until certainty comes to you.",
+                "citation": "QUR'AN 15:99",
+                "surah_or_book_ar": "سورة الحجر",
+                "badge_num": "15:99",
+                "visual_theme": "gold_obsidian",
+            },
+        },
     ],
     "sunnah_particle_map": [
         {
@@ -618,6 +747,22 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "particle_shapes": ["crescent_stars", "balance_scale", "sunrise_horizon", "summary_constellation"],
             },
         },
+        {
+            "topic": "Why Ramadan Fasting Was Prescribed for Taqwa and Self-Control",
+            "angle": "How intentional restraint strengthens prefrontal impulse control alongside deep Taqwa",
+            "hook": "Fasting trains more than willpower—why did the Qur'an tie hunger directly to quiet awareness?",
+            "season": "ramadan",
+            "keywords": ["ramadan fasting", "taqwa", "self control", "quran 2:183", "awareness"],
+            "dalil": {
+                "arabic": "يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+                "transliteration": "Ya ayyuhal-ladhina amanu kutiba 'alaykumus-siyamu kama kutiba 'alal-ladhina min qablikum la'allakum tattaqun",
+                "translation": "O believers, fasting has been prescribed upon you as it was upon those before you, so that you may grow in mindful awareness.",
+                "citation": "QUR'AN 2:183",
+                "surah_or_book_ar": "سورة البقرة",
+                "badge_num": "2:183",
+                "particle_shapes": ["crescent_stars", "brain_light", "balance_scale", "summary_constellation"],
+            },
+        },
     ],
     "hadith_cinematic_story": [
         {
@@ -738,6 +883,51 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "is_excerpt": True,
             },
         },
+        {
+            "topic": "Why the Prophet Fasted More in Sha'ban Than Almost Any Other Month",
+            "angle": "How gentle steady practice before major deadlines prevents last-minute spiritual whiplash",
+            "hook": "Before Ramadan even begins, why did the Prophet fill peaceful Sha'ban with quiet fasting?",
+            "season": "shaban",
+            "keywords": ["shaban", "fasting", "bukhari 1970", "steady practice", "sunnah"],
+            "dalil": {
+                "arabic": "لَمْ يَكُنِ النَّبِيُّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَصُومُ شَهْرًا أَكْثَرَ مِنْ شَعْبَانَ",
+                "transliteration": "Lam yakunin-Nabiyyu sallallahu 'alayhi wa sallama yasumu shahran akthara min Sha'ban",
+                "translation": "The Prophet never fasted any voluntary month more than he fasted during Sha'ban.",
+                "citation": "SAHIH AL-BUKHARI 1970",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "1970",
+            },
+        },
+        {
+            "topic": "The Shield of Ramadan: Why Guarding Calm Matters More Than Hunger",
+            "angle": "How treating fasting as a shield from harsh reactions rewires emotional self-mastery",
+            "hook": "Why does a dry throat matter less to Allah than staying calm when provoked?",
+            "season": "ramadan",
+            "keywords": ["ramadan shield", "self control", "bukhari 1904", "fasting", "calm"],
+            "dalil": {
+                "arabic": "الصِّيَامُ جُنَّةٌ، فَلَا يَرْفُثْ وَلَا يَصْخَبْ، فَإِنْ سَابَّهُ أَحَدٌ فَلْيَقُلْ إِنِّي امْرُؤٌ صَائِمٌ",
+                "transliteration": "As-siyamu junnah, fa-la yarfuth wa la yaskhab, fa-in sabbahu ahadun fal-yaqul inni-mru'un sa'im",
+                "translation": "Fasting is a shield, so avoid obscene talk and shouting; if anyone insults you, say: I am fasting.",
+                "citation": "SAHIH AL-BUKHARI 1904",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "1904",
+            },
+        },
+        {
+            "topic": "The Day of Ashura: Remembering Deliverance and Gratitude Through Fasting",
+            "angle": "Turning gratitude into bodily remembrance on Muharram 10 resets perspective during hard seasons",
+            "hook": "Instead of mere celebration, why did the Prophet mark Muharram's deliverance with quiet fasting?",
+            "season": "muharram",
+            "keywords": ["ashura", "muharram", "gratitude", "bukhari 2004", "deliverance"],
+            "dalil": {
+                "arabic": "هَذَا يَوْمٌ صَالِحٌ، نَجَّى اللَّهُ بَنِي إِسْرَائِيلَ مِنْ عَدُوِّهِمْ، فَصَامَهُ مُوسَىٰ",
+                "transliteration": "Hadha yawmun salihun najjallahu Bani Isra'ila min 'aduwwihim fa-samahu Musa",
+                "translation": "This is a blessed day on which Allah delivered Musa and his people from their enemy, so Musa fasted it.",
+                "citation": "SAHIH AL-BUKHARI 2004",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "2004",
+            },
+        },
     ],
     "islamic_science_qa_pov": [
         {
@@ -852,6 +1042,36 @@ PILLAR_TOPIC_BANKS: dict[str, list[dict[str, Any]]] = {
                 "surah_or_book_ar": "سورة النحل",
                 "badge_num": "16:69",
                 "is_excerpt": True,
+            },
+        },
+        {
+            "topic": "What Happens to Your Brain During 30 Days of Ramadan Fasting and Reflection?",
+            "angle": "Combining daytime fasting with sincere nighttime prayer builds deep emotional resilience and renewal",
+            "hook": "What changes inside your brain when hunger joins sincere nighttime reflection for thirty days?",
+            "season": "ramadan",
+            "keywords": ["ramadan brain", "fasting science", "bukhari 1901", "night prayer", "renewal"],
+            "dalil": {
+                "arabic": "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+                "transliteration": "Man sama Ramadana imanan wahtisaban ghufira lahu ma taqaddama min dhanbih",
+                "translation": "Whoever fasts Ramadan out of sincere faith and hope for reward will have their past sins forgiven.",
+                "citation": "SAHIH AL-BUKHARI 1901",
+                "surah_or_book_ar": "صحيح البخاري",
+                "badge_num": "1901",
+            },
+        },
+        {
+            "topic": "Fasting in Muharram: Why the Best Voluntary Fast Starts Your New Year",
+            "angle": "Opening the Hijri new year with voluntary fasting anchors dopamine and focus before distractions grow",
+            "hook": "Everyone waits for fresh calendars, yet why does Muharram hold Islam's highest voluntary fast?",
+            "season": "muharram",
+            "keywords": ["muharram", "hijri new year", "best fast", "sahih muslim 1163", "habits"],
+            "dalil": {
+                "arabic": "أَفْضَلُ الصِّيَامِ بَعْدَ رَمَضَانَ شَهْرُ اللَّهِ الْمُحَرَّمُ",
+                "transliteration": "Afdalus-siyami ba'da Ramadana shahrullahil-Muharram",
+                "translation": "The best fasting after the month of Ramadan is during Allah's sacred month of Muharram.",
+                "citation": "SAHIH MUSLIM 1163",
+                "surah_or_book_ar": "صحيح مسلم",
+                "badge_num": "1163",
             },
         },
     ],
@@ -1376,11 +1596,27 @@ def get_active_islamic_seasons(now_dt: datetime | None = None) -> set[str]:
         active.add("shaban")
     if (hm == 8 and hd >= 22) or hm == 9:
         active.add("ramadan")
+    if hm == 10 and hd <= 25:
+        active.add("shawwal")
     if (hm == 11 and hd >= 24) or (hm == 12 and hd <= 13):
         active.add("dhul_hijjah")
     if (hm == 12 and hd >= 25) or (hm == 1 and hd <= 15):
         active.add("muharram")
     return active
+
+
+def _is_seasonal_topic_title(title: str) -> bool:
+    low = str(title or "").strip().lower()
+    if not low:
+        return False
+    for bank in PILLAR_TOPIC_BANKS.values():
+        for it in bank:
+            if it.get("season") and str(it.get("topic") or "").strip().lower() == low:
+                return True
+    for bp in HIGH_SEARCH_LONG_BLUEPRINTS:
+        if bp.get("season") and str(bp.get("topic") or "").strip().lower() == low:
+            return True
+    return False
 
 
 def _pick_from_pillar_bank(
@@ -1395,28 +1631,50 @@ def _pick_from_pillar_bank(
     bank = PILLAR_TOPIC_BANKS.get(pillar_id) or PILLAR_TOPIC_BANKS["prophetic_habits"]
     prev_topics = used_topics or []
     active_seasons = get_active_islamic_seasons(now_dt)
+    last_was_seasonal = bool(prev_topics) and _is_seasonal_topic_title(prev_topics[-1])
 
-    unused_in_bank = [item for item in bank if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)]
-    chosen = next((item for item in unused_in_bank if str(item.get("season") or "").lower() in active_seasons), None)
-    if chosen is None:
+    # Strict Off-Season Shield: never select seasonal topics outside their live Hijri month window
+    eligible_in_bank = [
+        item
+        for item in bank
+        if not item.get("season") or str(item.get("season") or "").lower() in active_seasons
+    ]
+    unused_in_bank = [
+        item for item in eligible_in_bank if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)
+    ]
+
+    if active_seasons and not last_was_seasonal:
+        chosen = next((item for item in unused_in_bank if str(item.get("season") or "").lower() in active_seasons), None)
+        if chosen is None:
+            chosen = next((item for item in unused_in_bank if not item.get("season")), None)
+    else:
         chosen = next((item for item in unused_in_bank if not item.get("season")), None)
+        if chosen is None and active_seasons:
+            chosen = next((item for item in unused_in_bank if str(item.get("season") or "").lower() in active_seasons), None)
+
     if chosen is None and unused_in_bank:
         chosen = unused_in_bank[0]
     if chosen is None:
-        # Try any active-season or evergreen unused topic across other banks before wrapping around
         all_other_unused = [
             item
             for alt_bank in PILLAR_TOPIC_BANKS.values()
             for item in alt_bank
-            if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)
+            if (not item.get("season") or str(item.get("season") or "").lower() in active_seasons)
+            and not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)
         ]
-        chosen = next((item for item in all_other_unused if str(item.get("season") or "").lower() in active_seasons), None)
-        if chosen is None:
+        if active_seasons and not last_was_seasonal:
+            chosen = next((item for item in all_other_unused if str(item.get("season") or "").lower() in active_seasons), None)
+            if chosen is None:
+                chosen = next((item for item in all_other_unused if not item.get("season")), None)
+        else:
             chosen = next((item for item in all_other_unused if not item.get("season")), None)
+            if chosen is None and active_seasons:
+                chosen = next((item for item in all_other_unused if str(item.get("season") or "").lower() in active_seasons), None)
         if chosen is None and all_other_unused:
             chosen = all_other_unused[0]
     if chosen is None:
-        chosen = bank[len(used_slugs) % len(bank)]
+        wrap_pool = eligible_in_bank or [item for item in bank if not item.get("season")] or bank
+        chosen = wrap_pool[len(used_slugs) % len(wrap_pool)]
 
     return TopicIdea(
         topic=str(chosen["topic"]),
@@ -1497,8 +1755,12 @@ def select_topic(
     # Studio v22: On scheduled YouTube Long days (Wed/Sun), pick high-search evergreen/seasonal 12-chapter guides first!
     if prefer_long_guide and lang == "en" and not preferred_pillar:
         active_seasons = get_active_islamic_seasons(now_dt)
-        unused_longs = [
+        eligible_longs = [
             item for item in HIGH_SEARCH_LONG_BLUEPRINTS
+            if not item.get("season") or str(item.get("season") or "").lower() in active_seasons
+        ]
+        unused_longs = [
+            item for item in eligible_longs
             if not _is_near_duplicate_topic(item["topic"], used_topics, used_slugs)
         ]
         chosen_l = next((it for it in unused_longs if str(it.get("season") or "").lower() in active_seasons), None)

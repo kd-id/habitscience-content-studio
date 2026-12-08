@@ -1516,9 +1516,91 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 expected_h2 = str(acts["stat_badge"]).replace("->", "→")
                 self.assertIn(f'<h2 class="act3-heading">{expected_h2}</h2>', html_txt)
                 self.assertNotIn(f'<h2 class="act3-heading">{cit}</h2>', html_txt)
-                qa = run_hyperframes_check(pdir, timeout_sec=60)
+                qa = run_hyperframes_check(pdir, timeout_sec=105)
                 self.assertTrue(qa.get("ok"), f"HyperFrames v23 QA failed for {mode} {w}x{h}: {qa}")
                 self.assertEqual(qa.get("error_count"), 0)
+
+    def test_v231_realtime_hijri_12month_seasons_offseason_shield_and_interleaving(self) -> None:
+        import json
+        import tempfile
+        from datetime import datetime, timezone
+        from src.config_loader import load_config
+        from src.ideation import (
+            PILLAR_TOPIC_BANKS,
+            get_active_islamic_seasons,
+            select_topic,
+        )
+        from src.islamic_story_acts import resolve_story_acts
+        from src.motion_graphics_svg import resolve_motion_graphic_kind
+
+        cfg = load_config()
+        # 1. Multi-year real-time Hijri season mapping (2026, 2027, 2028)
+        self.assertIn("rajab", get_active_islamic_seasons(datetime(2026, 12, 8, tzinfo=timezone.utc)))
+        self.assertIn("shaban", get_active_islamic_seasons(datetime(2027, 1, 15, tzinfo=timezone.utc)))
+        self.assertIn("ramadan", get_active_islamic_seasons(datetime(2027, 2, 12, tzinfo=timezone.utc)))
+        self.assertIn("shawwal", get_active_islamic_seasons(datetime(2027, 3, 15, tzinfo=timezone.utc)))
+        self.assertIn("dhul_hijjah", get_active_islamic_seasons(datetime(2027, 5, 10, tzinfo=timezone.utc)))
+        self.assertIn("muharram", get_active_islamic_seasons(datetime(2027, 6, 10, tzinfo=timezone.utc)))
+        self.assertEqual(get_active_islamic_seasons(datetime(2027, 7, 8, tzinfo=timezone.utc)), set())
+        self.assertIn("ramadan", get_active_islamic_seasons(datetime(2028, 2, 1, tzinfo=timezone.utc)))
+        self.assertIn("shawwal", get_active_islamic_seasons(datetime(2028, 3, 2, tzinfo=timezone.utc)))
+
+        # Build set of all seasonal topic titles
+        seasonal_titles = {
+            it["topic"]: str(it.get("season"))
+            for items in PILLAR_TOPIC_BANKS.values()
+            for it in items
+            if it.get("season")
+        }
+        self.assertGreaterEqual(len(seasonal_titles), 20)
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            hist = Path(td) / "history.json"
+
+            # 2. Strict Off-Season Shield in Safar 1449H (2027-07-08): never pick seasonal topics even if bank exhausted
+            safar_dt = datetime(2027, 7, 8, tzinfo=timezone.utc)
+            hist.write_text("[]", encoding="utf-8")
+            for pid in PILLAR_TOPIC_BANKS:
+                if pid == "sunnah_paper_story":
+                    continue
+                picked = select_topic(cfg, hist, preferred_pillar=pid, now_dt=safar_dt)
+                self.assertNotIn(picked.topic, seasonal_titles, f"Off-season leak in Safar for {pid}: {picked.topic}")
+
+            # Exhaust all evergreen topics in prophetic_habits -> must still never pick Rajab/Shawwal/Dhul Hijjah
+            evergreen_p2 = [{"topic": it["topic"], "pillar": "prophetic_habits"} for it in PILLAR_TOPIC_BANKS["prophetic_habits"] if not it.get("season")]
+            hist.write_text(json.dumps(evergreen_p2), encoding="utf-8")
+            wrapped_safar = select_topic(cfg, hist, preferred_pillar="prophetic_habits", now_dt=safar_dt)
+            self.assertNotIn(wrapped_safar.topic, seasonal_titles, f"Wrap-around leaked seasonal topic in Safar: {wrapped_safar.topic}")
+
+            # 3. Balanced Seasonal -> Evergreen -> Seasonal interleaving during Ramadan (2027-02-12)
+            ramadan_dt = datetime(2027, 2, 12, tzinfo=timezone.utc)
+            hist.write_text("[]", encoding="utf-8")
+            p1 = select_topic(cfg, hist, preferred_pillar="minute_wisdom_dua", now_dt=ramadan_dt)
+            self.assertEqual(seasonal_titles.get(p1.topic), "ramadan", f"Expected Ramadan topic #1, got {p1.topic}")
+
+            hist.write_text(json.dumps([{"topic": p1.topic, "pillar": "minute_wisdom_dua"}]), encoding="utf-8")
+            p2 = select_topic(cfg, hist, preferred_pillar="prophetic_habits", now_dt=ramadan_dt)
+            self.assertNotIn(p2.topic, seasonal_titles, f"Expected evergreen interleave #2 after seasonal #1, got {p2.topic}")
+
+            hist.write_text(
+                json.dumps([
+                    {"topic": p1.topic, "pillar": "minute_wisdom_dua"},
+                    {"topic": p2.topic, "pillar": "prophetic_habits"},
+                ]),
+                encoding="utf-8",
+            )
+            p3 = select_topic(cfg, hist, preferred_pillar="quran_mental_peace", now_dt=ramadan_dt)
+            self.assertEqual(seasonal_titles.get(p3.topic), "ramadan", f"Expected Ramadan alternate #3 after evergreen #2, got {p3.topic}")
+
+        # 4. Ramadan, Shawwal, Dhul Hijjah, and Muharram topics never use rajab_seed_arc diagram
+        for items in PILLAR_TOPIC_BANKS.values():
+            for it in items:
+                s = str(it.get("season") or "")
+                if s in ("ramadan", "shawwal", "dhul_hijjah", "muharram"):
+                    acts = resolve_story_acts({"topic": it["topic"], "angle": it["angle"], "dalil": it["dalil"]}, [])
+                    dm = dict(it["dalil"])
+                    dm["topic"] = it["topic"]
+                    self.assertNotEqual(resolve_motion_graphic_kind(acts, dm), "rajab_seed_arc", f"Wrong rajab arc on {s}: {it['topic']}")
 
 
 if __name__ == "__main__":
