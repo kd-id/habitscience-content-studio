@@ -1596,5 +1596,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-09_211826_two-blessings-almost-everyone-wastes/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-10_021921_the-night-journey-in-rajab-how-surah",
+    "slug": "the-night-journey-in-rajab-how-surah-al-isra-171",
+    "topic": "The Night Journey in Rajab: How Surah Al-Isra 17:1 Comforts a Heavy Heart",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-10 02:24:26 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "storm_to_bloom_3d",
+      "crescent_window_3d",
+      "fajr_mosque_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "-ayvzUAhJGk",
+      "Instagram Reels": "17925122037530016",
+      "X & Threads": "threads:18122332450961266",
+      "Facebook Page Reels": "1130748229840316"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_021921_the-night-journey-in-rajab-how-surah/PUBLISH_REPORT.md"
   }
 ]
