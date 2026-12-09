@@ -294,12 +294,12 @@ Return ONLY valid JSON with this exact schema:
   }}
 }}
 
-Strict Studio v22.2 beat & storytelling cadence:
+Strict Studio v24 English Retention DNA & storytelling cadence:
 - youtube_long.scenes MUST have 12 to 14 distinct rich chapters (~95-115 spoken words per scene, totaling ~1,200 words = 8-11 minutes!). Cover: Open-Loop Hook (first 45s) -> Modern Pain Loop -> Verified Reference -> Subtle Meaning -> Mind Science Pt 1 -> Why Willpower Fails -> Mind Science Pt 2 -> Common Mistake -> Practical Step 1 -> Step 2 -> 7-Day Challenge -> Guided Breath Reflection -> Closing CTA.
-- shorts_reels_tiktok.scenes MUST have EXACTLY 5 high-retention storytelling beats totaling 50-65 spoken English words (~36-43s total runtime including Arabic recitation & calm pauses; quran_mental_peace uses 48-60 English words so uncut Qari stays ~38-48s at 1.00x!):
-  * Scene 1 (Curiosity-Gap Opening Hook): 12-16 words in 1 vivid question or insight explaining WHY this exact topic fascinates (forbid flat greetings like "Hey friend, Rajab is here"!). Make `visual_headline` a bold 4-7 word Frame-0 curiosity promise that NEVER duplicates `story_acts.hook_kicker`.
-  * Scene 2 (Warm Dalil Story Unpacked): 11-14 words explaining the real-life meaning behind the Ayah/Hadith like a wise friend over tea — NEVER merely echoing the raw English translation (and never reading citation numbers aloud).
-  * Scene 3 (Everyday Mind Science + 1 Tiny Step): 11-15 words connecting brain peace directly to "you" with one concrete doable action today.
+- shorts_reels_tiktok.scenes MUST follow the high-retention English Script DNA (**Open-Loop Promise -> Save-Worthy Framing -> Relatable Moment -> Arabic Dalil Payoff -> Practical Step + Save/Share/Subscribe Loop**) across EXACTLY 5 beats totaling 50-65 spoken English words (~36-43s runtime including Arabic recitation & calm pauses; quran_mental_peace uses 48-60 English words so uncut Qari stays ~38-48s at 1.00x!):
+  * Scene 1 (Open-Loop Promise Hook): 12-16 words in 1 vivid question or insight that creates curiosity and makes viewers want to save/finish (forbid flat greetings like "Hey friend, Rajab is here"!). Make `visual_headline` a bold 4-7 word Frame-0 curiosity promise that NEVER duplicates `story_acts.hook_kicker`.
+  * Scene 2 (Relatable Moment + Arabic Dalil Story Unpacked): 11-14 words unpacking what the Ayah/Hadith changes in real life like a warm friend over tea — NEVER merely echoing the raw English translation (and never reading citation numbers aloud).
+  * Scene 3 (Save-Worthy Practical Mind Science Step): 11-15 words connecting brain peace directly to "you" with one tiny concrete action easy enough to bookmark and try tonight.
   * Scene 4 (3-2-1 Pulse): 4-6 words total (`"[2-4 word question]? Three, two, one."`).
   * Scene 5 (Benefit Subscribe + Gamified A/B CTA): 14-18 words starting DIRECTLY with `"Pick A..."`: `"Pick A, [Option A], Like. Pick B, [Option B], Subscribe for daily peace. Comment A or B!"`
 - carousel_social.slides MUST have exactly 5 slides (Cover, Verified Source/Citation, Everyday Mind Science, Gentle Daily Step, Save/Share CTA).

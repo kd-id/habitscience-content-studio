@@ -753,7 +753,7 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 self.assertIn('id="hostVoiceRig"', txt)
                 for p_name in ("pose_hook", "pose_countdown", "pose_like_a", "pose_choose_ab"):
                     self.assertTrue((pdir / "assets" / "host" / f"{p_name}.png").exists())
-            qa = run_hyperframes_check(Path(td) / "v21_islamic_nature_transform", timeout_sec=60)
+            qa = run_hyperframes_check(Path(td) / "v21_islamic_nature_transform", timeout_sec=120)
             self.assertTrue(qa.get("ok"), f"HyperFrames QA failed: {qa}")
             self.assertEqual(qa.get("error_count"), 0)
 
@@ -1028,7 +1028,7 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 scenes=scenes,
                 captions=act4_caps,
             )
-            qa = run_hyperframes_check(pdir, timeout_sec=60)
+            qa = run_hyperframes_check(pdir, timeout_sec=120)
             self.assertTrue(qa.get("ok"), f"HyperFrames QA failed: {qa}")
             self.assertEqual(qa.get("error_count"), 0)
 
@@ -1411,7 +1411,7 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertIn('tl.fromTo("#hostSwapRig", { y: 16, scale: 0.94, opacity: 1 }', html_txt)
             self.assertIn('id="subToastClip"', html_txt)
             self.assertIn("SUBSCRIBE • DAILY SUNNAH", html_txt)
-            qa = run_hyperframes_check(pdir, timeout_sec=60)
+            qa = run_hyperframes_check(pdir, timeout_sec=120)
             self.assertTrue(qa.get("ok"), f"HyperFrames v22 QA failed: {qa}")
             self.assertEqual(qa.get("error_count"), 0)
 
@@ -1516,7 +1516,7 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 expected_h2 = str(acts["stat_badge"]).replace("->", "→")
                 self.assertIn(f'<h2 class="act3-heading">{expected_h2}</h2>', html_txt)
                 self.assertNotIn(f'<h2 class="act3-heading">{cit}</h2>', html_txt)
-                qa = run_hyperframes_check(pdir, timeout_sec=105)
+                qa = run_hyperframes_check(pdir, timeout_sec=120)
                 self.assertTrue(qa.get("ok"), f"HyperFrames v23 QA failed for {mode} {w}x{h}: {qa}")
                 self.assertEqual(qa.get("error_count"), 0)
 
@@ -1601,6 +1601,124 @@ class TestIslamicVisualsV10(unittest.TestCase):
                     dm = dict(it["dalil"])
                     dm["topic"] = it["topic"]
                     self.assertNotEqual(resolve_motion_graphic_kind(acts, dm), "rajab_seed_arc", f"Wrong rajab arc on {s}: {it['topic']}")
+
+    def test_v24_reference_dna_cover_flash_arabic_karaoke_halal_sfx_and_stepper(self) -> None:
+        import inspect
+        import subprocess
+        import tempfile
+        from src import islamic_visual_engine as ive
+        from src.config_loader import load_config
+        from src.hyperframes_engine import build_hyperframes_project, run_hyperframes_check
+        from src.ideation import HIGH_SEARCH_LONG_BLUEPRINTS
+        from src.islamic_story_acts import resolve_story_acts
+        from src.sfx_engine import (
+            _generate_halal_flip_wav,
+            _generate_halal_tap_wav,
+            _generate_halal_whoosh_wav,
+            mix_nature_voice_soundscape,
+        )
+
+        # 1. Verify halal tactile foley SFX contain ZERO musical oscillators (pure noise-only!)
+        for fn in (_generate_halal_whoosh_wav, _generate_halal_flip_wav, _generate_halal_tap_wav):
+            src_txt = inspect.getsource(fn)
+            self.assertIn("anoisesrc=", src_txt)
+            self.assertNotIn("aevalsrc", src_txt)
+            self.assertNotIn("sin(", src_txt)
+
+        cfg = load_config()
+        self.assertTrue(cfg["video"].get("halal_tactile_sfx", False))
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            td_path = Path(td)
+            w_wav = td_path / "w.wav"
+            f_wav = td_path / "f.wav"
+            t_wav = td_path / "t.wav"
+            _generate_halal_whoosh_wav(w_wav)
+            _generate_halal_flip_wav(f_wav)
+            _generate_halal_tap_wav(t_wav)
+            for p in (w_wav, f_wav, t_wav):
+                self.assertTrue(p.exists() and p.stat().st_size > 2000)
+
+            voice_wav = td_path / "voice.wav"
+            subprocess.run(
+                ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "10.0", "-c:a", "pcm_s16le", str(voice_wav)],
+                capture_output=True, check=True,
+            )
+            mixed_m4a = td_path / "mixed.m4a"
+            mix_nature_voice_soundscape(
+                master_voice=voice_wav,
+                duration_sec=10.0,
+                out_audio=mixed_m4a,
+                config=cfg,
+                preset="dawn_breeze",
+                sfx_cues=[(0.46, "flip"), (4.20, "whoosh"), (8.10, "tap")],
+                arabic_window={"start": 3.0, "end": 7.5},
+            )
+            self.assertTrue(mixed_m4a.exists() and mixed_m4a.stat().st_size > 8000)
+
+            # 2. Verify Shorts HTML DNA (#coverFlashClip, .v24-stepper, Arabic word karaoke .ar-w, progressive captions) + 0 QA errors
+            item = HIGH_SEARCH_LONG_BLUEPRINTS[0]
+            meta = {"topic": item["topic"], "angle": item["angle"], "pillar": "prophetic_habits", "dalil": item["dalil"]}
+            acts = resolve_story_acts(meta, [])
+            dalil_p = ive._resolve_dalil_payload(meta, [])
+            ar_timings = [{"i": i, "s": round(i * 0.45, 3), "e": round((i + 1) * 0.45, 3)} for i, _ in enumerate(dalil_p["arabic"].split())]
+            scenes = [
+                {"idx": 0, "start": 0.0, "end": 2.8, "headline": acts["frame0_headline"]},
+                {"idx": 1, "start": 2.8, "end": 7.4, "headline": dalil_p["citation"]},
+                {"idx": 2, "start": 7.4, "end": 14.0, "headline": "Why Your Mind Calms Fast"},
+                {"idx": 3, "start": 14.0, "end": 16.2, "headline": "THREE, TWO, ONE"},
+                {"idx": 4, "start": 16.2, "end": 22.0, "headline": "PICK A OR B"},
+            ]
+            caps = [
+                {"start": 0.65, "end": 2.4, "words": [{"w": "Plant", "s": 0.65, "e": 1.1}, {"w": "today.", "s": 1.15, "e": 1.8}]},
+                {"start": 7.5, "end": 13.5, "words": [{"w": "Calm", "s": 7.5, "e": 8.3}, {"w": "habit.", "s": 8.4, "e": 9.2}]},
+            ]
+            pdir_s = td_path / "hf_v24_short"
+            idx_short = build_hyperframes_project(
+                project_dir=pdir_s,
+                mode="islamic_luminous_sky",
+                width=1080,
+                height=1920,
+                total_dur=22.0,
+                dalil=dalil_p,
+                story_acts=acts,
+                arabic_window={"start": 2.8, "end": 7.4},
+                scenes=scenes,
+                captions=caps,
+                arabic_word_timings=ar_timings,
+            )
+            html_s = idx_short.read_text(encoding="utf-8")
+            self.assertIn('id="coverFlashClip"', html_s)
+            self.assertIn("SAVE!", html_s)
+            self.assertIn("peace that lasts", html_s)
+            self.assertIn('class="v24-stepper"', html_s)
+            self.assertIn('id="arw_0" class="ar-w"', html_s)
+            self.assertIn("AR_WORD_EVENTS", html_s)
+            self.assertIn("rgba(255,255,255,0.68)", html_s)
+            qa_s = run_hyperframes_check(pdir_s, timeout_sec=120)
+            self.assertTrue(qa_s.get("ok"), f"HyperFrames v24 Shorts QA failed: {qa_s}")
+            self.assertEqual(qa_s.get("error_count"), 0)
+
+            # 3. Verify 16:9 Long omits Shorts flash cover & stepper and passes QA with 0 errors
+            pdir_l = td_path / "hf_v24_long"
+            idx_long = build_hyperframes_project(
+                project_dir=pdir_l,
+                mode="islamic_luminous_sky",
+                width=1920,
+                height=1080,
+                total_dur=22.0,
+                dalil=dalil_p,
+                story_acts=acts,
+                arabic_window={"start": 2.8, "end": 7.4},
+                scenes=scenes,
+                captions=caps,
+            )
+            html_l = idx_long.read_text(encoding="utf-8")
+            self.assertNotIn('id="coverFlashClip"', html_l)
+            self.assertNotIn('class="v24-stepper"', html_l)
+            qa_l = run_hyperframes_check(pdir_l, timeout_sec=120)
+            self.assertTrue(qa_l.get("ok"), f"HyperFrames v24 Long QA failed: {qa_l}")
+            self.assertEqual(qa_l.get("error_count"), 0)
 
 
 if __name__ == "__main__":

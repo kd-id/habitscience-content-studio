@@ -11,8 +11,10 @@ from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
 from src.comment_bot import (
+    _reply_matches_language,
     _sanitize_human_reply,
     detect_ab_vote,
+    detect_comment_language,
     generate_human_reply,
     is_spam_comment,
     process_pending_shorts_long_bridges,
@@ -51,8 +53,40 @@ class CommentBotTest(unittest.TestCase):
             self.assertIn("kak", r_formal.lower())
 
             r_en = generate_human_reply("bro definitely A fr", "The 7 AM Trap", "YouTube", {}, vote="A")
-            self.assertIn("part 2", r_en.lower() + " part 2")
+            self.assertEqual(detect_comment_language("bro definitely A fr"), ("en", "English"))
+            self.assertEqual(detect_comment_language("haha this is so relatable!"), ("en", "English"))
+            self.assertTrue(_reply_matches_language(r_en, "en"))
+            self.assertTrue(any(k in r_en.lower() for k in ("part 2", "what happens next")))
+            self.assertNotIn("wkwk", r_en.lower())
+            self.assertNotIn("bang", r_en.lower())
             self.assertNotIn("great question", r_en.lower())
+
+    def test_multilingual_exact_language_matching_and_guard(self) -> None:
+        cases = [
+            ("Love this calm habit reminder, haha so relatable!", "en"),
+            ("Assalamualaikum brother, JazakAllah khair for this!", "en"),
+            ("wkwk gw paling sering kebangun subuh kesiangan nih bang", "id"),
+            ("Terima kasih perkongsian yang sangat membantu awak", "ms"),
+            ("جزاك الله خيرا، مقطع يريح القلب والله", "ar"),
+            ("¡Muchas gracias! Qué excelente consejo para la mente", "es"),
+            ("Merci beaucoup pour ce rappel plein de paix !", "fr"),
+            ("Çok güzel video, teşekkür ederim kardeşim", "tr"),
+            ("Danke schön, sehr hilfreich und beruhigend!", "de"),
+            ("Muito obrigado por este vídeo incrível!", "pt"),
+            ("Bohat zabardast video hai bhai, shukriya!", "ur"),
+            ("بہت خوب بھائی، اللہ آپ کو خوش رکھے", "ur"),
+        ]
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=False):
+            for text, expected_code in cases:
+                code, _ = detect_comment_language(text)
+                self.assertEqual(code, expected_code, f"Wrong language for '{text}': got {code}")
+                reply = generate_human_reply(text, "Prophetic Calm", "YouTube", {}, vote=None)
+                self.assertTrue(_reply_matches_language(reply, expected_code), f"Reply failed guard for {expected_code}: {reply}")
+
+        # Verify wrong-language Gemini hallucination is rejected cleanly and replaced with exact language fallback
+        self.assertFalse(_reply_matches_language("wkwk mantap banget bang!", "en"))
+        self.assertFalse(_reply_matches_language("Thank you my friend!", "ar"))
+        self.assertTrue(_reply_matches_language("smart call fr, see you in part 2!", "en"))
 
     def test_pending_shorts_long_bridge_posts_only_after_publish_at(self) -> None:
         with tempfile.TemporaryDirectory() as td:

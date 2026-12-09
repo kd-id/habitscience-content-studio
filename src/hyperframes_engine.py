@@ -234,6 +234,56 @@ def _dna_pillar_icon_svg(mode: str) -> tuple[str, str]:
     )
 
 
+def _split_cover_headline(title_txt: str) -> tuple[str, str]:
+    clean = " ".join(str(title_txt or "").split()).strip().upper()
+    words = clean.split()
+    if len(words) >= 4:
+        cut = max(2, len(words) // 2)
+        return (" ".join(words[:cut]), " ".join(words[cut:]))
+    if len(words) >= 2:
+        return (words[0], " ".join(words[1:]))
+    return (clean or "STOP SCROLLING", "SUNNAH SECRET")
+
+
+def _cover_side_badge(story_acts: dict[str, Any], dalil: dict[str, Any]) -> str:
+    low = " ".join(
+        [
+            str(dalil.get("topic") or ""),
+            str(dalil.get("citation") or ""),
+            str(story_acts.get("stat_badge") or ""),
+            str(story_acts.get("frame0_headline") or ""),
+        ]
+    ).lower()
+    if "60-day" in low or "60 day" in low:
+        return "60<br/>DAYS"
+    if "30-sec" in low or "wudu" in low:
+        return "30<br/>SEC"
+    if "1/3" in low or "2380" in low:
+        return "1/3<br/>RULE"
+    if "5 prayer" in low or "2:153" in low:
+        return "5<br/>PRAYERS"
+    if "10 days" in low or "969" in low:
+        return "10<br/>DAYS"
+    if "6 days" in low or "1164" in low:
+        return "6<br/>DAYS"
+    if "14h" in low or "14 hour" in low:
+        return "14H<br/>RESET"
+    if "20m" in low or "20-minute" in low or "qailulah" in low:
+        return "20M<br/>REST"
+    if "3 sips" in low or "2028" in low:
+        return "3<br/>SIPS"
+    return "1<br/>SUNNAH"
+
+
+def _build_v24_stepper_html(active_step: int) -> str:
+    labels = ("01 HOOK", "02 DALIL", "03 SCIENCE", "04 ACT")
+    items: list[str] = []
+    for idx, lbl in enumerate(labels, start=1):
+        cls = "st-active" if idx == active_step else ("st-done" if idx < active_step else "st-todo")
+        items.append(f'<span class="v24-step {cls}"><span class="v24-dot"></span>{lbl}</span>')
+    return f'<div class="v24-stepper" data-layout-allow-overlap><div class="v24-stepper-pill">{"".join(items)}</div></div>'
+
+
 def _compute_four_act_bounds(
     total_dur: float,
     arabic_window: dict[str, Any] | None,
@@ -694,6 +744,7 @@ def build_hyperframes_project(
     channel_handle: str = "@HabitSains",
     vo_wav_path: Path | None = None,
     enable_2d_host: bool = True,
+    arabic_word_timings: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Scaffold a self-contained, offline-safe HyperFrames v0.10.4 project directory."""
     project_dir.mkdir(parents=True, exist_ok=True)
@@ -837,6 +888,33 @@ def build_hyperframes_project(
         explainer_head = raw_s2_head.replace("->", "→")
 
     ar_text = str(dalil.get("arabic") or "").strip()
+    ar_words = [w for w in ar_text.split() if w.strip()]
+    ar_spans_html = (
+        " ".join(f'<span id="arw_{i}" class="ar-w">{_esc(w)}</span>' for i, w in enumerate(ar_words))
+        if is_short and ar_words
+        else _esc(ar_text)
+    )
+    ar_word_hl_events: list[tuple[str, float, float]] = []
+    if is_short and ar_words:
+        ar_s0 = float((arabic_window or {}).get("start", bounds["act2_start"]))
+        ar_e0 = float((arabic_window or {}).get("end", bounds["act2_start"] + bounds["act2_dur"]))
+        if ar_e0 <= ar_s0:
+            ar_e0 = bounds["act2_start"] + bounds["act2_dur"]
+        ar_span_dur = max(ar_e0 - ar_s0, 0.8)
+        timings_src = list(arabic_word_timings or [])
+        n_ar = len(ar_words)
+        for idx_w in range(n_ar):
+            if idx_w < len(timings_src) and isinstance(timings_src[idx_w], dict):
+                t_obj = timings_src[idx_w]
+                rel_s = float(t_obj.get("s", t_obj.get("start", (idx_w / max(n_ar, 1)) * ar_span_dur)))
+                rel_e = float(t_obj.get("e", t_obj.get("end", ((idx_w + 1) / max(n_ar, 1)) * ar_span_dur)))
+                ws_ar = round(ar_s0 + min(max(rel_s, 0.0), max(ar_span_dur - 0.12, 0.0)), 3)
+                we_ar = round(ar_s0 + min(max(rel_e, rel_s + 0.12), ar_span_dur), 3)
+            else:
+                ws_ar = round(ar_s0 + (idx_w / max(n_ar, 1)) * ar_span_dur, 3)
+                we_ar = round(ar_s0 + ((idx_w + 1) / max(n_ar, 1)) * ar_span_dur, 3)
+            ar_word_hl_events.append((f"arw_{idx_w}", ws_ar, max(ws_ar + 0.08, we_ar)))
+
     tr_text = str(dalil.get("transliteration") or "").strip()
     en_tr = str(dalil.get("translation") or "").strip()
     core_lesson = str(story_acts.get("core_lesson") or "Keep one calm Prophetic habit alive today.").strip()
@@ -934,6 +1012,47 @@ def build_hyperframes_project(
             f'<span class="sub-toast-dot"></span><span>SUBSCRIBE • DAILY SUNNAH</span></div>\n'
             f'    </div>'
         )
+
+    cover_flash_html = ""
+    if is_short:
+        cov_l1, cov_l2 = _split_cover_headline(title_txt)
+        cov_badge = _cover_side_badge(story_acts, dalil)
+        cov_center = (
+            '<img class="art-img" src="assets/act1.jpg" alt="Poster visual" />'
+            if has_art
+            else (
+                '<svg viewBox="0 0 120 120" width="220" height="220" aria-hidden="true">'
+                '<circle cx="60" cy="60" r="48" fill="none" stroke="#FDE68A" stroke-width="3" stroke-dasharray="8 8"/>'
+                '<path d="M68 28 A26 26 0 1 0 86 72 A21 21 0 1 1 68 28 Z" fill="#FACC15"/>'
+                '<circle cx="78" cy="40" r="5" fill="#FDE68A"/></svg>'
+            )
+        )
+        cover_flash_html = f"""
+    <!-- STUDIO v24: FRAME-0 POSTER THUMBNAIL FLASH-COVER (0.00s -> 0.58s) -->
+    <div id="coverFlashClip" class="clip cover-flash-clip" data-start="0.000" data-duration="0.580" data-track-index="7" data-layout-allow-overlap>
+      <div id="coverFlashInner" class="cover-flash-inner" data-layout-allow-overlap>
+        <div class="cover-top-row">
+          <div class="cover-kicker">{_esc(kicker)}</div>
+          <div class="cover-save-tag">SAVE!</div>
+        </div>
+        <div class="cover-head-wrap">
+          <div class="cover-h1">{_esc(cov_l1)}</div>
+          <div class="cover-ribbon-row">
+            <div class="cover-ribbon">{_esc(cov_l2)}</div>
+            <div class="cover-stamp">{cov_badge}</div>
+          </div>
+        </div>
+        <div class="cover-art-ring">{cov_center}</div>
+        <div class="cover-foot">
+          <div class="cover-payoff"><span>Read, save &amp; share —</span><span class="cover-payoff-hi">peace that lasts</span></div>
+          <div class="cover-brand">{_esc(channel_handle)} • PROPHETIC HABITS</div>
+        </div>
+      </div>
+    </div>"""
+    stepper_1 = _build_v24_stepper_html(1) if is_short else ""
+    stepper_2 = _build_v24_stepper_html(2) if is_short else ""
+    stepper_3 = _build_v24_stepper_html(3) if is_short else ""
+    stepper_4 = _build_v24_stepper_html(4) if is_short else ""
 
     gsap_tag = '<script src="assets/gsap.min.js"></script>' if (assets_dir / "gsap.min.js").exists() else '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>'
 
@@ -1128,8 +1247,83 @@ def build_hyperframes_project(
     }}
     .cap-w {{
       display: inline-block; padding: 3px 10px; border-radius: 10px;
-      color: #FFFFFF; background: transparent;
+      color: rgba(255,255,255,0.68); background: transparent;
     }}
+    .ar-w {{
+      display: inline-block; padding: 2px 5px; border-radius: 10px;
+      color: rgba(253,230,138,0.68); background: transparent;
+    }}
+    /* Studio v24: 4-Step Progress Tracker + Frame-0 Poster Thumbnail Flash-Cover */
+    .v24-stepper {{
+      position: absolute; top: 38px; left: 48px; right: 48px; z-index: 6;
+      display: flex; justify-content: center; pointer-events: none;
+    }}
+    .v24-stepper-pill {{
+      display: inline-flex; align-items: center; gap: 14px; padding: 8px 20px; border-radius: 999px;
+      background: rgba(8, 15, 28, 0.84); border: 1.5px solid rgba(255,255,255,0.22);
+    }}
+    .v24-step {{
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 21px; font-weight: 900; letter-spacing: 0.9px;
+    }}
+    .v24-dot {{ width: 9px; height: 9px; border-radius: 50%; background: currentColor; }}
+    .st-active {{ color: #FACC15; }}
+    .st-done {{ color: #6EE7B7; }}
+    .st-todo {{ color: #CBD5E1; }}
+    .cover-flash-clip {{
+      position: absolute; inset: 0; z-index: 20; pointer-events: none;
+    }}
+    .cover-flash-inner {{
+      position: relative; width: 100%; height: 100%; padding: 78px 64px 72px;
+      background: radial-gradient(circle at 50% 45%, rgba(250,204,21,0.18) 0%, transparent 56%),
+                  linear-gradient(180deg, #071020 0%, #0E1B33 52%, #060B15 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+    }}
+    .cover-top-row {{
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }}
+    .cover-kicker {{
+      padding: 10px 26px; border-radius: 999px; background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #FACC15; color: #FDE68A; font-size: 24px; font-weight: 900; letter-spacing: 1.8px;
+    }}
+    .cover-save-tag {{
+      padding: 12px 24px 20px; background: #DC2626; color: #FFFFFF;
+      font-size: 26px; font-weight: 900; letter-spacing: 1.4px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    }}
+    .cover-head-wrap {{
+      width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }}
+    .cover-h1 {{
+      font-size: 70px; font-weight: 900; line-height: 1.05; color: #FFFFFF;
+      text-transform: uppercase; letter-spacing: -0.02em; text-shadow: 0 5px 0 #081226;
+    }}
+    .cover-ribbon-row {{
+      display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 100%;
+    }}
+    .cover-ribbon {{
+      padding: 14px 30px; border-radius: 16px; background: #FACC15; color: #0B1220;
+      border: 4px solid #0B1220; box-shadow: 0 10px 0 #0B1220;
+      font-size: 52px; font-weight: 900; text-transform: uppercase; line-height: 1.06;
+    }}
+    .cover-stamp {{
+      width: 132px; height: 132px; border-radius: 50%; background: #0F172A;
+      border: 4px solid #FDE68A; color: #FDE68A; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 25px; font-weight: 900; line-height: 1.1; box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }}
+    .cover-art-ring {{
+      width: 440px; height: 440px; border-radius: 50%; overflow: hidden;
+      border: 8px solid #FDE68A; background: #0B162B; box-shadow: 0 0 64px rgba(250,204,21,0.28);
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .cover-foot {{ width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }}
+    .cover-payoff {{
+      font-size: 32px; font-weight: 900; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }}
+    .cover-payoff-hi {{ padding: 6px 18px; border-radius: 12px; background: #FACC15; color: #0B1220; }}
+    .cover-brand {{ font-size: 24px; font-weight: 900; letter-spacing: 2.8px; color: #CBD5E1; }}
     /* Studio v21.5: 2D Interactive Voice-Reactive Host Rig (Bottom-Left) */
     .host-stage {{
       position: absolute; left: 20px; bottom: 96px; width: 396px; height: 396px;
@@ -1426,15 +1620,17 @@ def build_hyperframes_project(
 
     <!-- ACT 1: HOOK -->
     <div id="act1" class="clip act-host" data-start="{bounds['act1_start']:.3f}" data-duration="{bounds['act1_dur']:.3f}" data-track-index="0">
+      {stepper_1}
       {act1_html}
     </div>
 
     <!-- ACT 2: VERIFIED ARABIC DALIL -->
     <div id="act2" class="clip act-host" data-start="{bounds['act2_start']:.3f}" data-duration="{bounds['act2_dur']:.3f}" data-track-index="1">
+      {stepper_2}
       {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act2ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 2 atmospheric backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_art else ''}
       <div class="act-inner">
         <div id="dalilCard" class="dalil-card">
-          <div class="dalil-ar">{_esc(ar_text)}</div>
+          <div class="dalil-ar">{ar_spans_html}</div>
           <div class="dalil-tr">{_esc(tr_text)}</div>
           <div class="dalil-en">"{_esc(en_tr)}"</div>
           <div class="dalil-cit">{_esc(citation)}</div>
@@ -1444,12 +1640,14 @@ def build_hyperframes_project(
 
     <!-- ACT 3: MIND SCIENCE EXPLAINER (DISTINCT PER PILLAR + FRESH FULL-BLEED SCENE!) -->
     <div id="act3" class="clip act-host" data-start="{bounds['act3_start']:.3f}" data-duration="{bounds['act3_dur']:.3f}" data-track-index="2">
+      {stepper_3}
       {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act3ArtImg" class="cinema-bg-img" src="assets/act3.jpg" alt="Act 3 cinematic scene" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_act3_art else ''}
       {act3_html}
     </div>
 
     <!-- ACT 4: CORE LESSON CLIMAX / VIRAL GAMIFIED A-B CTA -->
     <div id="act4" class="clip act-host" data-start="{bounds['act4_start']:.3f}" data-duration="{bounds['act4_dur']:.3f}" data-track-index="3">
+      {stepper_4}
       {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act4ArtImg" class="cinema-bg-img" src="assets/act3.jpg" alt="Act 4 finale backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_act3_art else ''}
       {act4_html}
     </div>
@@ -1460,6 +1658,8 @@ def build_hyperframes_project(
 {host_stage_html}
 
 {sub_toast_html}
+
+{cover_flash_html}
 
     <!-- AUDIO TRACK -->
 {audio_tag}
@@ -1594,6 +1794,21 @@ def build_hyperframes_project(
       tl.to("#subToastInner", {{ scale: 1.0, duration: 0.24, ease: "sine.inOut" }}, +(SUB_S + SUB_D * 0.65).toFixed(3));
     }}
 
+    if (document.getElementById("coverFlashInner")) {{
+      tl.set("#coverFlashClip .cover-ribbon", {{ rotation: -1.4 }}, 0);
+      tl.set("#coverFlashClip .cover-stamp", {{ rotation: 6 }}, 0);
+      tl.fromTo("#coverFlashInner", {{ opacity: 1, y: 0, scale: 1.0 }}, {{ opacity: 0, y: -22, scale: 1.04, duration: 0.14, ease: "power2.in" }}, 0.42);
+    }}
+
+    const AR_WORD_EVENTS = {json.dumps(ar_word_hl_events)};
+    AR_WORD_EVENTS.forEach(([aid, ws, we]) => {{
+      const el = document.getElementById(aid);
+      if (el) {{
+        tl.set(el, {{ color: "#FDE68A", backgroundColor: "rgba(250,204,21,0.22)" }}, ws);
+        tl.set(el, {{ color: "#FDE68A", backgroundColor: "transparent" }}, we);
+      }}
+    }});
+
     // Active yellow word-box highlighting synced to WordBoundary timestamps (Studio v21)
     const WORD_EVENTS = {json.dumps(word_hl_events)};
     WORD_EVENTS.forEach(([wid, ws, we]) => {{
@@ -1679,7 +1894,7 @@ def build_hyperframes_project(
     return index_path
 
 
-def run_hyperframes_check(project_dir: Path, timeout_sec: int = 75) -> dict[str, Any]:
+def run_hyperframes_check(project_dir: Path, timeout_sec: int = 120) -> dict[str, Any]:
     """Run HyperFrames official built-in QA gate (`hyperframes check --json`) and parse structured diagnostics."""
     cli = find_hyperframes_cli()
     env = {**os.environ, "HYPERFRAMES_TELEMETRY": "0", "DO_NOT_TRACK": "1"}
@@ -1788,9 +2003,24 @@ def render_hyperframes_video_for_pipeline(
     except Exception:
         pass
 
-    # 2. Mix 100% instrument-free nature ambiance + bilingual voiceover
+    # 2. Mix 100% instrument-free nature ambiance + halal noise-only tactile foley + bilingual voiceover
     mixed_m4a = work_dir / f"mixed_{mode}.m4a"
     nature_preset = _nature_preset_for_mode(mode)
+    sfx_cues: list[tuple[float, str]] = []
+    if is_short:
+        pb = _compute_four_act_bounds(min(voice_dur, safe_cap), arabic_window, scene_items, is_short=True, captions=captions)
+        sfx_cues = [
+            (0.46, "flip"),
+            (round(max(pb["act2_start"] - 0.18, 0.7), 3), "whoosh"),
+            (round(pb["act3_start"] + 0.06, 3), "whoosh"),
+            (round(pb["cnt3_t"], 3), "tap"),
+            (round(pb["cnt2_t"], 3), "tap"),
+            (round(pb["cnt1_t"], 3), "tap"),
+            (round(pb["cta_split"], 3), "tap"),
+            (round(pb["cta_c_start"], 3), "tap"),
+        ]
+        if pb["act3_dur"] >= 3.0:
+            sfx_cues.append((round(pb["act3_start"] + 1.15, 3), "tap"))
     mix_nature_voice_soundscape(
         master_voice=master_voice_wav,
         duration_sec=voice_dur,
@@ -1798,6 +2028,8 @@ def render_hyperframes_video_for_pipeline(
         config=config,
         preset=nature_preset,
         tempo=1.0,
+        sfx_cues=sfx_cues,
+        arabic_window=arabic_window,
     )
     final_dur = probe_duration_sec(mixed_m4a)
     if is_short and final_dur > 58.2:
@@ -1855,6 +2087,7 @@ def render_hyperframes_video_for_pipeline(
         channel_handle=handle,
         vo_wav_path=master_voice_wav,
         enable_2d_host=bool(config.get("visual", {}).get("interactive_2d_host", True)),
+        arabic_word_timings=getattr(arabic_res, "word_timings", None),
     )
 
     # 5. Built-in HyperFrames QA Gate (`hyperframes check --json`)

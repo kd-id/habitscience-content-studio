@@ -7,6 +7,45 @@ from pathlib import Path
 from typing import Any
 
 
+def _generate_halal_whoosh_wav(out_wav: Path) -> Path:
+    """100% instrument-free soft organic wind whoosh transition (bandpassed pink noise only, zero sine tones)."""
+    cmd = [
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=0.34",
+        "-af", "bandpass=f=520:width_type=h:w=360,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.12,afade=t=out:st=0.16:d=0.18,volume=-20dB",
+        "-c:a", "pcm_s16le",
+        str(out_wav),
+    ]
+    subprocess.run(cmd, capture_output=True, check=True)
+    return out_wav
+
+
+def _generate_halal_flip_wav(out_wav: Path) -> Path:
+    """100% instrument-free crisp page-flip / card swish (bandpassed pink noise only, zero sine tones)."""
+    cmd = [
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=0.22",
+        "-af", "bandpass=f=1150:width_type=h:w=520,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.05,afade=t=out:st=0.09:d=0.13,volume=-20dB",
+        "-c:a", "pcm_s16le",
+        str(out_wav),
+    ]
+    subprocess.run(cmd, capture_output=True, check=True)
+    return out_wav
+
+
+def _generate_halal_tap_wav(out_wav: Path) -> Path:
+    """100% instrument-free crisp organic UI tactile tick (filtered white-noise transient only, zero sine tones)."""
+    cmd = [
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", "anoisesrc=color=white:sample_rate=48000:duration=0.055",
+        "-af", "bandpass=f=1500:width_type=h:w=700,aformat=channel_layouts=stereo,afade=t=out:st=0.01:d=0.045,volume=-17dB",
+        "-c:a", "pcm_s16le",
+        str(out_wav),
+    ]
+    subprocess.run(cmd, capture_output=True, check=True)
+    return out_wav
+
+
 def _generate_whoosh_wav(out_wav: Path) -> Path:
     """Soft, clean cinema transition whoosh (bandpassed pink-noise swell, 0.42s)."""
     cmd = [
@@ -80,10 +119,13 @@ def mix_nature_voice_soundscape(
     config: dict[str, Any],
     preset: str = "dawn_breeze",
     tempo: float = 1.0,
+    sfx_cues: list[tuple[float, str]] | None = None,
+    arabic_window: dict[str, Any] | None = None,
 ) -> Path:
-    """Mix narrator voiceover with 100% instrument-free nature ambiance (48kHz stereo AAC, Meta/YT safe)."""
+    """Mix narrator voiceover with 100% instrument-free nature ambiance + optional noise-only tactile foley."""
     video_root = config.get("video", {})
     enable_bgm = bool(video_root.get("ambient_bgm", True))
+    enable_halal_sfx = bool(video_root.get("halal_tactile_sfx", True))
     vol_db = float(video_root.get("ambient_bgm_volume_db", -27))
 
     voice_af_parts = ["aformat=sample_rates=48000:channel_layouts=stereo"]
@@ -93,7 +135,24 @@ def mix_nature_voice_soundscape(
     voice_af_parts.append("volume=+0.8dB")
     voice_af = ",".join(voice_af_parts)
 
-    if not enable_bgm:
+    # Filter organic tactile cues safely outside Arabic recitation [start - 0.15, end + 0.15]
+    ar_s = float((arabic_window or {}).get("start", 0.0) or 0.0)
+    ar_e = float((arabic_window or {}).get("end", 0.0) or 0.0)
+    has_ar = ar_e > ar_s
+    valid_cues: list[tuple[float, str]] = []
+    if enable_halal_sfx and sfx_cues:
+        for raw_t, raw_k in sfx_cues[:14]:
+            ts = round(float(raw_t), 3)
+            kind = str(raw_k or "tap").strip().lower()
+            if ts < 0.0 or ts >= max(duration_sec - 0.15, 0.5):
+                continue
+            if has_ar and (ar_s - 0.15) <= ts <= (ar_e + 0.15):
+                continue
+            if kind not in ("whoosh", "flip", "tap"):
+                kind = "tap"
+            valid_cues.append((ts, kind))
+
+    if not enable_bgm and not valid_cues:
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", str(master_voice),
@@ -105,19 +164,50 @@ def mix_nature_voice_soundscape(
         )
         return out_audio
 
+    work_sfx = out_audio.parent
+    tmp_sfx_files: dict[str, Path] = {}
     try:
-        nature_in, nature_flt = _nature_bed_spec(preset=preset, duration_sec=duration_sec, vol_db=vol_db)
+        inputs: list[str] = ["-i", str(master_voice)]
+        filter_parts: list[str] = [f"[0:a]{voice_af}[vo]"]
+        mix_labels: list[str] = ["[vo]"]
+        next_idx = 1
+
+        if enable_bgm:
+            nature_in, nature_flt = _nature_bed_spec(preset=preset, duration_sec=duration_sec, vol_db=vol_db)
+            inputs.extend(nature_in)
+            filter_parts.append(f"[{next_idx}:a]{nature_flt}[nat]")
+            mix_labels.append("[nat]")
+            next_idx += 1
+
+        if valid_cues:
+            needed_kinds = {k for _, k in valid_cues}
+            if "whoosh" in needed_kinds:
+                p_w = work_sfx / "_sfx_halal_whoosh.wav"
+                tmp_sfx_files["whoosh"] = _generate_halal_whoosh_wav(p_w)
+            if "flip" in needed_kinds:
+                p_f = work_sfx / "_sfx_halal_flip.wav"
+                tmp_sfx_files["flip"] = _generate_halal_flip_wav(p_f)
+            if "tap" in needed_kinds:
+                p_t = work_sfx / "_sfx_halal_tap.wav"
+                tmp_sfx_files["tap"] = _generate_halal_tap_wav(p_t)
+
+            for c_i, (ts, kind) in enumerate(valid_cues):
+                sfx_wav = tmp_sfx_files[kind]
+                delay_ms = max(int(round(ts * 1000)), 0)
+                lbl = f"hsfx{c_i}"
+                inputs.extend(["-i", str(sfx_wav)])
+                filter_parts.append(f"[{next_idx}:a]adelay={delay_ms}|{delay_ms}[{lbl}]")
+                mix_labels.append(f"[{lbl}]")
+                next_idx += 1
+
+        filter_parts.append(
+            f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:dropout_transition=2:normalize=0,"
+            "alimiter=limit=0.95[out]"
+        )
         cmd = [
             "ffmpeg", "-y",
-            "-i", str(master_voice),
-            *nature_in,
-            "-filter_complex",
-            (
-                f"[0:a]{voice_af}[vo];"
-                f"[1:a]{nature_flt}[nat];"
-                "[vo][nat]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
-                "alimiter=limit=0.95[out]"
-            ),
+            *inputs,
+            "-filter_complex", ";".join(filter_parts),
             "-map", "[out]",
             "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k",
             str(out_audio),
@@ -127,6 +217,9 @@ def mix_nature_voice_soundscape(
             return out_audio
     except Exception as exc:
         print(f"[sfx] Nature soundscape fallback ({type(exc).__name__}): {str(exc)[:140]}", flush=True)
+    finally:
+        for tmp_p in tmp_sfx_files.values():
+            tmp_p.unlink(missing_ok=True)
 
     subprocess.run(
         [

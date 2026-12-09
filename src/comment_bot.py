@@ -92,23 +92,124 @@ def detect_ab_vote(text: str) -> str | None:
     return None
 
 
-def _looks_indonesian(text: str) -> bool:
-    low = f" {(text or '').lower()} "
-    indo_hits = (
-        " gw ", " gue ", " gua ", " aku ", " saya ", " kamu ", " lu ", " lo ",
-        " bang ", " bro ", " kak ", " min ", " wkwk", " haha", " anjir", " njir",
-        " banget", " bgt", " sih ", " lah ", " dong ", " nih ", " yang ", " yg ",
-        " gak ", " ga ", " nggak ", " tidak ", " pilih ", " bagus ", " keren ",
-        " mantap", " terima kasih", " makasih", " relate ", " parah ", " jujur ",
-        " bener", " benar", " tidur ", " fokus ", " hp ", " otak ",
+def detect_comment_language(text: str) -> tuple[str, str]:
+    """Detect commenter's language accurately for exact-language replies (default: English)."""
+    raw = (text or "").strip()
+    if not raw:
+        return ("en", "English")
+
+    # 1. Non-Latin script detection first (100% unambiguous)
+    if re.search(r"[\u3040-\u30FF]", raw):
+        return ("ja", "Japanese")
+    if re.search(r"[\uAC00-\uD7A3\u1100-\u11FF]", raw):
+        return ("ko", "Korean")
+    if re.search(r"[\u4E00-\u9FFF]", raw):
+        return ("zh", "Chinese")
+    if re.search(r"[\u0400-\u04FF]", raw):
+        return ("ru", "Russian")
+    if re.search(r"[\u0900-\u097F]", raw):
+        return ("hi", "Hindi")
+    if re.search(r"[\u0600-\u06FF]", raw):
+        if re.search(r"[پچژگٹڈڑںےھ]", raw):
+            return ("ur", "Urdu")
+        return ("ar", "Arabic")
+
+    low = f" {raw.lower()} "
+
+    # 2. Turkish (Turkish-unique letters ğışç / clear Turkish tokens, checked without snagging German ö/ü)
+    if re.search(r"[ğışçĞİŞÇ]", raw) or any(
+        k in low for k in (" teşekkür", " tesekkur", " çok ", " cok ", " harika", " maşallah", " kardeş", " seçiyorum", " güzel")
+    ):
+        return ("tr", "Turkish")
+    if re.search(r"[äöüßÄÖÜ]", raw) and any(
+        k in low for k in (" danke", " schön", " für ", " sehr ", " gut", " ruhig", " frieden")
+    ):
+        return ("de", "German")
+
+    # 3. Clear Malay vs Indonesian (checked before generic tokens; never treat 'bro'/'haha'/'relate' as ID!)
+    slang_id = (
+        " gw ", " gue ", " gua ", " lu ", " lo ", " wkwk", " anjir", " njir", " bgt", " banget",
+        " gak ", " nggak ", " nggak", " dong ", " nih ", " yg ", " parah ",
     )
-    return any(tok in low for tok in indo_hits)
+    malay_hits = (
+        " awak ", " bestnya", " takde ", " takpe", " boleh lah", " betul tu", " seronok",
+        " jom ", " perkongsian", " terima kasih banyak", " sangat membantu",
+    )
+    if any(k in low for k in malay_hits) and not any(k in low for k in slang_id):
+        return ("ms", "Malay")
+
+    indo_hits = slang_id + (
+        " aku ", " saya ", " kamu ", " bang ", " kak ", " min ", " sih ", " lah ",
+        " yang ", " tidak ", " pilih ", " bagus ", " keren ", " mantap", " terima kasih",
+        " makasih", " jujur ", " bener", " benar ", " tidur ", " fokus ", " otak ",
+        " semoga ", " bermanfaat", " aamiin", " assalamualaikum bang", " assalamualaikum kak",
+        " masyaallah bang", " masyaallah kak", " alhamdulillah sangat", " bagusnya",
+    )
+    if any(tok in low for tok in indo_hits):
+        return ("id", "Indonesian")
+
+    # 4. European & Roman Urdu languages
+    if any(k in low for k in (" gracias", " excelente", " muy ", " por favor", " bendiciones", " hermoso", " increíble", " increible", " prefiero ", " saludos", " qué ", " me encanta")):
+        return ("es", "Spanish")
+    if any(k in low for k in (" obrigado", " obrigada", " muito bom", " parabéns", " parabens", " escolho ", " incrível", " deus te abençoe")):
+        return ("pt", "Portuguese")
+    if any(k in low for k in (" merci", " beaucoup", " bonjour", " très ", " magnifique", " superbe", " j'aime", " je choisis", " trop bien", " incroyable")):
+        return ("fr", "French")
+    if any(k in low for k in (" danke", " sehr gut", " gefällt", " gefallt", " wähle ", " wahle ", " wunderschön", " wunderbar", " bitte ")):
+        return ("de", "German")
+    if any(k in low for k in (" shukriya", " bohat ", " bahut ", " zabardast", " bhai ", " kya baat", " bilkul", " mashallah bhai")):
+        return ("ur", "Urdu")
+
+    return ("en", "English")
+
+
+def _looks_indonesian(text: str) -> bool:
+    return detect_comment_language(text)[0] == "id"
 
 
 def _looks_casual_slang_id(text: str) -> bool:
     low = f" {(text or '').lower()} "
-    slang = (" gw ", " gue ", " gua ", " lu ", " lo ", " wkwk", " anjir", " njir", " bgt", " banget", " bang ", " lah ", " sih ", " gak ", " ga ", " dong", " parah", " boncos", " gabut")
+    slang = (" gw ", " gue ", " gua ", " lu ", " lo ", " wkwk", " anjir", " njir", " bgt", " banget", " bang ", " lah ", " sih ", " gak ", " ga ", " nggak ", " dong", " parah", " boncos", " gabut")
     return any(tok in low for tok in slang)
+
+
+def _reply_matches_language(reply: str, lang_code: str) -> bool:
+    """Validate that a generated reply genuinely matches the commenter's language."""
+    r = (reply or "").strip()
+    if not r:
+        return False
+    low = f" {r.lower()} "
+    indo_leaks = (" wkwk", " gw ", " gue ", " gua ", " lu ", " lo ", " bgt", " banget", " gak ", " nggak ", " dong ", " sih ", " tungguin", " makasih", " terima kasih", " kak ", " bang ")
+
+    if lang_code == "en":
+        return not any(tok in low for tok in indo_leaks)
+    if lang_code == "ar":
+        return bool(re.search(r"[\u0600-\u06FF]", r))
+    if lang_code == "ja":
+        return bool(re.search(r"[\u3040-\u30FF\u4E00-\u9FFF]", r))
+    if lang_code == "ko":
+        return bool(re.search(r"[\uAC00-\uD7A3]", r))
+    if lang_code == "zh":
+        return bool(re.search(r"[\u4E00-\u9FFF]", r))
+    if lang_code == "ru":
+        return bool(re.search(r"[\u0400-\u04FF]", r))
+    if lang_code == "hi":
+        return bool(re.search(r"[\u0900-\u097F]", r))
+    if lang_code == "ur":
+        if any(tok in low for tok in indo_leaks):
+            return False
+        return bool(re.search(r"[\u0600-\u06FF]", r)) or any(k in low for k in ("shukriya", "bhai", "ameen", "inshallah", "bilkul", "bohat", "zabardast", "jazakallah"))
+    if lang_code == "id":
+        en_only = ("smart call", "your future self", "let me know", "appreciate you watching", "locked in")
+        if any(p in low for p in en_only) and not any(tok in low for tok in indo_leaks + (" yang ", " ya!", " kak", " nih")):
+            return False
+        return True
+    if lang_code == "ms":
+        ms_only_block = (" wkwk", " gw ", " gue ", " gua ", " lu ", " lo ", " bgt", " banget", " gak ", " nggak ", " dong ", " nih ", " yg ")
+        return not any(tok in low for tok in ms_only_block)
+    if lang_code in ("es", "fr", "de", "tr", "pt"):
+        return not any(tok in low for tok in indo_leaks)
+    return True
 
 
 def _sanitize_human_reply(reply: str) -> str:
@@ -130,61 +231,129 @@ def _sanitize_human_reply(reply: str) -> str:
 
 
 def _fallback_human_reply(comment_text: str, vote: str | None) -> str:
-    """Natural, non-robotic fallback replies if Gemini API is unavailable."""
-    is_id = _looks_indonesian(comment_text)
+    """Natural, non-robotic fallback replies strictly matched to commenter's detected language."""
+    lang_code, _ = detect_comment_language(comment_text)
     slang_id = _looks_casual_slang_id(comment_text)
+    low = (comment_text or "").lower()
+    has_salam = "assalam" in low or "السلام" in low
+    has_jazak = "jazak" in low or "جزاك" in low or "barakallah" in low
 
-    if vote == "A":
-        if is_id and slang_id:
-            return random.choice([
-                "nah cakep, amanin dulu fokusnya biar gak kejebak scroll wkwk. tungguin part 2 ya!",
-                "pilihan aman bang, otak langsung lega tuh. cek efeknya di part 2 nanti 👀",
-                "gokil disiplin amat milih A 😂 liat nanti hasilnya di part 2!",
-            ])
-        if is_id:
+    if lang_code == "id":
+        if vote == "A":
+            if slang_id:
+                return random.choice([
+                    "nah cakep, amanin dulu fokusnya biar gak kejebak scroll wkwk. tungguin part 2 ya!",
+                    "pilihan aman bang, otak langsung lega tuh. cek efeknya di part 2 nanti 👀",
+                    "gokil disiplin amat milih A 😂 liat nanti hasilnya di part 2!",
+                ])
             return random.choice([
                 "Pilihan tepat kak, fokus pagi langsung terjaga. Tunggu lanjutannya di Part 2 ya!",
                 "Setuju banget pilih A, efeknya kerasa sampai sore. Part 2 segera tayang ya.",
             ])
+        if vote == "B":
+            if slang_id:
+                return random.choice([
+                    "wkwk jujur amat bang 😭 liat aja nasib fokusnya jam 3 sore di part 2 nanti",
+                    "relate parah sih, emang godaan 2 menit paling bahaya 😂 tungguin part 2!",
+                    "berani banget milih B wkwk, siap-siap liat efek dopaminnya di part 2 👀",
+                ])
+            return random.choice([
+                "Jujur banget kak 😅 lihat efeknya ke fokus di Part 2 nanti ya!",
+                "Memang paling susah nolak godaan B ya kak, tunggu kelanjutannya di Part 2!",
+            ])
+        if has_salam:
+            return "Wa'alaikumussalam kak, makasih banyak sudah mampir. Semoga makin tenang harinya ya!"
+        if slang_id:
+            return random.choice([
+                "wkwk bener banget sih, sering kejadian tanpa sadar kan 😅",
+                "nah iya parah, emang jebakan kecil gitu yg paling ngaruh ke fokus!",
+                "setuju bang, makanya kudu diakalin dari awal sebelum kebablasan 😂",
+            ])
+        return random.choice([
+            "Makasih banyak kak sudah mampir, semoga langsung kerasa bedanya pas dicoba ya!",
+            "Betul banget kak, kebiasaan kecil kayak gini efeknya lumayan gede ke fokus harian.",
+        ])
+
+    if lang_code == "ar":
+        if vote == "A":
+            return "اختيار موفق جدا، بارك الله فيك! انتظر الجزء الثاني قريبا إن شاء الله."
+        if vote == "B":
+            return "صراحة جميلة جدا، الله يثبتك على الخير! تابع الجزء الثاني قريبا."
+        if has_salam:
+            return "وعليكم السلام ورحمة الله وبركاته، أهلا بك! رزقنا الله وإياك السكينة والطمأنينة."
+        if has_jazak:
+            return "وإياكم وبارك الله فيكم، أسعدني مرورك الطيب!"
+        return "شكرا لك على تفاعلك الطيب، بارك الله فيك ونفع بك!"
+
+    if lang_code == "ms":
+        if vote == "A":
+            return "Pilihan mantap! Terus konsisten ya, nantikan bahagian kedua nanti."
+        if vote == "B":
+            return "Wah jujur betul 😅 jom tengok apa kesannya nanti dalam bahagian 2!"
+        return "Terima kasih banyak sudi singgah dan tonton, semoga hati makin tenang selalu!"
+
+    if lang_code == "es":
+        if vote in ("A", "B"):
+            return f"¡Buena elección con {vote}! Muy pronto llega la segunda parte, gracias por verlo."
+        return "¡Muchas gracias por tu comentario! Me alegra muchísimo que este recordatorio te traiga paz."
+
+    if lang_code == "fr":
+        if vote in ("A", "B"):
+            return f"Beau choix pour {vote} ! La suite arrive très vite, merci d'avoir regardé."
+        return "Merci beaucoup pour ton message ! Ravi que ce rappel t'apporte un peu de sérénité."
+
+    if lang_code == "de":
+        if vote in ("A", "B"):
+            return f"Starke Wahl mit {vote}! Teil 2 kommt ganz bald, danke dir fürs Zuschauen."
+        return "Vielen Dank für deinen lieben Kommentar! Schön, dass dir dieser Impuls Ruhe gibt."
+
+    if lang_code == "tr":
+        if vote in ("A", "B"):
+            return f"Harika seçim ({vote})! 2. bölüm çok yakında geliyor, izlediğin için teşekkürler."
+        return "Güzel yorumun için çok teşekkürler, kalbine huzur ve bereket getirsin!"
+
+    if lang_code == "pt":
+        if vote in ("A", "B"):
+            return f"Ótima escolha na opção {vote}! A parte 2 sai em breve, obrigado por assistir."
+        return "Muito obrigado pelo carinho nos comentários! Que traga muita paz para o seu dia."
+
+    if lang_code == "ur":
+        if re.search(r"[\u0600-\u06FF]", comment_text or ""):
+            return "بہت خوب! دیکھنے کا شکریہ، اللہ آپ کے دل کو سکون عطا فرمائے، آمین۔"
+        return "Bohat shukriya bhai dekhne ke liye! Allah aap ke dil ko sukoon ata farmaye, Ameen."
+
+    if lang_code == "ja":
+        return "ご覧いただきありがとうございます！心が少しでも穏やかになりますように。"
+    if lang_code == "ko":
+        return "시청해 주셔서 감사합니다! 오늘 하루도 평온한 마음으로 보내시길 바랄게요."
+    if lang_code == "zh":
+        return "非常感谢你的观看与支持！愿这份安静的提醒带给你内心的平和。"
+    if lang_code == "ru":
+        return "Спасибо большое за просмотр! Пусть этот маленький шаг принесёт покой в сердце."
+    if lang_code == "hi":
+        return "देखने के लिए बहुत धन्यवाद! उम्मीद है यह छोटी सी बात आपके मन को शांति देगी।"
+
+    # Strict English (global @HabitSains primary)
+    if vote == "A":
         return random.choice([
             "smart call fr, your future self at 3pm is thanking you already. part 2 soon 👀",
             "locked in on A! let's see if it holds up in part 2",
             "solid discipline picking A ngl, wait till you see what happens next",
         ])
-
     if vote == "B":
-        if is_id and slang_id:
-            return random.choice([
-                "wkwk jujur amat bang 😭 liat aja nasib fokusnya jam 3 sore di part 2 nanti",
-                "relate parah sih, emang godaan 2 menit paling bahaya 😂 tungguin part 2!",
-                "berani banget milih B wkwk, siap-siap liat efek dopaminnya di part 2 👀",
-            ])
-        if is_id:
-            return random.choice([
-                "Jujur banget kak 😅 lihat efeknya ke fokus di Part 2 nanti ya!",
-                "Memang paling susah nolak godaan B ya kak, tunggu kelanjutannya di Part 2!",
-            ])
         return random.choice([
             "lol respect the honesty 💀 wait till you see what happens at 3pm in part 2",
             "brave choice picking B 😅 your dopamine meter is sweating already",
             "honestly half of us do B on autopilot lol, part 2 is gonna expose us",
         ])
-
-    if is_id and slang_id:
-        return random.choice([
-            "wkwk bener banget sih, sering kejadian tanpa sadar kan 😅",
-            "nah iya parah, emang jebakan kecil gitu yg paling ngaruh ke fokus!",
-            "setuju bang, makanya kudu diakalin dari awal sebelum kebablasan 😂",
-        ])
-    if is_id:
-        return random.choice([
-            "Makasih banyak kak sudah mampir, semoga langsung kerasa bedanya pas dicoba ya!",
-            "Betul banget kak, kebiasaan kecil kayak gini efeknya lumayan gede ke fokus harian.",
-        ])
+    if has_salam:
+        return "Wa'alaikumussalam! So glad you're here, wishing your heart peace today."
+    if has_jazak:
+        return "Wa iyyakum! Appreciate you watching, pray this brings real calm to your week."
     return random.choice([
         "fr it's wild how fast autopilot kicks in when you're not watching 😅",
         "appreciate you watching! let me know if you try it out this week",
-        "spot on, those tiny morning habits make a massive difference by afternoon",
+        "spot on, those tiny daily habits make a massive difference by afternoon",
     ])
 
 
@@ -195,7 +364,8 @@ def generate_human_reply(
     config: dict[str, Any],
     vote: str | None = None,
 ) -> str:
-    """Generate a short, natural, human-sounding reply mirroring the commenter's exact language & slang."""
+    """Generate a short, natural, human-sounding reply strictly in the commenter's exact language."""
+    lang_code, lang_name = detect_comment_language(comment_text)
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         return _fallback_human_reply(comment_text, vote)
@@ -206,41 +376,44 @@ def generate_human_reply(
 
         client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=15000))
         primary_model = str(config.get("ai", {}).get("text_model", "gemini-3.8-flash") or "gemini-3.8-flash").strip()
-        candidate_models = list(dict.fromkeys([primary_model, "gemini-3.5-flash-lite"]))
+        candidate_models = list(
+            dict.fromkeys([primary_model, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.5-flash-lite"])
+        )
         vote_hint = f"The commenter voted for Option {vote} on our interactive A/B decision video." if vote else "Normal viewer comment."
 
         prompt = f"""You are the real human creator behind @HabitSains replying to a viewer comment from your phone on {platform}.
 
 Video / Post topic: {post_context[:260]}
 Viewer comment: "{comment_text[:320]}"
+Detected viewer language: {lang_name} ({lang_code})
 Context: {vote_hint}
 
-STRICT STYLE RULES (CRITICAL — DO NOT SOUND LIKE AI!):
-1. MIRROR THE EXACT LANGUAGE & VIBE of the viewer's comment:
-   - If they use Indonesian slang/tongkrongan ("gw/lu/wkwk/anjir/bang/bgt/sih"), reply in natural casual Indonesian tongkrongan (e.g. "wkwk jujur amat bang 😂 liat aja efeknya di part 2 nanti").
-   - If they use polite/formal Indonesian ("terima kasih/kak/sangat bermanfaat"), reply warmly in polite natural Indonesian.
-   - If they include an Islamic greeting or dua ("Assalamualaikum", "MasyaAllah", "Alhamdulillah", "Barakallahu fiik", "Ameen/Aamiin", "JazakAllah khair"), respond sincerely and respectfully (e.g. "Wa'alaikumussalam", "Ameen, may Allah bring peace to your heart too", "Wa iyyakum!").
-   - If they use casual English / Gen-Z slang ("bro/fr/lol/cooked/ngl"), reply in relaxed casual English creator banter (lowercase is totally fine!).
-   - If they use standard English or another language (Spanish, Malay, etc.), reply naturally in that exact same language & tone.
-   - If the comment is ONLY a single letter "A" or "B", reply in casual English matching the @HabitSains global audience.
-2. SOUND 100% HUMAN TYPING WITH THUMBS ON A PHONE:
-   - Strictly 1 to 2 VERY SHORT sentences (max 20 words total!).
-   - NEVER start with AI clichés like "Great question!", "Thanks for sharing!", "Absolutely!", "That's a fantastic point!", "Pertanyaan yang bagus!", or "Terima kasih atas komentarnya!".
-   - NEVER use em-dashes (—), bullet points, quotation marks, or hashtags (#).
-   - Use at most 1 natural emoji (or zero).
-   - If they voted A or B, playfully react to their pick and tease Part 2 without sounding salesy.
+MANDATORY LANGUAGE RULE (HIGHEST PRIORITY):
+- You MUST write your ENTIRE reply STRICTLY in {lang_name} ({lang_code})!
+- If Detected viewer language is English (en), reply 100% in natural English — NEVER use Indonesian words ("gw", "wkwk", "bang", "kak", "nih").
+- If Detected viewer language is Indonesian (id), match their vibe (casual tongkrongan if slang like gw/lu/wkwk/bgt, or warm polite Indonesian).
+- If Detected viewer language is Arabic, Malay, Spanish, French, German, Turkish, Portuguese, Urdu, Japanese, Korean, Chinese, Russian, or Hindi, reply 100% natively in that exact language.
+- If they include an Islamic greeting or dua ("Assalamualaikum", "MasyaAllah", "Alhamdulillah", "Ameen", "JazakAllah khair"), answer warmly in {lang_name} ("Wa'alaikumussalam", "Ameen", "Wa iyyakum") while keeping the rest of the sentence in {lang_name}.
+- If the comment is ONLY a single letter "A" or "B", reply in casual English matching the @HabitSains global audience.
 
-Output ONLY the raw reply text, nothing else."""
+STRICT HUMAN STYLE RULES (ZERO AI SLOP):
+- Strictly 1 to 2 VERY SHORT sentences (max 20 words total!).
+- NEVER start with AI clichés like "Great question!", "Thanks for sharing!", "Absolutely!", "That's a fantastic point!", "Pertanyaan yang bagus!", or "Terima kasih atas komentarnya!".
+- NEVER use em-dashes (—), bullet points, quotation marks, or hashtags (#).
+- Use at most 1 natural emoji (or zero).
+- If they voted A or B, playfully react to their pick in {lang_name} and tease Part 2 without sounding salesy.
+
+Output ONLY the raw reply text in {lang_name}, nothing else."""
 
         for mdl in candidate_models:
             try:
                 resp = client.models.generate_content(
                     model=mdl,
                     contents=prompt,
-                    config=types.GenerateContentConfig(temperature=0.92, max_output_tokens=80),
+                    config=types.GenerateContentConfig(temperature=0.88, max_output_tokens=90),
                 )
                 raw = _sanitize_human_reply(resp.text or "")
-                if len(raw) >= 4:
+                if len(raw) >= 4 and _reply_matches_language(raw, lang_code):
                     return raw
             except Exception:
                 continue

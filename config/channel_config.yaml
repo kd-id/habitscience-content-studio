@@ -103,6 +103,7 @@ video:
   style_explore_every_n_runs: 5
   broll_cut_interval_sec: 4.5
   cinema_sfx: false
+  halal_tactile_sfx: true
   ken_burns_motion: true
   # 100% Instrument-Free Nature Soundscapes ONLY (dawn_breeze / gentle_rain / calm_water — ZERO musical instruments!)
   ambient_bgm: true
