@@ -1629,5 +1629,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_021921_the-night-journey-in-rajab-how-surah/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-10_052804_your-body-has-a-right-over-you-the-s",
+    "slug": "your-body-has-a-right-over-you-the-sunnah-cure-f",
+    "topic": "Your Body Has a Right Over You: The Sunnah Cure for Burnout (Bukhari 1968)",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-10 05:33:59 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "open_book_3d",
+      "dome_medallion_3d",
+      "ocean_needle_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "-caDYSO_Jv4",
+      "Instagram Reels": "18045603284847541",
+      "X & Threads": "threads:18122809613325568",
+      "Facebook Page Reels": "1507831437877266"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_052804_your-body-has-a-right-over-you-the-s/PUBLISH_REPORT.md"
   }
 ]
