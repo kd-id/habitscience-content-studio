@@ -1529,5 +1529,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-09_021839_why-did-the-prophet-say-one-organ-de/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-09_141850_rajab-is-here-why-allah-made-4-sacre",
+    "slug": "rajab-is-here-why-allah-made-4-sacred-months-a-m",
+    "topic": "Rajab Is Here: Why Allah Made 4 Sacred Months a Mental & Spiritual Pause",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-09 14:24:20 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "nano_banana_pregenerated",
+    "used_props": [
+      "balance_scale_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "J5-Blhzi2Wk",
+      "Instagram Reels": "17916554121565414",
+      "Instagram Carousel": "17961141177277704",
+      "X & Threads": "threads:18107073317405877",
+      "Facebook Page Reels": "1062479760203860"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-09_141850_rajab-is-here-why-allah-made-4-sacre/PUBLISH_REPORT.md"
   }
 ]
