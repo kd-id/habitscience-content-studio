@@ -8,11 +8,11 @@ from typing import Any
 
 
 def _generate_halal_whoosh_wav(out_wav: Path) -> Path:
-    """100% instrument-free soft organic wind whoosh transition (bandpassed pink noise only, zero sine tones)."""
+    """100% instrument-free crisp organic wind whoosh transition (bandpassed pink noise only, zero sine tones)."""
     cmd = [
         "ffmpeg", "-y",
-        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=0.34",
-        "-af", "bandpass=f=520:width_type=h:w=360,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.12,afade=t=out:st=0.16:d=0.18,volume=-20dB",
+        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=0.26",
+        "-af", "bandpass=f=640:width_type=h:w=420,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.08,afade=t=out:st=0.11:d=0.15,volume=-10.5dB",
         "-c:a", "pcm_s16le",
         str(out_wav),
     ]
@@ -24,8 +24,8 @@ def _generate_halal_flip_wav(out_wav: Path) -> Path:
     """100% instrument-free crisp page-flip / card swish (bandpassed pink noise only, zero sine tones)."""
     cmd = [
         "ffmpeg", "-y",
-        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=0.22",
-        "-af", "bandpass=f=1150:width_type=h:w=520,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.05,afade=t=out:st=0.09:d=0.13,volume=-20dB",
+        "-f", "lavfi", "-i", "anoisesrc=color=pink:sample_rate=48000:duration=0.18",
+        "-af", "bandpass=f=1350:width_type=h:w=650,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.025,afade=t=out:st=0.065:d=0.11,volume=-9.5dB",
         "-c:a", "pcm_s16le",
         str(out_wav),
     ]
@@ -37,8 +37,21 @@ def _generate_halal_tap_wav(out_wav: Path) -> Path:
     """100% instrument-free crisp organic UI tactile tick (filtered white-noise transient only, zero sine tones)."""
     cmd = [
         "ffmpeg", "-y",
-        "-f", "lavfi", "-i", "anoisesrc=color=white:sample_rate=48000:duration=0.055",
-        "-af", "bandpass=f=1500:width_type=h:w=700,aformat=channel_layouts=stereo,afade=t=out:st=0.01:d=0.045,volume=-17dB",
+        "-f", "lavfi", "-i", "anoisesrc=color=white:sample_rate=48000:duration=0.042",
+        "-af", "bandpass=f=2100:width_type=q:w=3.0,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.002,afade=t=out:st=0.008:d=0.032,volume=-7.5dB",
+        "-c:a", "pcm_s16le",
+        str(out_wav),
+    ]
+    subprocess.run(cmd, capture_output=True, check=True)
+    return out_wav
+
+
+def _generate_halal_pop_wav(out_wav: Path) -> Path:
+    """100% instrument-free warm resonant pop-up bubble transient (high-Q filtered white noise only, zero sine tones)."""
+    cmd = [
+        "ffmpeg", "-y",
+        "-f", "lavfi", "-i", "anoisesrc=color=white:sample_rate=48000:duration=0.068",
+        "-af", "bandpass=f=780:width_type=q:w=3.6,aformat=channel_layouts=stereo,afade=t=in:st=0:d=0.004,afade=t=out:st=0.015:d=0.050,volume=-6.5dB",
         "-c:a", "pcm_s16le",
         str(out_wav),
     ]
@@ -121,34 +134,38 @@ def mix_nature_voice_soundscape(
     tempo: float = 1.0,
     sfx_cues: list[tuple[float, str]] | None = None,
     arabic_window: dict[str, Any] | None = None,
+    is_short: bool = False,
 ) -> Path:
     """Mix narrator voiceover with 100% instrument-free nature ambiance + optional noise-only tactile foley."""
     video_root = config.get("video", {})
     enable_bgm = bool(video_root.get("ambient_bgm", True))
     enable_halal_sfx = bool(video_root.get("halal_tactile_sfx", True))
-    vol_db = float(video_root.get("ambient_bgm_volume_db", -27))
+    if is_short:
+        vol_db = float(video_root.get("shorts_ambient_bgm_volume_db", -35))
+    else:
+        vol_db = float(video_root.get("ambient_bgm_volume_db", -27))
 
     voice_af_parts = ["aformat=sample_rates=48000:channel_layouts=stereo"]
     if tempo and abs(tempo - 1.0) > 0.01:
         clamped = min(max(tempo, 0.8), 1.35)
         voice_af_parts.insert(0, f"atempo={clamped:.4f}")
-    voice_af_parts.append("volume=+0.8dB")
+    voice_af_parts.append("volume=+1.2dB" if is_short else "volume=+0.8dB")
     voice_af = ",".join(voice_af_parts)
 
-    # Filter organic tactile cues safely outside Arabic recitation [start - 0.15, end + 0.15]
+    # Filter organic tactile cues safely outside Arabic recitation [start - 0.18, end + 0.18]
     ar_s = float((arabic_window or {}).get("start", 0.0) or 0.0)
     ar_e = float((arabic_window or {}).get("end", 0.0) or 0.0)
     has_ar = ar_e > ar_s
     valid_cues: list[tuple[float, str]] = []
     if enable_halal_sfx and sfx_cues:
-        for raw_t, raw_k in sfx_cues[:14]:
+        for raw_t, raw_k in sfx_cues[:24]:
             ts = round(float(raw_t), 3)
             kind = str(raw_k or "tap").strip().lower()
             if ts < 0.0 or ts >= max(duration_sec - 0.15, 0.5):
                 continue
-            if has_ar and (ar_s - 0.15) <= ts <= (ar_e + 0.15):
+            if has_ar and (ar_s - 0.18) <= ts <= (ar_e + 0.18):
                 continue
-            if kind not in ("whoosh", "flip", "tap"):
+            if kind not in ("whoosh", "flip", "tap", "pop"):
                 kind = "tap"
             valid_cues.append((ts, kind))
 
@@ -190,6 +207,9 @@ def mix_nature_voice_soundscape(
             if "tap" in needed_kinds:
                 p_t = work_sfx / "_sfx_halal_tap.wav"
                 tmp_sfx_files["tap"] = _generate_halal_tap_wav(p_t)
+            if "pop" in needed_kinds:
+                p_p = work_sfx / "_sfx_halal_pop.wav"
+                tmp_sfx_files["pop"] = _generate_halal_pop_wav(p_p)
 
             for c_i, (ts, kind) in enumerate(valid_cues):
                 sfx_wav = tmp_sfx_files[kind]

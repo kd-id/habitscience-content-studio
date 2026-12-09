@@ -903,9 +903,11 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 scenes = bp["shorts_reels_tiktok"]["scenes"]
                 self.assertEqual(len(scenes), 5, f"Expected 5 scenes for {pid}")
                 tot_words = sum(len(sc["narration"].split()) for sc in scenes)
-                self.assertLessEqual(tot_words, 65, f"{pid} '{item['topic']}' exceeded 65 words: {tot_words}")
+                self.assertTrue(60 <= tot_words <= 95, f"{pid} '{item['topic']}' out of 60..95 words: {tot_words}")
                 for sc in scenes:
                     self.assertNotIn("...", sc["narration"], f"Broken ellipsis in {pid}: {sc['narration']}")
+                self.assertIn("save", scenes[0]["narration"].lower())
+                self.assertIn("save", scenes[2]["narration"].lower())
                 self.assertNotIn("reminds us:", scenes[1]["narration"].lower())
                 self.assertIn("three, two, one", scenes[3]["narration"].lower())
                 self.assertTrue(scenes[4]["narration"].lower().startswith("pick a"))
@@ -1095,7 +1097,7 @@ class TestIslamicVisualsV10(unittest.TestCase):
                 ab = resolve_ab_reflection_choice({"topic": item["topic"], "angle": item["angle"], "pillar": pid, "dalil": item["dalil"]})
                 self.assertNotEqual(ab["option_a"], "CALM SUNNAH", f"Expected bespoke A/B CTA for {item['topic']}")
                 sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid)
-                self.assertLessEqual(sum(len(s["narration"].split()) for s in sc), 65, f"{item['topic']} > 65 words")
+                self.assertLessEqual(sum(len(s["narration"].split()) for s in sc), 95, f"{item['topic']} > 95 words")
                 for s in sc:
                     self.assertNotIn("...", s["narration"])
 
@@ -1339,10 +1341,12 @@ class TestIslamicVisualsV10(unittest.TestCase):
 
             sc = _tighten_shorts_narration(bp["shorts_reels_tiktok"]["scenes"], ab, dalil=item["dalil"], pillar_id=pid, story_acts=acts)
             tot_w = sum(len(s["narration"].split()) for s in sc)
-            self.assertTrue(48 <= tot_w <= 65, f"{item['topic']} out of 48..65w range ({tot_w})")
+            self.assertTrue(60 <= tot_w <= 95, f"{item['topic']} out of 60..95w range ({tot_w})")
             s1_low = sc[0]["narration"].lower()
             s1_words = len(sc[0]["narration"].split())
-            self.assertTrue(9 <= s1_words <= 16, f"Weak/bloated S1 ({s1_words}w) for {item['topic']}: {sc[0]['narration']}")
+            self.assertTrue(16 <= s1_words <= 30, f"Weak/bloated S1 ({s1_words}w) for {item['topic']}: {sc[0]['narration']}")
+            self.assertIn("save", s1_low, f"Expected Save-First invite in S1 for {item['topic']}")
+            self.assertIn("save", sc[2]["narration"].lower(), f"Expected Save-First invite in S3 for {item['topic']}")
             for bad_end in (" until.", " every single.", " in surah.", " any.", " to start.", " in the.", " and.", " the."):
                 self.assertFalse(s1_low.endswith(bad_end), f"Dangling S1 ending in {item['topic']}: {sc[0]['narration']}")
             cit = str(item["dalil"].get("citation") or "")
@@ -1719,6 +1723,98 @@ class TestIslamicVisualsV10(unittest.TestCase):
             qa_l = run_hyperframes_check(pdir_l, timeout_sec=120)
             self.assertTrue(qa_l.get("ok"), f"HyperFrames v24 Long QA failed: {qa_l}")
             self.assertEqual(qa_l.get("error_count"), 0)
+
+    def test_v25_save_first_vo_popup_motion_graphics_and_crisp_sfx(self) -> None:
+        import inspect
+        import subprocess
+        import tempfile
+        from src import islamic_visual_engine as ive
+        from src.config_loader import load_config
+        from src.hyperframes_engine import build_hyperframes_project, run_hyperframes_check
+        from src.ideation import HIGH_SEARCH_LONG_BLUEPRINTS, PILLAR_TOPIC_BANKS, TopicIdea
+        from src.islamic_story_acts import resolve_story_acts
+        from src.scriptwriter import _build_english_fallback
+        from src.sfx_engine import _generate_halal_pop_wav, mix_nature_voice_soundscape
+
+        src_pop = inspect.getsource(_generate_halal_pop_wav)
+        self.assertIn("anoisesrc=", src_pop)
+        self.assertNotIn("aevalsrc", src_pop)
+        self.assertNotIn("sin(", src_pop)
+
+        cfg = load_config()
+        self.assertEqual(int(cfg["video"]["shorts"]["max_duration_sec"]), 58)
+        self.assertLessEqual(float(cfg["video"]["shorts_ambient_bgm_volume_db"]), -30.0)
+
+        for pid in ("minute_wisdom_dua", "prophetic_habits", "quran_mental_peace", "sunnah_particle_map", "hadith_cinematic_story", "islamic_science_qa_pov"):
+            it = PILLAR_TOPIC_BANKS[pid][0]
+            idea = TopicIdea(topic=it["topic"], angle=it["angle"], hook=it["hook"], source="v25", pillar=pid, pillar_label=pid, dalil=it["dalil"])
+            bp = _build_english_fallback(idea, cfg)
+            sc = bp["shorts_reels_tiktok"]["scenes"]
+            self.assertIn("save", sc[0]["narration"].lower())
+            self.assertIn("morning, noon, or night", sc[1]["narration"].lower())
+            self.assertIn("save", sc[2]["narration"].lower())
+            self.assertIn("three, two, one", sc[3]["narration"].lower())
+            self.assertIn("comment a or b", sc[4]["narration"].lower())
+
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            td_path = Path(td)
+            pop_wav = td_path / "pop.wav"
+            _generate_halal_pop_wav(pop_wav)
+            self.assertTrue(pop_wav.exists() and pop_wav.stat().st_size > 2000)
+
+            voice_wav = td_path / "voice.wav"
+            subprocess.run(
+                ["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "12.0", "-c:a", "pcm_s16le", str(voice_wav)],
+                capture_output=True, check=True,
+            )
+            mixed = td_path / "short_mix.m4a"
+            mix_nature_voice_soundscape(
+                master_voice=voice_wav,
+                duration_sec=12.0,
+                out_audio=mixed,
+                config=cfg,
+                preset="dawn_breeze",
+                sfx_cues=[(0.82, "pop"), (2.1, "tap"), (4.5, "pop"), (10.1, "flip")],
+                arabic_window={"start": 3.5, "end": 7.2},
+                is_short=True,
+            )
+            self.assertTrue(mixed.exists() and mixed.stat().st_size > 8000)
+
+            item = HIGH_SEARCH_LONG_BLUEPRINTS[0]
+            meta = {"topic": item["topic"], "angle": item["angle"], "pillar": "minute_wisdom_dua", "dalil": item["dalil"]}
+            acts = resolve_story_acts(meta, [])
+            dalil_p = ive._resolve_dalil_payload(meta, [])
+            scenes = [
+                {"idx": 0, "start": 0.0, "end": 9.0, "headline": acts["frame0_headline"]},
+                {"idx": 1, "start": 17.5, "end": 24.5, "headline": dalil_p["citation"]},
+                {"idx": 2, "start": 24.5, "end": 32.0, "headline": "Busy Right Now?"},
+                {"idx": 3, "start": 32.0, "end": 34.4, "headline": "FOR RAMADAN?"},
+                {"idx": 4, "start": 34.4, "end": 42.0, "headline": "PICK A OR B"},
+            ]
+            caps = [
+                {"start": 0.85, "end": 3.8, "words": [{"w": "Save", "s": 2.1, "e": 2.4}, {"w": "share", "s": 3.0, "e": 3.3}]},
+                {"start": 4.2, "end": 8.0, "words": [{"w": "facing", "s": 5.0, "e": 5.3}, {"w": "daily", "s": 5.4, "e": 5.7}, {"w": "burnout.", "s": 5.8, "e": 6.4}]},
+            ]
+            for mode_name in ("islamic_nature_transform", "islamic_gold_visualizer"):
+                pdir = td_path / f"hf_v25_{mode_name}"
+                idx_p = build_hyperframes_project(
+                    project_dir=pdir,
+                    mode=mode_name,
+                    width=1080,
+                    height=1920,
+                    total_dur=42.0,
+                    dalil=dalil_p,
+                    story_acts=acts,
+                    arabic_window={"start": 9.0, "end": 17.5},
+                    scenes=scenes,
+                    captions=caps,
+                )
+                h_txt = idx_p.read_text(encoding="utf-8")
+                for marker in ('id="v25BeatBar"', 'id="v25Act1PopupStage"', 'id="v25Pop1A"', 'id="v25Pop1B"', 'id="v25Pop1C"', 'id="v25Phase3A"', 'id="v25Phase3B"', 'id="dnaCtaStage"'):
+                    self.assertIn(marker, h_txt)
+                qa = run_hyperframes_check(pdir, timeout_sec=120)
+                self.assertTrue(qa.get("ok"), f"v25 QA failed for {mode_name}: {qa}")
+                self.assertEqual(qa.get("error_count"), 0)
 
 
 if __name__ == "__main__":

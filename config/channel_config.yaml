@@ -70,7 +70,7 @@ voiceover:
   voice_long: "en-US-BrianMultilingualNeural"
   voice_shorts: "en-US-AndrewNeural"
   rate_long: "-10%"
-  rate_shorts: "-14%"
+  rate_shorts: "-10%"
   pitch: "-1Hz"
   # Authentic Arabic Voiceover & Real Qur'an Qari Tilawah (100% Free!)
   arabic_recitation: true
@@ -110,6 +110,7 @@ video:
   ambient_bgm_mode: "nature_only"
   nature_preset: "dawn_breeze"
   ambient_bgm_volume_db: -27
+  shorts_ambient_bgm_volume_db: -35
   animated_ass_subtitles: true
   youtube_long:
     width: 1920
@@ -122,7 +123,7 @@ video:
     height: 1920
     fps: 30
     burn_subtitles: true
-    max_duration_sec: 52
+    max_duration_sec: 58
     padding_after_audio_sec: 0.45
 
 platforms:

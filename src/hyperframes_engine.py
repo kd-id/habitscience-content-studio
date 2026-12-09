@@ -284,6 +284,117 @@ def _build_v24_stepper_html(active_step: int) -> str:
     return f'<div class="v24-stepper" data-layout-allow-overlap><div class="v24-stepper-pill">{"".join(items)}</div></div>'
 
 
+def _build_v25_struggle_chips(story_acts: dict[str, Any], dalil: dict[str, Any]) -> list[tuple[str, str]]:
+    """Build 3 crisp, topic-matched Struggle Pop-Up Chips from story_acts & dalil."""
+    raw_b = str(story_acts.get("before_label") or "RACING THOUGHTS").strip()
+    low = " ".join([raw_b, str(dalil.get("translation") or ""), str(dalil.get("citation") or "")]).lower()
+    if any(k in low for k in ("anger", "temper", "4782", "argument", "snapping")):
+        return [("SUDDEN ANGER", "#EF4444"), ("HEATED WORDS", "#F59E0B"), ("LATER REGRET", "#FB7185")]
+    if any(k in low for k in ("rajab", "ramadan", "sha'ban", "3197", "burnout", "rush")):
+        return [("LAST-MINUTE RUSH", "#F59E0B"), ("SPIRITUAL BURNOUT", "#EF4444"), ("NOISY AUTOPILOT", "#38BDF8")]
+    if any(k in low for k in ("overthink", "1 am", "racing", "loud mind", "sleep", "6324")):
+        return [("LOUD THOUGHTS", "#38BDF8"), ("RESTLESS SCROLL", "#F59E0B"), ("TIRED MORNING", "#FB7185")]
+    if any(k in low for k in ("worry", "grief", "stuck", "6369", "94:5", "2:286")):
+        return [("HEAVY WORRY", "#F59E0B"), ("QUIET FREEZE", "#EF4444"), ("MENTAL WEIGHT", "#38BDF8")]
+    if any(k in low for k in ("eat", "meal", "2380", "water", "2028", "sips", "wudu")):
+        return [("RUSHED HABITS", "#F59E0B"), ("AFTERNOON FOG", "#EF4444"), ("DRAINED FOCUS", "#38BDF8")]
+    parts = [p.strip().upper() for p in re.split(r"[->/+&•]+", raw_b) if len(p.strip()) >= 3]
+    c1 = parts[0][:22] if parts else "DAILY STRESS"
+    c2 = parts[1][:22] if len(parts) > 1 else "NOISY DISTRACTION"
+    c3 = "TIRED WILLPOWER"
+    return [(c1, "#F59E0B"), (c2, "#EF4444"), (c3, "#38BDF8")]
+
+
+def _extract_v25_popup_timeline(
+    bounds: dict[str, float],
+    scenes: list[dict[str, Any]],
+    captions: list[dict[str, Any]],
+) -> dict[str, float]:
+    """Derive deterministic, stateless GSAP timestamps for Shorts Beat-Synced Pop-Up Motion Graphics."""
+    a2s = float(bounds["act2_start"])
+    a3s = float(bounds["act3_start"])
+    a4s = float(bounds["act4_start"])
+    a1d = max(float(bounds["act1_dur"]), 0.8)
+    a3d = max(float(bounds["act3_dur"]), 1.0)
+
+    cover_dur = 0.88 if a1d >= 3.6 else 0.52
+    p1a_t = round(max(cover_dur - 0.04, 0.44), 3)
+    span1 = max(a2s - p1a_t, 1.1)
+    p1b_t = round(p1a_t + span1 * 0.34, 3)
+    p1c_t = round(p1a_t + span1 * 0.68, 3)
+    t_share_found: float | None = None
+
+    # Snap Stage 1 pop-ups cleanly onto spoken WordBoundary timestamps
+    word_list: list[tuple[str, float]] = []
+    for cap in (captions or []):
+        for w_obj in (cap.get("words") or []):
+            w_clean = re.sub(r"[^a-z]", "", str(w_obj.get("w", "")).lower())
+            ws = float(w_obj.get("s", cap.get("start", 0.0)) or 0.0)
+            if w_clean:
+                word_list.append((w_clean, ws))
+
+    for w_c, ws in word_list:
+        if (p1a_t + 0.15) <= ws <= (a2s - 0.70) and w_c in ("save", "saved"):
+            p1b_t = ws
+            break
+    for w_c, ws in word_list:
+        if (p1b_t + 0.18) <= ws <= (a2s - 0.45) and w_c in ("share", "shared"):
+            t_share_found = ws
+            break
+    for w_c, ws in word_list:
+        if (p1b_t + 0.45) <= ws <= (a2s - 0.35) and w_c in ("especially", "facing", "when", "whenever"):
+            p1c_t = ws
+            break
+
+    p1b_t = round(max(p1a_t + 0.28, min(p1b_t, a2s - 0.75)), 3)
+    p1c_t = round(max(p1b_t + 0.42, min(p1c_t, a2s - 0.30)), 3)
+    p1b_share_t = round(min(max(t_share_found or (p1b_t + 0.42), p1b_t + 0.18), p1c_t - 0.16), 3)
+
+    rem_c = max(a2s - p1c_t, 0.50)
+    c1_t = p1c_t
+    c2_t = round(p1c_t + min(0.38, rem_c * 0.28), 3)
+    c3_t = round(p1c_t + min(0.76, rem_c * 0.56), 3)
+
+    s3_t = round(a3s + a3d * 0.50, 3)
+    if len(scenes or []) >= 3:
+        cand_s3 = float(scenes[2].get("start", 0.0) or 0.0)
+        if (a3s + 1.0) <= cand_s3 <= (a4s - 1.0):
+            s3_t = round(cand_s3, 3)
+
+    p3a_span = max(s3_t - a3s, 1.0)
+    rhy_step = min(0.42, max((p3a_span - 0.55) / 4.2, 0.14))
+    rhy1 = round(a3s + 0.06, 3)
+    rhy2 = round(a3s + 0.06 + rhy_step, 3)
+    rhy3 = round(a3s + 0.06 + rhy_step * 2, 3)
+    rhy4 = round(a3s + 0.06 + rhy_step * 3, 3)
+    mg_pop_t = round(min(a3s + 0.28 + rhy_step * 2.4, s3_t - 0.32), 3)
+
+    p3b_span = max(a4s - s3_t, 1.0)
+    act3b_1 = round(s3_t + 0.04, 3)
+    act3b_2 = round(s3_t + min(1.30, p3b_span * 0.34), 3)
+    act3b_3 = round(s3_t + min(2.55, p3b_span * 0.66), 3)
+
+    return {
+        "cover_dur": round(cover_dur, 3),
+        "p1a_t": p1a_t,
+        "p1b_t": p1b_t,
+        "p1b_share_t": p1b_share_t,
+        "p1c_t": p1c_t,
+        "c1_t": c1_t,
+        "c2_t": c2_t,
+        "c3_t": c3_t,
+        "s3_t": s3_t,
+        "rhy1": rhy1,
+        "rhy2": rhy2,
+        "rhy3": rhy3,
+        "rhy4": rhy4,
+        "mg_pop_t": mg_pop_t,
+        "act3b_1": act3b_1,
+        "act3b_2": act3b_2,
+        "act3b_3": act3b_3,
+    }
+
+
 def _compute_four_act_bounds(
     total_dur: float,
     arabic_window: dict[str, Any] | None,
@@ -421,9 +532,11 @@ def _build_act1_markup(
     citation: str,
     has_art: bool,
     is_short: bool,
+    story_acts: dict[str, Any] | None = None,
+    dalil: dict[str, Any] | None = None,
 ) -> str:
-    """Studio v21: Full-bleed cinematic artwork fills 100% of viewport with viral top symbolic badge
-    and thick outlined display typography on Shorts (`contohDNA.mp4` adapted cleanly without faces)."""
+    """Studio v25: Shorts open into 3-Stage Beat-Synced Pop-Up Motion Graphics (Curiosity -> Save/Share -> Struggle);
+    Long keeps full-bleed atmospheric editorial layout."""
     bg_layer = (
         '<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap>'
         '<img id="act1ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 1 cinematic scene" data-layout-allow-overflow data-layout-allow-overlap /></div>'
@@ -431,6 +544,67 @@ def _build_act1_markup(
         if has_art
         else ""
     )
+    if is_short:
+        acts_d = story_acts if isinstance(story_acts, dict) else {}
+        dalil_d = dalil if isinstance(dalil, dict) else {}
+        stat_txt = str(acts_d.get("stat_badge") or "CALM CLARITY RECLAIMED").replace("->", "→").strip()
+        chips = _build_v25_struggle_chips(acts_d, dalil_d)
+        chip_svgs = (
+            '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M20 4 L9 20 H18 L15 32 L27 16 H18 Z" fill="currentColor"/></svg>',
+            '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M5 18 Q11 8 18 18 T31 18" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M8 26 Q14 19 20 26 T30 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+            '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><circle cx="18" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M18 11 V19 L23 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>',
+        )
+        chips_html = "\n".join(
+            f'<div id="v25Chip{ci + 1}" class="v25-chip" style="border-color:{ccol};" data-layout-allow-overlap>'
+            f'<span class="v25-chip-ic" style="color:{ccol};">{chip_svgs[ci]}</span>'
+            f'<span class="v25-chip-txt">{_esc(clbl)}</span></div>'
+            for ci, (clbl, ccol) in enumerate(chips[:3])
+        )
+        return f"""
+      {bg_layer}
+      <div class="act-inner act1-v25 fullbleed-layout">
+        <div class="v25-top-kicker">{_esc(kicker)} • {_esc(citation)}</div>
+        <h1 class="hero-title hero-v25">{_esc(title)}</h1>
+        <div id="v25Act1PopupStage" class="v25-pop-stage" data-layout-allow-overlap>
+          <!-- Beat 1A: Curiosity Question Promise -->
+          <div id="v25Pop1A" class="v25-pop-card-wrap" data-layout-allow-overlap>
+            <div class="v25-q-badge" data-layout-allow-overlap>?</div>
+            <div class="v25-pop-card" data-layout-allow-overlap>
+              <div class="v25-pop-eyebrow">WAIT — WANT TO KNOW WHY?</div>
+              <div class="v25-pop-main">{_esc(stat_txt)}</div>
+            </div>
+          </div>
+          <!-- Beat 1B: Save First + Share = Ongoing Reward -->
+          <div id="v25Pop1B" class="v25-pop-card-wrap" data-layout-allow-overlap>
+            <div id="v25SaveCard1" class="v25-action-tile v25-tile-gold" data-layout-allow-overlap>
+              <div class="v25-tile-ic" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M10 6 H30 A2 2 0 0 1 32 8 V35 L20 27 L8 35 V8 A2 2 0 0 1 10 6 Z" fill="#0B1220"/></svg>
+              </div>
+              <div class="v25-tile-copy">
+                <div class="v25-tile-title">1. SAVE THIS VIDEO FIRST</div>
+                <div class="v25-tile-sub">KEEP IT HANDY FOR TOUGH MOMENTS</div>
+              </div>
+            </div>
+            <div id="v25ShareCard1" class="v25-action-tile v25-tile-dark" data-layout-allow-overlap>
+              <div class="v25-tile-ic v25-ic-mint" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M35 6 L5 19 L15 23 L29 12 L19 26 L29 33 Z" fill="#34D399"/></svg>
+              </div>
+              <div class="v25-tile-copy">
+                <div class="v25-tile-title v25-txt-white">2. SHARE = ONGOING REWARD</div>
+                <div class="v25-tile-sub v25-txt-mint">HELP A FRIEND &amp; EARN SADAQAH JARIYAH</div>
+              </div>
+            </div>
+          </div>
+          <!-- Beat 1C: 3 Staggered Struggle Pop Chips -->
+          <div id="v25Pop1C" class="v25-pop-card-wrap" data-layout-allow-overlap>
+            <div class="v25-struggle-hdr" data-layout-allow-overlap>FOR WHEN YOU'RE FACING...</div>
+            <div class="v25-chips-col" data-layout-allow-overlap>
+              {chips_html}
+            </div>
+          </div>
+        </div>
+      </div>"""
+
     icon_bg, icon_svg = _dna_pillar_icon_svg(mode)
     top_medallion = (
         f'<div class="dna-icon-ring"><div class="dna-icon-card" style="background:{icon_bg};">{icon_svg}</div></div>'
@@ -525,10 +699,69 @@ def _build_act3_markup(
     stat_badge: str,
     citation: str,
     mg_html: str = "",
+    is_short: bool = False,
 ) -> str:
     b_txt = before_lbl.replace("->", "→")
     a_txt = after_lbl.replace("->", "→")
     s_txt = stat_badge.replace("->", "→")
+
+    if is_short:
+        rhythm_cards = (
+            ("v25Rhy1", "MORNING", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M7 27 H33" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round"/><path d="M12 27 A8 8 0 0 1 28 27" fill="#FACC15"/><path d="M20 10 V14 M11 14 L14 17 M29 14 L26 17" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/></svg>'),
+            ("v25Rhy2", "NOON", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#FACC15"/><path d="M20 5 V9 M20 31 V35 M5 20 H9 M31 20 H35 M10 10 L13 13 M27 27 L30 30 M30 10 L27 13 M13 27 L10 30" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/></svg>'),
+            ("v25Rhy3", "EVENING", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M7 26 H33" stroke="#FDBA74" stroke-width="3.2" stroke-linecap="round"/><path d="M12 26 A8 8 0 0 1 28 26" fill="#FB923C"/><path d="M10 32 H30" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/></svg>'),
+            ("v25Rhy4", "NIGHT", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M24 10 A10 10 0 1 0 31 27 A8 8 0 1 1 24 10 Z" fill="#FDE68A"/><circle cx="28" cy="14" r="2.2" fill="#FFFFFF"/></svg>'),
+        )
+        rhythm_html = "\n".join(
+            f'<div id="{rid}" class="v25-rhy-chip" data-layout-allow-overlap>{ricon}<span>{rlbl}</span></div>'
+            for rid, rlbl, ricon in rhythm_cards
+        )
+        return f"""
+      <div id="v25Act3StageWrap" class="v25-act3-wrap" data-layout-allow-overlap>
+        <!-- Phase 3A: Daily Rhythm Pops (Morning -> Noon -> Evening -> Night) + 3D Concept Graphic -->
+        <div id="v25Phase3A" class="act-inner v25-phase3" data-layout-allow-overlap>
+          <div class="act3-eyebrow">PROPHETIC BRAIN SCIENCE • {_esc(citation)}</div>
+          <h2 class="act3-heading">{_esc(headline)}</h2>
+          <div class="v25-rhy-row" data-layout-allow-overlap>
+            {rhythm_html}
+          </div>
+          {mg_html}
+          <div class="v25-reward-pill" data-layout-allow-overlap>✓ {_esc(a_txt)}</div>
+        </div>
+        <!-- Phase 3B: Save-First Practical Pop-Up Deck -->
+        <div id="v25Phase3B" class="act-inner v25-phase3" data-layout-allow-overlap>
+          <div class="act3-eyebrow">BUSY RIGHT NOW? TRY THIS TONIGHT</div>
+          <div class="v25-deck-col" data-layout-allow-overlap>
+            <div id="v25SaveCardA" class="v25-action-tile v25-tile-gold" data-layout-allow-overlap>
+              <div class="v25-tile-ic" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M10 6 H30 A2 2 0 0 1 32 8 V35 L20 27 L8 35 V8 A2 2 0 0 1 10 6 Z" fill="#0B1220"/></svg>
+              </div>
+              <div class="v25-tile-copy">
+                <div class="v25-tile-title">1. BUSY NOW? SAVE IT FIRST</div>
+                <div class="v25-tile-sub">NO PEN NEEDED — BOOKMARK FOR TONIGHT</div>
+              </div>
+            </div>
+            <div id="v25SaveCardB" class="v25-action-tile v25-tile-emerald" data-layout-allow-overlap>
+              <div class="v25-tile-ic v25-ic-mint" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="15" fill="none" stroke="#34D399" stroke-width="3.2"/><path d="M13 20 L18 25 L28 15" fill="none" stroke="#34D399" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="v25-tile-copy">
+                <div class="v25-tile-title v25-txt-white">2. TONIGHT'S 1 TINY STEP</div>
+                <div class="v25-tile-sub v25-txt-mint">{_esc(a_txt)}</div>
+              </div>
+            </div>
+            <div id="v25SaveCardC" class="v25-action-tile v25-tile-dark" data-layout-allow-overlap>
+              <div class="v25-tile-ic v25-ic-gold" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M35 6 L5 19 L15 23 L29 12 L19 26 L29 33 Z" fill="#FACC15"/></svg>
+              </div>
+              <div class="v25-tile-copy">
+                <div class="v25-tile-title v25-txt-white">3. SHARE PEACE TO FRIENDS</div>
+                <div class="v25-tile-sub v25-txt-gold">{_esc(s_txt)}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>"""
 
     if mode == "islamic_nature_transform":
         return f"""
@@ -820,6 +1053,7 @@ def build_hyperframes_project(
 
     th = _theme_tokens(mode)
     bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes, is_short=is_short, captions=captions)
+    v25_t = _extract_v25_popup_timeline(bounds, scenes, captions) if is_short else {}
 
     host_poses = (
         resolve_host_pose_timeline(
@@ -932,7 +1166,7 @@ def build_hyperframes_project(
     )
     mg_gsap_js = build_act3_motion_graphic_gsap(mg_kind)
 
-    act1_html = _build_act1_markup(mode, title_txt, kicker, citation, has_art, is_short)
+    act1_html = _build_act1_markup(mode, title_txt, kicker, citation, has_art, is_short, story_acts=story_acts, dalil=dalil)
     act3_html = _build_act3_markup(
         mode=mode,
         headline=explainer_head,
@@ -941,6 +1175,7 @@ def build_hyperframes_project(
         stat_badge=str(story_acts.get("stat_badge") or "CALM CLARITY UNLOCKED"),
         citation=citation,
         mg_html=mg_html,
+        is_short=is_short,
     )
     act4_html = _build_act4_markup(
         is_short=is_short,
@@ -1003,8 +1238,10 @@ def build_hyperframes_project(
     sub_dur = 0.0
     sub_toast_html = ""
     if is_short and bounds["act3_dur"] >= 3.0:
-        sub_start = round(bounds["act3_start"] + 1.15, 3)
-        sub_dur = round(min(2.85, max(bounds["act3_dur"] - 1.35, 1.2)), 3)
+        s3_anchor = float(v25_t.get("s3_t", bounds["act3_start"] + bounds["act3_dur"] * 0.50))
+        sub_start = round(min(s3_anchor + 0.85, bounds["act4_start"] - 1.15), 3)
+        sub_start = round(max(sub_start, bounds["act3_start"] + 0.85), 3)
+        sub_dur = round(min(2.65, max(bounds["act4_start"] - sub_start - 0.12, 1.0)), 3)
         sub_toast_html = (
             f'    <!-- STUDIO v22.2: NON-OVERLAPPING VISUAL SUBSCRIBE TOAST (ACT 3) -->\n'
             f'    <div id="subToastClip" class="clip sub-toast-clip" data-start="{sub_start:.3f}" data-duration="{sub_dur:.3f}" data-track-index="6" data-layout-allow-overlap>\n'
@@ -1014,7 +1251,11 @@ def build_hyperframes_project(
         )
 
     cover_flash_html = ""
+    beat_bar_html = ""
+    dalil_steps_html = ""
     if is_short:
+        cov_dur = float(v25_t.get("cover_dur", 0.88))
+        cov_fade_t = round(max(cov_dur - 0.16, 0.36), 3)
         cov_l1, cov_l2 = _split_cover_headline(title_txt)
         cov_badge = _cover_side_badge(story_acts, dalil)
         cov_center = (
@@ -1028,8 +1269,8 @@ def build_hyperframes_project(
             )
         )
         cover_flash_html = f"""
-    <!-- STUDIO v24: FRAME-0 POSTER THUMBNAIL FLASH-COVER (0.00s -> 0.58s) -->
-    <div id="coverFlashClip" class="clip cover-flash-clip" data-start="0.000" data-duration="0.580" data-track-index="7" data-layout-allow-overlap>
+    <!-- STUDIO v25: READABLE FRAME-0 POSTER COVER ({cov_dur:.2f}s) -->
+    <div id="coverFlashClip" class="clip cover-flash-clip" data-start="0.000" data-duration="{cov_dur:.3f}" data-track-index="7" data-layout-allow-overlap>
       <div id="coverFlashInner" class="cover-flash-inner" data-layout-allow-overlap>
         <div class="cover-top-row">
           <div class="cover-kicker">{_esc(kicker)}</div>
@@ -1049,6 +1290,32 @@ def build_hyperframes_project(
         </div>
       </div>
     </div>"""
+        beat_bar_html = """
+    <!-- STUDIO v25: DYNAMIC TOP BEAT BAR & ANIMATED GOLD UNDERLINE -->
+    <div id="v25BeatBar" class="v25-beat-bar" data-layout-allow-overlap>
+      <div id="v25BeatBarInner" class="v25-beat-bar-inner" data-layout-allow-overlap>
+        <div class="v25-beat-pill" data-layout-allow-overlap>
+          <span id="v25Lbl1" class="v25-beat-lbl" data-layout-allow-overlap>1. CURIOSITY SECRET</span>
+          <span id="v25Lbl2" class="v25-beat-lbl" data-layout-allow-overlap>2. SAVE &amp; SHARE REWARD</span>
+          <span id="v25Lbl3" class="v25-beat-lbl" data-layout-allow-overlap>3. WHENEVER STRESS HITS</span>
+          <span id="v25Lbl4" class="v25-beat-lbl" data-layout-allow-overlap>4. PROPHETIC DALIL (ARABIC)</span>
+          <span id="v25Lbl5" class="v25-beat-lbl" data-layout-allow-overlap>5. MORNING • NOON • NIGHT</span>
+          <span id="v25Lbl6" class="v25-beat-lbl" data-layout-allow-overlap>6. SAVE FIRST &amp; TRY TONIGHT</span>
+        </div>
+        <div id="v25BeatLine" class="v25-beat-line" data-layout-allow-overlap></div>
+      </div>
+    </div>"""
+        dalil_steps_html = (
+            '<div class="v25-dalil-steps">'
+            '<span class="v25-ds v25-ds-on">1 • LISTEN</span>'
+            '<span class="v25-ds-sep"></span>'
+            '<span class="v25-ds">2 • MEANING</span>'
+            '<span class="v25-ds-sep"></span>'
+            '<span class="v25-ds">3 • PRACTICE</span>'
+            '</div>'
+        )
+    else:
+        cov_fade_t = 0.42
     stepper_1 = _build_v24_stepper_html(1) if is_short else ""
     stepper_2 = _build_v24_stepper_html(2) if is_short else ""
     stepper_3 = _build_v24_stepper_html(3) if is_short else ""
@@ -1058,7 +1325,7 @@ def build_hyperframes_project(
 
     # Responsive sizing tokens for 1080x1920 (9:16) vs 1920x1080 (16:9) inside 80% title-safe zone
     pad_x = (68 if has_host_2d else 96) if is_short else 160
-    pad_top = (112 if has_host_2d else 148) if is_short else 86
+    pad_top = (158 if is_short else 86)
     title_sz = (50 if has_host_2d else 54) if is_short else 52
     h2_sz = (42 if has_host_2d else 46) if is_short else 44
     ar_sz = (50 if has_host_2d else 54) if is_short else 50
@@ -1255,12 +1522,12 @@ def build_hyperframes_project(
     }}
     /* Studio v24: 4-Step Progress Tracker + Frame-0 Poster Thumbnail Flash-Cover */
     .v24-stepper {{
-      position: absolute; top: 38px; left: 48px; right: 48px; z-index: 6;
+      position: absolute; top: 32px; left: 48px; right: 48px; z-index: 6;
       display: flex; justify-content: center; pointer-events: none;
     }}
     .v24-stepper-pill {{
       display: inline-flex; align-items: center; gap: 14px; padding: 8px 20px; border-radius: 999px;
-      background: rgba(8, 15, 28, 0.84); border: 1.5px solid rgba(255,255,255,0.22);
+      background: rgba(8, 15, 28, 0.88); border: 1.5px solid rgba(255,255,255,0.22);
     }}
     .v24-step {{
       display: inline-flex; align-items: center; gap: 6px;
@@ -1270,6 +1537,136 @@ def build_hyperframes_project(
     .st-active {{ color: #FACC15; }}
     .st-done {{ color: #6EE7B7; }}
     .st-todo {{ color: #CBD5E1; }}
+    /* Studio v25: Dynamic Top Beat Header + Beat-Synced Pop-Up Motion Graphics */
+    .v25-beat-bar {{
+      position: absolute; top: 86px; left: 48px; right: 48px; z-index: 7;
+      display: flex; justify-content: center; pointer-events: none;
+    }}
+    .v25-beat-bar-inner {{
+      display: flex; flex-direction: column; align-items: center;
+    }}
+    .v25-beat-pill {{
+      position: relative; width: 620px; height: 50px; border-radius: 999px;
+      background: rgba(8, 15, 28, 0.94); border: 2px solid rgba(250, 204, 21, 0.78);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.48);
+    }}
+    .v25-beat-lbl {{
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 25px; font-weight: 900; letter-spacing: 1.3px; color: #FDE68A;
+    }}
+    .v25-beat-line {{
+      width: 240px; height: 5px; margin-top: 6px; border-radius: 99px;
+      background: #FACC15; transform-origin: left center;
+    }}
+    .act1-v25 {{
+      gap: 14px;
+    }}
+    .v25-top-kicker {{
+      padding: 8px 24px; border-radius: 999px;
+      background: rgba(8, 15, 28, 0.92); border: 2px solid rgba(253, 230, 138, 0.55);
+      color: #FDE68A; font-size: 24px; font-weight: 900; letter-spacing: 1.6px;
+    }}
+    .hero-v25 {{
+      font-size: 46px; line-height: 1.08;
+    }}
+    .v25-pop-stage {{
+      position: relative; width: 100%; flex: 1; min-height: 520px;
+    }}
+    .v25-pop-card-wrap {{
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    }}
+    .v25-q-badge {{
+      width: 112px; height: 112px; border-radius: 30px;
+      background: #FACC15; color: #0B1220; border: 5px solid #0B1220;
+      box-shadow: 0 10px 0 #0B1220, 0 22px 44px rgba(0,0,0,0.52);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px; font-weight: 900; line-height: 1;
+    }}
+    .v25-pop-card {{
+      width: 100%; max-width: 820px; padding: 30px 32px; border-radius: 28px;
+      background: rgba(11, 19, 36, 0.95); border: 3px solid #FDE68A;
+      box-shadow: 0 24px 52px rgba(0,0,0,0.58);
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }}
+    .v25-pop-eyebrow {{
+      font-size: 26px; font-weight: 900; letter-spacing: 1.6px; color: #FACC15;
+    }}
+    .v25-pop-main {{
+      font-size: 38px; font-weight: 900; line-height: 1.18; color: #FFFFFF; text-transform: uppercase;
+    }}
+    .v25-action-tile {{
+      width: 100%; max-width: 840px; padding: 22px 26px; border-radius: 26px;
+      display: flex; align-items: center; gap: 20px; text-align: left;
+      border: 4px solid #0B1220; box-shadow: 0 10px 0 #0B1220, 0 22px 44px rgba(0,0,0,0.52);
+    }}
+    .v25-tile-gold {{ background: #FACC15; color: #0B1220; }}
+    .v25-tile-dark {{ background: rgba(11, 19, 36, 0.95); border-color: #38BDF8; color: #FFFFFF; }}
+    .v25-tile-emerald {{ background: rgba(11, 19, 36, 0.95); border-color: #34D399; color: #FFFFFF; }}
+    .v25-tile-ic {{
+      width: 68px; height: 68px; border-radius: 18px; flex-shrink: 0;
+      background: rgba(255,255,255,0.22);
+      display: flex; align-items: center; justify-content: center;
+    }}
+    .v25-ic-mint {{ background: rgba(16, 185, 129, 0.18); border: 2px solid #34D399; }}
+    .v25-ic-gold {{ background: rgba(250, 204, 21, 0.16); border: 2px solid #FACC15; }}
+    .v25-tile-copy {{ display: flex; flex-direction: column; gap: 4px; flex: 1; }}
+    .v25-tile-title {{ font-size: 31px; font-weight: 900; line-height: 1.14; color: #0B1220; }}
+    .v25-tile-sub {{ font-size: 24px; font-weight: 800; line-height: 1.2; color: #1E293B; }}
+    .v25-txt-white {{ color: #FFFFFF; }}
+    .v25-txt-mint {{ color: #6EE7B7; }}
+    .v25-txt-gold {{ color: #FDE68A; }}
+    .v25-struggle-hdr {{
+      padding: 10px 26px; border-radius: 999px;
+      background: rgba(127, 29, 29, 0.94); border: 2px solid #FCA5A5;
+      color: #FFFFFF; font-size: 26px; font-weight: 900; letter-spacing: 1.4px;
+    }}
+    .v25-chips-col {{
+      width: 100%; max-width: 780px; display: flex; flex-direction: column; gap: 18px;
+    }}
+    .v25-chip {{
+      width: 100%; padding: 20px 26px; border-radius: 22px;
+      background: rgba(11, 19, 36, 0.95); border: 3px solid #FACC15;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.52);
+      display: flex; align-items: center; gap: 18px; text-align: left;
+    }}
+    .v25-chip-ic {{
+      width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }}
+    .v25-chip-txt {{ font-size: 31px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.6px; }}
+    .v25-dalil-steps {{
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 8px 22px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92); border: 2px solid rgba(250, 204, 21, 0.55);
+    }}
+    .v25-ds {{ font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #E2E8F0; }}
+    .v25-ds-on {{ color: #FACC15; }}
+    .v25-ds-sep {{ width: 18px; height: 3px; background: rgba(253,230,138,0.45); border-radius: 2px; }}
+    .v25-act3-wrap {{
+      position: relative; width: 100%; height: 100%;
+    }}
+    .v25-phase3 {{
+      position: absolute; inset: 0; gap: 18px;
+    }}
+    .v25-rhy-row {{
+      width: 100%; max-width: 860px; display: flex; gap: 14px; justify-content: center;
+    }}
+    .v25-rhy-chip {{
+      flex: 1; padding: 14px 10px; border-radius: 22px;
+      background: rgba(11, 19, 36, 0.95); border: 2.5px solid #FDE68A;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.48);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 24px; font-weight: 900; letter-spacing: 0.8px; color: #FFFFFF;
+    }}
+    .v25-reward-pill {{
+      padding: 14px 28px; border-radius: 999px;
+      background: rgba(6, 78, 59, 0.94); border: 3px solid #34D399;
+      color: #FFFFFF; font-size: 27px; font-weight: 900; letter-spacing: 0.8px;
+    }}
+    .v25-deck-col {{
+      width: 100%; max-width: 840px; display: flex; flex-direction: column; gap: 20px; align-items: center;
+    }}
     .cover-flash-clip {{
       position: absolute; inset: 0; z-index: 20; pointer-events: none;
     }}
@@ -1630,6 +2027,7 @@ def build_hyperframes_project(
       {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act2ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 2 atmospheric backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_art else ''}
       <div class="act-inner">
         <div id="dalilCard" class="dalil-card">
+          {dalil_steps_html}
           <div class="dalil-ar">{ar_spans_html}</div>
           <div class="dalil-tr">{_esc(tr_text)}</div>
           <div class="dalil-en">"{_esc(en_tr)}"</div>
@@ -1660,6 +2058,8 @@ def build_hyperframes_project(
 {sub_toast_html}
 
 {cover_flash_html}
+
+{beat_bar_html}
 
     <!-- AUDIO TRACK -->
 {audio_tag}
@@ -1722,8 +2122,10 @@ def build_hyperframes_project(
     // Act 2 Sacred Arabic Dalil reveal
     tl.fromTo("#dalilCard", {{ opacity: 0, y: 26, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.62, ease: "power3.out" }}, A2S);
 
-    // Act 3 Distinct Pillar Explainer choreography
-    tl.fromTo("#act3 .act-inner", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }}, A3S);
+    // Act 3 Distinct Pillar Explainer choreography (Shorts use stateless #v25Act3StageWrap choreography)
+    if (!document.getElementById("v25Act3StageWrap")) {{
+      tl.fromTo("#act3 .act-inner", {{ opacity: 0, y: 22 }}, {{ opacity: 1, y: 0, duration: 0.48, ease: "power3.out" }}, A3S);
+    }}
     if (document.querySelector(".s-card-1")) {{
       tl.fromTo(".s-card-1", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }}, A3S + 0.15);
       tl.fromTo(".s-card-2", {{ opacity: 0, y: 26 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.3)" }}, A3S + 0.45);
@@ -1797,7 +2199,62 @@ def build_hyperframes_project(
     if (document.getElementById("coverFlashInner")) {{
       tl.set("#coverFlashClip .cover-ribbon", {{ rotation: -1.4 }}, 0);
       tl.set("#coverFlashClip .cover-stamp", {{ rotation: 6 }}, 0);
-      tl.fromTo("#coverFlashInner", {{ opacity: 1, y: 0, scale: 1.0 }}, {{ opacity: 0, y: -22, scale: 1.04, duration: 0.14, ease: "power2.in" }}, 0.42);
+      tl.fromTo("#coverFlashInner", {{ opacity: 1, y: 0, scale: 1.0 }}, {{ opacity: 0, y: -22, scale: 1.04, duration: 0.15, ease: "power2.in" }}, {cov_fade_t:.3f});
+    }}
+
+    // Studio v25: Stateless Deterministic Beat-Synced Pop-Up Choreography
+    const V25_T = {json.dumps(v25_t)};
+    if (document.getElementById("v25BeatBarInner") && V25_T.p1a_t !== undefined) {{
+      const beatLbls = ["#v25Lbl1", "#v25Lbl2", "#v25Lbl3", "#v25Lbl4", "#v25Lbl5", "#v25Lbl6"];
+      tl.set("#v25BeatBarInner", {{ opacity: 0 }}, 0);
+      tl.set(beatLbls, {{ opacity: 0 }}, 0);
+      const showBeat = (idx, ts) => {{
+        tl.set(beatLbls, {{ opacity: 0 }}, ts);
+        tl.set(beatLbls[idx], {{ opacity: 1 }}, ts);
+        tl.fromTo("#v25BeatLine", {{ scaleX: 0.08 }}, {{ scaleX: 1.0, duration: 0.34, ease: "power2.out" }}, ts);
+      }};
+      tl.to("#v25BeatBarInner", {{ opacity: 1, duration: 0.22, ease: "power2.out" }}, V25_T.p1a_t);
+      showBeat(0, V25_T.p1a_t);
+      showBeat(1, V25_T.p1b_t);
+      showBeat(2, V25_T.p1c_t);
+      showBeat(3, A2S);
+      showBeat(4, A3S);
+      showBeat(5, V25_T.s3_t);
+      tl.to("#v25BeatBarInner", {{ opacity: 0, duration: 0.16, ease: "power2.in" }}, Math.max(A4S - 0.10, A3S + 0.5));
+    }}
+    if (document.getElementById("v25Act1PopupStage") && V25_T.p1a_t !== undefined) {{
+      tl.set(["#v25Pop1A", "#v25Pop1B", "#v25Pop1C"], {{ opacity: 0 }}, 0);
+      tl.set(["#v25SaveCard1", "#v25ShareCard1", "#v25Chip1", "#v25Chip2", "#v25Chip3"], {{ opacity: 0 }}, 0);
+      tl.set("#v25Pop1A", {{ opacity: 1 }}, V25_T.p1a_t);
+      tl.fromTo("#v25Pop1A .v25-q-badge", {{ scale: 0.55, y: 26 }}, {{ scale: 1.0, y: 0, duration: 0.28, ease: "back.out(2.0)" }}, V25_T.p1a_t);
+      tl.fromTo("#v25Pop1A .v25-pop-card", {{ scale: 0.82, y: 30 }}, {{ scale: 1.0, y: 0, duration: 0.32, ease: "back.out(1.7)" }}, +(V25_T.p1a_t + 0.06).toFixed(3));
+
+      tl.to("#v25Pop1A", {{ opacity: 0, y: -14, duration: 0.16, ease: "power2.in" }}, Math.max(V25_T.p1a_t + 0.2, V25_T.p1b_t - 0.16));
+      tl.set("#v25Pop1B", {{ opacity: 1 }}, V25_T.p1b_t);
+      tl.fromTo("#v25SaveCard1", {{ opacity: 0, scale: 0.72, y: 28 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.85)" }}, V25_T.p1b_t);
+      tl.fromTo("#v25ShareCard1", {{ opacity: 0, scale: 0.72, y: 28 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.85)" }}, V25_T.p1b_share_t);
+
+      tl.to("#v25Pop1B", {{ opacity: 0, y: -14, duration: 0.16, ease: "power2.in" }}, Math.max(V25_T.p1b_share_t + 0.14, V25_T.p1c_t - 0.16));
+      tl.set("#v25Pop1C", {{ opacity: 1 }}, V25_T.p1c_t);
+      tl.fromTo("#v25Chip1", {{ opacity: 0, x: -34, scale: 0.88 }}, {{ opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.7)" }}, V25_T.c1_t);
+      tl.fromTo("#v25Chip2", {{ opacity: 0, x: 34, scale: 0.88 }}, {{ opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.7)" }}, V25_T.c2_t);
+      tl.fromTo("#v25Chip3", {{ opacity: 0, x: -34, scale: 0.88 }}, {{ opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.7)" }}, V25_T.c3_t);
+    }}
+    if (document.getElementById("v25Act3StageWrap") && V25_T.s3_t !== undefined) {{
+      tl.set(["#v25Phase3A", "#v25Phase3B"], {{ opacity: 0 }}, 0);
+      tl.set(["#v25Rhy1", "#v25Rhy2", "#v25Rhy3", "#v25Rhy4"], {{ opacity: 0 }}, 0);
+      tl.set(["#v25SaveCardA", "#v25SaveCardB", "#v25SaveCardC"], {{ opacity: 0 }}, 0);
+
+      tl.set("#v25Phase3A", {{ opacity: 1 }}, A3S);
+      [["#v25Rhy1", V25_T.rhy1], ["#v25Rhy2", V25_T.rhy2], ["#v25Rhy3", V25_T.rhy3], ["#v25Rhy4", V25_T.rhy4]].forEach(([rsel, rt]) => {{
+        tl.fromTo(rsel, {{ opacity: 0, y: 26, scale: 0.68 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.9)" }}, rt);
+      }});
+
+      tl.to("#v25Phase3A", {{ opacity: 0, y: -16, duration: 0.18, ease: "power2.in" }}, Math.max(A3S + 0.5, V25_T.s3_t - 0.18));
+      tl.set("#v25Phase3B", {{ opacity: 1 }}, V25_T.s3_t);
+      tl.fromTo("#v25SaveCardA", {{ opacity: 0, scale: 0.78, y: 30 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.8)" }}, V25_T.act3b_1);
+      tl.fromTo("#v25SaveCardB", {{ opacity: 0, scale: 0.78, y: 30 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.8)" }}, V25_T.act3b_2);
+      tl.fromTo("#v25SaveCardC", {{ opacity: 0, scale: 0.78, y: 30 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.8)" }}, V25_T.act3b_3);
     }}
 
     const AR_WORD_EVENTS = {json.dumps(ar_word_hl_events)};
@@ -2009,18 +2466,33 @@ def render_hyperframes_video_for_pipeline(
     sfx_cues: list[tuple[float, str]] = []
     if is_short:
         pb = _compute_four_act_bounds(min(voice_dur, safe_cap), arabic_window, scene_items, is_short=True, captions=captions)
+        pt = _extract_v25_popup_timeline(pb, scene_items, captions)
         sfx_cues = [
-            (0.46, "flip"),
-            (round(max(pb["act2_start"] - 0.18, 0.7), 3), "whoosh"),
-            (round(pb["act3_start"] + 0.06, 3), "whoosh"),
+            (round(max(pt["cover_dur"] - 0.10, 0.38), 3), "flip"),
+            (pt["p1a_t"], "pop"),
+            (pt["p1b_t"], "pop"),
+            (pt["p1b_share_t"], "tap"),
+            (pt["c1_t"], "tap"),
+            (pt["c2_t"], "tap"),
+            (pt["c3_t"], "tap"),
+            (round(max(pb["act2_start"] - 0.22, 0.8), 3), "whoosh"),
+            (round(pb["act3_start"] + 0.04, 3), "whoosh"),
+            (pt["rhy1"], "tap"),
+            (pt["rhy2"], "tap"),
+            (pt["rhy3"], "tap"),
+            (pt["rhy4"], "tap"),
+            (pt["mg_pop_t"], "pop"),
+            (pt["s3_t"], "flip"),
+            (pt["act3b_1"], "pop"),
+            (pt["act3b_2"], "tap"),
+            (pt["act3b_3"], "pop"),
             (round(pb["cnt3_t"], 3), "tap"),
             (round(pb["cnt2_t"], 3), "tap"),
             (round(pb["cnt1_t"], 3), "tap"),
-            (round(pb["cta_split"], 3), "tap"),
-            (round(pb["cta_c_start"], 3), "tap"),
+            (round(pb["cta_split"], 3), "pop"),
+            (round(pb["cta_c_start"], 3), "pop"),
+            (round(pb["cta_d_start"], 3), "pop"),
         ]
-        if pb["act3_dur"] >= 3.0:
-            sfx_cues.append((round(pb["act3_start"] + 1.15, 3), "tap"))
     mix_nature_voice_soundscape(
         master_voice=master_voice_wav,
         duration_sec=voice_dur,
@@ -2030,6 +2502,7 @@ def render_hyperframes_video_for_pipeline(
         tempo=1.0,
         sfx_cues=sfx_cues,
         arabic_window=arabic_window,
+        is_short=is_short,
     )
     final_dur = probe_duration_sec(mixed_m4a)
     if is_short and final_dur > 58.2:

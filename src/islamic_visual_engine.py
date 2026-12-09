@@ -124,8 +124,8 @@ def _group_timed_words_into_captions(
     """Group word timestamps into readable phrase chunks without rapid flicker or 1-word orphans."""
     if not words_timed:
         return []
-    max_words_line = 5 if is_short else 6
-    max_chars_line = 30 if is_short else 44
+    max_words_line = 6
+    max_chars_line = 34 if is_short else 44
     captions_out: list[dict[str, Any]] = []
     chunk_buf: list[dict[str, Any]] = []
 
