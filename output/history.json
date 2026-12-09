@@ -1563,5 +1563,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-09_141850_rajab-is-here-why-allah-made-4-sacre/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-09_211826_two-blessings-almost-everyone-wastes",
+    "slug": "two-blessings-almost-everyone-wastes-without-not",
+    "topic": "Two Blessings Almost Everyone Wastes Without Noticing (Sahih Al-Bukhari 6412)",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-09 21:22:49 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "lantern_heart_3d",
+      "water_pitcher_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "HWnhTtOhPZI",
+      "Instagram Reels": "18151747126574926",
+      "X & Threads": "threads:17970159969211888",
+      "Facebook Page Reels": "1679555686893977"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-09_211826_two-blessings-almost-everyone-wastes/PUBLISH_REPORT.md"
   }
 ]
