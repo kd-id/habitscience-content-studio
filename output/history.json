@@ -1662,5 +1662,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_052804_your-body-has-a-right-over-you-the-s/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-10_141827_real-strength-isnt-loud-self-control",
+    "slug": "real-strength-isnt-loud-self-control-when-anger",
+    "topic": "Real Strength Isn't Loud: Self-Control When Anger Hits (Bukhari 6114)",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-10 14:23:56 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "compass_arch_3d",
+      "calendar_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "IsgB998z2yk",
+      "Instagram Reels": "18175914526462711",
+      "Instagram Carousel": "17996369913115654",
+      "X & Threads": "threads:18111839756195998",
+      "Facebook Page Reels": "1495229817003210"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_141827_real-strength-isnt-loud-self-control/PUBLISH_REPORT.md"
   }
 ]
