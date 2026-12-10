@@ -1696,5 +1696,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_141827_real-strength-isnt-loud-self-control/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-10_211753_why-starting-a-60-day-habit-reset-in",
+    "slug": "why-starting-a-60-day-habit-reset-in-rajab-beats",
+    "topic": "Why Starting a 60-Day Habit Reset in Rajab Beats Last-Minute Willpower",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-10 21:21:32 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "hourglass_focus_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "9dCxQIZZ4d0",
+      "Instagram Reels": "18490620433116358",
+      "X & Threads": "threads:18119678816466330",
+      "Facebook Page Reels": "1171836278874321"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_211753_why-starting-a-60-day-habit-reset-in/PUBLISH_REPORT.md"
   }
 ]
