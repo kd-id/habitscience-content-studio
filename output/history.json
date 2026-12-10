@@ -1729,5 +1729,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-10_211753_why-starting-a-60-day-habit-reset-in/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-11_021900_the-dua-prophet-yunus-whispered-in-t",
+    "slug": "the-dua-prophet-yunus-whispered-in-total-darknes",
+    "topic": "The Dua Prophet Yunus Whispered in Total Darkness (Surah Al-Anbiya 21:87)",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-11 02:24:19 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "balance_scale_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "u0RJ8yuFJZo",
+      "Instagram Reels": "18499128823106880",
+      "X & Threads": "threads:18130938019934294",
+      "Facebook Page Reels": "1921612785866442"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-11_021900_the-dua-prophet-yunus-whispered-in-t/PUBLISH_REPORT.md"
   }
 ]
