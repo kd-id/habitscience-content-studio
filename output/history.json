@@ -1762,5 +1762,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-11_021900_the-dua-prophet-yunus-whispered-in-t/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-11_071156_welcome-rajab-how-to-plant-calm-habi",
+    "slug": "welcome-rajab-how-to-plant-calm-habits-60-days-b",
+    "topic": "Welcome Rajab: How to Plant Calm Habits 60 Days Before Ramadan",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-11 07:16:30 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "lantern_heart_3d",
+      "water_pitcher_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "oP_8RghzRMU",
+      "Instagram Reels": "18358806541267740",
+      "X & Threads": "threads:18130604245680652",
+      "Facebook Page Reels": "2395359907906993"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-11_071156_welcome-rajab-how-to-plant-calm-habi/PUBLISH_REPORT.md"
   }
 ]
