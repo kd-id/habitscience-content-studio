@@ -1,5 +1,5 @@
 {
-  "updated_at_wib": "2026-12-11 12:49:41 WIB",
+  "updated_at_wib": "2026-12-11 19:13:44 WIB",
   "platform_status": {
     "youtube": "OK",
     "instagram": "OK",
@@ -8,16 +8,16 @@
   },
   "account_stats": {
     "yt_subscribers": 10,
-    "yt_channel_views": 2449,
+    "yt_channel_views": 2521,
     "ig_followers": 193,
     "fb_followers": 1419
   },
   "growth_deltas": {
     "has_previous_snapshot": true,
-    "delta_total_views": 1867,
+    "delta_total_views": -457,
     "delta_yt_subs": 0,
     "delta_ig_followers": 0,
-    "delta_fb_followers": 2
+    "delta_fb_followers": 0
   },
   "rising_videos": [
     {
@@ -25,100 +25,102 @@
       "title": "True strength is not winning fights, but controlling yourself when anger hits (Sahih ",
       "platform": "Facebook Page Reels",
       "url": "https://www.facebook.com/reel/1495229817003210/",
-      "views": 2747,
-      "delta_views": 2747,
+      "views": 2769,
+      "delta_views": 22,
       "likes": 1,
       "comments": 0
     },
     {
-      "id": "1130748229840316",
-      "title": "Right after the heaviest grief of his life, Allah gifted the Prophet the Night Journe",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1130748229840316/",
-      "views": 227,
-      "delta_views": 227,
-      "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "1507831437877266",
-      "title": "Think burning yourself out proves your devotion? The Prophet Muhammad (peace be upon ",
-      "platform": "Facebook Page Reels",
-      "url": "https://www.facebook.com/reel/1507831437877266/",
-      "views": 226,
-      "delta_views": 226,
+      "id": "18000854427024049",
+      "title": "When doors close and loneliness hits, listen to Allah's gentle promise in Surah Ad-Du",
+      "platform": "Threads",
+      "url": "https://www.threads.com/@kha_zaki94/post/DgzL2FHlROs",
+      "views": 18,
+      "delta_views": 18,
       "likes": 0,
       "comments": 0
     },
     {
-      "id": "17916554121565414",
-      "title": "Why did Allah design Rajab as a sacred pause to heal exhausted, noisy hearts?",
+      "id": "18358806541267740",
+      "title": "Why do people who start tiny habits in Rajab feel twice as calm in Ramadan?",
       "platform": "Instagram Reels",
-      "url": "https://www.instagram.com/reel/DguCG9Niz_g/",
-      "views": 122,
-      "delta_views": 122,
-      "likes": 2,
+      "url": "https://www.instagram.com/reel/Dgyax8oOVt2/",
+      "views": 80,
+      "delta_views": 15,
+      "likes": 1,
       "comments": 0
     },
     {
-      "id": "18021676823968119",
-      "title": "Inside the body is a piece of flesh—when it heals, your whole body heals: it's the he",
+      "id": "17903606361685189",
+      "title": "When doors close and loneliness hits, listen to Allah's gentle promise in Surah Ad-Du",
       "platform": "Instagram Reels",
-      "url": "https://www.instagram.com/reel/DgsvipshVNe/",
-      "views": 118,
-      "delta_views": 118,
-      "likes": 1,
+      "url": "https://www.instagram.com/reel/DgzLrhkvdQu/",
+      "views": 14,
+      "delta_views": 14,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "9dCxQIZZ4d0",
+      "title": "Why Starting a 60-Day Habit Reset in Rajab Beats Last-Minute Willpower #Shorts",
+      "platform": "YouTube Shorts",
+      "url": "https://youtu.be/9dCxQIZZ4d0",
+      "views": 7,
+      "delta_views": 7,
+      "likes": 0,
       "comments": 0
     }
   ],
   "video_views_snapshot": {
-    "IsgB998z2yk": 5,
-    "cog1OPqDMk8": 3,
-    "-caDYSO_Jv4": 45,
+    "9dCxQIZZ4d0": 7,
+    "IsgB998z2yk": 7,
+    "cog1OPqDMk8": 5,
+    "-caDYSO_Jv4": 47,
     "50nq_jCUYQE": 0,
-    "-ayvzUAhJGk": 9,
-    "HWnhTtOhPZI": 12,
+    "-ayvzUAhJGk": 12,
+    "HWnhTtOhPZI": 13,
     "JVt6QJw9BFY": 49,
     "qV6A2Z2ROn0": 1,
-    "J5-Blhzi2Wk": 56,
+    "J5-Blhzi2Wk": 58,
     "Y_squc3Jlq0": 0,
-    "sZgVyzwYcfw": 139,
+    "sZgVyzwYcfw": 140,
     "bghsD06viTY": 83,
     "1ZFUNrzRBhU": 10,
     "FWJNmdFIYaM": 0,
-    "b_cxQ7TxK-g": 51,
+    "b_cxQ7TxK-g": 52,
     "irqwaMZyx8w": 336,
     "rrIqfwRUp-U": 165,
     "h-n2jAkqS_E": 252,
     "lhYfAnUTzn0": 0,
-    "18358806541267740": 65,
-    "18499128823106880": 36,
-    "18490620433116358": 67,
+    "18004408080047112": 2,
+    "17903606361685189": 14,
+    "18358806541267740": 80,
+    "18499128823106880": 41,
+    "18490620433116358": 70,
     "17996369913115654": 5,
-    "18175914526462711": 27,
+    "18175914526462711": 28,
     "18045603284847541": 64,
     "17925122037530016": 64,
     "18151747126574926": 23,
-    "17961141177277704": 3,
+    "17961141177277704": 4,
     "17916554121565414": 122,
     "18021676823968119": 118,
     "18168419890446589": 66,
     "18117906982871069": 3,
-    "18015386211007940": 11,
-    "17964728985443450": 3,
-    "1495229817003210": 2747,
-    "1507831437877266": 226,
-    "1130748229840316": 227,
+    "1171836278874321": 0,
+    "1495229817003210": 2769,
+    "1507831437877266": 228,
+    "1130748229840316": 230,
     "1679555686893977": 204,
-    "1062479760203860": 212,
+    "1062479760203860": 213,
     "3439512783013918": 223,
     "1473935341622620": 236,
     "2338008613711255": 99,
     "1154704460626419": 149,
     "1471627655174414": 203,
     "1062879916823515": 213,
-    "2208394980062857": 207,
-    "18130604245680652": 63,
+    "18000854427024049": 18,
+    "18130604245680652": 65,
     "18130938019934294": 72,
     "18119678816466330": 11,
     "18111839756195998": 45,
@@ -128,12 +130,11 @@
     "18107073317405877": 47,
     "18137318134683694": 119,
     "18126608212947766": 82,
-    "18119369024611032": 343,
-    "18131869006845909": 346
+    "18119369024611032": 343
   },
-  "public_video_count": 58,
-  "scheduled_or_draft_count": 6,
-  "total_views_all_platforms": 8171,
+  "public_video_count": 59,
+  "scheduled_or_draft_count": 5,
+  "total_views_all_platforms": 7714,
   "top_videos": [
     {
       "platform": "Facebook Page Reels",
@@ -144,11 +145,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-10T07:23:49+0000",
-      "views": 2747,
+      "views": 2769,
       "likes": 1,
       "comments": 0,
       "saves": 0,
-      "score": 2753.0,
+      "score": 2775.0,
       "is_studio_video": true,
       "visual_style": "islamic_cinematic_metaphor",
       "pillar": "Reflective Hadith & Qur'an Metaphors"
@@ -187,23 +188,6 @@
       "score": 361.0,
       "is_studio_video": true,
       "pillar": "Sunnah & Brain Science Map"
-    },
-    {
-      "platform": "Threads",
-      "format": "text",
-      "id": "18131869006845909",
-      "title": "When life feels heavy, remember: Surah Ash-Sharh promises that one single hardship is",
-      "url": "https://www.threads.com/@kha_zaki94/post/DgqVOsbGSol",
-      "privacy": "public",
-      "publish_at": "",
-      "published_at": "2026-12-07T20:53:00+0000",
-      "views": 346,
-      "likes": 1,
-      "comments": 0,
-      "saves": 0,
-      "score": 352.0,
-      "is_studio_video": true,
-      "pillar": "Qur'an Wisdom & Mental Peace"
     },
     {
       "platform": "YouTube Shorts",
@@ -250,11 +234,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-09T19:24:18+0000",
-      "views": 227,
+      "views": 230,
       "likes": 1,
       "comments": 0,
       "saves": 0,
-      "score": 233.0,
+      "score": 236.0,
       "is_studio_video": true,
       "visual_style": "islamic_gold_visualizer",
       "pillar": "Qur'an Wisdom & Mental Peace"
@@ -286,11 +270,11 @@
       "privacy": "public",
       "publish_at": "",
       "published_at": "2026-12-09T22:33:52+0000",
-      "views": 226,
+      "views": 228,
       "likes": 0,
       "comments": 0,
       "saves": 0,
-      "score": 226.0,
+      "score": 228.0,
       "is_studio_video": true,
       "visual_style": "islamic_particle_map",
       "pillar": "Sunnah & Brain Science Map"
@@ -312,9 +296,43 @@
       "is_studio_video": true,
       "visual_style": "islamic_nature_transform",
       "pillar": "Minute Wisdom & Healing Duas"
+    },
+    {
+      "platform": "Facebook Page Reels",
+      "format": "short",
+      "id": "1062479760203860",
+      "title": "Why did Allah design Rajab as a sacred pause to heal exhausted, noisy hearts?",
+      "url": "https://www.facebook.com/reel/1062479760203860/",
+      "privacy": "public",
+      "publish_at": "",
+      "published_at": "2026-12-09T07:24:11+0000",
+      "views": 213,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 213.0,
+      "is_studio_video": true,
+      "visual_style": "islamic_nature_transform",
+      "pillar": "Minute Wisdom & Healing Duas"
     }
   ],
   "scheduled_queue": [
+    {
+      "platform": "YouTube Shorts",
+      "format": "short",
+      "id": "RV7DHeJ4xtA",
+      "title": "When You Feel Forgotten: The Gentle Comfort of Surah Ad-Duha 93:3 #Shorts",
+      "url": "https://studio.youtube.com/video/RV7DHeJ4xtA/edit",
+      "privacy": "scheduled",
+      "publish_at": "2026-12-12T12:00:00Z",
+      "published_at": "2026-12-11T07:22:12Z",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "saves": 0,
+      "score": 0.0,
+      "is_studio_video": true
+    },
     {
       "platform": "YouTube Shorts",
       "format": "short",
@@ -340,22 +358,6 @@
       "privacy": "scheduled",
       "publish_at": "2026-12-11T16:00:00Z",
       "published_at": "2026-12-10T19:22:24Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "9dCxQIZZ4d0",
-      "title": "Why Starting a 60-Day Habit Reset in Rajab Beats Last-Minute Willpower #Shorts",
-      "url": "https://studio.youtube.com/video/9dCxQIZZ4d0/edit",
-      "privacy": "scheduled",
-      "publish_at": "2026-12-11T12:00:00Z",
-      "published_at": "2026-12-10T14:20:34Z",
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -394,61 +396,45 @@
       "saves": 0,
       "score": 0.0,
       "is_studio_video": true
-    },
-    {
-      "platform": "YouTube Shorts",
-      "format": "short",
-      "id": "SAWxykZJsco",
-      "title": "Why Dhikr Instantly Calms an Anxious Brain #Shorts",
-      "url": "https://studio.youtube.com/video/SAWxykZJsco/edit",
-      "privacy": "private",
-      "publish_at": "",
-      "published_at": "2026-12-07T01:25:06Z",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "saves": 0,
-      "score": 0.0,
-      "is_studio_video": true
     }
   ],
   "style_leaderboard": {
     "short": {
+      "islamic_science_qa_3d": {
+        "videos": 6,
+        "total_views": 558,
+        "avg_views": 93.0,
+        "avg_score": 109.0
+      },
       "islamic_cinematic_metaphor": {
         "videos": 6,
-        "total_views": 3164,
-        "avg_views": 527.3,
-        "avg_score": 554.8
+        "total_views": 3189,
+        "avg_views": 531.5,
+        "avg_score": 561.0
       },
       "islamic_particle_map": {
-        "videos": 7,
-        "total_views": 499,
-        "avg_views": 71.3,
-        "avg_score": 85.4
+        "videos": 6,
+        "total_views": 495,
+        "avg_views": 82.5,
+        "avg_score": 100.0
       },
       "islamic_gold_visualizer": {
-        "videos": 6,
-        "total_views": 834,
-        "avg_views": 139.0,
-        "avg_score": 191.0
+        "videos": 7,
+        "total_views": 854,
+        "avg_views": 122.0,
+        "avg_score": 166.6
       },
       "islamic_luminous_sky": {
         "videos": 6,
-        "total_views": 672,
-        "avg_views": 112.0,
-        "avg_score": 123.5
+        "total_views": 688,
+        "avg_views": 114.7,
+        "avg_score": 126.2
       },
       "islamic_nature_transform": {
         "videos": 6,
-        "total_views": 649,
-        "avg_views": 108.2,
-        "avg_score": 124.7
-      },
-      "islamic_science_qa_3d": {
-        "videos": 5,
-        "total_views": 754,
-        "avg_views": 150.8,
-        "avg_score": 171.2
+        "total_views": 657,
+        "avg_views": 109.5,
+        "avg_score": 128.5
       },
       "pov_3d_toon": {
         "videos": 1,
@@ -485,41 +471,41 @@
     }
   },
   "pillar_leaderboard": {
+    "Islamic Science Q&A (3D)": {
+      "videos": 8,
+      "total_views": 688,
+      "avg_views": 86.0,
+      "avg_score": 102.5
+    },
     "Reflective Hadith & Qur'an Metaphors": {
       "videos": 9,
-      "total_views": 3296,
-      "avg_views": 366.2,
-      "avg_score": 385.9
+      "total_views": 3321,
+      "avg_views": 369.0,
+      "avg_score": 390.0
     },
     "Sunnah & Brain Science Map": {
-      "videos": 11,
-      "total_views": 975,
-      "avg_views": 88.6,
-      "avg_score": 99.3
+      "videos": 10,
+      "total_views": 971,
+      "avg_views": 97.1,
+      "avg_score": 109.4
     },
     "Qur'an Wisdom & Mental Peace": {
-      "videos": 10,
-      "total_views": 1234,
-      "avg_views": 123.4,
-      "avg_score": 155.2
+      "videos": 11,
+      "total_views": 925,
+      "avg_views": 84.1,
+      "avg_score": 112.5
     },
     "Prophetic Habits & Daily Sunnah": {
       "videos": 9,
-      "total_views": 759,
-      "avg_views": 84.3,
-      "avg_score": 94.7
+      "total_views": 777,
+      "avg_views": 86.3,
+      "avg_score": 96.7
     },
     "Minute Wisdom & Healing Duas": {
       "videos": 10,
-      "total_views": 771,
-      "avg_views": 77.1,
-      "avg_score": 87.0
-    },
-    "Islamic Science Q&A (3D)": {
-      "videos": 7,
-      "total_views": 884,
-      "avg_views": 126.3,
-      "avg_score": 146.0
+      "total_views": 780,
+      "avg_views": 78.0,
+      "avg_score": 89.4
     },
     "Islamic Science Q&A (3D POV)": {
       "videos": 2,
@@ -533,53 +519,52 @@
     "top_votes": []
   },
   "system_health": {
-    "total_episodes": 59,
+    "total_episodes": 60,
     "next_youtube_date": ""
   },
   "winning_patterns": [
-    "High-friction emotional regulation hooks (e.g., conquering rage, controlling impulses) framed through Hadith and cinematic visual metaphors generate the strongest viral reach and distribution.",
-    "Mental relief and hardship framing anchored in Surah Ash-Sharh consistently drives the highest like-to-view ratios and cross-platform resonance.",
-    "Fusing neuroscience concepts (circadian rhythm, prefrontal cortex control, burnout) directly with daily Islamic rituals creates immediate high-curiosity retention."
+    "Specific time-based morning/afternoon dopamine traps (e.g. 7 AM, 2 PM crash)",
+    "Concrete brain metrics (-40% focus, 23-minute attention residue)",
+    "Interactive A/B survival choice cliffhangers driving Part 2 anticipation"
   ],
   "recommended_sequels": [
     {
-      "topic": "What Happens in Your Brain When You Swallow Anger (Part 2)",
-      "angle": "Direct neuro-mechanic follow-up to the #1 anger control video, proving how the Prophet's advice physically rewires the amygdala.",
-      "hook": "The exact millisecond you refuse to shout when enraged, your brain triggers a biological superpower.",
+      "topic": "Part 2: True strength is not winning fights, but controlling yours — What Happens Next in Your Brain",
+      "angle": "Direct sequel expanding on our top-performing video (2769 views on Facebook Page Reels) with deeper neuroscience + 3-step fix",
+      "hook": "Everyone loved our breakdown on True strength is not winning fights, but cont—here is Part 2 showing what happens inside your brain next.",
+      "source_video_id": "1495229817003210",
+      "source_views": 2769,
       "keywords": [
-        "anger control hadith",
-        "neuroscience of patience",
-        "amygdala hijack",
-        "sunnah emotional control"
+        "true",
+        "strength",
+        "not",
+        "winning",
+        "fights",
+        "part 2",
+        "neuroscience"
       ]
     },
     {
-      "topic": "The Mental Reset Secret Hidden in Surah Al-Inshirah",
-      "angle": "Expands on the viral 'Hardship Never Comes Alone' video by giving viewers a tactical 60-second cognitive reframing ritual.",
-      "hook": "Neuroscientists just proved the exact stress relief technique revealed in Surah Ash-Sharh 1,400 years ago.",
+      "topic": "Part 2: Why Hardship Never Comes Alone (Surah 94:5-6) — What Happens Next in Your Brain",
+      "angle": "Direct sequel expanding on our top-performing video (336 views on YouTube Shorts) with deeper neuroscience + 3-step fix",
+      "hook": "Everyone loved our breakdown on Why Hardship Never Comes Alone (Surah 94:5-6)—here is Part 2 showing what happens inside your brain next.",
+      "source_video_id": "irqwaMZyx8w",
+      "source_views": 336,
       "keywords": [
-        "surah inshirah relief",
-        "islamic stress relief",
-        "hardship and ease",
-        "quran anxiety cure"
-      ]
-    },
-    {
-      "topic": "The 20-Minute Pre-Fajr Window That Multiplies Focus",
-      "angle": "Follow-up to the top-performing Fajr brain video, zeroing in on the pre-dawn dopamine and neurochemistry window.",
-      "hook": "Your brain releases a unique cocktail of focus neurochemicals right before Fajr—if you know how to use it.",
-      "keywords": [
-        "fajr brain power",
-        "tahajjud focus",
-        "early morning neuroscience",
-        "circadian rhythm islam"
+        "why",
+        "hardship",
+        "never",
+        "comes",
+        "alone",
+        "part 2",
+        "neuroscience"
       ]
     }
   ],
   "vote_tally": {},
   "next_style_plan": {
     "long_style": "cozy_diorama",
-    "short_style": "islamic_cinematic_metaphor",
-    "reason": "exploit_best(long=cozy_diorama,short=islamic_cinematic_metaphor)"
+    "short_style": "islamic_gold_visualizer",
+    "reason": "explore_challenger_short:islamic_gold_visualizer"
   }
 }
