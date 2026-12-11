@@ -1795,5 +1795,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-11_071156_welcome-rajab-how-to-plant-calm-habi/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-11_141903_when-you-feel-forgotten-the-gentle-c",
+    "slug": "when-you-feel-forgotten-the-gentle-comfort-of-su",
+    "topic": "When You Feel Forgotten: The Gentle Comfort of Surah Ad-Duha 93:3",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-11 14:24:21 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "crescent_window_3d",
+      "fajr_mosque_3d",
+      "storm_to_bloom_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "RV7DHeJ4xtA",
+      "Instagram Reels": "17903606361685189",
+      "Instagram Carousel": "18004408080047112",
+      "X & Threads": "threads:18000854427024049",
+      "Facebook Page Reels": "1436432388254063"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-11_141903_when-you-feel-forgotten-the-gentle-c/PUBLISH_REPORT.md"
   }
 ]
