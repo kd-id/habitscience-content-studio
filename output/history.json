@@ -1895,5 +1895,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-12_021849_why-secret-charity-heals-your-heart/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-12_073056_why-does-the-quran-call-pure-honey-a",
+    "slug": "why-does-the-quran-call-pure-honey-a-healing-for",
+    "topic": "Why Does the Qur'an Call Pure Honey a Healing for Humanity? (Surah An-Nahl 16:69)",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-12 07:35:11 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "hourglass_focus_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "d_j7JkCyitQ",
+      "Instagram Reels": "18040950323889691",
+      "X & Threads": "threads:17973247488239775",
+      "Facebook Page Reels": "1139488982421552"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-12_073056_why-does-the-quran-call-pure-honey-a/PUBLISH_REPORT.md"
   }
 ]
