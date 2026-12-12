@@ -1928,5 +1928,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-12_073056_why-does-the-quran-call-pure-honey-a/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-12_141832_why-gentleness-rifq-heals-faster-tha",
+    "slug": "why-gentleness-rifq-heals-faster-than-harsh-self",
+    "topic": "Why Gentleness (Rifq) Heals Faster Than Harsh Self-Criticism (Sahih Muslim 2594)",
+    "pillar": "minute_wisdom_dua",
+    "pillar_label": "Minute Wisdom & Healing Duas",
+    "generated_at_wib": "2026-12-12 14:22:47 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_nature_transform",
+    "visual_style_short": "islamic_nature_transform",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "balance_scale_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "tBBJUsrESps",
+      "Instagram Reels": "18382879522246184",
+      "Instagram Carousel": "18365932105218065",
+      "X & Threads": "threads:18459298954192426",
+      "Facebook Page Reels": "2358916781612699"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-12_141832_why-gentleness-rifq-heals-faster-tha/PUBLISH_REPORT.md"
   }
 ]
