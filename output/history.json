@@ -2028,5 +2028,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_021844_why-your-mind-stays-restless-until-i/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-13_060753_why-reading-surah-al-kahf-every-frid",
+    "slug": "why-reading-surah-al-kahf-every-friday-guards-yo",
+    "topic": "Why Reading Surah Al-Kahf Every Friday Guards Your Mind From 4 Modern Traps",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-13 06:12:28 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "open_book_3d",
+      "dome_medallion_3d",
+      "ocean_needle_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "PhrD_FXQdY8",
+      "Instagram Reels": "18113805263633620",
+      "X & Threads": "threads:18038674040879214",
+      "Facebook Page Reels": "3030869087275167"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_060753_why-reading-surah-al-kahf-every-frid/PUBLISH_REPORT.md"
   }
 ]
