@@ -1995,5 +1995,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-12_211916_why-late-night-quiet-tahajjud-calms/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-13_021844_why-your-mind-stays-restless-until-i",
+    "slug": "why-your-mind-stays-restless-until-it-remembers",
+    "topic": "Why Your Mind Stays Restless Until It Remembers Allah (Surah Ar-Ra'd 13:28)",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-13 02:25:08 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "crescent_window_3d",
+      "fajr_mosque_3d",
+      "storm_to_bloom_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "P_yr0EmQ4Mo",
+      "Instagram Reels": "18111354227355172",
+      "X & Threads": "threads:18135745606810356",
+      "Facebook Page Reels": "4242550975882114"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_021844_why-your-mind-stays-restless-until-i/PUBLISH_REPORT.md"
   }
 ]
