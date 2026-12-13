@@ -2128,5 +2128,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_211840_why-does-waking-up-for-fajr-make-you/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-14_021842_rajab-to-ramadan-the-60-day-propheti",
+    "slug": "rajab-to-ramadan-the-60-day-prophetic-habit-rese",
+    "topic": "Rajab to Ramadan: The 60-Day Prophetic Habit Reset",
+    "pillar": "prophetic_habits",
+    "pillar_label": "Prophetic Habits & Daily Sunnah",
+    "generated_at_wib": "2026-12-14 02:37:38 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_luminous_sky",
+    "visual_style_short": "islamic_luminous_sky",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "balance_scale_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Long (16:9)": "c7nqUKVcpRc",
+      "YouTube Shorts (9:16)": "FHHhEIAeMHs",
+      "Instagram Reels": "17918702874657314",
+      "X & Threads": "threads:18031938608874342",
+      "Facebook Page Reels": "1122295000848474"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 3,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-14_021842_rajab-to-ramadan-the-60-day-propheti/PUBLISH_REPORT.md"
   }
 ]
