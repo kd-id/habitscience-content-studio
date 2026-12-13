@@ -2162,5 +2162,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-14_021842_rajab-to-ramadan-the-60-day-propheti/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-14_055157_why-the-quran-says-relief-comes-with",
+    "slug": "why-the-quran-says-relief-comes-with-hardship-no",
+    "topic": "Why the Qur'an Says Relief Comes WITH Hardship, Not Just After (94:5-6)",
+    "pillar": "quran_mental_peace",
+    "pillar_label": "Qur'an Wisdom & Mental Peace",
+    "generated_at_wib": "2026-12-14 05:57:50 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_gold_visualizer",
+    "visual_style_short": "islamic_gold_visualizer",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "lantern_heart_3d",
+      "water_pitcher_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "3JBa6V8IESw",
+      "Instagram Reels": "18125563450998970",
+      "X & Threads": "threads:17942385486125013",
+      "Facebook Page Reels": "1180925194647271"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-14_055157_why-the-quran-says-relief-comes-with/PUBLISH_REPORT.md"
   }
 ]
