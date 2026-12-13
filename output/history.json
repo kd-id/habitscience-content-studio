@@ -2061,5 +2061,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_060753_why-reading-surah-al-kahf-every-frid/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-13_141841_a-needle-in-the-ocean-why-we-should",
+    "slug": "a-needle-in-the-ocean-why-we-should-never-make-s",
+    "topic": "A Needle in the Ocean: Why We Should Never Make Small Duas (Hadith Qudsi)",
+    "pillar": "hadith_cinematic_story",
+    "pillar_label": "Reflective Hadith & Qur'an Metaphors",
+    "generated_at_wib": "2026-12-13 14:23:21 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_cinematic_metaphor",
+    "visual_style_short": "islamic_cinematic_metaphor",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "compass_arch_3d",
+      "calendar_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "a5mrYWtFvgM",
+      "Instagram Reels": "17922649887495221",
+      "Instagram Carousel": "17973071379219990",
+      "X & Threads": "threads:18198763072398261",
+      "Facebook Page Reels": "936086076257479"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_141841_a-needle-in-the-ocean-why-we-should/PUBLISH_REPORT.md"
   }
 ]
