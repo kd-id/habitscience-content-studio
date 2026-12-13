@@ -2095,5 +2095,38 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_141841_a-needle-in-the-ocean-why-we-should/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-13_211840_why-does-waking-up-for-fajr-make-you",
+    "slug": "why-does-waking-up-for-fajr-make-your-brain-shar",
+    "topic": "Why Does Waking Up for Fajr Make Your Brain Sharper Than Sleeping In?",
+    "pillar": "islamic_science_qa_pov",
+    "pillar_label": "Islamic Science Q&A (3D)",
+    "generated_at_wib": "2026-12-13 21:23:37 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_science_qa_3d",
+    "visual_style_short": "islamic_science_qa_3d",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "hourglass_focus_3d",
+      "brain_bloom_3d",
+      "growing_sapling_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "lbdl7dlA1r8",
+      "Instagram Reels": "17870717544679082",
+      "X & Threads": "threads:18114484328349797",
+      "Facebook Page Reels": "1985608252817320"
+    },
+    "counts": {
+      "total": 8,
+      "published": 2,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-13_211840_why-does-waking-up-for-fajr-make-you/PUBLISH_REPORT.md"
   }
 ]
