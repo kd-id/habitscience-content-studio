@@ -250,25 +250,48 @@ def allocate_facebook_schedule_ts(
     return int(chosen.timestamp()), state
 
 
+def should_publish_platform_cooldown(
+    state_file: Path,
+    platform_key: str,
+    config: dict[str, Any] | None = None,
+    now_utc: datetime | None = None,
+    default_gap_hours: float = 20.0,
+) -> tuple[bool, str]:
+    """Enforce a per-platform minimum publish gap (anti-flood guard for IG Reels, IG Carousel, Threads)."""
+    state_key_map = {
+        "instagram_reels": "last_ig_reel_at",
+        "instagram_carousel": "last_ig_carousel_at",
+        "x_threads": "last_threads_at",
+    }
+    state_key = state_key_map.get(platform_key, f"last_{platform_key}_at")
+    plat_cfg = (config or {}).get("platforms", {}).get(platform_key, {})
+    min_gap_h = float(plat_cfg.get("min_gap_hours", default_gap_hours))
+    if min_gap_h <= 0:
+        return True, f"no_{platform_key}_throttle"
+
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    state = load_schedule_state(state_file)
+    last_dt = _parse_iso_utc(str(state.get(state_key, "")))
+    if last_dt is not None:
+        elapsed_h = (now - last_dt).total_seconds() / 3600.0
+        if 0 <= elapsed_h < min_gap_h:
+            return (
+                False,
+                f"Jeda {platform_key} minimum {min_gap_h:g} jam (baru {elapsed_h:.1f} jam sejak posting terakhir) — cegah flood & shadow-throttle.",
+            )
+    return True, "ready"
+
+
 def should_publish_instagram_carousel(
     state_file: Path,
     config: dict[str, Any] | None = None,
     now_utc: datetime | None = None,
 ) -> tuple[bool, str]:
     """Throttle Instagram Carousel publishing (default >= 18h gap) so Carousels never spam right after Reels."""
-    ig_cfg = (config or {}).get("platforms", {}).get("instagram_carousel", {})
-    min_gap_h = float(ig_cfg.get("min_gap_hours", 18))
-    if min_gap_h <= 0:
-        return True, "no_carousel_throttle"
-
-    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    state = load_schedule_state(state_file)
-    last_ig_dt = _parse_iso_utc(str(state.get("last_ig_carousel_at", "")))
-    if last_ig_dt is not None:
-        elapsed_h = (now - last_ig_dt).total_seconds() / 3600.0
-        if 0 <= elapsed_h < min_gap_h:
-            return (
-                False,
-                f"Jeda IG Carousel minimum {min_gap_h:g} jam (baru {elapsed_h:.1f} jam sejak carousel terakhir) — hindari spam Reel + Carousel bersamaan.",
-            )
-    return True, "ready"
+    return should_publish_platform_cooldown(
+        state_file=state_file,
+        platform_key="instagram_carousel",
+        config=config,
+        now_utc=now_utc,
+        default_gap_hours=18.0,
+    )

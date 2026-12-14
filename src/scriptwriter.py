@@ -110,7 +110,7 @@ def _load_competitor_hook_block() -> str:
         return ""
 
 
-def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
+def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any], include_long: bool = True) -> str:
     channel = config.get("channel", {})
     lang = channel.get("language", "en")
     if lang == "en":
@@ -157,6 +157,79 @@ def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
             }
         if active_profile is not None:
             prof = active_profile
+            if not include_long:
+                return f"""You are a Master Reflective Islamic Wisdom & Everyday Brain Science Storyteller for '{channel.get('name')}' ({channel.get('handle')}).
+You are authoring EXCLUSIVELY for ONE locked Format Package (SHORTS-ONLY FAST MODE — omit youtube_long to prevent timeouts).
+
+LOCKED FORMAT PACKAGE:
+- Format: {prof['format_name']}
+- Pillar: {pillar_label} ({pillar_id})
+- Locked Visual Engine: {prof['visual_style']}
+- Locked Audio Ambiance: {prof['nature_audio']} (100% instrument-free nature soundscape + calm narrator voice)
+- Audience: {channel.get('target_audience')}
+- Social CTA: {channel.get('cta_social')}
+
+CORE IDEA:
+- Topic: {idea.topic}
+- Unique Angle: {idea.angle}
+- Opening Hook: {idea.hook}
+- Keywords: {", ".join(idea.keywords or [])}
+{dalil_block}
+LOCKED FORMAT RHYTHM & STRUCTURE:
+{prof['rhythm_rules']}
+
+ISLAMIC ACCURACY, ADAB & PLAIN-ENGLISH RULES (NON-NEGOTIABLE):
+1. ZERO FABRICATION: NEVER guess or invent Qur'an verse numbers or Hadith numbers. Anchor strictly to the Verified Citation above.
+2. ADAB & RESPECT: Speak of Allah and Prophet Muhammad (peace be upon him) with sincere reverence. Strictly NO human faces, NO Prophets, NO text in visual_prompt.
+3. PLAIN EVERYDAY ENGLISH (GRADE 4-6 CLARITY): Warm, soulful, short spoken sentences — ZERO textbook jargon ("prefrontal cortex", "amygdala", "neural correlates", "cognitive load", "executive function", "melatonin").
+4. WARM HUMAN CONVERSATION: Natural contractions ("you're", "don't", "it's", "let's"), zero robotic clichés, zero copy-paste caption spam.
+
+Return ONLY valid JSON with these exact 3 keys (`shorts_reels_tiktok`, `carousel_social`, `story_acts`):
+{{
+  "shorts_reels_tiktok": {{
+    "title": "Ultra-crisp mobile-safe vertical title strictly MAX 48 chars (ZERO parentheses, ZERO colons, complete phrase)",
+    "hook_text": "2-4 word visual hook",
+    "caption_yt_shorts": "Unique warm YouTube Shorts caption specific to this topic with verified citation + gentle topic-specific question + 4 relevant hashtags (NO external URLs)",
+    "caption_tiktok": "Unique TikTok caption with gentle reflection question + 4 hashtags",
+    "caption_ig_reels": "Unique Instagram Reels caption with verified citation + gentle save/share reminder + 4 hashtags",
+    "hashtags": ["#IslamicReminders", "#Sunnah", "#QuranWisdom", "#HabitSains"],
+    "scenes": [
+      {{
+        "scene_no": 1,
+        "badge": "{prof['short_badge_example']}",
+        "visual_headline": "Crisp short vertical headline (max 4 words)",
+        "narration": "Warm 1-on-1 conversational storytelling line matching this beat's exact word range.",
+        "visual_prompt": "Serene vertical 9:16 luminous Islamic sky/geometry/nature visual (strictly NO prophets, NO faces, NO text)"
+      }}
+    ]
+  }},
+  "carousel_social": {{
+    "title": "Human editorial title (max 58 chars)",
+    "post_threads": "Short warm reflective Threads post (<420 chars) unique to this topic with crisp line breaks, verified wisdom, and 1 gentle question",
+    "post_facebook": "Engaging warm Facebook Reel caption unique to this topic with verified citation & question + 4 hashtags",
+    "caption_linkedin": "Thoughtful short LinkedIn reflection connecting this Prophetic habit with calm focus",
+    "thread_x": ["1/3 Hook", "2/3 Authentic wisdom & citation", "3/3 Tonight's gentle step"],
+    "hashtags": ["#IslamicReminders", "#Sunnah", "#QuranWisdom", "#HabitSains"]
+  }},
+  "story_acts": {{
+    "hook_kicker": "2-4 word urgent hook label",
+    "before_label": "4-6 word everyday pain contrast",
+    "after_label": "4-6 word Sunnah shift contrast",
+    "stat_badge": "3-5 word brain/habit benefit badge",
+    "core_lesson": "One crystal-clear 8-12 word takeaway sentence",
+    "scene2_story": "10-13w warm storytelling sentence unpacking what the Dalil means for real life",
+    "scene3_action": "10-13w brain-science AHA + 1 tiny step for tonight"
+  }}
+}}
+
+Strict Studio v26 18-24s Viral Sniper Seamless-Loop DNA:
+- shorts_reels_tiktok.title MUST be <=48 chars, complete phrase, ZERO parentheses, ZERO citations.
+- shorts_reels_tiktok.scenes MUST have EXACTLY 4 beats totaling 32-46 spoken English words (~18-24s total runtime including Arabic recitation):
+  * Scene 1 (Visceral Pain Hook, 7-12w): Emotional ache in first 2 seconds (ZERO "Hey friend", ZERO "Save this first").
+  * Scene 2 (Lived Shift, 8-13w): Plain-English meaning of the Ayah/Hadith (never read verse numbers aloud).
+  * Scene 3 (Tonight Step + First-Comment Tease, 10-15w): Tiny 5-second step tonight + "Full words are in the first comment."
+  * Scene 4 (Seamless Loop Bridge, 6-9w): Smooth 1-line closer looping right back into Scene 1 (FORBID "Three, two, one" or "Pick A/B").
+"""
             return f"""You are a Master Reflective Islamic Wisdom & Everyday Brain Science Storyteller for '{channel.get('name')}' ({channel.get('handle')}).
 You are authoring EXCLUSIVELY for ONE locked Format Package—do NOT mix styles from any other format.
 
@@ -430,21 +503,27 @@ def _strip_json_fences(raw_text: str) -> str:
     return txt
 
 
-def _generate_with_gemini(idea: TopicIdea, config: dict[str, Any]) -> tuple[dict[str, Any] | None, str]:
+def _generate_with_gemini(
+    idea: TopicIdea,
+    config: dict[str, Any],
+    include_long: bool = True,
+) -> tuple[dict[str, Any] | None, str]:
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         print("[scriptwriter] GEMINI_API_KEY not set; using local fallback.", flush=True)
         return None, ""
 
+    import time
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=30000))
+    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=75000))
     ai_cfg = config.get("ai", {})
     primary_model = str(ai_cfg.get("text_model", "gemini-3.8-flash")).strip()
-    candidate_models = list(dict.fromkeys([primary_model, "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.7-flash"]))
-    prompt = _build_gemini_prompt(idea, config)
+    candidate_models = list(dict.fromkeys([primary_model, "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash"]))
+    prompt = _build_gemini_prompt(idea, config, include_long=include_long)
     temp = float(ai_cfg.get("temperature", 0.7))
+    required_keys = ("youtube_long", "shorts_reels_tiktok", "carousel_social") if include_long else ("shorts_reels_tiktok", "carousel_social")
 
     def _try_model(model_name: str) -> dict[str, Any] | None:
         resp = client.models.generate_content(
@@ -457,20 +536,26 @@ def _generate_with_gemini(idea: TopicIdea, config: dict[str, Any]) -> tuple[dict
         )
         cleaned = _strip_json_fences(resp.text or "")
         parsed = json.loads(cleaned)
-        if all(k in parsed for k in ("youtube_long", "shorts_reels_tiktok", "carousel_social")):
+        if all(k in parsed for k in required_keys):
             return parsed
         print(f"[scriptwriter] Gemini model {model_name} returned incomplete keys: {list(parsed.keys())}", flush=True)
         return None
 
     for model_name in candidate_models:
-        try:
-            parsed = _try_model(model_name)
-            if parsed is not None:
-                print(f"[scriptwriter] Gemini API succeeded with model: {model_name}", flush=True)
-                return parsed, model_name
-        except Exception as exc:
-            print(f"[scriptwriter] Gemini model {model_name} failed ({type(exc).__name__}): {exc}", flush=True)
-            continue
+        for attempt in range(2):
+            try:
+                parsed = _try_model(model_name)
+                if parsed is not None:
+                    print(f"[scriptwriter] Gemini API succeeded with model: {model_name} (include_long={include_long})", flush=True)
+                    return parsed, model_name
+                break
+            except Exception as exc:
+                err_s = str(exc)
+                print(f"[scriptwriter] Gemini model {model_name} failed (try {attempt+1}, {type(exc).__name__}): {err_s[:180]}", flush=True)
+                if attempt == 0 and any(code in err_s for code in ("503", "504", "429", "DEADLINE_EXCEEDED", "UNAVAILABLE")):
+                    time.sleep(2.5)
+                    continue
+                break
 
     # Auto-discover up to 2 recent text Flash models (skipping image/tts/audio/exp/deprecated 2.5 models)
     try:
@@ -2569,6 +2654,7 @@ def generate_content_blueprint(
     idea: TopicIdea,
     config: dict[str, Any],
     brief_override_path: Path | None = None,
+    include_long: bool = True,
 ) -> dict[str, Any]:
     now_iso = datetime.now(timezone.utc).isoformat()
     if brief_override_path and brief_override_path.exists():
@@ -2591,7 +2677,7 @@ def generate_content_blueprint(
             )
         return loaded
 
-    gemini_result, used_model = _generate_with_gemini(idea, config)
+    gemini_result, used_model = _generate_with_gemini(idea, config, include_long=include_long)
     fallback_bp = _build_structured_fallback(idea, config)
     if isinstance(gemini_result, dict):
         blueprint = gemini_result

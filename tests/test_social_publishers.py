@@ -502,14 +502,16 @@ class DirectSocialPublishersTest(unittest.TestCase):
         self.assertEqual(by_plat["YouTube Long (16:9)"]["status"], "SKIPPED_RHYTHM")
         self.assertEqual(by_plat["YouTube Shorts (9:16)"]["status"], "SCHEDULED")
         sent_desc = mock_up.call_args.kwargs["description"]
-        self.assertIn("https://youtu.be/gmLVyCTy9Uk", sent_desc)
+        # v26.1 anti-spam fix: NEVER recycle unrelated stale latest_public_long_id (gmLVyCTy9Uk) onto Shorts!
+        self.assertNotIn("https://youtu.be/gmLVyCTy9Uk", sent_desc)
         self.assertNotIn("<", sent_desc)
         self.assertNotIn(">", sent_desc)
         mock_yt.commentThreads.assert_not_called()
         bridge_rows = __import__("json").loads((self.root / "output" / "shorts_long_bridge.json").read_text(encoding="utf-8"))
         self.assertEqual(bridge_rows[0]["short_video_id"], "sh_new_123")
-        self.assertEqual(bridge_rows[0]["long_video_id"], "gmLVyCTy9Uk")
-        self.assertIn("AMEEN", bridge_rows[0]["comment_text"])
+        self.assertEqual(bridge_rows[0]["long_video_id"], "")
+        self.assertNotIn("gmLVyCTy9Uk", bridge_rows[0]["comment_text"])
+        self.assertIn("?", bridge_rows[0]["comment_text"])
         self.assertFalse(bridge_rows[0]["posted"])
 
         # Studio v26: Queue Watch-Time First Comment on Shorts even when long_video_id == ""
@@ -528,7 +530,7 @@ class DirectSocialPublishersTest(unittest.TestCase):
         self.assertEqual(bridge_rows2[-1]["short_video_id"], "sh_solo_456")
         self.assertEqual(bridge_rows2[-1]["long_video_id"], "")
         self.assertIn("فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", bridge_rows2[-1]["comment_text"])
-        self.assertIn("AMEEN", bridge_rows2[-1]["comment_text"])
+        self.assertIn("?", bridge_rows2[-1]["comment_text"])
 
         # Instagram First Comment helper posts cleanly & handles auth gracefully
         with patch.dict(os.environ, {"META_ACCESS_TOKEN": "tok_ig"}, clear=False):
@@ -569,6 +571,56 @@ class DirectSocialPublishersTest(unittest.TestCase):
         # Release any handle held by MediaFileUpload before tearDown removes self.root
         mock_srv.reset_mock()
         __import__("gc").collect()
+
+    def test_v26_1_kill_switch_clean_titles_platform_cooldown_and_fast_shorts_prompt(self) -> None:
+        from src.ideation import TopicIdea
+        from src.publisher import _format_shorts_title
+        from src.scheduler_state import should_publish_platform_cooldown
+        from src.scriptwriter import _build_gemini_prompt
+
+        # 1. Hard distribution kill-switch blocks scheduled/publish calls completely
+        bp = {
+            "meta": {"topic": "Kill Switch Test", "channel_name": "HabitSains"},
+            "youtube_long": {"title": "Long"},
+            "shorts_reels_tiktok": {"title": "Short"},
+            "carousel_social": {},
+        }
+        assets = {"youtube_long": {}, "shorts_reels_tiktok": {"video_path": str(self.mp4)}, "carousel_social": {}}
+        cfg = {"publishing": {"pause_all_distribution": True}, "platforms": {"youtube_shorts": {"enabled": True}}}
+        res = publish_all_platforms(bp, assets, self.root, cfg, self.root, publish_mode="scheduled")
+        self.assertEqual(res["counts"]["published"], 0)
+        self.assertEqual(res["counts"]["scheduled"], 0)
+        self.assertGreater(res["counts"]["paused"], 0)
+        self.assertTrue(all(r["status"] == "PAUSED_DISTRIBUTION" for r in res["results"]))
+
+        # 2. _format_shorts_title strips dangling fragments like 'From 4 Modern #Shorts'
+        t_clean = _format_shorts_title("Why Reading Surah Al-Kahf Every Friday Guards Your Mind From 4 Modern Traps")
+        self.assertTrue(t_clean.endswith("#Shorts"))
+        self.assertNotIn("From 4 Modern #Shorts", t_clean)
+        self.assertNotIn("From #Shorts", t_clean)
+
+        # 3. IG Reels & Threads 20h anti-flood cooldown blocks same-day double posts
+        st_file = self.root / "cd_state.json"
+        now = datetime(2026, 12, 15, 12, 0, 0, tzinfo=timezone.utc)
+        save_schedule_state(st_file, {"last_ig_reel_at": "2026-12-15T06:00:00Z", "last_threads_at": "2026-12-14T10:00:00Z"})
+        ok_ig, _ = should_publish_platform_cooldown(st_file, "instagram_reels", now_utc=now)
+        ok_th, _ = should_publish_platform_cooldown(st_file, "x_threads", now_utc=now)
+        self.assertFalse(ok_ig)
+        self.assertTrue(ok_th)
+
+        # 4. Fast Shorts-only Gemini prompt omits giant 12-scene youtube_long JSON block
+        idea = TopicIdea(
+            topic="Why Night Prayer Calms Overthinking",
+            angle="Prophetic calm",
+            hook="Can't stop overthinking at 2 AM?",
+            source="test_curated",
+            pillar="prophetic_habits",
+            pillar_label="Prophetic Habits",
+            keywords=["tahajjud", "calm"],
+        )
+        fast_prompt = _build_gemini_prompt(idea, {"channel": {"language": "en", "name": "HabitSains"}}, include_long=False)
+        self.assertIn("SHORTS-ONLY FAST MODE", fast_prompt)
+        self.assertNotIn("youtube_long.scenes MUST have 12", fast_prompt)
 
 
 if __name__ == "__main__":

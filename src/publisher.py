@@ -19,6 +19,7 @@ from src.scheduler_state import (
     load_schedule_state,
     save_schedule_state,
     should_publish_instagram_carousel,
+    should_publish_platform_cooldown,
 )
 from src.social_publishers import (
     post_instagram_first_comment,
@@ -130,11 +131,21 @@ def _clean_youtube_title(title: str, max_len: int = 100) -> str:
     return clipped if clipped and len(clipped) <= max_len else raw[:max_len].strip(" ,;:-—–")
 
 
+_DANGLING_TITLE_ENDINGS = frozenset({
+    "a", "an", "and", "at", "by", "for", "from", "in", "into", "of", "on",
+    "or", "the", "to", "with", "your", "our", "this", "that", "modern",
+})
+
+
 def _format_shorts_title(title: str) -> str:
-    """Append '#Shorts' with clean word-boundary trimming (never slicing mid-word)."""
+    """Append '#Shorts' with clean complete-phrase boundary (never cutting off like 'From 4 Modern #Shorts')."""
     base = re.sub(r"\s*#shorts\b", "", str(title or ""), flags=re.IGNORECASE).strip()
-    clean_base = _clean_youtube_title(base, 88)
-    return f"{clean_base} #Shorts"
+    clean_base = _clean_youtube_title(base, 64)
+    words = clean_base.split()
+    while len(words) > 3 and (words[-1].lower().strip(".,:;!?-—–") in _DANGLING_TITLE_ENDINGS or words[-1].isdigit()):
+        words.pop()
+    final_base = " ".join(words).strip(" ,;:-—–") or clean_base
+    return f"{final_base} #Shorts"
 
 
 def _resolve_youtube_playlist_ids_for_upload(
@@ -336,7 +347,17 @@ def _build_watchtime_first_comment(
     if long_video_id:
         title_hint = f" ({long_title[:65]})" if long_title else ""
         lines.append(f"📺 Full deep dive{title_hint} → https://youtu.be/{long_video_id}")
-    lines.append('Type "AMEEN" below if you needed this reminder tonight 🤲')
+
+    pillar = str(meta.get("pillar") or "").strip().lower()
+    closing_by_pillar = {
+        "minute_wisdom_dua": "Save this du'a for a heavy night — which word calmed your heart most?",
+        "prophetic_habits": "Which small Sunnah habit are you trying tonight?",
+        "quran_mental_peace": "Read that ayah once slowly tonight — how does your chest feel after?",
+        "sunnah_particle_map": "Which part of this Prophetic framework hit closest to home today?",
+        "hadith_cinematic_story": "What reminder did you need to hear most right now?",
+        "islamic_science_qa_pov": "Did you already notice this effect in your own daily routine?",
+    }
+    lines.append(closing_by_pillar.get(pillar, "Save this reminder for a quiet moment tonight — which line stood out to you?"))
     return "\n\n".join(lines)[:2200]
 
 
@@ -413,6 +434,49 @@ def publish_all_platforms(
     mode = publish_mode.lower().strip()
     if mode not in ("dry-run", "draft", "scheduled", "publish"):
         mode = "draft"
+
+    # Hard distribution kill-switch (prevents any accidental live upload/schedule while paused)
+    if mode in ("scheduled", "publish") and bool(config.get("publishing", {}).get("pause_all_distribution", False)):
+        paused_note = "Distribusi otomatis sedang DIHENTIKAN (config publishing.pause_all_distribution=true). Ubah ke false untuk melanjutkan."
+        paused_results = [
+            {
+                "platform": lbl,
+                "format": fmt,
+                "mode": mode,
+                "status": "PAUSED_DISTRIBUTION",
+                "title": str(blueprint.get("meta", {}).get("topic", ""))[:75],
+                "target_privacy": "paused",
+                "external_id": "",
+                "url": "",
+                "notes": paused_note,
+            }
+            for lbl, fmt in (
+                ("YouTube Long (16:9)", "Video 1920x1080 + Thumbnail"),
+                ("YouTube Shorts (9:16)", "Video 1080x1920"),
+                ("Instagram Reels", "Video 1080x1920"),
+                ("Facebook Page Reels", "Reel 1080x1920"),
+                ("X & Threads", "Thread 5 Posts + Threads"),
+            )
+        ]
+        summary_paused = {
+            "publish_mode": mode,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "counts": {
+                "total": len(paused_results),
+                "published": 0,
+                "scheduled": 0,
+                "drafted": 0,
+                "dry_run_ready": 0,
+                "pending_setup": 0,
+                "failed": 0,
+                "paused": len(paused_results),
+            },
+            "results": paused_results,
+        }
+        (run_dir / "publish_results.json").write_text(
+            json.dumps(summary_paused, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        return summary_paused
 
     platforms_cfg = config.get("platforms", {})
     yt_long_meta = blueprint.get("youtube_long", {})
@@ -548,18 +612,11 @@ def publish_all_platforms(
             })
 
     def _resolve_bridge_long_target() -> tuple[str, str]:
+        # Anti-spam fix (v26.1): ONLY bridge a Long video produced for THIS SAME episode.
+        # Recycling an unrelated old video URL across 20+ Shorts triggered YouTube's repetitive-link throttle!
         if uploaded_long_id and (mode == "publish" or (yt_long_publish_at and yt_shorts_publish_at and yt_long_publish_at <= yt_shorts_publish_at)):
             return uploaded_long_id, uploaded_long_title
-        cand_id = str(existing_sched_state.get("latest_long_video_id") or "").strip()
-        cand_title = str(existing_sched_state.get("latest_long_title") or "").strip()
-        cand_pub = str(existing_sched_state.get("latest_long_publish_at") or "").strip()
-        if cand_id and (not cand_pub or (yt_shorts_publish_at and cand_pub <= yt_shorts_publish_at) or (mode == "publish" and cand_pub <= datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))):
-            return cand_id, cand_title
-        pub_id = str(existing_sched_state.get("latest_public_long_id") or "").strip()
-        pub_title = str(existing_sched_state.get("latest_public_long_title") or "").strip()
-        if pub_id:
-            return pub_id, pub_title
-        return cand_id, cand_title
+        return "", ""
 
     first_comment_txt = _build_watchtime_first_comment(blueprint)
 
@@ -770,6 +827,23 @@ def publish_all_platforms(
                 }
                 continue
 
+        if key in ("instagram_reels", "x_threads") and mode in ("scheduled", "publish"):
+            cd_ok, cd_reason = should_publish_platform_cooldown(
+                schedule_state_file,
+                platform_key=key,
+                config=config,
+                default_gap_hours=20.0,
+            )
+            if not cd_ok:
+                direct_results[key] = {
+                    "handled": True,
+                    "status": "SKIPPED_RHYTHM",
+                    "external_id": "",
+                    "url": "",
+                    "notes": cd_reason,
+                }
+                continue
+
         d_res = _call_direct_social(key, caption)
         if key == "instagram_reels" and d_res.get("status") == "PUBLISHED" and d_res.get("external_id"):
             ig_fc = post_instagram_first_comment(str(d_res["external_id"]), first_comment_txt)
@@ -795,6 +869,14 @@ def publish_all_platforms(
         igc_dr = direct_results.get("instagram_carousel") or {}
         if igc_dr.get("status") == "PUBLISHED":
             cur_sched["last_ig_carousel_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            sched_dirty = True
+        igr_dr = direct_results.get("instagram_reels") or {}
+        if igr_dr.get("status") == "PUBLISHED":
+            cur_sched["last_ig_reel_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            sched_dirty = True
+        xth_dr = direct_results.get("x_threads") or {}
+        if xth_dr.get("status") == "PUBLISHED":
+            cur_sched["last_threads_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             sched_dirty = True
         if sched_dirty:
             cur_sched["updated_at_utc"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

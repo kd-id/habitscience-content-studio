@@ -142,11 +142,13 @@ platforms:
     made_for_kids: false
   instagram_reels:
     enabled: true
+    min_gap_hours: 20
     adapter: "direct"
   instagram_carousel:
-    enabled: true
+    # Disabled during FYP recovery: Carousels averaged 2-4 reach while cannibalizing Reels posted 37s earlier!
+    enabled: false
     slide_count: 5
-    min_gap_hours: 18
+    min_gap_hours: 48
     adapter: "direct"
   tiktok:
     enabled: true
@@ -156,6 +158,7 @@ platforms:
     adapter: "direct"
   x_threads:
     enabled: true
+    min_gap_hours: 20
     adapter: "direct"
   facebook:
     enabled: true
@@ -168,6 +171,8 @@ platforms:
     rajab_ramadan: "PLVuRbjvS_0Xg"
 
 publishing:
+  # Hard distribution kill-switch (v26.1 audit): blocks live scheduled/publish API calls until explicitly set to false!
+  pause_all_distribution: true
   default_mode: "scheduled"
   save_payload_snapshots: true
   schedule:

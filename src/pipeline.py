@@ -143,7 +143,12 @@ def run_pipeline(
         opt_long, opt_short, opt_reason = base_mode, base_mode, "manual_override"
 
     print(f"[2/7] Menyusun Master Script & Repurpose multi-format untuk: {idea.topic}", flush=True)
-    blueprint = generate_content_blueprint(idea=idea, config=config, brief_override_path=brief_path)
+    blueprint = generate_content_blueprint(
+        idea=idea,
+        config=config,
+        brief_override_path=brief_path,
+        include_long=produce_long,
+    )
     blueprint.setdefault("meta", {})["visual_style_long"] = opt_long
     blueprint["meta"]["visual_style_short"] = opt_short
     blueprint["meta"]["visual_style_reason"] = opt_reason

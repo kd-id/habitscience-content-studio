@@ -1871,9 +1871,10 @@ class TestIslamicVisualsV10(unittest.TestCase):
             self.assertLessEqual(len(" ".join(ws)), 20)
 
         sample_it = PILLAR_TOPIC_BANKS["hadith_cinematic_story"][0]
-        fc_txt = _build_watchtime_first_comment({"meta": {"topic": sample_it["topic"], "dalil": sample_it["dalil"], "story_acts": {"after_label": "Pause & Sit Down"}}})
+        fc_txt = _build_watchtime_first_comment({"meta": {"topic": sample_it["topic"], "pillar": "hadith_cinematic_story", "dalil": sample_it["dalil"], "story_acts": {"after_label": "Pause & Sit Down"}}})
         self.assertIn(sample_it["dalil"]["arabic"], fc_txt)
-        self.assertIn("AMEEN", fc_txt)
+        self.assertIn("?", fc_txt)
+        self.assertNotIn("gmLVyCTy9Uk", fc_txt)
 
         meta = {"topic": sample_it["topic"], "angle": sample_it["angle"], "pillar": "hadith_cinematic_story", "dalil": sample_it["dalil"]}
         acts = resolve_story_acts(meta, [])
