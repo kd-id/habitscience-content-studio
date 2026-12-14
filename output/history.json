@@ -2195,5 +2195,39 @@
       "failed": 0
     },
     "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-14_055157_why-the-quran-says-relief-comes-with/PUBLISH_REPORT.md"
+  },
+  {
+    "run_id": "2026-12-14_141922_the-prophetic-13-stomach-rule-why-ov",
+    "slug": "the-prophetic-13-stomach-rule-why-overeating-cau",
+    "topic": "The Prophetic 1/3 Stomach Rule: Why Overeating Causes Instant Brain Fog",
+    "pillar": "sunnah_particle_map",
+    "pillar_label": "Sunnah & Brain Science Map",
+    "generated_at_wib": "2026-12-14 14:25:02 WIB",
+    "publish_mode": "scheduled",
+    "visual_style_long": "islamic_particle_map",
+    "visual_style_short": "islamic_particle_map",
+    "fresh_art_source": "cloudflare_flux",
+    "used_props": [
+      "crescent_window_3d",
+      "fajr_mosque_3d",
+      "storm_to_bloom_3d"
+    ],
+    "external_ids": {
+      "YouTube Shorts (9:16)": "-9kr_Khv97Y",
+      "Instagram Reels": "18507196270111664",
+      "Instagram Carousel": "18138851377813431",
+      "X & Threads": "threads:17971720938214020",
+      "Facebook Page Reels": "3366552150211547"
+    },
+    "counts": {
+      "total": 8,
+      "published": 3,
+      "scheduled": 2,
+      "drafted": 0,
+      "dry_run_ready": 0,
+      "pending_setup": 2,
+      "failed": 0
+    },
+    "report_md": "/home/runner/work/habitscience-content-studio/habitscience-content-studio/output/2026-12-14_141922_the-prophetic-13-stomach-rule-why-ov/PUBLISH_REPORT.md"
   }
 ]
