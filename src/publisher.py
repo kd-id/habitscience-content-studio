@@ -21,6 +21,7 @@ from src.scheduler_state import (
     should_publish_instagram_carousel,
 )
 from src.social_publishers import (
+    post_instagram_first_comment,
     publish_facebook_reel_direct,
     publish_instagram_carousel_direct,
     publish_instagram_reels_direct,
@@ -304,6 +305,41 @@ def _post_youtube_bridge_comment(service: Any, video_id: str, comment_text: str)
     return str(resp.get("id", ""))
 
 
+def _build_watchtime_first_comment(
+    blueprint: dict[str, Any],
+    long_video_id: str = "",
+    long_title: str = "",
+) -> str:
+    """Build a read-along Arabic + transliteration + prayer First Comment to trigger watch-time loops & comments."""
+    meta = blueprint.get("meta") if isinstance(blueprint.get("meta"), dict) else {}
+    shorts_meta = blueprint.get("shorts_reels_tiktok") if isinstance(blueprint.get("shorts_reels_tiktok"), dict) else {}
+    dalil = meta.get("dalil") if isinstance(meta.get("dalil"), dict) else {}
+    if not dalil and isinstance(shorts_meta.get("dalil"), dict):
+        dalil = shorts_meta.get("dalil") or {}
+    acts = meta.get("story_acts") if isinstance(meta.get("story_acts"), dict) else {}
+
+    arabic = str(dalil.get("arabic") or "").strip()
+    translit = str(dalil.get("transliteration") or "").strip()
+    translation = str(dalil.get("translation") or "").strip()
+    citation = str(dalil.get("citation") or "").strip()
+    tonight_step = str(acts.get("after_label") or "").strip()
+
+    lines: list[str] = [f"🤲 {citation}" if citation else "🤲 Prophetic Reminder"]
+    if arabic:
+        lines.append(arabic)
+    if translit:
+        lines.append(f"({translit})")
+    if translation:
+        lines.append(f'"{translation}"')
+    if tonight_step:
+        lines.append(f"✨ Tonight: {tonight_step.replace('->', '→')}")
+    if long_video_id:
+        title_hint = f" ({long_title[:65]})" if long_title else ""
+        lines.append(f"📺 Full deep dive{title_hint} → https://youtu.be/{long_video_id}")
+    lines.append('Type "AMEEN" below if you needed this reminder tonight 🤲')
+    return "\n\n".join(lines)[:2200]
+
+
 def _record_or_post_shorts_bridge(
     project_root: Path,
     youtube_service: Any,
@@ -312,20 +348,26 @@ def _record_or_post_shorts_bridge(
     long_title: str,
     mode: str,
     shorts_publish_at: str | None,
+    comment_text_override: str | None = None,
 ) -> None:
-    """Immediately post a Shorts -> Long bridge comment when public, or queue until publishAt passes."""
-    if not short_video_id or not long_video_id:
+    """Immediately post a Shorts Watch-Time / Bridge first comment when public, or queue until publishAt passes."""
+    if not short_video_id:
         return
-    title_hint = f" ({long_title[:65]})" if long_title else ""
-    comment_text = (
-        f"Full deep dive{title_hint} → https://youtu.be/{long_video_id}\n\n"
-        "Which did you pick: A or B? Drop your vote below!"
-    )
+    if comment_text_override and comment_text_override.strip():
+        comment_text = comment_text_override.strip()[:2200]
+    elif long_video_id:
+        title_hint = f" ({long_title[:65]})" if long_title else ""
+        comment_text = (
+            f"Full deep dive{title_hint} → https://youtu.be/{long_video_id}\n\n"
+            'Type "AMEEN" below if you needed this reminder tonight 🤲'
+        )
+    else:
+        comment_text = 'Save this reminder for a heavy night & type "AMEEN" below 🤲'
     if mode == "publish" and youtube_service is not None:
         try:
             _post_youtube_bridge_comment(youtube_service, short_video_id, comment_text)
         except Exception as exc:
-            print(f"[bridge] Komentar otomatis Shorts->Long dilewati ({short_video_id}): {exc}", flush=True)
+            print(f"[bridge] Komentar otomatis Shorts dilewati ({short_video_id}): {exc}", flush=True)
         return
 
     if mode == "scheduled" and shorts_publish_at:
@@ -519,6 +561,8 @@ def publish_all_platforms(
             return pub_id, pub_title
         return cand_id, cand_title
 
+    first_comment_txt = _build_watchtime_first_comment(blueprint)
+
     # 2. YouTube Shorts (9:16)
     if platforms_cfg.get("youtube_shorts", {}).get("enabled", True):
         sh_cfg = platforms_cfg["youtube_shorts"]
@@ -563,16 +607,21 @@ def publish_all_platforms(
                 )
                 if mode == "scheduled" and yt_shorts_publish_at:
                     yt_any_scheduled = True
-                if bridge_long_id:
-                    _record_or_post_shorts_bridge(
-                        project_root=project_root,
-                        youtube_service=youtube_service,
-                        short_video_id=up["video_id"],
-                        long_video_id=bridge_long_id,
-                        long_title=bridge_long_title,
-                        mode=mode,
-                        shorts_publish_at=yt_shorts_publish_at,
-                    )
+                yt_first_comment = _build_watchtime_first_comment(
+                    blueprint,
+                    long_video_id=bridge_long_id,
+                    long_title=bridge_long_title,
+                )
+                _record_or_post_shorts_bridge(
+                    project_root=project_root,
+                    youtube_service=youtube_service,
+                    short_video_id=up["video_id"],
+                    long_video_id=bridge_long_id,
+                    long_title=bridge_long_title,
+                    mode=mode,
+                    shorts_publish_at=yt_shorts_publish_at,
+                    comment_text_override=yt_first_comment,
+                )
                 res_st = "SCHEDULED" if (mode == "scheduled" and yt_shorts_publish_at) else ("PUBLISHED" if mode == "publish" else "DRAFTED")
                 results.append({
                     "platform": "YouTube Shorts (9:16)",
@@ -722,6 +771,12 @@ def publish_all_platforms(
                 continue
 
         d_res = _call_direct_social(key, caption)
+        if key == "instagram_reels" and d_res.get("status") == "PUBLISHED" and d_res.get("external_id"):
+            ig_fc = post_instagram_first_comment(str(d_res["external_id"]), first_comment_txt)
+            if ig_fc.get("ok"):
+                d_res["notes"] = f"{d_res.get('notes', '')} | First comment posted".strip(" |")
+            elif ig_fc.get("status") == "FAILED":
+                d_res["notes"] = f"{d_res.get('notes', '')} | First comment warn: {ig_fc.get('notes', '')}".strip(" |")
 
         if d_res.get("handled"):
             direct_results[key] = d_res

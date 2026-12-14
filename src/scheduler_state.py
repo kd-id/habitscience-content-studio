@@ -85,6 +85,11 @@ def should_produce_youtube_long(
     if force_long:
         return True, "forced"
     sched_cfg = (config or {}).get("publishing", {}).get("schedule", {})
+    if bool(sched_cfg.get("pause_youtube_long", False)):
+        return (
+            False,
+            "Mode Sniper FYP aktif: YouTube Long di-pause sementara untuk pemulihan retensi Shorts 1x/hari.",
+        )
     weekdays_raw = sched_cfg.get("youtube_long_weekdays")
     if not weekdays_raw:
         return True, "no_weekday_limit"

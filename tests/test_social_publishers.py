@@ -402,40 +402,67 @@ class DirectSocialPublishersTest(unittest.TestCase):
         self.assertIn("sudah diulang 2/2x, tetap gagal", tg_html)
 
     def test_v21_multi_slot_prime_time_shorts_and_wed_sun_long_rhythm(self) -> None:
+        from copy import deepcopy
         from src.config_loader import load_config
+        from src.publisher import _build_watchtime_first_comment, _record_or_post_shorts_bridge
         from src.scheduler_state import should_produce_youtube_long
+        from src.social_publishers import post_instagram_first_comment
 
-        cfg = load_config()
+        cfg_live = load_config()
         state_file = self.root / "schedule_state.json"
-        # Monday Dec 7, 2026 at 07:17 UTC (14:17 WIB) — all 3 Prime slots (12, 16, 21 UTC) still ahead today!
         mon_utc = datetime(2026, 12, 7, 7, 17, 0, tzinfo=timezone.utc)
 
-        l1, s1, st1 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=True)
-        save_schedule_state(state_file, st1)
-        l2, s2, st2 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=False)
-        save_schedule_state(state_file, st2)
-        l3, s3, st3 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=False)
-        save_schedule_state(state_file, st3)
-        l4, s4, st4 = allocate_youtube_schedule_slots(state_file, config=cfg, now_utc=mon_utc, include_long=False)
-        save_schedule_state(state_file, st4)
+        # Studio v26: Live config defaults to 1x/day golden hour [12] UTC & pause_youtube_long=True
+        live_sched = cfg_live["publishing"]["schedule"]
+        self.assertEqual(live_sched["youtube_shorts_prime_hours_utc"], [12])
+        self.assertEqual(live_sched["us_prime_hours_utc"], [13])
+        self.assertTrue(bool(live_sched["pause_youtube_long"]))
+        _, s_live1, st_live1 = allocate_youtube_schedule_slots(state_file, config=cfg_live, now_utc=mon_utc, include_long=False)
+        save_schedule_state(state_file, st_live1)
+        _, s_live2, _ = allocate_youtube_schedule_slots(state_file, config=cfg_live, now_utc=mon_utc, include_long=False)
+        self.assertEqual((s_live1, s_live2), ("2026-12-07T12:00:00Z", "2026-12-08T12:00:00Z"))
+        ok_paused, _ = should_produce_youtube_long(self.root / "fresh_state.json", config=cfg_live, now_utc=mon_utc)
+        self.assertFalse(ok_paused)
+        ok_forced_live, _ = should_produce_youtube_long(self.root / "fresh_state.json", config=cfg_live, now_utc=mon_utc, force_long=True)
+        self.assertTrue(ok_forced_live)
 
-        # 3 Shorts on the same day fill TODAY's 12:00, 16:00, 21:00 UTC Prime slots; 4th rolls to Tue 12:00 UTC!
+        # Explicit multi-slot test config preserves Wed/Sun Long rhythm & intra-day slot math
+        cfg = deepcopy(cfg_live)
+        cfg["publishing"]["schedule"]["youtube_shorts_prime_hours_utc"] = [12, 16, 21]
+        cfg["publishing"]["schedule"]["pause_youtube_long"] = False
+        multi_state = self.root / "multi_schedule_state.json"
+
+        l1, s1, st1 = allocate_youtube_schedule_slots(multi_state, config=cfg, now_utc=mon_utc, include_long=True)
+        save_schedule_state(multi_state, st1)
+        l2, s2, st2 = allocate_youtube_schedule_slots(multi_state, config=cfg, now_utc=mon_utc, include_long=False)
+        save_schedule_state(multi_state, st2)
+        l3, s3, st3 = allocate_youtube_schedule_slots(multi_state, config=cfg, now_utc=mon_utc, include_long=False)
+        save_schedule_state(multi_state, st3)
+        l4, s4, st4 = allocate_youtube_schedule_slots(multi_state, config=cfg, now_utc=mon_utc, include_long=False)
+        save_schedule_state(multi_state, st4)
+
         self.assertEqual((s1, s2, s3), ("2026-12-07T12:00:00Z", "2026-12-07T16:00:00Z", "2026-12-07T21:00:00Z"))
         self.assertEqual(s4, "2026-12-08T12:00:00Z")
         self.assertIsNone(l2)
-        # First Long lands strictly on Wednesday (weekday==2) at 15:00 UTC!
         self.assertEqual(l1, "2026-12-09T15:00:00Z")
 
-        # Since Wed Dec 9 Long is now queued (~2 days ahead, next Wed/Sun slot Sun Dec 13 is > 3 days ahead), rhythm gate skips!
-        ok_long, _ = should_produce_youtube_long(state_file, config=cfg, now_utc=mon_utc)
+        ok_long, _ = should_produce_youtube_long(multi_state, config=cfg, now_utc=mon_utc)
         self.assertFalse(ok_long)
-        # Force flag overrides cleanly
-        ok_forced, _ = should_produce_youtube_long(state_file, config=cfg, now_utc=mon_utc, force_long=True)
+        ok_forced, _ = should_produce_youtube_long(multi_state, config=cfg, now_utc=mon_utc, force_long=True)
         self.assertTrue(ok_forced)
 
-        # Verify scheduled Shorts -> Long bridge queues without calling commentThreads.insert while private!
+        # Verify scheduled Shorts -> First-Comment + Long bridge queues without calling commentThreads.insert while private!
         bp = {
-            "meta": {"topic": "Bridge Queue Test", "channel_name": "HabitSains"},
+            "meta": {
+                "topic": "Bridge Queue Test",
+                "channel_name": "HabitSains",
+                "dalil": {
+                    "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+                    "transliteration": "Fa inna ma'al 'usri yusra",
+                    "translation": "For indeed, with hardship comes ease.",
+                    "citation": "Surah Al-Inshirah 94:5",
+                },
+            },
             "youtube_long": {"title": "Long Deep Dive", "description": "", "tags": []},
             "shorts_reels_tiktok": {"title": "Short Hook", "caption_yt_shorts": "Watch now", "hashtags": ["#Sunnah"]},
             "carousel_social": {"caption_instagram": "C", "thread_x": ["1"]},
@@ -478,12 +505,38 @@ class DirectSocialPublishersTest(unittest.TestCase):
         self.assertIn("https://youtu.be/gmLVyCTy9Uk", sent_desc)
         self.assertNotIn("<", sent_desc)
         self.assertNotIn(">", sent_desc)
-        # Never calls commentThreads().insert while scheduled Short is private!
         mock_yt.commentThreads.assert_not_called()
         bridge_rows = __import__("json").loads((self.root / "output" / "shorts_long_bridge.json").read_text(encoding="utf-8"))
         self.assertEqual(bridge_rows[0]["short_video_id"], "sh_new_123")
         self.assertEqual(bridge_rows[0]["long_video_id"], "gmLVyCTy9Uk")
+        self.assertIn("AMEEN", bridge_rows[0]["comment_text"])
         self.assertFalse(bridge_rows[0]["posted"])
+
+        # Studio v26: Queue Watch-Time First Comment on Shorts even when long_video_id == ""
+        fc_only = _build_watchtime_first_comment(bp)
+        _record_or_post_shorts_bridge(
+            project_root=self.root,
+            youtube_service=mock_yt,
+            short_video_id="sh_solo_456",
+            long_video_id="",
+            long_title="",
+            mode="scheduled",
+            shorts_publish_at="2026-12-08T12:00:00Z",
+            comment_text_override=fc_only,
+        )
+        bridge_rows2 = __import__("json").loads((self.root / "output" / "shorts_long_bridge.json").read_text(encoding="utf-8"))
+        self.assertEqual(bridge_rows2[-1]["short_video_id"], "sh_solo_456")
+        self.assertEqual(bridge_rows2[-1]["long_video_id"], "")
+        self.assertIn("فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", bridge_rows2[-1]["comment_text"])
+        self.assertIn("AMEEN", bridge_rows2[-1]["comment_text"])
+
+        # Instagram First Comment helper posts cleanly & handles auth gracefully
+        with patch.dict(os.environ, {"META_ACCESS_TOKEN": "tok_ig"}, clear=False):
+            with patch("src.social_publishers.requests.post") as mock_ig_fc:
+                mock_ig_fc.return_value = MagicMock(ok=True, json=lambda: {"id": "ig_c_777"})
+                ig_fc_res = post_instagram_first_comment("ig_media_999", fc_only)
+        self.assertTrue(ig_fc_res["ok"])
+        self.assertEqual(ig_fc_res["comment_id"], "ig_c_777")
 
     def test_youtube_metadata_sanitizer_removes_forbidden_angle_brackets(self) -> None:
         from src.publisher import _sanitize_youtube_text, _upload_youtube_video

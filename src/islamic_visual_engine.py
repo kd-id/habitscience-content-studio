@@ -124,8 +124,8 @@ def _group_timed_words_into_captions(
     """Group word timestamps into readable phrase chunks without rapid flicker or 1-word orphans."""
     if not words_timed:
         return []
-    max_words_line = 6
-    max_chars_line = 34 if is_short else 44
+    max_words_line = 3 if is_short else 6
+    max_chars_line = 20 if is_short else 44
     captions_out: list[dict[str, Any]] = []
     chunk_buf: list[dict[str, Any]] = []
 
@@ -1824,11 +1824,11 @@ def _assemble_bilingual_voice_and_timeline(
         _apply_caption_linger(captions, total_dur=wav_dur, arabic_window=None)
         return out_wav, scene_items, captions, None, wav_dur
 
-    # Bilingual choreography: Scene 1 (Hook) -> breath -> Arabic Recitation (1.00x untouched!) -> breath -> Scenes 2..N
-    pre_ar_pause = 0.35 if is_short else 0.50
-    post_ar_pause = 0.42 if is_short else 0.60
-    cta_pulse_pause = 0.32 if is_short else pause_sec
-    tail_loop_pause = 0.12 if is_short else pause_sec
+    # Bilingual choreography: Scene 1 (Hook) -> tight breath -> Arabic Recitation (1.00x untouched!) -> tight breath -> Scenes 2..N
+    pre_ar_pause = 0.18 if is_short else 0.50
+    post_ar_pause = 0.20 if is_short else 0.60
+    cta_pulse_pause = 0.14 if is_short else pause_sec
+    tail_loop_pause = 0.04 if is_short else pause_sec
     ar_dur = probe_duration_sec(arabic_res.audio_path)
     en_speech_sum = sum(probe_duration_sec(Path(sr.audio_path)) for sr in scene_results)
     if is_short and len(scene_results) >= 3:
@@ -1853,8 +1853,8 @@ def _assemble_bilingual_voice_and_timeline(
     sil_scene = _make_silence_wav(work_dir / "_sil_scene.wav", max(pause_sec, 0.15))
     sil_pre_ar = _make_silence_wav(work_dir / "_sil_pre_ar.wav", pre_ar_pause)
     sil_post_ar = _make_silence_wav(work_dir / "_sil_post_ar.wav", post_ar_pause)
-    sil_cta_pulse = _make_silence_wav(work_dir / "_sil_cta_pulse.wav", max(cta_pulse_pause, 0.15))
-    sil_tail = _make_silence_wav(work_dir / "_sil_tail.wav", max(tail_loop_pause, 0.10))
+    sil_cta_pulse = _make_silence_wav(work_dir / "_sil_cta_pulse.wav", max(cta_pulse_pause, 0.12))
+    sil_tail = _make_silence_wav(work_dir / "_sil_tail.wav", max(tail_loop_pause, 0.04))
 
     concat_files: list[Path] = []
     scene_items: list[dict[str, Any]] = []
@@ -1949,10 +1949,10 @@ def _assemble_bilingual_voice_and_timeline(
             is_penult_scene = idx == (len(scene_results) - 2)
             if is_short and is_last_scene:
                 concat_files.append(sil_tail)
-                cursor += max(tail_loop_pause, 0.10)
+                cursor += max(tail_loop_pause, 0.04)
             elif is_short and is_penult_scene:
                 concat_files.append(sil_cta_pulse)
-                cursor += max(cta_pulse_pause, 0.15)
+                cursor += max(cta_pulse_pause, 0.12)
             else:
                 concat_files.append(sil_scene)
                 cursor += max(pause_sec, 0.15)

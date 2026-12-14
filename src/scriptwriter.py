@@ -21,7 +21,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Gentle, deeply comforting emotional reset—starts with heaviness, worry, or anger, then washes it clean into serene hope.\n"
             "- Visual context: Hexagonal dark ember earth & flames extinguishing with steam -> falling blue teardrop into meadow pool -> sunlit wildflowers & fruit/blossom trees + 1/7..7/7 dots + Amiri Arabic calligraphy.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words.\n"
-            "- Rhythm: 40-52s Save-First Storytelling Shorts (68-90 English words total, 5 warm friend-over-tea beats: 01 CURIOSITY HOOK + SAVE/SHARE + STRUGGLE (20-27w) -> [Arabic Dalil] -> 02 MORNING-TO-NIGHT RHYTHM + WISDOM UNPACKED (15-21w) -> 03 'BUSY NOW? SAVE FIRST' + 1 TINY TONIGHT STEP (15-21w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 BENEFIT SUBSCRIBE + A/B QUIZ CTA starting straight with 'Pick A...' (14-18w))."
+            "- Rhythm: 18-24s Viral Sniper Seamless-Loop Shorts (34-46 English words total across 4 tight Grade 4-5 beats: 01 EMOTIONAL PAIN HOOK (7-12w, zero save begging) -> [4-8s Qari / Arabic] -> 02 LIVED SHIFT (8-13w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-15w) -> 04 SEAMLESS LOOP BRIDGE BACK TO HOOK (6-9w, zero 3-2-1 or Pick A/B quiz))."
         ),
         "long_sections": "THE HEAT / REAL-LIFE MOMENT / VERIFIED PROPHETIC DUA / SUBTLE MEANING / EVERYDAY MIND SCIENCE PT 1 / EVERYDAY MIND SCIENCE PT 2 / COMMON MISTAKE #1 / COMMON MISTAKE #2 / DAILY SHIFT 1 / DAILY SHIFT 2 / 7-DAY RESET / GUIDED 60S PAUSE / CLOSING",
         "short_badge_example": "01 • CALM THE STORM",
@@ -34,7 +34,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Warm, reassuring, practical step-by-step Prophetic habit coaching.\n"
             "- Visual context: Shifting 5-prayer sky (Fajr -> Dhuhr -> Asr -> Maghrib -> Isha) with mosque & palm silhouette reflected in calm water, showing the verified Amiri Arabic calligraphy card + glowing step dots.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words so it fits cleanly above the Arabic calligraphy card.\n"
-            "- Rhythm: 40-52s Save-First Storytelling Shorts (68-90 English words total, 5 warm friend-over-tea beats: 01 CURIOSITY HOOK + SAVE/SHARE + STRUGGLE (20-27w) -> [Arabic Dalil] -> 02 MORNING-TO-NIGHT RHYTHM + SUNNAH STORY (15-21w) -> 03 'BUSY NOW? SAVE FIRST' + 1 TINY TONIGHT STEP (15-21w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 BENEFIT SUBSCRIBE + A/B QUIZ CTA starting straight with 'Pick A...' (14-18w))."
+            "- Rhythm: 18-24s Viral Sniper Seamless-Loop Shorts (34-46 English words total across 4 tight Grade 4-5 beats: 01 EMOTIONAL PAIN HOOK (7-12w, zero save begging) -> [4-8s Arabic] -> 02 LIVED SHIFT (8-13w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-15w) -> 04 SEAMLESS LOOP BRIDGE BACK TO HOOK (6-9w, zero 3-2-1 or Pick A/B quiz))."
         ),
         "long_sections": "REFLECT / THE MODERN STRUGGLE / THE VERIFIED SUNNAH / EVERYDAY BRAIN SCIENCE PT 1 / WHY WILLPOWER FAILS / BRAIN SCIENCE PT 2 / STEP 1 / STEP 2 / STEP 3 / COMMON MISTAKE / 7-DAY CHALLENGE / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • REFLECT",
@@ -47,7 +47,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Friendly, bright, crisp visual explainer—feels like a warm storybook lesson anyone from teen to adult enjoys sharing.\n"
             "- Visual context: Pastel sky-blue 3D layered paper-cutout diorama with curling wall calendar, open 3D paper book, layered emerald paper hills, Islamic arch medallion.\n"
             "- Headline rule: Keep every `visual_headline` bold and <= 4 words (renders as crisp cutout display text at top).\n"
-            "- Rhythm: 40-52s Save-First Storytelling Shorts (68-90 English words total, 5 warm friend-over-tea beats: 01 CURIOSITY HOOK + SAVE/SHARE + STRUGGLE (20-27w) -> [Arabic Dalil] -> 02 MORNING-TO-NIGHT RHYTHM + SUNNAH STORY (15-21w) -> 03 'BUSY NOW? SAVE FIRST' + 1 TINY STEP (15-21w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 BENEFIT SUBSCRIBE + A/B QUIZ CTA starting straight with 'Pick A...' (14-18w))."
+            "- Rhythm: 18-24s Viral Sniper Seamless-Loop Shorts (34-46 English words total across 4 tight Grade 4-5 beats: 01 EMOTIONAL PAIN HOOK (7-12w, zero save begging) -> [4-8s Arabic] -> 02 LIVED SHIFT (8-13w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-15w) -> 04 SEAMLESS LOOP BRIDGE (6-9w))."
         ),
         "long_sections": "OPENING STORY / EVERYDAY QUESTION / VERIFIED HADITH / WHY IT MATTERS / BRAIN SCIENCE PT 1 / BRAIN SCIENCE PT 2 / COMMON MISTAKE / PRACTICAL STEP 1 / PRACTICAL STEP 2 / PRACTICAL STEP 3 / WEEKLY RHYTHM / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • STORY",
@@ -60,7 +60,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Deeply serene, intimate, unhurried late-night reflection—every sentence feels like a calm breath of peace.\n"
             "- Visual context: Pitch-black obsidian canvas with a glowing 24k gold voice-reactive radial sunburst visualizer and word-by-word gold Arabic & English karaoke. Real uncut Syaikh Mishary Alafasy Qur'an tilawah plays automatically right after Scene 1!\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words because it displays inside a sleek bottom gold insight pill.\n"
-            "- Rhythm: 42-54s Save-First Storytelling Shorts (64-84 English words total so uncut real Qari tilawah + calm 1.00x storytelling stays under 54s, 5 beats: 01 CURIOSITY HOOK + SAVE/SHARE + STRUGGLE (19-25w) -> [Uncut Qari] -> 02 MORNING-TO-NIGHT RHYTHM + AYAH STORY (14-20w) -> 03 'BUSY NOW? SAVE FIRST' + TINY STEP (14-20w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 BENEFIT SUBSCRIBE + A/B QUIZ CTA starting with 'Pick A...' (13-17w))."
+            "- Rhythm: 18-25s Viral Sniper Seamless-Loop Shorts (32-44 English words total so uncut real Qari tilawah stays <=25s total, 4 crisp beats: 01 EMOTIONAL HOOK (7-11w) -> [Uncut Qari <=9.5s] -> 02 AYAH SHIFT (8-12w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-14w) -> 04 SEAMLESS LOOP BRIDGE (6-8w))."
         ),
         "long_sections": "QUIET PAIN / THE MODERN NOISE / THE AYAH / SUBTLE LINGUISTIC MEANING / CALM MIND SCIENCE PT 1 / HIDDEN NOISE / CALM MIND SCIENCE PT 2 / DAILY ANCHOR 1 / DAILY ANCHOR 2 / LIVING THE VERSE / 7-NIGHT EXPERIMENT / GUIDED BREATH / CLOSING PEACE",
         "short_badge_example": "01 • QUIET PAIN",
@@ -73,7 +73,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Structured, illuminating wisdom mapping—breaks timeless Prophetic frameworks into crystal-clear mental landmarks.\n"
             "- Visual context: Mood-shifting cosmic canvas where luminous particles morph across symbolic shapes (crescent, cave arch, 1/3 balance rings, brain waves).\n"
             "- Headline rule: Keep every `visual_headline` punchy and <= 5 words (renders in bold uppercase at the top).\n"
-            "- Rhythm: 40-52s Save-First Storytelling Shorts (68-90 English words total, 5 warm friend-over-tea beats: 01 FRAMEWORK HOOK + SAVE/SHARE + STRUGGLE (20-27w) -> [Arabic Dalil] -> 02 MORNING-TO-NIGHT RHYTHM + WISDOM UNPACKED (15-21w) -> 03 'BUSY NOW? SAVE FIRST' + TINY STEP (15-21w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 BENEFIT SUBSCRIBE + A/B QUIZ CTA starting straight with 'Pick A...' (14-18w))."
+            "- Rhythm: 18-24s Viral Sniper Seamless-Loop Shorts (34-46 English words total across 4 tight Grade 4-5 beats: 01 FRAMEWORK PAIN HOOK (7-12w) -> [4-8s Arabic] -> 02 WISDOM SHIFT (8-13w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-15w) -> 04 SEAMLESS LOOP BRIDGE (6-9w))."
         ),
         "long_sections": "THE FRAMEWORK / WHY THIS TRAP WINS / THE VERIFIED SOURCE / BRAIN SCIENCE PT 1 / THE MODERN TRAP / BRAIN SCIENCE PT 2 / KEY INSIGHT 1 / KEY INSIGHT 2 / DAILY SHIFT 1 / DAILY SHIFT 2 / 7-DAY AUDIT / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • FRAMEWORK",
@@ -86,7 +86,7 @@ ISLAMIC_FORMAT_PROFILES: dict[str, dict[str, Any]] = {
             "- Tone: Deeply reflective, cinematic storytelling—short poetic spoken lines that paint vivid visual metaphors (needle in the ocean, endless plain, quiet surrender at sunset).\n"
             "- Visual context: Full-bleed atmospheric scenes shifting beat-by-beat with crisp active highlighted storytelling subtitles.\n"
             "- Headline rule: Keep every `visual_headline` <= 5 words.\n"
-            "- Rhythm: 40-52s Save-First Storytelling Shorts (68-90 English words total, 5 warm friend-over-tea beats: 01 VIVID CURIOSITY HOOK + SAVE/SHARE + STRUGGLE (20-27w) -> [Arabic Dalil] -> 02 MORNING-TO-NIGHT RHYTHM + WISDOM UNPACKED (15-21w) -> 03 'BUSY NOW? SAVE FIRST' + TINY STEP (15-21w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 BENEFIT SUBSCRIBE + A/B QUIZ CTA starting straight with 'Pick A...' (14-18w))."
+            "- Rhythm: 18-24s Viral Sniper Seamless-Loop Shorts (34-46 English words total across 4 tight Grade 4-5 beats: 01 EMOTIONAL METAPHOR HOOK (7-12w) -> [4-8s Arabic] -> 02 WISDOM SHIFT (8-13w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-15w) -> 04 SEAMLESS LOOP BRIDGE (6-9w))."
         ),
         "long_sections": "THE METAPHOR / REAL-LIFE STORY / AUTHENTIC SOURCE / SEEING CLEARLY / MINDSET SCIENCE PT 1 / LETTING GO / MINDSET SCIENCE PT 2 / QUIET COURAGE 1 / QUIET COURAGE 2 / DAILY REFLECTION / 7-DAY SHIFT / GUIDED PAUSE / CLOSING",
         "short_badge_example": "01 • METAPHOR",
@@ -150,7 +150,7 @@ def _build_gemini_prompt(idea: TopicIdea, config: dict[str, Any]) -> str:
                     "- Tone: Curious, crisp, awe-inspiring 3D educational science Q&A — immediately answers what happens in the brain/body when practicing Sunnah.\n"
                     "- Visual context: Clean tactile 3D isometric miniature clay diorama scenes in cobalt blue, soft mint, and warm oak studio lighting.\n"
                     "- Headline rule: Keep every `visual_headline` bold and <= 5 words.\n"
-                    "- Rhythm: 40-52s Save-First Storytelling Shorts (68-90 English words total, 5 warm friend-over-tea beats: 01 CURIOSITY QUESTION + SAVE/SHARE + STRUGGLE (19-26w) -> [Arabic Dalil] -> 02 MORNING-TO-NIGHT RHYTHM + WISDOM UNPACKED (15-20w) -> 03 'BUSY NOW? SAVE FIRST' + 3D BODY-BRAIN STEP (15-20w) -> 04 3-2-1 QUIZ PULSE (4-6w) -> 05 GAMIFIED A/B QUIZ CTA starting straight with 'Pick A...' (14-18w))."
+                    "- Rhythm: 18-24s Viral Sniper Seamless-Loop Shorts (34-46 English words total across 4 tight beats: 01 CURIOSITY PAIN HOOK (7-12w) -> [4-8s Arabic] -> 02 BODY-BRAIN SHIFT (8-13w) -> 03 TONIGHT STEP + FIRST-COMMENT TEASE (10-15w) -> 04 SEAMLESS LOOP BRIDGE (6-9w))."
                 ),
                 "long_sections": "THE SCIENCE QUESTION / EVERYDAY MYTH / VERIFIED ISLAMIC SOURCE / BRAIN & BODY SCIENCE PT 1 / BRAIN & BODY SCIENCE PT 2 / COMMON MISTAKE / PRACTICAL PROTOCOL 1 / PRACTICAL PROTOCOL 2 / 7-DAY CHALLENGE / GUIDED REFLECTION / CLOSING",
                 "short_badge_example": "01 • 3D SCIENCE Q&A",
@@ -294,14 +294,14 @@ Return ONLY valid JSON with this exact schema:
   }}
 }}
 
-Strict Studio v25 Save-First Conversational English VO + Quiz DNA:
+Strict Studio v26 18-24s Viral Sniper Seamless-Loop DNA (Cinema-Clean + Auto First Comment):
 - youtube_long.scenes MUST have 12 to 14 distinct rich chapters (~95-115 spoken words per scene, totaling ~1,200 words = 8-11 minutes!). Cover: Open-Loop Hook (first 45s) -> Modern Pain Loop -> Verified Reference -> Subtle Meaning -> Mind Science Pt 1 -> Why Willpower Fails -> Mind Science Pt 2 -> Common Mistake -> Practical Step 1 -> Step 2 -> 7-Day Challenge -> Guided Breath Reflection -> Closing CTA.
-- shorts_reels_tiktok.scenes MUST follow the conversational Save-First English Voiceover DNA (**Curiosity Promise -> Save & Share Jariyah -> Relatable Struggle -> Arabic Dalil -> Morning-to-Night Rhythm & Brain Calm -> "Busy now? Save it first" Practical Step -> A/B Quiz**) across EXACTLY 5 beats totaling 68-90 spoken English words (~40-52s runtime including Arabic recitation; quran_mental_peace uses 64-84 English words so uncut Qari stays <=54s at 1.00x!):
-  * Scene 1 (Curiosity Promise + Save/Share + Struggle, 20-27 words): Open with 1 vivid curiosity hook, naturally invite viewers to save & share it for ongoing reward, and touch the everyday pain point (forbid flat greetings!). Make `visual_headline` a bold 4-7 word Frame-0 curiosity promise that NEVER duplicates `story_acts.hook_kicker`.
-  * Scene 2 (Morning-to-Night Rhythm + Lived Dalil & Calm, 15-21 words): Flow naturally from morning, noon, or night into what the Ayah/Hadith shifts in real life—never echoing raw translation or citation numbers aloud.
-  * Scene 3 (Save-First Friction Remover + 1 Tiny Step, 15-21 words): Speak warmly like a friend ("Busy right now? Save it first—...") and give one tiny action easy enough to try tonight.
-  * Scene 4 (3-2-1 Quiz Pulse, 4-6 words): `"[2-4 word question]? Three, two, one."`
-  * Scene 5 (Benefit Subscribe + Gamified A/B Quiz CTA, 14-18 words): Start DIRECTLY with `"Pick A..."`: `"Pick A, [Option A], Like. Pick B, [Option B], Subscribe for daily peace. Comment A or B!"`
+- shorts_reels_tiktok.title MUST be a scroll-stopping <=48-char Pain-Killer curiosity hook with ZERO parentheses, ZERO citations, and ZERO essay colons.
+- shorts_reels_tiktok.scenes MUST follow the ultra-tight Viral Sniper Loop DNA across EXACTLY 4 beats totaling 32-46 spoken English words (~18-24s total runtime including 4-9s Arabic recitation, zero 9-box clutter, zero quiz tail):
+  * Scene 1 (Visceral Pain Hook, 7-12 words): Name the exact emotional ache in simple Grade 4-5 English in the first 2 seconds (ZERO "Hey friend", ZERO "Save this first", ZERO begging!). Make `visual_headline` a bold 3-5 word hook that NEVER duplicates `story_acts.hook_kicker`.
+  * Scene 2 (Lived Shift, 8-13 words): Unpack what the Ayah/Hadith changes in real life in plain human language — never reading citation numbers aloud.
+  * Scene 3 (Tonight Step + First-Comment Watch-Time Trigger, 10-15 words): One tiny 5-second step for tonight + `"Full words are in the first comment."`
+  * Scene 4 (Seamless Loop Bridge, 6-9 words): Smooth 1-line emotional closer that naturally loops right back into Scene 1's opening ache (FORBID "Three, two, one" and "Pick A/B" quiz tails!).
 - carousel_social.slides MUST have exactly 5 slides (Cover, Verified Source/Citation, Everyday Mind Science, Gentle Daily Step, Save/Share CTA).
 """
 
@@ -544,7 +544,12 @@ def _clean_complete_title(text: str, max_len: int = 78) -> str:
             words_p.pop()
         else:
             break
-    result = " ".join(words_p).rstrip(" ,;:-—–")
+    result = " ".join(words_p).rstrip(" ,;:-—–&")
+    # Clean trailing em-dash + stopword / ampersand artifacts like "Mental &" or "Good Habits—and"
+    while re.search(r"(?:[—–\-&]+\s*(?:and|or|the|your|how|why)?|(?:\s+(?:and|or|the|a|an|for|to|of|in|on|with|your|his|its|mental)))$", result, flags=re.IGNORECASE):
+        if len(result.split()) <= 3:
+            break
+        result = re.sub(r"(?:\s*[—–\-&]+\s*[a-zA-Z']*|\s+[a-zA-Z']+)$", "", result).strip(" ,;:-—–&")
     return result or clean[:max_len].strip()
 
 
@@ -567,8 +572,13 @@ _DANGLING_TAIL_WORDS: frozenset[str] = frozenset({
     "entire", "one", "own", "alone", "could", "might", "would", "should", "must", "may", "long", "five",
     "exact", "mature", "daily", "mental", "emotional", "lasting",
     "beneficial", "pure", "accepted", "natural", "physical", "massive",
-    "pointless", "nervous", "simple", "warm", "bright", "strong", "real", "slow", "4", "60-day",
+    "precise", "whole", "entirely", "fast", "closer",
+    "blood", "pressure", "kind", "slow", "down", "up", "out", "off", "back", "forward", "through",
+    "feels", "feel", "stay", "stays", "turn", "turns", "keep", "keeps", "pull", "pulls", "hits",
 })
+_SUBORD_STARTERS: tuple[str, ...] = (
+    "when ", "while ", "after ", "before ", "if ", "although ", "though ", "because ", "since ", "unless ",
+)
 _QUESTION_STARTERS: tuple[str, ...] = (
     "why ", "what ", "how ", "when ", "where ", "who ", "which ", "ever ",
     "do ", "does ", "did ", "have ", "has ", "can ", "could ", "would ", "will ",
@@ -609,6 +619,9 @@ def _clean_complete_sentence(text: str, max_words: int = 12) -> str:
     if len(words) <= max_words:
         return _finish(cand)
 
+    low_cand = cand.lower()
+    is_subord_lead = low_cand.startswith(_SUBORD_STARTERS)
+
     # Prefer clause breaks at strong punctuation or subordinating conjunctions with `, `
     for pat in (
         r"\s*[—–;:]+\s*",
@@ -620,6 +633,8 @@ def _clean_complete_sentence(text: str, max_words: int = 12) -> str:
         for m in reversed(matches):
             tail_preview = cand[m.end() :]
             if pat == r",\s+":
+                if is_subord_lead:
+                    continue
                 if re.match(r"^[a-zA-Z0-9'-]+,\s+(?:and|or)\b", tail_preview) or re.match(r"^(?:and|or)\b", tail_preview, flags=re.IGNORECASE):
                     continue
             prefix = cand[: m.start()].strip().rstrip(" ,;:-—–")
@@ -627,7 +642,15 @@ def _clean_complete_sentence(text: str, max_words: int = 12) -> str:
             if 5 <= len(pw) <= max_words:
                 last_bare = re.sub(r"[^a-zA-Z0-9']", "", pw[-1]).lower()
                 if last_bare not in _DANGLING_TAIL_WORDS:
-                    return _finish(prefix, force_period=(not prefix.endswith("?")))
+                    keep_q_p = orig_is_q and prefix.lower().startswith(_QUESTION_STARTERS)
+                    return _finish(prefix, force_period=(not keep_q_p and not prefix.endswith("?")))
+
+    if is_subord_lead and "," in cand:
+        # Preserve dependent + main clause after `, ` by trimming redundant adjectives if close, or using main clause
+        after_c = cand.split(",", 1)[1].strip()
+        if 5 <= len(after_c.split()) <= max_words:
+            ac_cap = after_c[0].upper() + after_c[1:]
+            return _finish(ac_cap, force_period=(not orig_is_q))
 
     trimmed = words[:max_words]
     while len(trimmed) > 5:
@@ -771,23 +794,62 @@ def _pain_phrase_from_acts(story_acts: dict[str, Any] | None, dalil: dict[str, A
     return "daily stress"
 
 
-def _build_save_first_s1(
+def _build_viral_sniper_short_title(
+    topic: str,
+    dalil: dict[str, Any] | None = None,
+    story_acts: dict[str, Any] | None = None,
+) -> str:
+    """Turn dense essay topics into crisp <=48-char Pain-Killer curiosity Shorts titles."""
+    clean = re.sub(r"\([^)]*\)", "", str(topic or "")).strip()
+    clean = " ".join(re.sub(r"\.{2,}|…", "", clean).split()).strip(" ,;:-—–")
+    if ":" in clean:
+        left, right = [p.strip() for p in clean.split(":", 1)]
+        low_l = left.lower()
+        generic_prefixes = (
+            "welcome rajab", "rajab is here", "rajab reflection", "rajab to ramadan",
+            "rajab spiritual reset", "the science of", "the 3-month", "the night journey",
+            "prophetic ", "authentic ", "minute wisdom",
+        )
+        if len(right) >= 16 and (any(low_l.startswith(g) for g in generic_prefixes) or "?" in right or len(left) > 36):
+            clean = right
+        elif len(left) >= 18 and (len(left) <= 44 or len(right) < 16):
+            clean = left
+        elif len(right) >= 16:
+            clean = right
+    for sep in ("—and ", " — ", " - "):
+        if len(clean) > 46 and sep in clean:
+            parts = [p.strip(" ,;:-—–") for p in clean.split(sep) if p.strip()]
+            fit_parts = [p for p in parts if 16 <= len(p) <= 48]
+            if fit_parts:
+                clean = fit_parts[0]
+                break
+    res = _clean_complete_title(clean, 48)
+    if len(res) < 12:
+        fallback_h = str((story_acts or {}).get("frame0_headline") or clean).strip()
+        res = _clean_complete_title(fallback_h.title() if fallback_h.isupper() else fallback_h, 48)
+    return res or "Prophetic Calm Reset"
+
+
+def _build_sniper_s1_hook(
     nar_s1: str,
     story_acts: dict[str, Any] | None = None,
     dalil: dict[str, Any] | None = None,
 ) -> str:
-    raw = " ".join(re.sub(r"\.{2,}|…", ".", str(nar_s1 or "")).split()).strip()
-    low = raw.lower()
-    if "save" in low and ("share" in low or "reward" in low) and 18 <= len(raw.split()) <= 31:
-        return raw if raw.endswith((".", "!", "?")) else f"{raw}."
-    pain = _pain_phrase_from_acts(story_acts, dalil)
-    hook_cap = 17 if "?" in raw[:135] else 11
-    hook = _clean_complete_sentence(raw, hook_cap)
-    bridge = "" if hook.endswith("?") or len(hook.split()) > 10 else " Want to know why?"
-    return f"{hook}{bridge} Save this first and share it—for when you're facing {pain}."
+    raw = re.sub(r"\s*Save\s+(?:this\s+first\s+)?and\s+share.*$", "", str(nar_s1 or ""), flags=re.IGNORECASE).strip()
+    raw = re.sub(r"\s*Want to know why\?\s*$", "", raw, flags=re.IGNORECASE).strip()
+    raw = " ".join(re.sub(r"\.{2,}|…", ".", raw).split()).strip()
+    # Strip multi-question dash halves cleanly when >13w so questions keep full subject + '?'
+    if "—" in raw and len(raw.split()) > 13:
+        head_h = raw.split("—", 1)[0].strip().rstrip(",;:-—–")
+        if 6 <= len(head_h.split()) <= 12:
+            raw = head_h + ("?" if head_h.lower().startswith(_QUESTION_STARTERS) else ".")
+    hook = _clean_complete_sentence(raw or "Why does your mind stay loud at night?", 15)
+    if len(hook.split()) <= 5 and not hook.endswith(("?", "!")):
+        hook = f"{hook} Listen closely."
+    return hook
 
 
-def _build_save_first_s2(nar_s2: str, default_s2: str) -> str:
+def _build_sniper_s2_shift(nar_s2: str, default_s2: str) -> str:
     cleaned = re.sub(r"^(?:morning,\s*noon,\s*or\s*night|anytime\s+of\s+day|day\s+or\s+night)[—\-\s:,]+", "", str(nar_s2 or ""), flags=re.IGNORECASE).strip()
     cleaned = re.sub(r"^[A-Za-z0-9\s\'\-:().]+reminds us:\s*", "", cleaned, flags=re.IGNORECASE).strip()
     cleaned = re.sub(
@@ -798,29 +860,65 @@ def _build_save_first_s2(nar_s2: str, default_s2: str) -> str:
     ).strip()
     if not cleaned:
         cleaned = default_s2
-    core = _clean_complete_sentence(cleaned, 16)
+    core = _clean_complete_sentence(cleaned, 15)
+    if len(core.split()) < 6 and default_s2:
+        core = _clean_complete_sentence(default_s2, 15)
     for kw in ("sit down", "breath"):
         if kw in default_s2.lower() and kw not in core.lower():
-            core = _clean_complete_sentence(default_s2, 16)
+            core = _clean_complete_sentence(default_s2, 15)
             break
-    low_core = core.lower()
-    if low_core.startswith(("morning", "anytime", "whenever")) and len(core.split()) >= 14:
-        return _clean_complete_sentence(core, 22)
-    return f"Morning, noon, or night—{_lowercase_leading_word(core)}"
+    return core
+
+
+def _build_sniper_s3_comment_cta(nar_s3: str, story_acts: dict[str, Any] | None = None) -> str:
+    raw = re.sub(r"^busy(?:\s+right)?\s+now\?\s*save(?:\s+it)?\s+first[—\-\s:,]+", "", str(nar_s3 or ""), flags=re.IGNORECASE).strip()
+    raw = re.sub(r"\bsave\s+(?:this|it)\s+first[.,;:\-\s]*", "", raw, flags=re.IGNORECASE).strip()
+    raw = re.sub(r"\s*Full\s+(?:words|text)\s+(?:are\s+)?in\s+(?:the\s+)?first\s+comment\.?", "", raw, flags=re.IGNORECASE).strip()
+    raw = " ".join(re.sub(r"\.{2,}|…", ".", raw).split()).strip()
+    acts_d = story_acts if isinstance(story_acts, dict) else {}
+    lesson = str(acts_d.get("core_lesson") or "").replace(" & ", " and ").strip()
+    if lesson and 6 <= len(lesson.split()) <= 12:
+        core = lesson if lesson.endswith((".", "!", "?")) else f"{lesson}."
+    else:
+        core = _clean_complete_sentence(raw or "Try this quiet five-second reset tonight.", 11)
+    core = core[0].upper() + core[1:]
+    return f"{core} Full text in the first comment."
+
+
+def _build_sniper_s4_loop_bridge(
+    nar_s4: str = "",
+    story_acts: dict[str, Any] | None = None,
+    dalil: dict[str, Any] | None = None,
+) -> str:
+    raw = " ".join(re.sub(r"\.{2,}|…", ".", str(nar_s4 or "")).split()).strip()
+    low = raw.lower()
+    if (
+        raw
+        and 5 <= len(raw.split()) <= 9
+        and "three" not in low
+        and "pick a" not in low
+        and "don't rush" not in low
+        and "comment" not in low
+    ):
+        return _clean_complete_sentence(raw, 9)
+    pain = _pain_phrase_from_acts(story_acts, dalil)
+    return f"Come back whenever you face {pain}."
+
+
+def _build_save_first_s1(
+    nar_s1: str,
+    story_acts: dict[str, Any] | None = None,
+    dalil: dict[str, Any] | None = None,
+) -> str:
+    return _build_sniper_s1_hook(nar_s1, story_acts=story_acts, dalil=dalil)
+
+
+def _build_save_first_s2(nar_s2: str, default_s2: str) -> str:
+    return _build_sniper_s2_shift(nar_s2, default_s2=default_s2)
 
 
 def _build_save_first_s3(nar_s3: str, s3_cap: int = 22) -> str:
-    raw = re.sub(r"^busy(?:\s+right)?\s+now\?\s*save(?:\s+it)?\s+first[—\-\s:,]+", "", str(nar_s3 or ""), flags=re.IGNORECASE).strip()
-    raw = " ".join(re.sub(r"\.{2,}|…", ".", raw).split()).strip()
-    low = raw.lower()
-    if "save" in low and 14 <= len(raw.split()) <= s3_cap:
-        return raw if raw.endswith((".", "!", "?")) else f"{raw}."
-    core = _clean_complete_sentence(raw or "Start one calm habit tonight so your mind settles fast.", 15)
-    out = f"Busy right now? Save it first—{_lowercase_leading_word(core)}"
-    if len(out.split()) > s3_cap:
-        core = _clean_complete_sentence(core, 12)
-        out = f"Busy right now? Save it first—{_lowercase_leading_word(core)}"
-    return out
+    return _build_sniper_s3_comment_cta(nar_s3)
 
 
 def _tighten_shorts_narration(
@@ -830,77 +928,51 @@ def _tighten_shorts_narration(
     pillar_id: str = "",
     story_acts: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Enforce Studio v25 Save-First conversational storytelling Shorts cadence (68-92w + Quiz retained)."""
-    if not isinstance(scenes, list) or len(scenes) < 5:
+    """Enforce Studio v26 18-24s Viral Sniper Seamless-Loop cadence (4 scenes, 32-52w, zero quiz tail)."""
+    if not isinstance(scenes, list) or len(scenes) < 4:
         return scenes
     if pillar_id and pillar_id not in _ISLAMIC_PILLARS_ALL:
         return scenes
 
-    s3_cap = 20 if pillar_id == "quran_mental_peace" else 22
-    q_raw = _readable_ab_text(ab_choice.get("question") or "Which choice feels right?")
-    q_clean = (q_raw[0].upper() + q_raw[1:]).rstrip(".!?") + "?"
-    opt_a = _readable_ab_text(ab_choice.get("option_a") or "the calm habit").rstrip(".!?")
-    opt_b = _readable_ab_text(ab_choice.get("option_b") or "quiet focus").rstrip(".!?")
     default_s2 = str((story_acts or {}).get("scene2_story") or (dalil or {}).get("translation") or "Sincere habits calm your heart.")
-
+    base_scenes = [dict(s) if isinstance(s, dict) else s for s in scenes[:4]]
     out: list[dict[str, Any]] = []
-    for idx, sc in enumerate(scenes):
+    for idx, sc in enumerate(base_scenes):
         if not isinstance(sc, dict):
             out.append(sc)
             continue
         item = dict(sc)
         nar = " ".join(str(item.get("narration") or "").split()).strip()
         if idx == 0:
-            item["narration"] = _build_save_first_s1(nar, story_acts=story_acts, dalil=dalil)
+            item["narration"] = _build_sniper_s1_hook(nar, story_acts=story_acts, dalil=dalil)
         elif idx == 1:
-            item["narration"] = _build_save_first_s2(nar, default_s2=default_s2)
+            item["narration"] = _build_sniper_s2_shift(nar, default_s2=default_s2)
         elif idx == 2:
-            item["narration"] = _build_save_first_s3(nar, s3_cap=s3_cap)
+            item["narration"] = _build_sniper_s3_comment_cta(nar, story_acts=story_acts)
         elif idx == 3:
-            words4 = nar.split()
-            if len(words4) > 7 or "three" not in nar.lower() or "..." in nar or "don't rush" in nar.lower():
-                item["narration"] = f"{q_clean} Three, two, one."
-            else:
-                item["narration"] = nar
-        elif idx == 4:
-            words5 = nar.split()
-            if (
-                not nar.lower().lstrip().startswith("pick a")
-                or "subscribe" not in nar.lower()
-                or "comment a or b" not in nar.lower()
-                or len(words5) > 20
-                or "..." in nar
-            ):
-                item["narration"] = f"Pick A, {opt_a}, Like. Pick B, {opt_b}, Subscribe for daily peace. Comment A or B!"
-            else:
-                item["narration"] = nar
+            item["scene_no"] = 4
+            item["badge"] = "04 • LOOP"
+            item["visual_headline"] = "FULL TEXT IN COMMENT"
+            item["narration"] = _build_sniper_s4_loop_bridge(nar, story_acts=story_acts, dalil=dalil)
         out.append(item)
 
-    if len(out) >= 5:
-        max_total_words = 84 if pillar_id == "quran_mental_peace" else 92
+    if len(out) == 4:
+        max_total_words = 48 if pillar_id == "quran_mental_peace" else 52
 
         def _tot_words() -> int:
-            return sum(len(str(x.get("narration") or "").split()) for x in out[:5] if isinstance(x, dict))
+            return sum(len(str(x.get("narration") or "").split()) for x in out if isinstance(x, dict))
 
-        if isinstance(out[4], dict) and _tot_words() > max_total_words:
-            out[4]["narration"] = f"Pick A, {opt_a}, Like. Pick B, {opt_b}, Subscribe for peace. Comment A or B!"
-        if isinstance(out[4], dict) and _tot_words() > max_total_words:
-            out[4]["narration"] = f"Pick A, {opt_a}, Like. Pick B, {opt_b}, Subscribe. Comment A or B!"
-        if isinstance(out[2], dict) and _tot_words() > max_total_words:
-            s3_cur = str(out[2].get("narration") or "")
-            core3 = s3_cur.split("—", 1)[1] if "—" in s3_cur else s3_cur
-            core3_trim = _clean_complete_sentence(core3, 10)
-            out[2]["narration"] = f"Busy now? Save it first—{_lowercase_leading_word(core3_trim)}"
         if isinstance(out[1], dict) and _tot_words() > max_total_words:
             s2_cur = str(out[1].get("narration") or "")
-            core2 = s2_cur.split("—", 1)[1] if "—" in s2_cur else s2_cur
-            trimmed_s2 = _clean_complete_sentence(core2, 11)
+            trimmed_s2 = _clean_complete_sentence(s2_cur, 12)
             if not any(k in s2_cur.lower() and k not in trimmed_s2.lower() for k in ("sit down", "breath")):
-                out[1]["narration"] = f"Morning, noon, or night—{_lowercase_leading_word(trimmed_s2)}"
+                out[1]["narration"] = trimmed_s2
+        if isinstance(out[2], dict) and _tot_words() > max_total_words:
+            s3_cur = str(out[2].get("narration") or "")
+            core3 = re.sub(r"\s*Full (?:words|text) (?:are )?in (?:the )?first comment\.?", "", s3_cur, flags=re.IGNORECASE).strip()
+            out[2]["narration"] = f"{core3} Full text in first comment." if core3 else "Full text in first comment."
         if isinstance(out[0], dict) and _tot_words() > max_total_words:
-            hook_trim = _clean_complete_sentence(str(scenes[0].get("narration") or ""), 11)
-            pain = _pain_phrase_from_acts(story_acts, dalil)
-            out[0]["narration"] = f"{hook_trim} Save and share this—for when you're facing {pain}."
+            out[0]["narration"] = _clean_complete_sentence(str(out[0].get("narration") or ""), 12)
     return out
 
 
@@ -1909,11 +1981,11 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                 "scenes": long_scenes_fb,
             },
             "shorts_reels_tiktok": {
-                "title": _clean_complete_title(topic, 74),
+                "title": _build_viral_sniper_short_title(topic, dalil=dalil, story_acts=resolved_acts),
                 "hook_text": _clean_complete_title(topic, 38).upper(),
-                "caption_yt_shorts": f"{idea.hook}\nReference: {citation}\n{cta_soc} {' '.join(hashtags_list[:4])} #Shorts",
-                "caption_tiktok": f"{idea.hook}\nSource: {citation} — {cta_soc} {' '.join(hashtags_list[:5])}",
-                "caption_ig_reels": f"{idea.hook}\n\n\"{translation}\"\n— {citation}\n\n{cta_soc}\n\n{' '.join(hashtags_list[:5])}",
+                "caption_yt_shorts": f"{idea.hook}\nFull Arabic + meaning pinned in the first comment ({citation}). {' '.join(hashtags_list[:4])} #Shorts",
+                "caption_tiktok": f"{idea.hook}\nFull Dua in first comment ({citation}). {' '.join(hashtags_list[:5])}",
+                "caption_ig_reels": f"{idea.hook}\n\n\"{translation}\"\n— {citation}\n\nFull text pinned in comments.\n\n{' '.join(hashtags_list[:5])}",
                 "hashtags": hashtags_list,
                 "scenes": _tighten_shorts_narration(
                     [
@@ -1921,14 +1993,14 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                             "scene_no": 1,
                             "badge": "01 • HOOK",
                             "visual_headline": resolved_acts["frame0_headline"],
-                            "narration": _build_save_first_s1(idea.hook, story_acts=resolved_acts, dalil=dalil),
+                            "narration": _build_sniper_s1_hook(idea.hook, story_acts=resolved_acts, dalil=dalil),
                             "visual_prompt": "Vertical serene twilight sky and crescent over calm water, strictly NO faces, NO text",
                         },
                         {
                             "scene_no": 2,
                             "badge": "02 • WISDOM",
                             "visual_headline": citation,
-                            "narration": _build_save_first_s2(
+                            "narration": _build_sniper_s2_shift(
                                 str(resolved_acts.get("scene2_story") or _clean_dalil_scene2_text(translation)),
                                 default_s2=str(resolved_acts.get("scene2_story") or _clean_dalil_scene2_text(translation)),
                             ),
@@ -1936,26 +2008,20 @@ def _build_english_fallback(idea: TopicIdea, config: dict[str, Any]) -> dict[str
                         },
                         {
                             "scene_no": 3,
-                            "badge": "03 • BRAIN SCIENCE",
+                            "badge": "03 • PRACTICE",
                             "visual_headline": "Why Your Mind Calms Fast",
-                            "narration": _build_save_first_s3(
+                            "narration": _build_sniper_s3_comment_cta(
                                 str(resolved_acts.get("scene3_action") or _clean_angle_scene3_text(idea.angle)),
+                                story_acts=resolved_acts,
                             ),
                             "visual_prompt": "Vertical golden particles flowing into peaceful concentric ripples, strictly NO faces, NO text",
                         },
                         {
                             "scene_no": 4,
-                            "badge": "04 • YOUR TURN",
-                            "visual_headline": ab["countdown_text"],
-                            "narration": f"{(_readable_ab_text(ab['question'])[:1].upper() + _readable_ab_text(ab['question'])[1:])} Three, two, one.",
-                            "visual_prompt": "Vertical glowing stopwatch ring above tranquil water, strictly NO faces, NO text",
-                        },
-                        {
-                            "scene_no": 5,
-                            "badge": "05 • PICK A OR B",
-                            "visual_headline": f"A OR B? • {ab['option_a']}",
-                            "narration": f"Pick A, {_readable_ab_text(ab['option_a'])}, Like. Pick B, {_readable_ab_text(ab['option_b'])}, Subscribe for daily peace. Comment A or B!",
-                            "visual_prompt": "Vertical starry night sky reflecting softly in tranquil pool, strictly NO faces, NO text",
+                            "badge": "04 • LOOP",
+                            "visual_headline": "FULL TEXT IN COMMENT",
+                            "narration": _build_sniper_s4_loop_bridge("", story_acts=resolved_acts, dalil=dalil),
+                            "visual_prompt": "Vertical serene twilight crescent over calm reflective water matching opening shot, strictly NO faces, NO text",
                         },
                     ],
                     ab,
@@ -2623,7 +2689,15 @@ def generate_content_blueprint(
             yt_l["alt_titles"] = [_clean_complete_title(str(t), 85) for t in yt_l["alt_titles"] if str(t).strip()]
     if isinstance(blueprint.get("shorts_reels_tiktok"), dict):
         sh_b = blueprint["shorts_reels_tiktok"]
-        sh_b["title"] = _clean_complete_title(str(sh_b.get("title") or idea.topic), 74)
+        sh_b["title"] = (
+            _build_viral_sniper_short_title(
+                str(sh_b.get("title") or idea.topic),
+                dalil=getattr(idea, "dalil", None) if isinstance(getattr(idea, "dalil", None), dict) else None,
+                story_acts=blueprint.get("story_acts") if isinstance(blueprint.get("story_acts"), dict) else None,
+            )
+            if active_pillar in _ISLAMIC_PILLARS_ALL
+            else _clean_complete_title(str(sh_b.get("title") or idea.topic), 74)
+        )
 
     blueprint["meta"] = {
         "topic": idea.topic,

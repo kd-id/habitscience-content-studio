@@ -478,6 +478,34 @@ def publish_instagram_reels_direct(video_path: Path | None, caption: str, publis
         return {"handled": True, "status": "FAILED", "external_id": "", "url": "", "notes": f"IG Reels error: {exc}"}
 
 
+def post_instagram_first_comment(media_id: str, comment_text: str, timeout_sec: int = 25) -> dict[str, Any]:
+    """Post a pinned-style educational prayer/dalil first comment on a freshly published IG Reel."""
+    clean_id = str(media_id or "").strip()
+    clean_msg = str(comment_text or "").strip()[:2200]
+    token = os.getenv("META_ACCESS_TOKEN", "").strip()
+    if not clean_id or not clean_msg:
+        return {"ok": False, "status": "SKIPPED", "comment_id": "", "notes": "media_id atau comment_text kosong."}
+    if not token:
+        return {"ok": False, "status": "PENDING_AUTH", "comment_id": "", "notes": "META_ACCESS_TOKEN belum diset."}
+    try:
+        resp = requests.post(
+            f"{META_GRAPH_BASE}/{clean_id}/comments",
+            data={"message": clean_msg, "access_token": token},
+            timeout=timeout_sec,
+        )
+        if not resp.ok:
+            return {
+                "ok": False,
+                "status": "FAILED",
+                "comment_id": "",
+                "notes": f"IG first comment gagal ({resp.status_code}): {resp.text[:220]}",
+            }
+        cid = str(resp.json().get("id", ""))
+        return {"ok": True, "status": "POSTED", "comment_id": cid, "notes": f"IG first comment posted (id={cid})."}
+    except Exception as exc:
+        return {"ok": False, "status": "FAILED", "comment_id": "", "notes": f"IG first comment error: {exc}"}
+
+
 # ---------------------------------------------------------------------------
 # 2. Instagram Carousel — 5 Slides via Connected FB Page CDN Bridge
 # ---------------------------------------------------------------------------

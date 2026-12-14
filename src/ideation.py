@@ -1619,6 +1619,29 @@ def _is_seasonal_topic_title(title: str) -> bool:
     return False
 
 
+def _viral_painkiller_priority_score(item: dict[str, Any]) -> int:
+    """Rank evergreen topics by viral Shorts proof (Anxiety/Overthinking, Anger/Self-Control, Sleep/Fajr, short Arabic)."""
+    dalil = item.get("dalil") if isinstance(item.get("dalil"), dict) else {}
+    blob = " ".join([
+        str(item.get("topic") or ""),
+        str(item.get("angle") or ""),
+        str(item.get("hook") or ""),
+        " ".join(str(k) for k in (item.get("keywords") or [])),
+        str(dalil.get("translation") or ""),
+    ]).lower()
+    score = 0
+    if any(k in blob for k in ("anxiety", "worry", "overthinking", "forgotten", "restless", "darkness", "lonely", "grief", "hardship", "heavy")):
+        score += 32
+    if any(k in blob for k in ("anger", "angry", "strength", "silence", "sit down", "temper", "forgiv")):
+        score += 28
+    if any(k in blob for k in ("fajr", "sleep", "isha", "night", "tahajjud", "2 am", "sujood", "wudu", "burnout")):
+        score += 22
+    ar_words = len(str(dalil.get("arabic") or "").split())
+    if 2 <= ar_words <= 12:
+        score += 10
+    return score
+
+
 def _pick_from_pillar_bank(
     pillar: dict[str, str],
     used_slugs: set[str],
@@ -1642,13 +1665,19 @@ def _pick_from_pillar_bank(
     unused_in_bank = [
         item for item in eligible_in_bank if not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)
     ]
+    evergreen_ranked = [
+        item for _, item in sorted(
+            [(idx, it) for idx, it in enumerate(unused_in_bank) if not it.get("season")],
+            key=lambda pair: (-_viral_painkiller_priority_score(pair[1]), pair[0]),
+        )
+    ]
 
     if active_seasons and not last_was_seasonal:
         chosen = next((item for item in unused_in_bank if str(item.get("season") or "").lower() in active_seasons), None)
         if chosen is None:
-            chosen = next((item for item in unused_in_bank if not item.get("season")), None)
+            chosen = evergreen_ranked[0] if evergreen_ranked else None
     else:
-        chosen = next((item for item in unused_in_bank if not item.get("season")), None)
+        chosen = evergreen_ranked[0] if evergreen_ranked else None
         if chosen is None and active_seasons:
             chosen = next((item for item in unused_in_bank if str(item.get("season") or "").lower() in active_seasons), None)
 
@@ -1662,12 +1691,18 @@ def _pick_from_pillar_bank(
             if (not item.get("season") or str(item.get("season") or "").lower() in active_seasons)
             and not _is_near_duplicate_topic(item["topic"], prev_topics, used_slugs)
         ]
+        other_evergreen_ranked = [
+            item for _, item in sorted(
+                [(idx, it) for idx, it in enumerate(all_other_unused) if not it.get("season")],
+                key=lambda pair: (-_viral_painkiller_priority_score(pair[1]), pair[0]),
+            )
+        ]
         if active_seasons and not last_was_seasonal:
             chosen = next((item for item in all_other_unused if str(item.get("season") or "").lower() in active_seasons), None)
             if chosen is None:
-                chosen = next((item for item in all_other_unused if not item.get("season")), None)
+                chosen = other_evergreen_ranked[0] if other_evergreen_ranked else None
         else:
-            chosen = next((item for item in all_other_unused if not item.get("season")), None)
+            chosen = other_evergreen_ranked[0] if other_evergreen_ranked else None
             if chosen is None and active_seasons:
                 chosen = next((item for item in all_other_unused if str(item.get("season") or "").lower() in active_seasons), None)
         if chosen is None and all_other_unused:

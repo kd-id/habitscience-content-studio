@@ -23,7 +23,7 @@ branding:
 
 visual:
   style: "islamic_luminous"
-  interactive_2d_host: true
+  interactive_2d_host: false
   cinematic_full_bleed: true
   # Hide heavy lower-third when full-bleed art is active so animated captions shine unobstructed
   minimal_chapter_overlay: true
@@ -70,15 +70,16 @@ voiceover:
   voice_long: "en-US-BrianMultilingualNeural"
   voice_shorts: "en-US-AndrewNeural"
   rate_long: "-10%"
-  rate_shorts: "-10%"
+  rate_shorts: "-6%"
   pitch: "-1Hz"
   # Authentic Arabic Voiceover & Real Qur'an Qari Tilawah (100% Free!)
   arabic_recitation: true
   quran_reciter: "Alafasy_128kbps"
   quran_reciter_label: "Mishary Rashid Alafasy"
-  max_qari_short_sec: 20.0
+  max_qari_short_sec: 9.5
   arabic_tts_voice: "ar-SA-HamedNeural"
   arabic_tts_rate: "-8%"
+  arabic_tts_rate_shorts: "+4%"
 
 video:
   # Saved Visual Style Presets (ubah engine_mode atau kirim --visual-style <nama>):
@@ -123,8 +124,8 @@ video:
     height: 1920
     fps: 30
     burn_subtitles: true
-    max_duration_sec: 58
-    padding_after_audio_sec: 0.45
+    max_duration_sec: 28
+    padding_after_audio_sec: 0.16
 
 platforms:
   youtube_long:
@@ -173,13 +174,14 @@ publishing:
     # Studio v21 Multi-Slot Global + US Prime Time Queue (UTC):
     # YouTube Shorts 3 slots/day: 12:00 UTC (19:00 WIB / 07:00 EST), 16:00 UTC (23:00 WIB / 11:00 EST), 21:00 UTC (04:00 WIB / 16:00 EST)
     # YouTube Long 2x/week: Wednesday (2) & Sunday (6) at 15:00 UTC (22:00 WIB / 10:00 EST)
-    youtube_shorts_prime_hours_utc: [12, 16, 21]
+    youtube_shorts_prime_hours_utc: [12]
     youtube_long_hour_utc: 15
     youtube_long_weekdays: [2, 6]
     youtube_long_min_gap_days: 3
     max_long_queue_days: 3
+    pause_youtube_long: true
     youtube_shorts_hour_utc: 12
-    us_prime_hours_utc: [12, 16, 21]
+    us_prime_hours_utc: [13]
 
 comment_bot:
   enabled: true

@@ -303,8 +303,8 @@ def resolve_dalil_arabic_audio(
     qari_id = str(vo_cfg.get("quran_reciter", DEFAULT_QARI_ID)).strip() or DEFAULT_QARI_ID
     qari_label = str(vo_cfg.get("quran_reciter_label", DEFAULT_QARI_LABEL)).strip() or DEFAULT_QARI_LABEL
     ar_voice = str(vo_cfg.get("arabic_tts_voice", DEFAULT_ARABIC_TTS_VOICE)).strip() or DEFAULT_ARABIC_TTS_VOICE
-    ar_rate = str(vo_cfg.get("arabic_tts_rate", "-8%")).strip() or "-8%"
-    max_qari_short_sec = float(vo_cfg.get("max_qari_short_sec", 20.0))
+    ar_rate = str(vo_cfg.get("arabic_tts_rate_shorts", "+4%") if is_short else vo_cfg.get("arabic_tts_rate", "-8%")).strip() or ("+4%" if is_short else "-8%")
+    max_qari_short_sec = float(vo_cfg.get("max_qari_short_sec", 9.5))
 
     parsed_q = parse_quran_citation(citation)
     if parsed_q is not None and not is_excerpt:

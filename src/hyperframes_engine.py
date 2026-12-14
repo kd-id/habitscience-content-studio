@@ -412,16 +412,23 @@ def _compute_four_act_bounds(
         ar_end = round(total * 0.44, 3)
 
     rem = max(total - ar_end, 3.0)
-    climax_start = round(ar_end + rem * (0.48 if is_short else 0.66), 3)
-    if is_short and len(scenes) >= 5:
-        penult_s = float(scenes[-2].get("start", 0))
-        if ar_end + 1.5 <= penult_s <= total - 4.5:
-            climax_start = round(penult_s, 3)
-    elif len(scenes) >= 3:
-        last_sc = scenes[-1]
-        ls = float(last_sc.get("start", 0))
-        if ar_end + 2.0 <= ls <= total - 2.4:
-            climax_start = round(ls, 3)
+    if is_short and len(scenes) <= 4:
+        climax_start = round(ar_end + rem * 0.72, 3)
+        if len(scenes) == 4:
+            s3_loop_s = float(scenes[3].get("start", 0))
+            if ar_end + 1.2 <= s3_loop_s <= total - 1.0:
+                climax_start = round(s3_loop_s, 3)
+    else:
+        climax_start = round(ar_end + rem * (0.48 if is_short else 0.66), 3)
+        if is_short and len(scenes) >= 5:
+            penult_s = float(scenes[-2].get("start", 0))
+            if ar_end + 1.5 <= penult_s <= total - 4.5:
+                climax_start = round(penult_s, 3)
+        elif len(scenes) >= 3:
+            last_sc = scenes[-1]
+            ls = float(last_sc.get("start", 0))
+            if ar_end + 2.0 <= ls <= total - 2.4:
+                climax_start = round(ls, 3)
 
     act4_dur = max(round(total - climax_start, 3), 0.5)
     cta_split = round(climax_start + act4_dur * 0.30, 3)
@@ -506,6 +513,20 @@ def _compute_four_act_bounds(
         if td is not None:
             cta_d_start = round(max(cta_c_start + 0.65, min(td, total - 0.60)), 3)
 
+    s3_comment_start = round(ar_end + (climax_start - ar_end) * 0.45, 3)
+    if is_short and len(scenes) >= 3:
+        sc2_s = float(scenes[2].get("start", 0))
+        if ar_end + 0.5 <= sc2_s <= climax_start - 0.8:
+            s3_comment_start = round(sc2_s, 3)
+    if is_short and captions:
+        for cap in captions:
+            c_st = float(cap.get("start", 0))
+            if (ar_end + 0.35) <= c_st <= (climax_start - 0.65):
+                c_txt = " ".join(str(w.get("w", "")).lower() for w in (cap.get("words") or []))
+                if "comment" in c_txt or "pinned" in c_txt:
+                    s3_comment_start = round(max(ar_end + 0.35, min(c_st - 0.10, climax_start - 0.75)), 3)
+                    break
+
     return {
         "act1_start": 0.0,
         "act1_dur": max(round(ar_start, 3), 0.5),
@@ -515,6 +536,7 @@ def _compute_four_act_bounds(
         "act3_dur": max(round(climax_start - ar_end, 3), 0.5),
         "act4_start": round(climax_start, 3),
         "act4_dur": act4_dur,
+        "s3_comment_start": s3_comment_start,
         "cta_split": cta_split,
         "cnt3_t": cnt3_t,
         "cnt2_t": cnt2_t,
@@ -535,8 +557,8 @@ def _build_act1_markup(
     story_acts: dict[str, Any] | None = None,
     dalil: dict[str, Any] | None = None,
 ) -> str:
-    """Studio v25: Shorts open into 3-Stage Beat-Synced Pop-Up Motion Graphics (Curiosity -> Save/Share -> Struggle);
-    Long keeps full-bleed atmospheric editorial layout."""
+    """Studio v26: Shorts open directly into full-screen cinema-clean hook artwork with an upper micro-kicker,
+    leaving dead-center free for giant kinetic captions; Long keeps atmospheric editorial layout."""
     bg_layer = (
         '<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap>'
         '<img id="act1ArtImg" class="cinema-bg-img" src="assets/act1.jpg" alt="Act 1 cinematic scene" data-layout-allow-overflow data-layout-allow-overlap /></div>'
@@ -545,63 +567,12 @@ def _build_act1_markup(
         else ""
     )
     if is_short:
-        acts_d = story_acts if isinstance(story_acts, dict) else {}
-        dalil_d = dalil if isinstance(dalil, dict) else {}
-        stat_txt = str(acts_d.get("stat_badge") or "CALM CLARITY RECLAIMED").replace("->", "→").strip()
-        chips = _build_v25_struggle_chips(acts_d, dalil_d)
-        chip_svgs = (
-            '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M20 4 L9 20 H18 L15 32 L27 16 H18 Z" fill="currentColor"/></svg>',
-            '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M5 18 Q11 8 18 18 T31 18" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M8 26 Q14 19 20 26 T30 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
-            '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><circle cx="18" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M18 11 V19 L23 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>',
-        )
-        chips_html = "\n".join(
-            f'<div id="v25Chip{ci + 1}" class="v25-chip" style="border-color:{ccol};" data-layout-allow-overlap>'
-            f'<span class="v25-chip-ic" style="color:{ccol};">{chip_svgs[ci]}</span>'
-            f'<span class="v25-chip-txt">{_esc(clbl)}</span></div>'
-            for ci, (clbl, ccol) in enumerate(chips[:3])
-        )
         return f"""
       {bg_layer}
-      <div class="act-inner act1-v25 fullbleed-layout">
-        <div class="v25-top-kicker">{_esc(kicker)} • {_esc(citation)}</div>
-        <h1 class="hero-title hero-v25">{_esc(title)}</h1>
-        <div id="v25Act1PopupStage" class="v25-pop-stage" data-layout-allow-overlap>
-          <!-- Beat 1A: Curiosity Question Promise -->
-          <div id="v25Pop1A" class="v25-pop-card-wrap" data-layout-allow-overlap>
-            <div class="v25-q-badge" data-layout-allow-overlap>?</div>
-            <div class="v25-pop-card" data-layout-allow-overlap>
-              <div class="v25-pop-eyebrow">WAIT — WANT TO KNOW WHY?</div>
-              <div class="v25-pop-main">{_esc(stat_txt)}</div>
-            </div>
-          </div>
-          <!-- Beat 1B: Save First + Share = Ongoing Reward -->
-          <div id="v25Pop1B" class="v25-pop-card-wrap" data-layout-allow-overlap>
-            <div id="v25SaveCard1" class="v25-action-tile v25-tile-gold" data-layout-allow-overlap>
-              <div class="v25-tile-ic" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M10 6 H30 A2 2 0 0 1 32 8 V35 L20 27 L8 35 V8 A2 2 0 0 1 10 6 Z" fill="#0B1220"/></svg>
-              </div>
-              <div class="v25-tile-copy">
-                <div class="v25-tile-title">1. SAVE THIS VIDEO FIRST</div>
-                <div class="v25-tile-sub">KEEP IT HANDY FOR TOUGH MOMENTS</div>
-              </div>
-            </div>
-            <div id="v25ShareCard1" class="v25-action-tile v25-tile-dark" data-layout-allow-overlap>
-              <div class="v25-tile-ic v25-ic-mint" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M35 6 L5 19 L15 23 L29 12 L19 26 L29 33 Z" fill="#34D399"/></svg>
-              </div>
-              <div class="v25-tile-copy">
-                <div class="v25-tile-title v25-txt-white">2. SHARE = ONGOING REWARD</div>
-                <div class="v25-tile-sub v25-txt-mint">HELP A FRIEND &amp; EARN SADAQAH JARIYAH</div>
-              </div>
-            </div>
-          </div>
-          <!-- Beat 1C: 3 Staggered Struggle Pop Chips -->
-          <div id="v25Pop1C" class="v25-pop-card-wrap" data-layout-allow-overlap>
-            <div class="v25-struggle-hdr" data-layout-allow-overlap>FOR WHEN YOU'RE FACING...</div>
-            <div class="v25-chips-col" data-layout-allow-overlap>
-              {chips_html}
-            </div>
-          </div>
+      <div class="act-inner act1-v26 fullbleed-layout" data-layout-allow-overlap>
+        <div class="v26-act1-top" data-layout-allow-overlap>
+          <div class="v26-kicker-pill">{_esc(kicker)} • {_esc(citation)}</div>
+          <h1 class="v26-hook-title">{_esc(title)}</h1>
         </div>
       </div>"""
 
@@ -706,60 +677,14 @@ def _build_act3_markup(
     s_txt = stat_badge.replace("->", "→")
 
     if is_short:
-        rhythm_cards = (
-            ("v25Rhy1", "MORNING", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M7 27 H33" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round"/><path d="M12 27 A8 8 0 0 1 28 27" fill="#FACC15"/><path d="M20 10 V14 M11 14 L14 17 M29 14 L26 17" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/></svg>'),
-            ("v25Rhy2", "NOON", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#FACC15"/><path d="M20 5 V9 M20 31 V35 M5 20 H9 M31 20 H35 M10 10 L13 13 M27 27 L30 30 M30 10 L27 13 M13 27 L10 30" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/></svg>'),
-            ("v25Rhy3", "EVENING", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M7 26 H33" stroke="#FDBA74" stroke-width="3.2" stroke-linecap="round"/><path d="M12 26 A8 8 0 0 1 28 26" fill="#FB923C"/><path d="M10 32 H30" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round"/></svg>'),
-            ("v25Rhy4", "NIGHT", '<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M24 10 A10 10 0 1 0 31 27 A8 8 0 1 1 24 10 Z" fill="#FDE68A"/><circle cx="28" cy="14" r="2.2" fill="#FFFFFF"/></svg>'),
-        )
-        rhythm_html = "\n".join(
-            f'<div id="{rid}" class="v25-rhy-chip" data-layout-allow-overlap>{ricon}<span>{rlbl}</span></div>'
-            for rid, rlbl, ricon in rhythm_cards
-        )
         return f"""
-      <div id="v25Act3StageWrap" class="v25-act3-wrap" data-layout-allow-overlap>
-        <!-- Phase 3A: Daily Rhythm Pops (Morning -> Noon -> Evening -> Night) + 3D Concept Graphic -->
-        <div id="v25Phase3A" class="act-inner v25-phase3" data-layout-allow-overlap>
-          <div class="act3-eyebrow">PROPHETIC BRAIN SCIENCE • {_esc(citation)}</div>
+      <div class="act-inner act3-v26 fullbleed-layout" data-layout-allow-overlap>
+        <div class="v26-act3-top" data-layout-allow-overlap>
+          <div class="act3-eyebrow">{_esc(citation)}</div>
           <h2 class="act3-heading">{_esc(headline)}</h2>
-          <div class="v25-rhy-row" data-layout-allow-overlap>
-            {rhythm_html}
-          </div>
-          {mg_html}
-          <div class="v25-reward-pill" data-layout-allow-overlap>✓ {_esc(a_txt)}</div>
         </div>
-        <!-- Phase 3B: Save-First Practical Pop-Up Deck -->
-        <div id="v25Phase3B" class="act-inner v25-phase3" data-layout-allow-overlap>
-          <div class="act3-eyebrow">BUSY RIGHT NOW? TRY THIS TONIGHT</div>
-          <div class="v25-deck-col" data-layout-allow-overlap>
-            <div id="v25SaveCardA" class="v25-action-tile v25-tile-gold" data-layout-allow-overlap>
-              <div class="v25-tile-ic" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M10 6 H30 A2 2 0 0 1 32 8 V35 L20 27 L8 35 V8 A2 2 0 0 1 10 6 Z" fill="#0B1220"/></svg>
-              </div>
-              <div class="v25-tile-copy">
-                <div class="v25-tile-title">1. BUSY NOW? SAVE IT FIRST</div>
-                <div class="v25-tile-sub">NO PEN NEEDED — BOOKMARK FOR TONIGHT</div>
-              </div>
-            </div>
-            <div id="v25SaveCardB" class="v25-action-tile v25-tile-emerald" data-layout-allow-overlap>
-              <div class="v25-tile-ic v25-ic-mint" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="38" height="38"><circle cx="20" cy="20" r="15" fill="none" stroke="#34D399" stroke-width="3.2"/><path d="M13 20 L18 25 L28 15" fill="none" stroke="#34D399" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </div>
-              <div class="v25-tile-copy">
-                <div class="v25-tile-title v25-txt-white">2. TONIGHT'S 1 TINY STEP</div>
-                <div class="v25-tile-sub v25-txt-mint">{_esc(a_txt)}</div>
-              </div>
-            </div>
-            <div id="v25SaveCardC" class="v25-action-tile v25-tile-dark" data-layout-allow-overlap>
-              <div class="v25-tile-ic v25-ic-gold" aria-hidden="true">
-                <svg viewBox="0 0 40 40" width="38" height="38"><path d="M35 6 L5 19 L15 23 L29 12 L19 26 L29 33 Z" fill="#FACC15"/></svg>
-              </div>
-              <div class="v25-tile-copy">
-                <div class="v25-tile-title v25-txt-white">3. SHARE PEACE TO FRIENDS</div>
-                <div class="v25-tile-sub v25-txt-gold">{_esc(s_txt)}</div>
-              </div>
-            </div>
-          </div>
+        <div class="v26-mg-upper" data-layout-allow-overlap>
+          {mg_html}
         </div>
       </div>"""
 
@@ -862,7 +787,8 @@ def _build_act4_markup(
     channel_handle: str,
     ab_choice: dict[str, str],
 ) -> str:
-    """Studio v21: Shorts use 4-stage gamified A/B CTA (`contohDNA.mp4`); Long keeps calm editorial lesson card."""
+    """Studio v26: Shorts close into an infinite seamless-loop visual bridge pointing to the pinned First Comment;
+    Long keeps calm editorial lesson card."""
     if not is_short:
         return f"""
       <div class="act-inner">
@@ -873,89 +799,14 @@ def _build_act4_markup(
         </div>
       </div>"""
 
-    q_txt = str(ab_choice.get("question") or "WHICH CHOICE TODAY?")
-    opt_a = str(ab_choice.get("option_a") or "CALM SUNNAH")
-    opt_b = str(ab_choice.get("option_b") or "QUIET FOCUS")
-    countdown_txt = str(ab_choice.get("countdown_text") or "DON'T RUSH...")
-    confetti_specs = (
-        ("dc1", "16%", "22%", "#FACC15", "-18deg"),
-        ("dc2", "27%", "16%", "#34D399", "24deg"),
-        ("dc3", "74%", "18%", "#38BDF8", "-28deg"),
-        ("dc4", "84%", "25%", "#F4C95D", "34deg"),
-        ("dc5", "18%", "39%", "#34D399", "14deg"),
-        ("dc6", "82%", "37%", "#FACC15", "-20deg"),
-    )
-    confetti_html = "".join(
-        f'<div class="dna-conf {cls}" style="left:{lf};top:{tp};background:{col};transform:rotate({rot});" data-layout-allow-overlap></div>'
-        for cls, lf, tp, col, rot in confetti_specs
-    )
-
+    loop_hint = str(ab_choice.get("option_a") or core_lesson or "READ FULL PRAYER BELOW").strip()
+    if len(loop_hint) > 46:
+        loop_hint = loop_hint[:43].rsplit(" ", 1)[0].strip()
     return f"""
-      <div id="dnaCtaStage" class="dna-stage-stack" data-layout-allow-overlap>
-        <!-- Stage 4A: 3-2-1 Countdown Hold -->
-        <div id="dnaStageA" class="dna-stage" data-layout-allow-overlap>
-          <div class="dna-icon-ring" data-layout-allow-overlap>
-            <div class="dna-icon-card" style="background:#FB7185;" data-layout-allow-overlap>
-              <svg viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
-                <circle cx="32" cy="35" r="18" fill="none" stroke="#0B1220" stroke-width="5"/>
-                <rect x="25" y="9" width="14" height="6" rx="2" fill="#0B1220"/>
-                <line x1="32" y1="35" x2="32" y2="23" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round"/>
-                <line x1="32" y1="35" x2="41" y2="35" stroke="#0B1220" stroke-width="4.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </div>
-          <div class="dna-head" data-layout-allow-overlap>{_esc(countdown_txt)}</div>
-          <div class="dna-cnt-wrap" data-layout-allow-overlap>
-            <div id="dnaCnt3" class="dna-cnt-num" data-layout-allow-overlap>3</div>
-            <div id="dnaCnt2" class="dna-cnt-num" data-layout-allow-overlap>2</div>
-            <div id="dnaCnt1" class="dna-cnt-num" data-layout-allow-overlap>1</div>
-          </div>
-        </div>
-
-        <!-- Stage 4B: Choose A -> Tap Like -->
-        <div id="dnaStageB" class="dna-stage" data-layout-allow-overlap>
-          <div class="dna-yt-pill" data-layout-allow-overlap>
-            <span class="dna-yt-dot">👍</span> LIKE &nbsp;|&nbsp; 👎
-          </div>
-          <div class="dna-ab-card card-a card-float-a" data-layout-allow-overlap>
-            <div class="dna-ab-k">A.</div>
-            <div class="dna-ab-v">{_esc(opt_a)}</div>
-          </div>
-          <div class="dna-head" data-layout-allow-overlap>PICK A?<br><span class="dna-hi-gold">TAP LIKE!</span></div>
-        </div>
-
-        <!-- Stage 4C: Choose B -> Subscribe -->
-        <div id="dnaStageC" class="dna-stage" data-layout-allow-overlap>
-          <div class="dna-yt-pill" data-layout-allow-overlap>
-            🔔 <span class="dna-sub-hi">SUBSCRIBE</span> ✓
-          </div>
-          <div class="dna-ab-card card-b card-float-b" data-layout-allow-overlap>
-            <div class="dna-ab-k">B.</div>
-            <div class="dna-ab-v">{_esc(opt_b)}</div>
-          </div>
-          <div class="dna-head" data-layout-allow-overlap>PICK B?<br><span class="dna-hi-mint">SUBSCRIBE!</span></div>
-        </div>
-
-        <!-- Stage 4D: Dual Card A vs B + Comment Trigger -->
-        <div id="dnaStageD" class="dna-stage" data-layout-allow-overlap>
-          {confetti_html}
-          <div class="dna-icon-ring" data-layout-allow-overlap>
-            <div class="dna-icon-card" style="background:#FFFFFF;" data-layout-allow-overlap>
-              <div class="dna-qmark">?</div>
-            </div>
-          </div>
-          <div class="dna-head" data-layout-allow-overlap>{_esc(q_txt)}</div>
-          <div class="dna-ab-row" data-layout-allow-overlap>
-            <div class="dna-ab-card card-a" data-layout-allow-overlap>
-              <div class="dna-ab-k">A.</div>
-              <div class="dna-ab-v">{_esc(opt_a)}</div>
-            </div>
-            <div class="dna-ab-card card-b" data-layout-allow-overlap>
-              <div class="dna-ab-k">B.</div>
-              <div class="dna-ab-v">{_esc(opt_b)}</div>
-            </div>
-          </div>
-          <div class="dna-comment-pill" data-layout-allow-overlap>COMMENT A OR B! • {_esc(channel_handle)}</div>
+      <div id="v26LoopStage" class="act-inner v26-loop-stage fullbleed-layout" data-layout-allow-overlap>
+        <div id="v26LoopPill" class="v26-loop-pill" data-layout-allow-overlap>
+          <span class="v26-loop-ic">↻</span>
+          <span class="v26-loop-txt">{_esc(loop_hint)}</span>
         </div>
       </div>"""
 
@@ -976,7 +827,7 @@ def build_hyperframes_project(
     act3_art_path: Path | None = None,
     channel_handle: str = "@HabitSains",
     vo_wav_path: Path | None = None,
-    enable_2d_host: bool = True,
+    enable_2d_host: bool = False,
     arabic_word_timings: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Scaffold a self-contained, offline-safe HyperFrames v0.10.4 project directory."""
@@ -1053,7 +904,7 @@ def build_hyperframes_project(
 
     th = _theme_tokens(mode)
     bounds = _compute_four_act_bounds(total_dur, arabic_window, scenes, is_short=is_short, captions=captions)
-    v25_t = _extract_v25_popup_timeline(bounds, scenes, captions) if is_short else {}
+    v25_t: dict[str, Any] = {}
 
     host_poses = (
         resolve_host_pose_timeline(
@@ -1222,8 +1073,11 @@ def build_hyperframes_project(
         else:
             inner_html = _esc(" ".join(str(w.get("w", "")).strip() for w in raw_words))
 
+        cap_pos = ""
+        if is_short:
+            cap_pos = " cap-center" if st < float(bounds["act3_start"]) else " cap-lower"
         cap_clips.append(
-            f'      <div id="cap_{c_idx}" class="clip cap-clip" data-start="{st:.3f}" data-duration="{dur:.3f}" data-track-index="4">'
+            f'      <div id="cap_{c_idx}" class="clip cap-clip{cap_pos}" data-start="{st:.3f}" data-duration="{dur:.3f}" data-track-index="4">'
             f'<div class="cap-pill">{inner_html}</div></div>'
         )
     captions_html = "\n".join(cap_clips)
@@ -1234,92 +1088,35 @@ def build_hyperframes_project(
         else ""
     )
 
-    sub_start = 0.0
-    sub_dur = 0.0
-    sub_toast_html = ""
-    if is_short and bounds["act3_dur"] >= 3.0:
-        s3_anchor = float(v25_t.get("s3_t", bounds["act3_start"] + bounds["act3_dur"] * 0.50))
-        sub_start = round(min(s3_anchor + 0.85, bounds["act4_start"] - 1.15), 3)
-        sub_start = round(max(sub_start, bounds["act3_start"] + 0.85), 3)
-        sub_dur = round(min(2.65, max(bounds["act4_start"] - sub_start - 0.12, 1.0)), 3)
-        sub_toast_html = (
-            f'    <!-- STUDIO v22.2: NON-OVERLAPPING VISUAL SUBSCRIBE TOAST (ACT 3) -->\n'
-            f'    <div id="subToastClip" class="clip sub-toast-clip" data-start="{sub_start:.3f}" data-duration="{sub_dur:.3f}" data-track-index="6" data-layout-allow-overlap>\n'
-            f'      <div id="subToastInner" class="sub-toast-inner" data-layout-allow-overlap>'
-            f'<span class="sub-toast-dot"></span><span>SUBSCRIBE • DAILY SUNNAH</span></div>\n'
+    fc_start = 0.0
+    fc_dur = 0.0
+    first_comment_html = ""
+    if is_short:
+        fc_start = round(
+            max(
+                float(bounds["act3_start"]) + 0.35,
+                min(float(bounds.get("s3_comment_start", float(bounds["act3_start"]) + 1.0)), float(bounds["total"]) - 1.1),
+            ),
+            3,
+        )
+        fc_dur = round(max(float(bounds["total"]) - fc_start - 0.08, 1.0), 3)
+        first_comment_html = (
+            f'    <!-- STUDIO v26: WATCH-TIME MULTIPLIER PINNED FIRST-COMMENT PILL -->\n'
+            f'    <div id="firstCommentClip" class="clip first-comment-clip" data-start="{fc_start:.3f}" data-duration="{fc_dur:.3f}" data-track-index="6" data-layout-allow-overlap>\n'
+            f'      <div id="firstCommentInner" class="first-comment-pill" data-layout-allow-overlap>'
+            f'<span class="fc-badge">💬 PINNED</span>'
+            f'<span class="fc-txt">Full Arabic + Prayer in First Comment</span>'
+            f'<span class="fc-arrow">↓</span></div>\n'
             f'    </div>'
         )
 
     cover_flash_html = ""
     beat_bar_html = ""
     dalil_steps_html = ""
-    if is_short:
-        cov_dur = float(v25_t.get("cover_dur", 0.88))
-        cov_fade_t = round(max(cov_dur - 0.16, 0.36), 3)
-        cov_l1, cov_l2 = _split_cover_headline(title_txt)
-        cov_badge = _cover_side_badge(story_acts, dalil)
-        cov_center = (
-            '<img class="art-img" src="assets/act1.jpg" alt="Poster visual" />'
-            if has_art
-            else (
-                '<svg viewBox="0 0 120 120" width="220" height="220" aria-hidden="true">'
-                '<circle cx="60" cy="60" r="48" fill="none" stroke="#FDE68A" stroke-width="3" stroke-dasharray="8 8"/>'
-                '<path d="M68 28 A26 26 0 1 0 86 72 A21 21 0 1 1 68 28 Z" fill="#FACC15"/>'
-                '<circle cx="78" cy="40" r="5" fill="#FDE68A"/></svg>'
-            )
-        )
-        cover_flash_html = f"""
-    <!-- STUDIO v25: READABLE FRAME-0 POSTER COVER ({cov_dur:.2f}s) -->
-    <div id="coverFlashClip" class="clip cover-flash-clip" data-start="0.000" data-duration="{cov_dur:.3f}" data-track-index="7" data-layout-allow-overlap>
-      <div id="coverFlashInner" class="cover-flash-inner" data-layout-allow-overlap>
-        <div class="cover-top-row">
-          <div class="cover-kicker">{_esc(kicker)}</div>
-          <div class="cover-save-tag">SAVE!</div>
-        </div>
-        <div class="cover-head-wrap">
-          <div class="cover-h1">{_esc(cov_l1)}</div>
-          <div class="cover-ribbon-row">
-            <div class="cover-ribbon">{_esc(cov_l2)}</div>
-            <div class="cover-stamp">{cov_badge}</div>
-          </div>
-        </div>
-        <div class="cover-art-ring">{cov_center}</div>
-        <div class="cover-foot">
-          <div class="cover-payoff"><span>Read, save &amp; share —</span><span class="cover-payoff-hi">peace that lasts</span></div>
-          <div class="cover-brand">{_esc(channel_handle)} • PROPHETIC HABITS</div>
-        </div>
-      </div>
-    </div>"""
-        beat_bar_html = """
-    <!-- STUDIO v25: DYNAMIC TOP BEAT BAR & ANIMATED GOLD UNDERLINE -->
-    <div id="v25BeatBar" class="v25-beat-bar" data-layout-allow-overlap>
-      <div id="v25BeatBarInner" class="v25-beat-bar-inner" data-layout-allow-overlap>
-        <div class="v25-beat-pill" data-layout-allow-overlap>
-          <span id="v25Lbl1" class="v25-beat-lbl" data-layout-allow-overlap>1. CURIOSITY SECRET</span>
-          <span id="v25Lbl2" class="v25-beat-lbl" data-layout-allow-overlap>2. SAVE &amp; SHARE REWARD</span>
-          <span id="v25Lbl3" class="v25-beat-lbl" data-layout-allow-overlap>3. WHENEVER STRESS HITS</span>
-          <span id="v25Lbl4" class="v25-beat-lbl" data-layout-allow-overlap>4. PROPHETIC DALIL (ARABIC)</span>
-          <span id="v25Lbl5" class="v25-beat-lbl" data-layout-allow-overlap>5. MORNING • NOON • NIGHT</span>
-          <span id="v25Lbl6" class="v25-beat-lbl" data-layout-allow-overlap>6. SAVE FIRST &amp; TRY TONIGHT</span>
-        </div>
-        <div id="v25BeatLine" class="v25-beat-line" data-layout-allow-overlap></div>
-      </div>
-    </div>"""
-        dalil_steps_html = (
-            '<div class="v25-dalil-steps">'
-            '<span class="v25-ds v25-ds-on">1 • LISTEN</span>'
-            '<span class="v25-ds-sep"></span>'
-            '<span class="v25-ds">2 • MEANING</span>'
-            '<span class="v25-ds-sep"></span>'
-            '<span class="v25-ds">3 • PRACTICE</span>'
-            '</div>'
-        )
-    else:
-        cov_fade_t = 0.42
-    stepper_1 = _build_v24_stepper_html(1) if is_short else ""
-    stepper_2 = _build_v24_stepper_html(2) if is_short else ""
-    stepper_3 = _build_v24_stepper_html(3) if is_short else ""
-    stepper_4 = _build_v24_stepper_html(4) if is_short else ""
+    stepper_1 = ""
+    stepper_2 = ""
+    stepper_3 = ""
+    stepper_4 = ""
 
     gsap_tag = '<script src="assets/gsap.min.js"></script>' if (assets_dir / "gsap.min.js").exists() else '<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>'
 
@@ -1978,28 +1775,93 @@ def build_hyperframes_project(
       font-size: 28px; font-weight: 800; color: var(--accent); letter-spacing: 1.2px;
     }}
 
-    /* Synced Subtitles inside 80% Title-Safe Zone (Side-by-Side next to 2D Host on Shorts) */
+    /* Synced Subtitles inside 80% Title-Safe Zone (Dead-Center Hook + Lower Act 3/4 on Studio v26 Shorts) */
     .cap-clip {{
       position: absolute; left: {422 if (is_short and has_host_2d) else pad_x}px; right: {48 if (is_short and has_host_2d) else pad_x}px; bottom: {cap_bottom}px;
       z-index: 8; display: flex; justify-content: {'flex-start' if (is_short and has_host_2d) else 'center'}; pointer-events: none;
     }}
-    /* Studio v22.2: Act 3 Non-Overlapping Visual Subscribe Toast */
-    .sub-toast-clip {{
-      position: absolute; left: {422 if (is_short and has_host_2d) else pad_x}px; right: {48 if (is_short and has_host_2d) else pad_x}px;
-      bottom: {416 if has_host_2d else 360}px;
-      z-index: 9; display: flex; justify-content: {'flex-start' if has_host_2d else 'center'}; pointer-events: none;
+    .cap-clip.cap-center {{
+      left: {pad_x}px; right: {pad_x}px; top: 46%; bottom: auto; transform: translateY(-50%);
+      display: flex; justify-content: center;
     }}
-    .sub-toast-inner {{
+    .cap-clip.cap-lower {{
+      left: {pad_x}px; right: {pad_x}px; bottom: 450px; top: auto;
+      display: flex; justify-content: center;
+    }}
+    .cap-clip.cap-center .cap-pill {{
+      font-size: 54px; font-weight: 900; line-height: 1.15; letter-spacing: 0.4px;
+      padding: 18px 34px; border-radius: 26px;
+      background: rgba(5, 9, 18, 0.90); border: 2px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      max-width: {width - pad_x * 2}px; text-align: center;
+    }}
+    .cap-clip.cap-lower .cap-pill {{
+      font-size: 46px; font-weight: 900; line-height: 1.18; letter-spacing: 0.3px;
+      padding: 14px 28px; border-radius: 22px;
+      background: rgba(5, 9, 18, 0.90); border: 2px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68);
+      max-width: {width - pad_x * 2}px; text-align: center;
+    }}
+    /* Studio v26: Cinema-Clean Upper Hook, Upper-Third Concept Stage & Infinite Loop Pill */
+    .act1-v26, .act3-v26, .v26-loop-stage {{
+      justify-content: flex-start !important; align-items: center;
+      padding: 146px {pad_x}px 0 {pad_x}px !important;
+    }}
+    .v26-act1-top, .v26-act3-top {{
+      width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+    }}
+    .v26-kicker-pill {{
+      display: inline-block; padding: 10px 26px; border-radius: 999px;
+      background: rgba(5, 9, 18, 0.90); border: 2px solid rgba(250, 204, 21, 0.65);
+      color: #FDE68A; font-size: 24px; font-weight: 900; letter-spacing: 1.8px;
+    }}
+    .v26-hook-title {{
+      margin: 0; padding: 14px 26px; border-radius: 20px;
+      background: rgba(5, 9, 18, 0.84); color: #FFFFFF;
+      font-size: 44px; font-weight: 900; line-height: 1.18;
+      max-width: {width - pad_x * 2}px; text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+    }}
+    .act3-v26 .act3-heading {{
+      margin: 0; padding: 10px 22px; border-radius: 18px;
+      background: rgba(5, 9, 18, 0.84); color: #FFFFFF;
+      font-size: 40px !important; line-height: 1.18 !important;
+    }}
+    .v26-mg-upper {{
+      width: 100%; margin-top: 16px; display: flex; justify-content: center;
+    }}
+    .v26-loop-stage {{
+      padding-top: 280px !important;
+    }}
+    .v26-loop-pill {{
+      display: inline-flex; align-items: center; gap: 16px;
+      padding: 20px 36px; border-radius: 999px;
+      background: rgba(5, 9, 18, 0.92); border: 3px solid #FACC15;
+      color: #FFFFFF; font-size: 32px; font-weight: 900; letter-spacing: 1.0px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      max-width: {width - pad_x * 2}px; text-align: center;
+    }}
+    .v26-loop-ic {{
+      color: #FACC15; font-size: 38px; font-weight: 900; line-height: 1;
+    }}
+    /* Studio v26: Watch-Time Multiplier Pinned First-Comment Pill */
+    .first-comment-clip {{
+      position: absolute; left: {pad_x}px; right: {pad_x}px; bottom: 295px;
+      z-index: 9; display: flex; justify-content: center; pointer-events: none;
+    }}
+    .first-comment-pill {{
       display: inline-flex; align-items: center; gap: 14px;
       padding: 14px 26px; border-radius: 999px;
-      background: #0F172A; border: 3px solid #FACC15; color: #FFFFFF;
-      font-size: 28px; font-weight: 900; letter-spacing: 1.4px;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.62);
+      background: rgba(5, 9, 18, 0.92); border: 2px solid #FACC15; color: #FFFFFF;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.74);
     }}
-    .sub-toast-dot {{
-      width: 18px; height: 18px; border-radius: 50%;
-      background: #EF4444; box-shadow: 0 0 12px rgba(239,68,68,0.85); flex-shrink: 0;
+    .fc-badge {{
+      padding: 5px 14px; border-radius: 999px;
+      background: #FACC15; color: #0B1220;
+      font-size: 22px; font-weight: 900; letter-spacing: 1.2px; flex-shrink: 0;
     }}
+    .fc-txt {{ font-size: 25px; font-weight: 800; color: #FFFFFF; }}
+    .fc-arrow {{ font-size: 28px; font-weight: 900; color: #FACC15; flex-shrink: 0; }}
   </style>
 </head>
 <body>
@@ -2043,10 +1905,10 @@ def build_hyperframes_project(
       {act3_html}
     </div>
 
-    <!-- ACT 4: CORE LESSON CLIMAX / VIRAL GAMIFIED A-B CTA -->
+    <!-- ACT 4: CORE LESSON CLIMAX (LONG) / INFINITE SEAMLESS LOOP BRIDGE (SHORTS) -->
     <div id="act4" class="clip act-host" data-start="{bounds['act4_start']:.3f}" data-duration="{bounds['act4_dur']:.3f}" data-track-index="3">
       {stepper_4}
-      {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act4ArtImg" class="cinema-bg-img" src="assets/act3.jpg" alt="Act 4 finale backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if has_act3_art else ''}
+      {('<div class="cinema-bg-wrap" data-layout-allow-overflow data-layout-allow-overlap><img id="act4ArtImg" class="cinema-bg-img" src="' + ('assets/act1.jpg' if is_short else 'assets/act3.jpg') + '" alt="Act 4 finale backdrop" data-layout-allow-overflow data-layout-allow-overlap /></div><div class="cinema-scrim-deep" data-layout-allow-overlap></div>') if (has_art if is_short else has_act3_art) else ''}
       {act4_html}
     </div>
 
@@ -2055,11 +1917,7 @@ def build_hyperframes_project(
 
 {host_stage_html}
 
-{sub_toast_html}
-
-{cover_flash_html}
-
-{beat_bar_html}
+{first_comment_html}
 
     <!-- AUDIO TRACK -->
 {audio_tag}
@@ -2098,7 +1956,7 @@ def build_hyperframes_project(
       tl.fromTo("#act1 .act-inner", {{ opacity: 0, y: 28 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }}, A1S);
     }}
     if (document.getElementById("act1ArtImg")) {{
-      tl.fromTo("#act1ArtImg", {{ scale: 1.22, x: -36, y: 18, rotation: -1.3 }}, {{ scale: 1.07, x: 26, y: -14, rotation: 0.9, duration: Math.max(A1D - 0.05, 1.0), ease: "sine.inOut" }}, A1S);
+      tl.fromTo("#act1ArtImg", {{ scale: 1.24, x: -36, y: 18, rotation: -1.3 }}, {{ scale: 1.07, x: 26, y: -14, rotation: 0.9, duration: Math.max(A1D - 0.05, 1.0), ease: "sine.inOut" }}, A1S);
     }}
     // Act 2: Slow Reverent Vertical Crane-Up
     if (document.getElementById("act2ArtImg")) {{
@@ -2108,9 +1966,13 @@ def build_hyperframes_project(
     if (document.getElementById("act3ArtImg")) {{
       tl.fromTo("#act3ArtImg", {{ scale: 1.14, x: 42, y: -12, rotation: 0.9 }}, {{ scale: 1.24, x: -40, y: 14, rotation: -0.8, duration: Math.max(A3D - 0.05, 1.0), ease: "sine.inOut" }}, A3S);
     }}
-    // Act 4: Wide Hero Pull-Back Reveal
+    // Act 4: Shorts seamless match-cut zoom back to Frame-0 act1.jpg pose; Long keeps wide pull-back
     if (document.getElementById("act4ArtImg")) {{
-      tl.fromTo("#act4ArtImg", {{ scale: 1.22, y: -14 }}, {{ scale: 1.05, y: 10, duration: Math.max(A4D - 0.05, 1.0), ease: "power1.out" }}, A4S);
+      if (IS_SHORT) {{
+        tl.fromTo("#act4ArtImg", {{ scale: 1.08, x: 18, y: -10, rotation: 0.8 }}, {{ scale: 1.24, x: -36, y: 18, rotation: -1.3, duration: Math.max(A4D - 0.02, 0.8), ease: "sine.inOut" }}, A4S);
+      }} else {{
+        tl.fromTo("#act4ArtImg", {{ scale: 1.22, y: -14 }}, {{ scale: 1.05, y: 10, duration: Math.max(A4D - 0.05, 1.0), ease: "power1.out" }}, A4S);
+      }}
     }}
     if (document.getElementById("p4Octagram")) {{
       tl.to("#p4Octagram", {{ rotation: 60, duration: A1D, ease: "none", transformOrigin: "50% 50%" }}, A1S);
@@ -2140,121 +2002,19 @@ def build_hyperframes_project(
     }}
     {mg_gsap_js}
 
-    // Act 4 Core Lesson payoff (Long) or Studio v21 4-Stage Gamified A/B DNA (Shorts)
+    // Act 4 Core Lesson payoff (Long) or Studio v26 Seamless Loop Bridge (Shorts)
     if (document.getElementById("climaxCard")) {{
       tl.fromTo("#climaxCard", {{ opacity: 0, scale: 0.92, y: 24 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.60, ease: "back.out(1.2)" }}, A4S);
     }}
-    if (document.getElementById("dnaCtaStage")) {{
-      const CTA_SPLIT = {bounds['cta_split']:.3f};
-      const S_A = A4S;
-      const S_B = CTA_SPLIT;
-      const REM_CTA = Math.max(A4S + A4D - CTA_SPLIT, 1.8);
-      const S_C = Math.max(S_B + 0.60, Math.min({bounds['cta_c_start']:.3f}, A4S + A4D - 1.20));
-      const S_D = Math.max(S_C + 0.60, Math.min({bounds['cta_d_start']:.3f}, A4S + A4D - 0.55));
-      const CNT3_T = Math.max(S_A, Math.min({bounds['cnt3_t']:.3f}, S_B - 0.50));
-      const CNT2_T = Math.max(CNT3_T + 0.15, Math.min({bounds['cnt2_t']:.3f}, S_B - 0.30));
-      const CNT1_T = Math.max(CNT2_T + 0.15, Math.min({bounds['cnt1_t']:.3f}, S_B - 0.12));
-
-      tl.set(["#dnaStageA", "#dnaStageB", "#dnaStageC", "#dnaStageD"], {{ opacity: 0 }}, 0);
-      tl.set(["#dnaCnt3", "#dnaCnt2", "#dnaCnt1"], {{ opacity: 0 }}, 0);
-
-      // 4A: Countdown 3-2-1 ("DON'T RUSH!") synced to spoken "Three, two, one"
-      tl.set("#dnaStageA", {{ opacity: 1 }}, S_A);
-      tl.fromTo("#dnaStageA", {{ y: 22 }}, {{ y: 0, duration: 0.35, ease: "back.out(1.4)" }}, S_A);
-      tl.set("#dnaCnt3", {{ opacity: 1 }}, CNT3_T);
-      tl.fromTo("#dnaCnt3", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, CNT3_T);
-      tl.set("#dnaCnt3", {{ opacity: 0 }}, CNT2_T);
-      tl.set("#dnaCnt2", {{ opacity: 1 }}, CNT2_T);
-      tl.fromTo("#dnaCnt2", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, CNT2_T);
-      tl.set("#dnaCnt2", {{ opacity: 0 }}, CNT1_T);
-      tl.set("#dnaCnt1", {{ opacity: 1 }}, CNT1_T);
-      tl.fromTo("#dnaCnt1", {{ scale: 0.65 }}, {{ scale: 1.05, duration: 0.25, ease: "back.out(2)" }}, CNT1_T);
-
-      // 4B: Option A = Tap Like
-      tl.set("#dnaStageA", {{ opacity: 0 }}, S_B);
-      tl.set("#dnaStageB", {{ opacity: 1 }}, S_B);
-      tl.fromTo("#dnaStageB .dna-ab-card", {{ scale: 0.72, rotation: -6 }}, {{ scale: 1.0, rotation: -2, duration: 0.35, ease: "back.out(1.8)" }}, S_B);
-
-      // 4C: Option B = Subscribe
-      tl.set("#dnaStageB", {{ opacity: 0 }}, S_C);
-      tl.set("#dnaStageC", {{ opacity: 1 }}, S_C);
-      tl.fromTo("#dnaStageC .dna-ab-card", {{ scale: 0.72, rotation: 6 }}, {{ scale: 1.0, rotation: 2, duration: 0.35, ease: "back.out(1.8)" }}, S_C);
-
-      // 4D: Dual Cards A vs B + Deterministic Confetti Burst + Seamless Loop Settle
-      tl.set("#dnaStageC", {{ opacity: 0 }}, S_D);
-      tl.set("#dnaStageD", {{ opacity: 1 }}, S_D);
-      tl.fromTo("#dnaStageD .dna-ab-card", {{ y: 36, scale: 0.80 }}, {{ y: 0, scale: 1.0, duration: 0.36, stagger: 0.08, ease: "back.out(1.7)" }}, S_D);
-      tl.fromTo("#dnaStageD .dna-conf", {{ y: 40, scale: 0.4, opacity: 0 }}, {{ y: -26, scale: 1.15, opacity: 1, duration: 0.48, stagger: 0.04, ease: "power2.out" }}, S_D);
-      const LOOP_T = Math.max(S_D + 0.45, TOT - 0.26);
-      tl.to("#dnaStageD .dna-comment-pill", {{ scale: 1.04, duration: 0.22, ease: "power2.inOut" }}, LOOP_T);
+    if (document.getElementById("v26LoopPill")) {{
+      tl.fromTo("#v26LoopPill", {{ scale: 0.90, y: 18 }}, {{ scale: 1.0, y: 0, duration: 0.34, ease: "back.out(1.5)" }}, A4S);
+      tl.to("#v26LoopPill", {{ scale: 1.04, duration: 0.24, ease: "sine.inOut" }}, Math.max(A4S + 0.40, TOT - 0.32));
     }}
-
-    if (document.getElementById("subToastInner")) {{
-      const SUB_S = {sub_start:.3f}, SUB_D = {sub_dur:.3f};
-      tl.fromTo("#subToastInner", {{ y: 22, scale: 0.88 }}, {{ y: 0, scale: 1.0, duration: 0.30, ease: "back.out(1.6)" }}, SUB_S);
-      tl.to("#subToastInner", {{ scale: 1.04, duration: 0.24, ease: "sine.inOut" }}, +(SUB_S + SUB_D * 0.48).toFixed(3));
-      tl.to("#subToastInner", {{ scale: 1.0, duration: 0.24, ease: "sine.inOut" }}, +(SUB_S + SUB_D * 0.65).toFixed(3));
-    }}
-
-    if (document.getElementById("coverFlashInner")) {{
-      tl.set("#coverFlashClip .cover-ribbon", {{ rotation: -1.4 }}, 0);
-      tl.set("#coverFlashClip .cover-stamp", {{ rotation: 6 }}, 0);
-      tl.fromTo("#coverFlashInner", {{ opacity: 1, y: 0, scale: 1.0 }}, {{ opacity: 0, y: -22, scale: 1.04, duration: 0.15, ease: "power2.in" }}, {cov_fade_t:.3f});
-    }}
-
-    // Studio v25: Stateless Deterministic Beat-Synced Pop-Up Choreography
-    const V25_T = {json.dumps(v25_t)};
-    if (document.getElementById("v25BeatBarInner") && V25_T.p1a_t !== undefined) {{
-      const beatLbls = ["#v25Lbl1", "#v25Lbl2", "#v25Lbl3", "#v25Lbl4", "#v25Lbl5", "#v25Lbl6"];
-      tl.set("#v25BeatBarInner", {{ opacity: 0 }}, 0);
-      tl.set(beatLbls, {{ opacity: 0 }}, 0);
-      const showBeat = (idx, ts) => {{
-        tl.set(beatLbls, {{ opacity: 0 }}, ts);
-        tl.set(beatLbls[idx], {{ opacity: 1 }}, ts);
-        tl.fromTo("#v25BeatLine", {{ scaleX: 0.08 }}, {{ scaleX: 1.0, duration: 0.34, ease: "power2.out" }}, ts);
-      }};
-      tl.to("#v25BeatBarInner", {{ opacity: 1, duration: 0.22, ease: "power2.out" }}, V25_T.p1a_t);
-      showBeat(0, V25_T.p1a_t);
-      showBeat(1, V25_T.p1b_t);
-      showBeat(2, V25_T.p1c_t);
-      showBeat(3, A2S);
-      showBeat(4, A3S);
-      showBeat(5, V25_T.s3_t);
-      tl.to("#v25BeatBarInner", {{ opacity: 0, duration: 0.16, ease: "power2.in" }}, Math.max(A4S - 0.10, A3S + 0.5));
-    }}
-    if (document.getElementById("v25Act1PopupStage") && V25_T.p1a_t !== undefined) {{
-      tl.set(["#v25Pop1A", "#v25Pop1B", "#v25Pop1C"], {{ opacity: 0 }}, 0);
-      tl.set(["#v25SaveCard1", "#v25ShareCard1", "#v25Chip1", "#v25Chip2", "#v25Chip3"], {{ opacity: 0 }}, 0);
-      tl.set("#v25Pop1A", {{ opacity: 1 }}, V25_T.p1a_t);
-      tl.fromTo("#v25Pop1A .v25-q-badge", {{ scale: 0.55, y: 26 }}, {{ scale: 1.0, y: 0, duration: 0.28, ease: "back.out(2.0)" }}, V25_T.p1a_t);
-      tl.fromTo("#v25Pop1A .v25-pop-card", {{ scale: 0.82, y: 30 }}, {{ scale: 1.0, y: 0, duration: 0.32, ease: "back.out(1.7)" }}, +(V25_T.p1a_t + 0.06).toFixed(3));
-
-      tl.to("#v25Pop1A", {{ opacity: 0, y: -14, duration: 0.16, ease: "power2.in" }}, Math.max(V25_T.p1a_t + 0.2, V25_T.p1b_t - 0.16));
-      tl.set("#v25Pop1B", {{ opacity: 1 }}, V25_T.p1b_t);
-      tl.fromTo("#v25SaveCard1", {{ opacity: 0, scale: 0.72, y: 28 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.85)" }}, V25_T.p1b_t);
-      tl.fromTo("#v25ShareCard1", {{ opacity: 0, scale: 0.72, y: 28 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.85)" }}, V25_T.p1b_share_t);
-
-      tl.to("#v25Pop1B", {{ opacity: 0, y: -14, duration: 0.16, ease: "power2.in" }}, Math.max(V25_T.p1b_share_t + 0.14, V25_T.p1c_t - 0.16));
-      tl.set("#v25Pop1C", {{ opacity: 1 }}, V25_T.p1c_t);
-      tl.fromTo("#v25Chip1", {{ opacity: 0, x: -34, scale: 0.88 }}, {{ opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.7)" }}, V25_T.c1_t);
-      tl.fromTo("#v25Chip2", {{ opacity: 0, x: 34, scale: 0.88 }}, {{ opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.7)" }}, V25_T.c2_t);
-      tl.fromTo("#v25Chip3", {{ opacity: 0, x: -34, scale: 0.88 }}, {{ opacity: 1, x: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.7)" }}, V25_T.c3_t);
-    }}
-    if (document.getElementById("v25Act3StageWrap") && V25_T.s3_t !== undefined) {{
-      tl.set(["#v25Phase3A", "#v25Phase3B"], {{ opacity: 0 }}, 0);
-      tl.set(["#v25Rhy1", "#v25Rhy2", "#v25Rhy3", "#v25Rhy4"], {{ opacity: 0 }}, 0);
-      tl.set(["#v25SaveCardA", "#v25SaveCardB", "#v25SaveCardC"], {{ opacity: 0 }}, 0);
-
-      tl.set("#v25Phase3A", {{ opacity: 1 }}, A3S);
-      [["#v25Rhy1", V25_T.rhy1], ["#v25Rhy2", V25_T.rhy2], ["#v25Rhy3", V25_T.rhy3], ["#v25Rhy4", V25_T.rhy4]].forEach(([rsel, rt]) => {{
-        tl.fromTo(rsel, {{ opacity: 0, y: 26, scale: 0.68 }}, {{ opacity: 1, y: 0, scale: 1.0, duration: 0.26, ease: "back.out(1.9)" }}, rt);
-      }});
-
-      tl.to("#v25Phase3A", {{ opacity: 0, y: -16, duration: 0.18, ease: "power2.in" }}, Math.max(A3S + 0.5, V25_T.s3_t - 0.18));
-      tl.set("#v25Phase3B", {{ opacity: 1 }}, V25_T.s3_t);
-      tl.fromTo("#v25SaveCardA", {{ opacity: 0, scale: 0.78, y: 30 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.8)" }}, V25_T.act3b_1);
-      tl.fromTo("#v25SaveCardB", {{ opacity: 0, scale: 0.78, y: 30 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.8)" }}, V25_T.act3b_2);
-      tl.fromTo("#v25SaveCardC", {{ opacity: 0, scale: 0.78, y: 30 }}, {{ opacity: 1, scale: 1.0, y: 0, duration: 0.30, ease: "back.out(1.8)" }}, V25_T.act3b_3);
+    if (document.getElementById("firstCommentInner")) {{
+      const FC_S = {fc_start:.3f};
+      tl.fromTo("#firstCommentInner", {{ y: 24, scale: 0.90 }}, {{ y: 0, scale: 1.0, duration: 0.32, ease: "back.out(1.6)" }}, FC_S);
+      tl.to("#firstCommentInner", {{ scale: 1.03, duration: 0.26, ease: "sine.inOut" }}, +(FC_S + 0.85).toFixed(3));
+      tl.to("#firstCommentInner", {{ scale: 1.0, duration: 0.26, ease: "sine.inOut" }}, +(FC_S + 1.15).toFixed(3));
     }}
 
     const AR_WORD_EVENTS = {json.dumps(ar_word_hl_events)};
@@ -2466,32 +2226,12 @@ def render_hyperframes_video_for_pipeline(
     sfx_cues: list[tuple[float, str]] = []
     if is_short:
         pb = _compute_four_act_bounds(min(voice_dur, safe_cap), arabic_window, scene_items, is_short=True, captions=captions)
-        pt = _extract_v25_popup_timeline(pb, scene_items, captions)
         sfx_cues = [
-            (round(max(pt["cover_dur"] - 0.10, 0.38), 3), "flip"),
-            (pt["p1a_t"], "pop"),
-            (pt["p1b_t"], "pop"),
-            (pt["p1b_share_t"], "tap"),
-            (pt["c1_t"], "tap"),
-            (pt["c2_t"], "tap"),
-            (pt["c3_t"], "tap"),
-            (round(max(pb["act2_start"] - 0.22, 0.8), 3), "whoosh"),
-            (round(pb["act3_start"] + 0.04, 3), "whoosh"),
-            (pt["rhy1"], "tap"),
-            (pt["rhy2"], "tap"),
-            (pt["rhy3"], "tap"),
-            (pt["rhy4"], "tap"),
-            (pt["mg_pop_t"], "pop"),
-            (pt["s3_t"], "flip"),
-            (pt["act3b_1"], "pop"),
-            (pt["act3b_2"], "tap"),
-            (pt["act3b_3"], "pop"),
-            (round(pb["cnt3_t"], 3), "tap"),
-            (round(pb["cnt2_t"], 3), "tap"),
-            (round(pb["cnt1_t"], 3), "tap"),
-            (round(pb["cta_split"], 3), "pop"),
-            (round(pb["cta_c_start"], 3), "pop"),
-            (round(pb["cta_d_start"], 3), "pop"),
+            (0.06, "pop"),
+            (round(max(pb["act2_start"] - 0.22, 0.6), 3), "whoosh"),
+            (round(pb["act3_start"] + 0.05, 3), "pop"),
+            (round(pb["s3_comment_start"], 3), "tap"),
+            (round(pb["act4_start"] + 0.04, 3), "whoosh"),
         ]
     mix_nature_voice_soundscape(
         master_voice=master_voice_wav,
@@ -2505,8 +2245,8 @@ def render_hyperframes_video_for_pipeline(
         is_short=is_short,
     )
     final_dur = probe_duration_sec(mixed_m4a)
-    if is_short and final_dur > 58.2:
-        final_dur = 58.2
+    if is_short and final_dur > safe_cap:
+        final_dur = safe_cap
 
     # 3. Resolve Priority-0 Nano Banana artwork (act1 + act3) or Cloudflare FLUX fallback
     story_acts = resolve_story_acts(topic_meta=topic_meta, scenes_meta=scenes_meta)
@@ -2559,7 +2299,7 @@ def render_hyperframes_video_for_pipeline(
         act3_art_path=act3_art,
         channel_handle=handle,
         vo_wav_path=master_voice_wav,
-        enable_2d_host=bool(config.get("visual", {}).get("interactive_2d_host", True)),
+        enable_2d_host=bool(config.get("visual", {}).get("interactive_2d_host", False)),
         arabic_word_timings=getattr(arabic_res, "word_timings", None),
     )
 

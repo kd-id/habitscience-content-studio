@@ -43,11 +43,10 @@ on:
         type: boolean
         default: false
 
-  # 2. Jadwal otomatis di Cloud (tanpa PC menyala!) — 3x SEHARI (GLOBAL SIANG + PRIME TIME AS MALAM/DINI HARI)!
-  # Repo Public (kuota Actions UNLIMITED) + kompatibel dengan pemicu eksternal cron-job.org (anti-dobel 90 menit).
-  # 07:17 UTC = 14:17 WIB (Pagi Eropa/Siang Asia) | 14:17 UTC = 21:17 WIB (09:17 AM EST) | 19:17 UTC = 02:17 WIB (02:17 PM EST)
+  # 2. Jadwal otomatis di Cloud (Mode Pemulihan FYP v26): 1x/hari tepat sebelum jam emas global (11:17 UTC = 18:17 WIB -> publish 19:00 WIB)!
+  # Repo Public (kuota Actions UNLIMITED) + kompatibel pemicu cron-job.org (anti-dobel 18 jam untuk upload otomatis tanpa topik manual).
   schedule:
-    - cron: "17 7,14,19 * * *"
+    - cron: "17 11 * * *"
 
 permissions:
   contents: write
@@ -65,10 +64,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Anti-duplicate cooldown guard (skip redundant schedule if primary cron-job.org already ran < 90m ago)
+      - name: Anti-duplicate cooldown guard (enforce 1 Short/day recovery on schedule or empty-topic cron dispatch)
         id: guard
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ]; then
+          EVENT_NAME="${{ github.event_name }}"
+          PUB_MODE="${{ github.event.inputs.publish_mode }}"
+          MANUAL_TOPIC="${{ github.event.inputs.topic }}"
+          if [ "$PUB_MODE" = "dry-run" ] || [ -n "$MANUAL_TOPIC" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$PUB_MODE" != "scheduled" ]; then
             echo "skip=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -87,14 +93,14 @@ jobs:
               raw = str(last.get("generated_at_wib") or "").replace(" WIB", "").strip()
               dt = datetime.strptime(raw, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone(timedelta(hours=7)))
               age_min = (datetime.now(timezone(timedelta(hours=7))) - dt).total_seconds() / 60.0
-              print("true" if 0 <= age_min < 90 else "false")
+              print("true" if 0 <= age_min < 1080 else "false")
           except Exception:
               print("false")
           PY
           )
           echo "skip=$SHOULD_SKIP" >> "$GITHUB_OUTPUT"
           if [ "$SHOULD_SKIP" = "true" ]; then
-            echo "Skipping redundant GitHub schedule trigger: an episode already completed within the last 90 minutes."
+            echo "Skipping redundant trigger: an episode already completed within the last 18 hours (1 Short/day recovery mode)."
           fi
 
       - name: Setup Python 3.12
